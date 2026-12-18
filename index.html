@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elyar Putbul · 足球赛事预测</title>
-<link rel="stylesheet" href="styles.css?v=20">
-<link rel="stylesheet" href="styles-light.css?v=2" id="lightTheme" media="not all">
+<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles-light.css?v=3" id="lightTheme" media="not all">
 <script>
 (function () {
   var text = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
@@ -52,8 +52,13 @@
     <h2 class="section-title"><span class="emoji">🏆</span>今日推荐</h2>
     <div class="today-grid" id="todayGrid"></div>
     <div class="sale-all">
+      <div class="rec-block">
+        <h3>推荐</h3>
+        <p class="sale-note">上榜场次单独列出。看颜色就能分开，不改变上面的首推。</p>
+        <div class="rec-list" id="recList"></div>
+      </div>
       <h3>今日体彩开场</h3>
-      <p class="sale-note">下面是今天体彩在售的全部场次、综合分、单选和双选，只供查看，不改变上面的推荐。</p>
+      <p class="sale-note">下面是今天体彩在售的全部场次、综合分、单选和双选，只供查看。</p>
       <div class="sale-list" id="saleList"></div>
     </div>
   </section>
@@ -226,6 +231,6 @@
   <div id="rateBody" style="margin-top:18px"></div>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=32"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>

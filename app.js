@@ -126,7 +126,22 @@ function saleRows() {
   }
   return rows.sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")) || String(a.match_no || "").localeCompare(String(b.match_no || "")));
 }
+function renderRecList() {
+  const box = document.getElementById("recList");
+  if (!box) return;
+  const rows = saleRows().filter((row) => row.qualified).sort((a, b) => (b.confidence || 0) - (a.confidence || 0));
+  box.innerHTML = rows.map((row) => {
+    const { single, cover } = zones(row);
+    const when = `${kickDate(row)} ${kickTime(row)}`.trim();
+    const ready = Boolean(row.single_rate || (row.pick && row.pick.length));
+    const singleText = ready ? `单选 ${single} ${row.single_rate || 0}%` : "单选 —";
+    const dualText = ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "双选 —";
+    const why = row.context || row.reason || "这场已上榜。";
+    return `<article class="rec-card"><div class="rec-top"><span><span class="sale-time">${when} ${row.league || ""} ${row.match_no || ""}</span><span class="sale-teams"><b>${row.home || ""}</b><span class="vs">VS</span><b>${row.away || ""}</b></span></span><span class="sale-score">${row.confidence ?? "—"}</span></div><div class="rec-picks"><b>${singleText}</b><b>${dualText}</b></div><p class="rec-why">推荐理由：${why}</p></article>`;
+  }).join("") || `<div class="analysis">今天没有上榜场次。</div>`;
+}
 function renderSaleList() {
+  renderRecList();
   const box = document.getElementById("saleList");
   if (!box) return;
   const rows = saleRows();
