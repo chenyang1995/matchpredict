@@ -28,9 +28,11 @@
         "主胜"
       ],
       "api_fixture_id": 1550241,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:6",
+      "result": "客胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五005",
@@ -112,9 +114,11 @@
         "客胜"
       ],
       "api_fixture_id": 1576275,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": false,
+      "score": "2:2",
+      "result": "平",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周六013",
@@ -175,6 +179,26 @@
       "settled": false,
       "hit": null,
       "score": ""
+    },
+    {
+      "id": "2026-12-20-周六016",
+      "track": "主推",
+      "match_no": "周六016",
+      "home": "利物浦",
+      "away": "热刺",
+      "kickoff": "2026-12-20 01:30",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "confidence": 55,
+      "api_fixture_id": 1557523,
+      "settled": false,
+      "hit": null,
+      "score": ""
     }
   ],
   "secondary": [
@@ -224,9 +248,11 @@
         "主胜"
       ],
       "api_fixture_id": 1550241,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:6",
+      "result": "客胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五003",
@@ -240,9 +266,11 @@
         "平"
       ],
       "api_fixture_id": 1576275,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:2",
+      "result": "平",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五002",
@@ -535,75 +563,27 @@
       ],
       "settled": false,
       "hit": null
+    },
+    {
+      "id": "parlay2-周六013-周日012",
+      "kind": "2串1",
+      "api_fixture_ids": [
+        1557524,
+        1557517
+      ],
+      "picks": [
+        [
+          "主胜"
+        ],
+        [
+          "主胜"
+        ]
+      ],
+      "settled": false,
+      "hit": null
     }
   ],
   "direction": [
-    {
-      "id": "dir-1575257",
-      "league": "德甲",
-      "match_no": "",
-      "home": "拜仁",
-      "away": "不来梅",
-      "kickoff": "2026-12-19 03:30",
-      "pick": [
-        "主胜"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "single_rate": 62,
-      "dual_rate": 82,
-      "api_fixture_id": 1575257,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
-    {
-      "id": "dir-1657004",
-      "league": "美职联",
-      "match_no": "周五008",
-      "home": "温哥华",
-      "away": "新英格兰",
-      "kickoff": "2026-12-19 10:00",
-      "pick": [
-        "主胜"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "single_rate": 58,
-      "dual_rate": 82,
-      "api_fixture_id": 1657004,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
-    {
-      "id": "dir-1551928",
-      "league": "荷乙",
-      "match_no": "周五005",
-      "home": "格拉夫",
-      "away": "赫拉克勒",
-      "kickoff": "2026-12-19 03:00",
-      "pick": [
-        "客胜"
-      ],
-      "dual": [
-        "客胜",
-        "主胜"
-      ],
-      "single_rate": 55,
-      "dual_rate": 78,
-      "api_fixture_id": 1551928,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
     {
       "id": "dir-1557524",
       "league": "英超",
@@ -753,6 +733,72 @@
       "single_rate": 51,
       "dual_rate": 76,
       "api_fixture_id": 1575265,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1570496",
+      "league": "西甲",
+      "match_no": "周日011",
+      "home": "塞尔塔",
+      "away": "马竞",
+      "kickoff": "2026-12-20 23:15",
+      "pick": [
+        "客胜"
+      ],
+      "dual": [
+        "客胜",
+        "平"
+      ],
+      "single_rate": 48,
+      "dual_rate": 75,
+      "api_fixture_id": 1570496,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1550245",
+      "league": "意甲",
+      "match_no": "周日009",
+      "home": "都灵",
+      "away": "卡利亚里",
+      "kickoff": "2026-12-20 22:00",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "single_rate": 47,
+      "dual_rate": 75,
+      "api_fixture_id": 1550245,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1575258",
+      "league": "德甲",
+      "match_no": "周六017",
+      "home": "莱红牛",
+      "away": "多特蒙德",
+      "kickoff": "2026-12-20 01:30",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "客胜"
+      ],
+      "single_rate": 43,
+      "dual_rate": 77,
+      "api_fixture_id": 1575258,
       "settled": false,
       "hit": null,
       "hit_dual": null,

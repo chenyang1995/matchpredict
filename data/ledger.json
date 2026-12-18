@@ -1,9 +1,81 @@
 {
   "initial": 1000,
-  "balance": 376.5,
-  "invested": 800.0,
-  "payout": 176.5,
+  "balance": 374.5,
+  "invested": 900.0,
+  "payout": 274.5,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-19-周六013-2026-12-21-周日012",
+      "type": "2串1",
+      "label": "周六013 主胜 + 周日012 主胜",
+      "legs": [
+        {
+          "match_no": "周六013",
+          "label": "曼城 VS 赫尔城",
+          "api_fixture_id": 1557524,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.12,
+            "draw": 6.75,
+            "away": 10.2,
+            "handicap_home": 2.46,
+            "handicap_draw": 3.9,
+            "handicap_away": 2.1
+          }
+        },
+        {
+          "match_no": "周日012",
+          "label": "阿森纳 VS 曼联",
+          "api_fixture_id": 1557517,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.24,
+            "draw": 5.0,
+            "away": 7.5,
+            "handicap_home": 1.8,
+            "handicap_draw": 3.75,
+            "handicap_away": 3.15
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-19T03:53:27+08:00"
+    },
+    {
+      "id": "primary-2026-12-20-周六016",
+      "type": "首推单场",
+      "label": "周六016 利物浦 VS 热刺 单选主胜 双选主胜/平",
+      "legs": [
+        {
+          "match_no": "周六016",
+          "label": "利物浦 VS 热刺",
+          "api_fixture_id": 1557523,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.63,
+            "draw": 3.75,
+            "away": 3.85,
+            "handicap_home": 2.9,
+            "handicap_draw": 3.55,
+            "handicap_away": 1.95
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-19T03:53:27+08:00"
+    },
     {
       "id": "single-2026-12-20-周六016",
       "type": "体彩单场",
@@ -316,13 +388,15 @@
             "handicap_home": 2.9,
             "handicap_draw": 3.55,
             "handicap_away": 1.95
-          }
+          },
+          "result": "平",
+          "score": "2:2"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
+      "status": "未中",
       "payout": 0,
-      "profit": 0,
+      "profit": -50.0,
       "time": "2026-12-18T11:06:37+08:00"
     },
     {
@@ -511,13 +585,15 @@
             "handicap_home": 1.61,
             "handicap_draw": 4.1,
             "handicap_away": 3.65
-          }
+          },
+          "result": "客胜",
+          "score": "2:6"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 98.0,
+      "profit": 48.0,
       "time": "2026-12-18T11:03:26+08:00"
     },
     {
