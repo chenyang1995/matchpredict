@@ -88,5 +88,61 @@
     "lat": 32.75,
     "lon": 129.88333
   },
-  "Bayer Leverkusen": null
+  "Bayer Leverkusen": null,
+  "Diyarbakir": {
+    "lat": 37.91363,
+    "lon": 40.21721
+  },
+  "Istanbul": {
+    "lat": 41.01384,
+    "lon": 28.94966
+  },
+  "Reims": {
+    "lat": 49.26526,
+    "lon": 4.02853
+  },
+  "Cottbus": {
+    "lat": 51.75769,
+    "lon": 14.32888
+  },
+  "Dordrecht": {
+    "lat": 51.81,
+    "lon": 4.67361
+  },
+  "Volendam": {
+    "lat": 52.495,
+    "lon": 5.07083
+  },
+  "Helmond": {
+    "lat": 51.48167,
+    "lon": 5.66111
+  },
+  "Maastricht": {
+    "lat": 50.84833,
+    "lon": 5.68889
+  },
+  "Breda": {
+    "lat": 51.58656,
+    "lon": 4.77596
+  },
+  "Waalwijk": {
+    "lat": 51.6825,
+    "lon": 5.07083
+  },
+  "Eindhoven": {
+    "lat": 51.44083,
+    "lon": 5.47778
+  },
+  "Felsen": {
+    "lat": 47.21315,
+    "lon": 8.67623
+  },
+  "Antwerp": {
+    "lat": 51.22047,
+    "lon": 4.40026
+  },
+  "Clermont-Ferrand": {
+    "lat": 45.77969,
+    "lon": 3.08682
+  }
 }
