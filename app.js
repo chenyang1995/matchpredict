@@ -102,7 +102,7 @@ function renderBoard() {
 }
 
 function renderCombos() {
-  const size = mode === "4串一" ? 4 : 3;
+  const size = mode === "4串一" ? 4 : mode === "3串1" ? 3 : 2;
   const rows = take(size);
   const score = rows.length ? Math.round(rows.reduce((sum, row) => sum + (row.confidence || 0), 0) / rows.length) : "—";
   document.getElementById("comboTitle").textContent = `稳健${mode}单关组合`;
