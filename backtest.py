@@ -16,10 +16,17 @@ from datetime import datetime, timezone
 
 import pipeline as mp
 
-LEAGUES = {39: "英超"}
+# 体彩 2026-08-01 至 2026-12-18 开奖 495 场里，联赛场次最多的是
+# 意甲、英超、西甲、德甲、欧冠、法甲、日职、英冠、荷甲、葡超、韩K。
+# 欧国联在这段国际比赛日偏多，不拿来当每周 2串1 的样本。
+# 这里用能凑满约 1000 场完场的联赛：五大 + 日职 + 韩K + 英冠 + 荷甲 + 葡超。
+LEAGUES = {
+    39: "英超", 140: "西甲", 135: "意甲", 78: "德甲", 61: "法甲",
+    98: "日职", 292: "韩K", 40: "英冠", 88: "荷甲", 94: "葡超",
+}
 SEASONS = (2025, 2026)
-RECENT_FROM = datetime(2026, 9, 18, tzinfo=timezone.utc)
-RECENT_N = 250
+RECENT_FROM = datetime(2025, 8, 1, tzinfo=timezone.utc)
+RECENT_N = 1000
 PREFERRED_BOOKS = (4, 8)  # Pinnacle, Bet365
 
 
@@ -151,16 +158,6 @@ def main():
 
     odds_by_id = {}
     odds_book = ""
-    for season in SEASONS:
-        rows, err = paged(f"/odds?league=39&season={season}", key)
-        if err:
-            errors.append(f"odds {season}: {err}")
-        for item in rows:
-            fixture_id = ((item.get("fixture") or {}).get("id"))
-            prices, book = one_x_two(item)
-            if fixture_id and prices:
-                odds_by_id[fixture_id] = prices
-                odds_book = odds_book or book
 
     skipped = 0
     records = []
@@ -254,20 +251,43 @@ def main():
         }
 
     records.sort(key=lambda row: row["when"])
-    recent = [row for row in records if row["when"] >= RECENT_FROM]
-    latest = records[-RECENT_N:]
+    latest = [row for row in records if row["when"] >= RECENT_FROM][-RECENT_N:]
+
+    def grade_proxy(points):
+        top = mp.top_two(points)[0]
+        single = points[top]
+        # agree and stable, no must-win adjustment: the part that currently blocks listings
+        return min(100, min(40, round(single * 0.55)) + 25), top, single
+
+    doors = {}
+    for door in (45, 48, 50, 52, 55, 60):
+        single_hit = dual_hit = n = 0
+        for row in latest:
+            grade, top, _single = grade_proxy(row["model"])
+            if grade < door:
+                continue
+            n += 1
+            single_hit += int(row["actual"] == top)
+            dual_hit += int(row["actual"] in mp.top_two(row["model"]))
+        doors[str(door)] = {
+            "n": n,
+            "single_hit": round(single_hit / n, 3) if n else None,
+            "dual_hit": round(dual_hit / n, 3) if n else None,
+        }
     report = {
         "generated_at": mp.iso(mp.now_cst()),
-        "method": "英超完场。同一套 Dixon-Coles + Pi。胜率按页面规则：两个结果都算中。只使用开赛前的完场。赔率是 Pinnacle，没有则用 Bet365，不是体彩。",
+        "method": "体彩开得最多的联赛，最近约1000场完场。只使用开赛前比赛。综合分按当前公式、不含保级加减分。",
         "sample": {
+            "leagues": LEAGUES,
             "finished_fixtures": len(fixtures),
             "scored": len(records),
+            "used": len(latest),
+            "from": latest[0]["when"].date().isoformat() if latest else None,
+            "to": latest[-1]["when"].date().isoformat() if latest else None,
             "skipped_short_history": skipped,
-            "odds_book": odds_book,
-            "odds_matched": sum(1 for row in records if row["market"]),
         },
-        "last_3_months": slice_report(recent),
-        "latest_250": slice_report(latest),
+        "latest_1000": slice_report(latest),
+        "listing_door": doors,
         "errors": [str(item)[:180] for item in errors],
     }
     mp.save("backtest.json", report)
