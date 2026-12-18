@@ -46,9 +46,11 @@
         "主胜"
       ],
       "api_fixture_id": 1551928,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "0:3",
+      "result": "客胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-18-周五001",
@@ -80,9 +82,11 @@
         "平"
       ],
       "api_fixture_id": 1575257,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:0",
+      "result": "主胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五002",
@@ -302,9 +306,11 @@
         "客胜"
       ],
       "api_fixture_id": 1575257,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:0",
+      "result": "主胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五005",
@@ -322,9 +328,11 @@
       ],
       "confidence": 59,
       "api_fixture_id": 1551928,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "0:3",
+      "result": "客胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-20-周六016",
@@ -505,8 +513,8 @@
           "主胜"
         ]
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "parlay2-周五006-周五008",
@@ -543,8 +551,8 @@
           "主胜"
         ]
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "parlay2-周五006-周六013",
