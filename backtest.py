@@ -205,10 +205,19 @@ def main():
         listed = empty_bucket()
         baseline = empty_bucket()
         disagree = 0
+        single_cuts = {cut: {"n": 0, "hit": 0, "stated": 0} for cut in (0, 55, 60, 65, 70)}
         for row in rows:
             add(model_all, row["model"], row["actual"])
             if sum(row["model"][name] for name in mp.top_two(row["model"])) >= 70:
                 add(model_gate, row["model"], row["actual"])
+            top = mp.top_two(row["model"])[0]
+            stated = row["model"][top]
+            hit = int(row["actual"] == top)
+            for cut, bucket in single_cuts.items():
+                if stated >= cut:
+                    bucket["n"] += 1
+                    bucket["hit"] += hit
+                    bucket["stated"] += stated
             add(baseline, {"主胜": 46, "平": 27, "客胜": 27}, row["actual"])
             if not row["market"] or not row["blend"]:
                 continue
@@ -227,6 +236,14 @@ def main():
             "to": last.date().isoformat() if last else None,
             "model_only": finish(model_all),
             "model_only_when_top2_at_least_70": finish(model_gate),
+            "single_pick": {
+                str(cut): {
+                    "n": bucket["n"],
+                    "hit": round(bucket["hit"] / bucket["n"], 3) if bucket["n"] else None,
+                    "mean_stated": round(bucket["stated"] / bucket["n"], 1) if bucket["n"] else None,
+                }
+                for cut, bucket in single_cuts.items()
+            },
             "always_home_or_draw": finish(baseline),
             "with_pinnacle_or_bet365": {
                 "market": finish(market_all),
