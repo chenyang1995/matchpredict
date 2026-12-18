@@ -450,10 +450,12 @@ def top_two(points):
     return [ranked[0][0], ranked[1][0]]
 
 
-# Results-only Dixon-Coles loses to the market on published tests.
-# Direction is a 30/70 blend: the model supplies the score structure,
-# de-vigged lottery odds supply injuries, rotation and money.
-MODEL_WEIGHT = 0.30
+# Published log-loss blends against a real price put a results model at about
+# 0.20 (consensus close) to 0.24 (Bundesliga close). Against Pinnacle close the
+# fitted weight is often 0. 0.20 is the highest weight that still improved on
+# the market in a walk-forward test. 体彩 is softer than that close, but this
+# Dixon-Coles fit is also weaker than those models, so the two shifts cancel.
+MODEL_WEIGHT = 0.20
 
 
 def blend_triple(model, market):
@@ -831,7 +833,7 @@ def main():
         summary = (
             direction
             + (f"推荐 {pick[0]} 或 {pick[1]}，胜率 {confidence}%。" if qualified else "未达推荐条件。")
-            + "方向按模型 30%、去水位赔率 70% 合成。"
+            + "方向按模型 20%、去水位赔率 80% 合成。"
             + f"伤停：{injury_note}。天气：{weather.get('label')}。首发：{lineup}。"
         )
         scored.append({
