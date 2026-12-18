@@ -684,23 +684,23 @@ def remember(history, track, row):
     bucket.append(row)
 
 
-def batch_stats(rows):
-    settled = [row for row in rows if row.get("settled")]
-    hits = sum(1 for row in settled if row.get("hit"))
+def batch_stats(rows, size=10, hit_key="hit"):
+    settled = sorted((row for row in rows if row.get("settled")), key=lambda row: row.get("kickoff") or "")
+    hits = sum(1 for row in settled if row.get(hit_key))
     total = len(settled)
     batches = []
-    for index in range(0, len(settled), 10):
-        chunk = settled[index:index + 10]
-        if len(chunk) < 10:
+    for index in range(0, len(settled), size):
+        chunk = settled[index:index + size]
+        if len(chunk) < size:
             break
-        chunk_hits = sum(1 for row in chunk if row.get("hit"))
-        batches.append({"batch_no": index // 10 + 1, "hits": chunk_hits, "rate": round(chunk_hits / 10 * 100, 1)})
+        chunk_hits = sum(1 for row in chunk if row.get(hit_key))
+        batches.append({"batch_no": index // size + 1, "hits": chunk_hits, "size": size, "rate": round(chunk_hits / size * 100, 1)})
     progress = None
-    if total % 10:
-        chunk = settled[-(total % 10):]
-        chunk_hits = sum(1 for row in chunk if row.get("hit"))
-        progress = {"batch_no": total // 10 + 1, "completed": len(chunk), "hits": chunk_hits}
-    full = len(batches) * 10
+    if total % size:
+        chunk = settled[-(total % size):]
+        chunk_hits = sum(1 for row in chunk if row.get(hit_key))
+        progress = {"batch_no": total // size + 1, "completed": len(chunk), "size": size, "hits": chunk_hits}
+    full = len(batches) * size
     full_hits = sum(item["hits"] for item in batches)
     return {
         "settled": total,
@@ -709,6 +709,18 @@ def batch_stats(rows):
         "batches": batches,
         "progress": progress,
     }
+
+
+FOCUS_LEAGUES = (
+    "英超", "西甲", "意甲", "德甲", "法甲",
+    "英格兰超级", "西班牙甲级", "意大利甲级", "德国甲级", "法国甲级",
+    "韩K", "韩职", "韩国职业",
+    "日职", "日乙", "日本职业", "日本乙级",
+)
+
+
+def focus_league(name):
+    return any(key in (name or "") for key in FOCUS_LEAGUES)
 
 
 def result_label(home_goals, away_goals):
@@ -721,7 +733,7 @@ def result_label(home_goals, away_goals):
 
 def settle(history, ledger, key):
     pending_ids = []
-    for track in ("primary", "secondary"):
+    for track in ("primary", "secondary", "direction"):
         for row in history.get(track) or []:
             if not row.get("settled") and row.get("api_fixture_id"):
                 pending_ids.append(str(row["api_fixture_id"]))
@@ -741,7 +753,7 @@ def settle(history, ledger, key):
                 goals = fixture.get("goals") or {}
                 if short in ("FT", "AET", "PEN") and goals.get("home") is not None and goals.get("away") is not None:
                     finished[str(fixture["fixture"]["id"])] = (goals["home"], goals["away"])
-    for track in ("primary", "secondary"):
+    for track in ("primary", "secondary", "direction"):
         for row in history.get(track) or []:
             if row.get("settled"):
                 continue
@@ -753,6 +765,7 @@ def settle(history, ledger, key):
             row["score"] = f"{score[0]}:{score[1]}"
             row["result"] = label
             row["hit"] = label in (row.get("pick") or [])
+            row["hit_dual"] = label in (row.get("dual") or [])
     for order in ledger.get("orders") or []:
         if order.get("status") != "待结算":
             continue
@@ -1064,6 +1077,22 @@ def main():
             "legs": [public(leg) for leg in legs],
         }
 
+    direction_rows = sorted(
+        [item for item in scored if focus_league(item.get("league"))],
+        key=lambda item: item.get("kickoff") or "",
+    )
+    for item in direction_rows:
+        if not item.get("single_pick"):
+            continue
+        remember(history, "direction", {
+            "id": f"dir-{item['kickoff'][:10]}-{item['match_no']}",
+            "league": item["league"], "match_no": item["match_no"],
+            "home": item["home"], "away": item["away"], "kickoff": item["kickoff"],
+            "pick": item.get("single_pick") or [], "dual": item.get("pick") or [],
+            "single_rate": item.get("single_rate") or 0, "dual_rate": item.get("dual_rate") or 0,
+            "api_fixture_id": item.get("api_fixture_id"),
+            "settled": False, "hit": None, "hit_dual": None, "score": "",
+        })
     singles = [public(item) for item in scored if item["single"]]
     for item in primary:
         remember(history, "primary", {
@@ -1142,6 +1171,12 @@ def main():
         "combos": {"2": combo(2), "3": combo(3), "4": combo(4)},
         "singles": singles,
         "board": [public(item) for item in board],
+        "direction": [public(item) for item in direction_rows],
+        "direction_history": {
+            "single": batch_stats(history.get("direction") or [], 30, "hit"),
+            "dual": batch_stats(history.get("direction") or [], 30, "hit_dual"),
+            "recent": list(reversed(history.get("direction") or []))[:60],
+        },
         "history": {
             "primary": batch_stats(history.get("primary") or []),
             "secondary": batch_stats(history.get("secondary") or []),

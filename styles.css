@@ -1,8 +1,8 @@
 :root{--bg:#080f14;--panel:#101a21;--line:#26343c;--gold:#e8b94f;--green:#27d889;--muted:#8b9aa2;--white:#edf2f3}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 20%,#111b20 0,#080f14 58%);color:var(--white);font:14px/1.45 Inter,"PingFang SC","Microsoft YaHei",sans-serif}
-header{height:46px;border-bottom:1px solid #202c33;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b1319;position:sticky;top:0;z-index:5}
+header{height:46px;border-bottom:1px solid #202c33;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b1319;position:sticky;top:0;z-index:5;gap:12px}
 .logo{font-weight:800;letter-spacing:-.3px}.logo:before{content:"⚽";margin-right:8px}
-.nav{display:flex;gap:4px;background:#131e26;border:1px solid #26343c;border-radius:20px;padding:3px}.nav button,.header-right button{background:transparent;color:#aab5ba;border:0;padding:6px 13px;border-radius:16px;cursor:pointer}.nav button.active{background:#47391c;color:#ffd46e}.header-right{display:flex;align-items:center;gap:10px;color:#8d9aa0;font-size:11px}
+.nav{display:flex;gap:4px;background:#131e26;border:1px solid #26343c;border-radius:20px;padding:3px;min-width:0;overflow-x:auto}.nav button,.header-right button{background:transparent;color:#aab5ba;border:0;padding:6px 13px;border-radius:16px;cursor:pointer;white-space:nowrap}.nav button.active{background:#47391c;color:#ffd46e}.header-right{display:flex;align-items:center;gap:10px;color:#8d9aa0;font-size:11px}
 main{padding:22px 22px 30px;max-width:1800px;margin:auto}
 .top{display:grid;grid-template-columns: minmax(420px, .72fr) minmax(540px,1fr);gap:12px;align-items:stretch}
 .section-title{font-size:16px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}.section-title .emoji{font-size:18px}

@@ -150,12 +150,13 @@ function renderCombos() {
     : `<article class="green-card"><div class="big">上榜 ${poolRows.length} 场</div><p>要凑成${mode}，上榜池至少要 ${size} 场。不够的场次不硬凑。</p></article>`;
 }
 
-function trackLine(title, stats) {
-  const done = (stats.batches || []).map((batch) => `第${batch.batch_no}个10场：${batch.hits}中${10 - batch.hits}　命中率 ${batch.rate}%`).join("<br>");
+function trackLine(title, stats, size) {
+  const group = size || (stats.progress && stats.progress.size) || (stats.batches && stats.batches[0] && stats.batches[0].size) || 10;
+  const done = (stats.batches || []).map((batch) => `第${batch.batch_no}个${group}场：${batch.hits}中${group - batch.hits}　命中率 ${batch.rate}%`).join("<br>");
   const progress = stats.progress
-    ? `当前第${stats.progress.batch_no}个10场已完赛 ${stats.progress.completed}/10，未满 10 场不算命中率`
-    : "还没有满 10 场的结算";
-  const rate = stats.rate == null ? "未满10场" : `${stats.rate}%`;
+    ? `当前第${stats.progress.batch_no}个${group}场已完赛 ${stats.progress.completed}/${group}，未满 ${group} 场不算命中率`
+    : `还没有满 ${group} 场的结算`;
+  const rate = stats.rate == null ? `未满${group}场` : `${stats.rate}%`;
   return `<b>${title}</b>　已结算 ${stats.settled || 0} 场　命中率 ${rate}<br>${done}${done ? "<br>" : ""}${progress}`;
 }
 function renderHistory() {
@@ -180,6 +181,31 @@ function renderHistory() {
   }
 }
 
+function renderDirection() {
+  const rows = board.direction || [];
+  const body = document.getElementById("directionBody");
+  if (!body) return;
+  body.innerHTML = rows.map((row) => {
+    const { single, cover } = zones(row);
+    const ready = row.single_pick && row.single_pick.length;
+    return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">${row.kickoff || ""}</span></div><div class="big">${ready ? `单选 ${single} ${row.single_rate || 0}%` : "暂无方向"}</div><div class="subtext">${ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "这场还没有合成胜率"}。${row.context || ""}</div></article>`;
+  }).join("") || `<div class="analysis">当前开售里没有五大联赛、韩K或日本比赛。</div>`;
+}
+function renderRate() {
+  const history = board.direction_history || {};
+  const stats = document.getElementById("rateStats");
+  const body = document.getElementById("rateBody");
+  if (stats) {
+    stats.innerHTML = `<b style="font-size:18px">推荐命中率</b><div style="font-size:14px;line-height:2.2">${trackLine("单选", history.single || {}, 30)}<br>${trackLine("双选", history.dual || {}, 30)}</div>`;
+  }
+  if (!body) return;
+  const rows = (history.recent || []).map((row) => {
+    const state = row.settled ? `单${row.hit ? "中" : "未中"} / 双${row.hit_dual ? "中" : "未中"}` : "待完赛";
+    const dual = (row.dual || []).join("或");
+    return `<tr><td>${row.kickoff || ""} ${row.league || ""} ${row.home || ""} VS ${row.away || ""}</td><td>单选 ${(row.pick || []).join("/")}<br>双选 ${dual || "—"}</td><td>${row.score || "—"} ${row.result || ""}</td><td>${state}</td></tr>`;
+  }).join("");
+  body.innerHTML = `<table class="sim-record"><thead><tr><th>场次</th><th>推荐</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="4" style="color:#87969c;text-align:center;padding:28px 8px">方向推进里的比赛会记在这里，完场后每 30 场算一次命中率</td></tr>`}</tbody></table>`;
+}
 document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll(".nav button").forEach((item) => item.classList.toggle("active", item === btn));
   const page = btn.dataset.page;
@@ -187,6 +213,8 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
   document.getElementById("plan3dPage").style.display = page === "plan" ? "block" : "none";
+  document.getElementById("directionPage").style.display = page === "direction" ? "block" : "none";
+  document.getElementById("ratePage").style.display = page === "rate" ? "block" : "none";
 }));
 document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll("[data-mode]").forEach((item) => item.classList.toggle("active", item === btn));
@@ -305,6 +333,8 @@ fetch("data/board.json?t=" + Date.now()).then((res) => res.json()).then((data) =
   document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
   renderBoard();
   renderHistory();
+  renderDirection();
+  renderRate();
   renderOrders();
 }).catch(() => {
   document.getElementById("primary").innerHTML = `<div class="analysis">没有读到数据。</div>`;
