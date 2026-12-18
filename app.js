@@ -100,6 +100,7 @@ function renderBoard() {
   const today = qualified.slice(0, 3);
   document.getElementById("todayGrid").innerHTML = today.map((row, index) => todayCard(row, index === 0)).join("");
   document.getElementById("singleGrid").innerHTML = qualified.slice(0, 4).map(singleCard).join("");
+  renderSaleList();
   const strategies = qualified.slice(0, 3);
   const history = board.history || {};
   const primary = history.primary || {};
@@ -114,6 +115,30 @@ function renderBoard() {
   renderPicks();
 }
 
+function saleRows() {
+  const rows = [];
+  const seen = new Set();
+  for (const row of [...(board.primary || []), ...(board.secondary || []), ...(board.board || [])]) {
+    const key = row.match_no || head(row);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push(row);
+  }
+  return rows.sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")) || String(a.match_no || "").localeCompare(String(b.match_no || "")));
+}
+function renderSaleList() {
+  const box = document.getElementById("saleList");
+  if (!box) return;
+  const rows = saleRows();
+  box.innerHTML = rows.map((row) => {
+    const { single } = zones(row);
+    const when = `${kickDate(row)} ${kickTime(row)}`.trim();
+    const rawState = row.qualified ? "已上榜" : (row.why_out || "未上榜");
+    const state = rawState.length > 28 ? rawState.slice(0, 28) + "…" : rawState;
+    const pick = row.single_rate ? `单选 ${single} ${row.single_rate}%` : "未合成方向";
+    return `<article class="sale-row${row.qualified ? " on" : ""}"><span class="sale-time">${when}</span><span class="sale-teams"><b>${row.home || ""}</b><span class="vs">VS</span><b>${row.away || ""}</b></span><span class="sale-score">${row.confidence ?? "—"}</span><span class="sale-meta">${row.league || ""} · ${row.match_no || ""} · ${pick} · ${state}</span></article>`;
+  }).join("") || `<div class="analysis">今天没有体彩在售场次。</div>`;
+}
 function listedPool() {
   const rows = [];
   const seen = new Set();
