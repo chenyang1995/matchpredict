@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Walk-forward check of the live direction rule on finished matches.
 
-Uses the same Dixon-Coles, Pi blend and 20/80 market mix as pipeline.py.
-History for a match is only fixtures played before its kickoff.
-Odds are a sharp book (Pinnacle, else Bet365, else the first 1X2 price),
-not 体彩. The key stays in the environment and is not written out.
+Uses the same Dixon-Coles fit as pipeline.py: attack, defence, home and rho
+from earlier matches in that league only. Odds are a sharp book (Pinnacle,
+else Bet365, else the first 1X2 price), not 体彩. The key stays in the
+environment and is not written out.
 """
 from __future__ import annotations
 
@@ -74,10 +74,27 @@ def outcome(fixture):
     return "客胜"
 
 
-def prior(index, team_id, when, limit=20):
-    rows = index.get(team_id) or []
-    chosen = [row for row in rows if kickoff(row) and kickoff(row) < when]
-    return chosen[-limit:]
+def fitted_lambdas(by_league, fits, league_id, when, home_id, away_id):
+    """Fit this league on matches already played, once per day."""
+    day = when.astimezone(timezone.utc).date().isoformat()
+    token = f"{league_id}-{day}"
+    if token not in fits:
+        rows = []
+        for item in by_league.get(league_id) or []:
+            played = kickoff(item)
+            if not played or played >= when:
+                continue
+            teams = item.get("teams") or {}
+            goals = item.get("goals") or {}
+            rows.append((
+                (teams.get("home") or {}).get("id"),
+                (teams.get("away") or {}).get("id"),
+                goals.get("home"),
+                goals.get("away"),
+                played,
+            ))
+        fits[token] = mp.fit_dixon_coles(rows, when)
+    return mp.lambdas_from_fit(fits[token], home_id, away_id)
 
 
 def one_x_two(item):
@@ -142,19 +159,14 @@ def main():
             for row in rows:
                 row["_league"] = name
             fixtures.extend(rows)
-    index = defaultdict(list)
+    by_league = defaultdict(list)
     for fixture in fixtures:
         if not finished(fixture) or not kickoff(fixture):
             continue
-        teams = fixture.get("teams") or {}
-        home_id = (teams.get("home") or {}).get("id")
-        away_id = (teams.get("away") or {}).get("id")
-        if home_id:
-            index[home_id].append(fixture)
-        if away_id:
-            index[away_id].append(fixture)
-    for rows in index.values():
-        rows.sort(key=lambda item: kickoff(item))
+        league_id = ((fixture.get("league") or {}).get("id"))
+        if league_id:
+            by_league[league_id].append(fixture)
+    fits = {}
 
     odds_by_id = {}
     odds_book = ""
@@ -169,13 +181,13 @@ def main():
         away_id = (teams.get("away") or {}).get("id")
         if not when or not actual or not home_id or not away_id:
             continue
-        home = mp.team_strength(prior(index, home_id, when), home_id, when)
-        away = mp.team_strength(prior(index, away_id, when), away_id, when)
-        if not home or not away:
+        league_id = ((fixture.get("league") or {}).get("id"))
+        got = fitted_lambdas(by_league, fits, league_id, when, home_id, away_id)
+        if not got:
             skipped += 1
             continue
-        lam_h, lam_a = mp.model_lambdas(home, away)
-        model = mp.score_matrix(lam_h, lam_a)
+        lam_h, lam_a, rho = got
+        model = mp.score_matrix(lam_h, lam_a, rho)
         if not model:
             skipped += 1
             continue

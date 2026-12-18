@@ -12,6 +12,7 @@ import math
 import os
 import re
 import ssl
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -347,110 +348,377 @@ def choose_fixture(match, fixtures):
     return best
 
 
-# Dixon-Coles time decay. xi=0.005 is about a 140-day half-life, between the
-# long half-life used by football-predictor and the faster decay in footymodel.
-XI = 0.005
-PRIOR_MATCHES = 8
+# football-predictor half-life is one year, so last season still counts.
+XI = math.log(2) / 365
 LEAGUE_GOALS = 1.35
+FIT_TTL = 18 * 3600
+CUP_IDS = {2, 3, 848, 45, 48, 66, 81, 137, 143}
 
 
-def fixture_age_days(fixture, now):
-    raw = ((fixture.get("fixture") or {}).get("date")) or ""
-    try:
-        when = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-    except ValueError:
-        return 120
-    return max(0.0, (now - when).total_seconds() / 86400)
+def tau_parts(home_goals, away_goals, lam_h, lam_a, rho):
+    if home_goals == 0 and away_goals == 0:
+        return 1 - lam_h * lam_a * rho, -lam_a * rho, -lam_h * rho, -lam_h * lam_a
+    if home_goals == 0 and away_goals == 1:
+        return 1 + lam_h * rho, rho, 0.0, lam_h
+    if home_goals == 1 and away_goals == 0:
+        return 1 + lam_a * rho, 0.0, rho, lam_a
+    if home_goals == 1 and away_goals == 1:
+        return 1 - rho, 0.0, 0.0, -1.0
+    return 1.0, 0.0, 0.0, 0.0
 
 
-def shrink(rate, sample, prior):
-    sample = max(0.0, sample)
-    return (sample * rate + PRIOR_MATCHES * prior) / (sample + PRIOR_MATCHES)
+def fit_dixon_coles(rows, now):
+    """Joint Dixon-Coles fit. Attack and defence are centered at 0.
 
-
-def team_strength(fixtures, team_id, now):
-    """Time-decayed attack, defence and a Pi-style rating. Recent games count more."""
-    scored = conceded = total_w = 0.0
-    home_scored = home_conceded = home_w = 0.0
-    away_scored = away_conceded = away_w = 0.0
-    rating = 0.0
-    ordered = sorted(fixtures, key=lambda item: ((item.get("fixture") or {}).get("date") or ""))
-    for fixture in ordered:
-        teams = fixture.get("teams") or {}
-        goals = fixture.get("goals") or {}
-        gh, ga = goals.get("home"), goals.get("away")
-        if gh is None or ga is None:
+    rows are (home_id, away_id, home_goals, away_goals, kickoff).
+    A higher defence number means fewer goals conceded.
+    """
+    prepared = []
+    teams = set()
+    for home_id, away_id, gh, ga, when in rows:
+        if home_id is None or away_id is None or gh is None or ga is None or when is None:
             continue
-        is_home = (teams.get("home") or {}).get("id") == team_id
-        gf = gh if is_home else ga
-        gc = ga if is_home else gh
-        weight = math.exp(-XI * fixture_age_days(fixture, now))
-        scored += weight * gf
-        conceded += weight * gc
-        total_w += weight
-        if is_home:
-            home_scored += weight * gf
-            home_conceded += weight * gc
-            home_w += weight
-        else:
-            away_scored += weight * gf
-            away_conceded += weight * gc
-            away_w += weight
-        margin = gf - gc
-        rating += weight * 0.12 * margin
-    if total_w < 6:
+        if getattr(when, "tzinfo", None) is None:
+            when = when.replace(tzinfo=timezone.utc)
+        age = max(0.0, (now - when).total_seconds() / 86400)
+        prepared.append((home_id, away_id, int(gh), int(ga), math.exp(-XI * age)))
+        teams.add(home_id)
+        teams.add(away_id)
+    teams = sorted(teams)
+    if len(prepared) < 40 or len(teams) < 8:
         return None
+    attack = {team: 0.0 for team in teams}
+    defense = {team: 0.0 for team in teams}
+    moment = {team: [0.0, 0.0, 0.0, 0.0] for team in teams}
+    intercept, home, rho = math.log(LEAGUE_GOALS), 0.25, RHO
+    mom_i, mom_h, mom_r = [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]
+    beta1, beta2, lr, ridge = 0.9, 0.999, 0.06, 1.5
+    step_no = 0
+    for _ in range(100):
+        grad_a = {team: 0.0 for team in teams}
+        grad_d = {team: 0.0 for team in teams}
+        grad_i = grad_h = grad_r = 0.0
+        for home_id, away_id, gh, ga, weight in prepared:
+            eta_h = min(1.4, max(-2.2, intercept + attack[home_id] - defense[away_id] + home))
+            eta_a = min(1.4, max(-2.2, intercept + attack[away_id] - defense[home_id]))
+            lam_h, lam_a = math.exp(eta_h), math.exp(eta_a)
+            tau, dlam, dmu, drho = tau_parts(gh, ga, lam_h, lam_a, rho)
+            tau = max(tau, 1e-6)
+            dll_h = (dlam / tau + gh / lam_h - 1) * lam_h
+            dll_a = (dmu / tau + ga / lam_a - 1) * lam_a
+            grad_i += weight * (dll_h + dll_a)
+            grad_h += weight * dll_h
+            grad_a[home_id] += weight * dll_h
+            grad_a[away_id] += weight * dll_a
+            grad_d[away_id] -= weight * dll_h
+            grad_d[home_id] -= weight * dll_a
+            grad_r += weight * (drho / tau)
+        mean_a = sum(grad_a.values()) / len(teams)
+        mean_d = sum(grad_d.values()) / len(teams)
+        for team in teams:
+            grad_a[team] -= mean_a + ridge * attack[team]
+            grad_d[team] -= mean_d + ridge * defense[team]
+        step_no += 1
+        bias1 = 1 - beta1 ** step_no
+        bias2 = 1 - beta2 ** step_no
+
+        def climb(value, grad, mom):
+            mom[0] = beta1 * mom[0] + (1 - beta1) * grad
+            mom[1] = beta2 * mom[1] + (1 - beta2) * grad * grad
+            return value + lr * (mom[0] / bias1) / (math.sqrt(mom[1] / bias2) + 1e-8)
+
+        intercept = climb(intercept, grad_i, mom_i)
+        home = climb(home, grad_h, mom_h)
+        rho = climb(rho, grad_r, mom_r)
+        for team in teams:
+            attack[team] = climb(attack[team], grad_a[team], moment[team])
+            defense_mom = [moment[team][2], moment[team][3]]
+            defense[team] = climb(defense[team], grad_d[team], defense_mom)
+            moment[team][2] = defense_mom[0]
+            moment[team][3] = defense_mom[1]
+        shift_a = sum(attack.values()) / len(teams)
+        shift_d = sum(defense.values()) / len(teams)
+        for team in teams:
+            attack[team] -= shift_a
+            defense[team] -= shift_d
+        home = min(0.8, max(0.0, home))
+        rho = min(0.05, max(-0.2, rho))
+        intercept = min(math.log(3.2), max(math.log(0.4), intercept))
     return {
-        "attack": scored / total_w,
-        "defense": conceded / total_w,
-        "home_attack": home_scored / home_w if home_w else scored / total_w,
-        "home_defense": home_conceded / home_w if home_w else conceded / total_w,
-        "away_attack": away_scored / away_w if away_w else scored / total_w,
-        "away_defense": away_conceded / away_w if away_w else conceded / total_w,
-        "n": total_w,
-        "home_n": home_w,
-        "away_n": away_w,
-        "rating": rating / total_w,
+        "attack": attack,
+        "defense": defense,
+        "intercept": intercept,
+        "home": home,
+        "rho": rho,
+        "matches": len(prepared),
     }
 
 
-def model_lambdas(home, away):
-    """Dixon-Coles rates, shrunk to the league mean, then blended with the Pi rating.
+def lambdas_from_fit(fit, home_id, away_id):
+    rated = rates_from_same_fit(fit, home_id, away_id)
+    if not rated:
+        return None
+    return rated["lam_h"], rated["lam_a"], rated["rho"]
 
-    Home advantage is already inside the home/away split, so it is not added again.
-    """
-    h_att = shrink(home["home_attack"] if home["home_n"] >= 3 else home["attack"], home["home_n"] or home["n"], LEAGUE_GOALS)
-    h_def = shrink(home["home_defense"] if home["home_n"] >= 3 else home["defense"], home["home_n"] or home["n"], LEAGUE_GOALS)
-    a_att = shrink(away["away_attack"] if away["away_n"] >= 3 else away["attack"], away["away_n"] or away["n"], LEAGUE_GOALS)
-    a_def = shrink(away["away_defense"] if away["away_n"] >= 3 else away["defense"], away["away_n"] or away["n"], LEAGUE_GOALS)
-    lam_h = max(0.2, min(3.2, h_att * a_def / LEAGUE_GOALS))
-    lam_a = max(0.2, min(3.2, a_att * h_def / LEAGUE_GOALS))
-    pi_h = max(0.2, min(3.2, LEAGUE_GOALS * math.exp(0.35 * (home["rating"] - away["rating"]))))
-    pi_a = max(0.2, min(3.2, LEAGUE_GOALS * math.exp(0.35 * (away["rating"] - home["rating"]))))
-    return 0.75 * lam_h + 0.25 * pi_h, 0.75 * lam_a + 0.25 * pi_a
+
+def _eta_lambdas(intercept, home_adv, rho, att_h, def_h, att_a, def_a):
+    lam_h = min(3.2, max(0.2, math.exp(intercept + att_h - def_a + home_adv)))
+    lam_a = min(3.2, max(0.2, math.exp(intercept + att_a - def_h)))
+    return lam_h, lam_a, rho
+
+
+def rates_from_same_fit(fit, home_id, away_id):
+    if not fit or home_id not in fit["attack"] or away_id not in fit["attack"]:
+        return None
+    lam_h, lam_a, rho = _eta_lambdas(
+        fit["intercept"], fit["home"], fit["rho"],
+        fit["attack"][home_id], fit["defense"][home_id],
+        fit["attack"][away_id], fit["defense"][away_id],
+    )
+    return {
+        "lam_h": lam_h, "lam_a": lam_a, "rho": rho, "home_adv": fit["home"],
+        "home": {"attack": fit["attack"][home_id], "defense": fit["defense"][home_id]},
+        "away": {"attack": fit["attack"][away_id], "defense": fit["defense"][away_id]},
+    }
+
+
+def _pack_fit(fit):
+    if not fit:
+        return None
+    return {
+        "attack": {str(team): value for team, value in fit["attack"].items()},
+        "defense": {str(team): value for team, value in fit["defense"].items()},
+        "intercept": fit["intercept"],
+        "home": fit["home"],
+        "rho": fit["rho"],
+        "matches": fit["matches"],
+    }
+
+
+def _unpack_fit(raw):
+    if not raw or not raw.get("attack"):
+        return None
+    return {
+        "attack": {int(team): value for team, value in raw["attack"].items()},
+        "defense": {int(team): value for team, value in raw["defense"].items()},
+        "intercept": raw["intercept"],
+        "home": raw["home"],
+        "rho": raw["rho"],
+        "matches": raw.get("matches") or 0,
+    }
+
+
+def _save_compact(name, obj):
+    DATA.mkdir(exist_ok=True)
+    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+class RatingBook:
+    """One Dixon-Coles fit per league, from this season and the season before."""
+
+    def __init__(self, key):
+        self.key = key
+        self.raw = load("league_fixtures.json", {})
+        self.team_league = load("team_league.json", {})
+        self.fits = {}
+        self.dirty = False
+
+    def save(self):
+        if not self.dirty:
+            return
+        _save_compact("league_fixtures.json", self.raw)
+        _save_compact("team_league.json", self.team_league)
+        self.dirty = False
+
+    def _rows(self, league_id, season, now):
+        token = f"{league_id}-{season}"
+        block = self.raw.get(token) or {}
+        fresh = block.get("fetched_at") and time.time() - block["fetched_at"] < FIT_TTL and block.get("rows") is not None
+        if not fresh and self.key:
+            fetched = self._fetch_season(league_id, season)
+            if fetched is not None:
+                block = {"fetched_at": time.time(), "rows": fetched}
+                self.raw[token] = block
+                self.dirty = True
+        rows = []
+        for item in block.get("rows") or []:
+            try:
+                when = datetime.fromisoformat(item["t"])
+            except (TypeError, ValueError):
+                continue
+            rows.append((item["h"], item["a"], item["gh"], item["ga"], when))
+        return rows
+
+    def _fetch_season(self, league_id, season):
+        rows = []
+        page = 1
+        while page <= 40:
+            payload = api_get(f"/fixtures?league={league_id}&season={season}&status=FT&page={page}", self.key)
+            errors = payload.get("errors")
+            if errors and page == 1 and "page" in json.dumps(errors).lower():
+                payload = api_get(f"/fixtures?league={league_id}&season={season}&status=FT", self.key)
+                page = 99
+            if payload.get("_status") != 200 and not payload.get("response"):
+                return None
+            for fixture in payload.get("response") or []:
+                goals = fixture.get("goals") or {}
+                teams = fixture.get("teams") or {}
+                gh, ga = goals.get("home"), goals.get("away")
+                home_id = (teams.get("home") or {}).get("id")
+                away_id = (teams.get("away") or {}).get("id")
+                raw = ((fixture.get("fixture") or {}).get("date")) or ""
+                if gh is None or ga is None or not home_id or not away_id or not raw:
+                    continue
+                rows.append({"h": home_id, "a": away_id, "gh": gh, "ga": ga, "t": raw})
+            total = ((payload.get("paging") or {}).get("total")) or 1
+            if page >= total:
+                break
+            page += 1
+        return rows
+
+    def fit(self, league_id, season, now):
+        if not league_id or season is None:
+            return None
+        token = f"{league_id}-{season}"
+        if token in self.fits:
+            return self.fits[token]
+        current = self.raw.get(token) or {}
+        previous_rows = self._rows(league_id, season - 1, now)
+        current_rows = self._rows(league_id, season, now)
+        row_n = len(previous_rows) + len(current_rows)
+        cached = _unpack_fit(current.get("combined_fit"))
+        fresh = current.get("fetched_at") and time.time() - current["fetched_at"] < FIT_TTL
+        if cached and current.get("combined_n") == row_n and fresh:
+            self.fits[token] = cached
+            return cached
+        fit = fit_dixon_coles(previous_rows + current_rows, now)
+        current = self.raw.get(token) or current
+        current["combined_fit"] = _pack_fit(fit)
+        current["combined_n"] = row_n
+        self.raw[token] = current
+        self.dirty = True
+        self.fits[token] = fit
+        return fit
+
+    def domestic(self, team_id, season):
+        token = f"{team_id}-{season}"
+        if token in self.team_league:
+            return self.team_league[token] or None
+        if not self.key or season is None:
+            return None
+        payload = api_get(f"/leagues?team={team_id}&season={season}", self.key)
+        chosen = None
+        for item in payload.get("response") or []:
+            league = item.get("league") or {}
+            if (league.get("type") or "").lower() == "cup":
+                continue
+            league_id = league.get("id")
+            if not league_id:
+                continue
+            if league_id in FOCUS_LEAGUE_IDS and league_id not in CUP_IDS:
+                chosen = league_id
+                break
+            if chosen is None:
+                chosen = league_id
+        self.team_league[token] = chosen
+        self.dirty = True
+        return chosen
+
+    def rates(self, fixture, now):
+        league = (fixture or {}).get("league") or {}
+        teams = (fixture or {}).get("teams") or {}
+        league_id, season = league.get("id"), league.get("season")
+        home_id = (teams.get("home") or {}).get("id")
+        away_id = (teams.get("away") or {}).get("id")
+        if not home_id or not away_id:
+            return None
+        cup = (league.get("type") or "").lower() == "cup" or league_id in CUP_IDS
+        if not cup:
+            rated = rates_from_same_fit(self.fit(league_id, season, now), home_id, away_id)
+            if rated:
+                return rated
+        home_league = self.domestic(home_id, season)
+        away_league = self.domestic(away_id, season)
+        home_fit = self.fit(home_league, season, now)
+        away_fit = self.fit(away_league, season, now) if away_league != home_league else home_fit
+        if not home_fit or not away_fit:
+            return None
+        if home_id not in home_fit["attack"] or away_id not in away_fit["attack"]:
+            return None
+        if home_league == away_league:
+            return rates_from_same_fit(home_fit, home_id, away_id)
+        intercept = (home_fit["intercept"] + away_fit["intercept"]) / 2
+        rho = (home_fit["rho"] + away_fit["rho"]) / 2
+        lam_h, lam_a, rho = _eta_lambdas(
+            intercept, home_fit["home"], rho,
+            home_fit["attack"][home_id], home_fit["defense"][home_id],
+            away_fit["attack"][away_id], away_fit["defense"][away_id],
+        )
+        return {
+            "lam_h": lam_h, "lam_a": lam_a, "rho": rho, "home_adv": home_fit["home"],
+            "home": {"attack": home_fit["attack"][home_id], "defense": home_fit["defense"][home_id]},
+            "away": {"attack": away_fit["attack"][away_id], "defense": away_fit["defense"][away_id]},
+        }
+
+
+ROLE_CUT = {"Goalkeeper": 0.08, "Attacker": 0.05, "Defender": 0.03, "Midfielder": 0.02}
+ROLE_CN = {"Goalkeeper": "门将", "Attacker": "前锋", "Defender": "后卫", "Midfielder": "中场"}
+
+
+def squad_roles(team_id, key, cache):
+    if team_id in cache:
+        return cache[team_id]
+    roles = {}
+    try:
+        payload = api_get(f"/players/squads?team={team_id}", key)
+        for block in payload.get("response") or []:
+            for player in block.get("players") or []:
+                pos = player.get("position") or ""
+                if player.get("id"):
+                    roles[player["id"]] = pos
+                if player.get("name"):
+                    roles[player["name"]] = pos
+    except Exception:
+        roles = {}
+    cache[team_id] = roles
+    return roles
+
+
+def cut_roles(lam, missing, roles):
+    """Haircut only goalkeepers, attackers, defenders and midfielders. Unknown names are left out."""
+    cut = 0.0
+    notes = []
+    for pid, name in missing:
+        pos = roles.get(pid) or roles.get(name) or ""
+        amount = ROLE_CUT.get(pos, 0)
+        if not amount:
+            continue
+        cut += amount
+        notes.append(f"{name}（{ROLE_CN.get(pos, pos)}）")
+    return lam * max(0.90, 1 - cut), notes
 
 
 def poisson(k, lam):
     return math.exp(-lam) * lam**k / math.factorial(k)
 
 
-def tau(home_goals, away_goals, lam_h, lam_a):
+def tau(home_goals, away_goals, lam_h, lam_a, rho=RHO):
     if home_goals == 0 and away_goals == 0:
-        return 1 - lam_h * lam_a * RHO
+        return 1 - lam_h * lam_a * rho
     if home_goals == 0 and away_goals == 1:
-        return 1 + lam_h * RHO
+        return 1 + lam_h * rho
     if home_goals == 1 and away_goals == 0:
-        return 1 + lam_a * RHO
+        return 1 + lam_a * rho
     if home_goals == 1 and away_goals == 1:
-        return 1 - RHO
+        return 1 - rho
     return 1.0
 
 
-def score_matrix(lam_h, lam_a):
+def score_matrix(lam_h, lam_a, rho=RHO):
     home = draw = away = 0.0
     for hg in range(7):
         for ag in range(7):
-            weight = poisson(hg, lam_h) * poisson(ag, lam_a) * max(0.01, tau(hg, ag, lam_h, lam_a))
+            weight = poisson(hg, lam_h) * poisson(ag, lam_a) * max(0.01, tau(hg, ag, lam_h, lam_a, rho))
             if hg > ag:
                 home += weight
             elif hg == ag:
@@ -561,6 +829,9 @@ def survival_need(row, safety_points, total_games):
     points = row.get("points") or 0
     after_loss = max_points(points, remaining, "loss")
     after_draw = max_points(points, remaining, "draw")
+    after_win = max_points(points, remaining, "win")
+    if after_win is not None and after_win < safety_points:
+        return "doomed", f"全胜也只有{after_win}分，已经追不上安全线{safety_points}分，本场保级无望。"
     if after_draw < safety_points:
         return "must_win", f"必须赢才追得上安全线（平这场后全胜也只有{after_draw}分，安全线现为{safety_points}分）。"
     if after_loss < safety_points:
@@ -612,7 +883,27 @@ def match_context(table, home_id, away_id, league_name, round_text, single):
         motive_adj = 4
     elif single == "平" and "must_draw" in needs.values() and "must_win" not in needs.values():
         motive_adj = 6
+    if needs.get("away") == "doomed" and single == "主胜":
+        motive_adj -= 6
+        lines.append("客队保级无望，主队首发可能不上重要球员。")
+    elif needs.get("home") == "doomed" and single == "客胜":
+        motive_adj -= 6
+        lines.append("主队保级无望，客队首发可能不上重要球员。")
+    elif "doomed" in needs.values() and single == "平":
+        motive_adj += 4
+        lines.append("有一边已经保级无望，强队可能轮换，平局比纸面实力更常见。")
     return motive_adj, needs, "".join(lines)
+
+
+def rest_stars(lam_h, lam_a, needs):
+    """A strong side often rests key players when the opponent can no longer stay up."""
+    if not lam_h or not lam_a:
+        return lam_h, lam_a, ""
+    if needs.get("away") == "doomed" and lam_h > lam_a + 0.15:
+        return lam_h * 0.90, lam_a, "客队已保级无望，主队可能轮换重要球员，主队进球率下调一成。"
+    if needs.get("home") == "doomed" and lam_a > lam_h + 0.15:
+        return lam_h, lam_a * 0.90, "主队已保级无望，客队可能轮换重要球员，客队进球率下调一成。"
+    return lam_h, lam_a, ""
 
 
 LABEL_ODDS = {"主胜": "home", "平": "draw", "客胜": "away"}
@@ -824,7 +1115,7 @@ def direction_candidates(fixtures, limit=DIRECTION_LIMIT):
     return [fixture for _when, fixture in chosen[:limit]]
 
 
-def score_direction(fixture, key, geo_cache, table_cache):
+def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book=None):
     """Model-only single and double. No 体彩 odds and no listing grade."""
     info = fixture.get("fixture") or {}
     league = fixture.get("league") or {}
@@ -846,34 +1137,40 @@ def score_direction(fixture, key, geo_cache, table_cache):
     except Exception:
         weather = {"label": "天气暂不可用", "harsh": False}
     try:
-        recent_home = api_get(f"/fixtures?team={home_id}&last=20&status=FT", key)
-        recent_away = api_get(f"/fixtures?team={away_id}&last=20&status=FT", key)
-        home_rate = team_strength(recent_home.get("response") or [], home_id, now_cst())
-        away_rate = team_strength(recent_away.get("response") or [], away_id, now_cst())
-        if home_rate and away_rate:
-            lam_h, lam_a = model_lambdas(home_rate, away_rate)
+        rated = book.rates(fixture, now_cst()) if book else None
+        if rated:
+            home_rate = rated["home"]
+            away_rate = rated["away"]
+            lam_h, lam_a = rated["lam_h"], rated["lam_a"]
             if weather.get("harsh"):
                 lam_h *= 0.94
                 lam_a *= 0.94
             injury_payload = api_get(f"/injuries?fixture={fid}", key)
             missing = []
             for item in injury_payload.get("response") or []:
-                player = (item.get("player") or {}).get("name")
+                player = item.get("player") or {}
                 team_id = (item.get("team") or {}).get("id")
-                if player:
-                    missing.append((team_id, player))
-            home_missing = [name for team_id, name in missing if team_id == home_id][:4]
-            away_missing = [name for team_id, name in missing if team_id == away_id][:4]
-            if len(home_missing) >= 2:
-                lam_h *= max(0.90, 1 - 0.03 * len(home_missing))
-            if len(away_missing) >= 2:
-                lam_a *= max(0.90, 1 - 0.03 * len(away_missing))
-            injury_note = "无伤停记录"
-            if home_missing or away_missing:
+                if player.get("name"):
+                    missing.append((team_id, player.get("id"), player.get("name")))
+            home_missing = [(pid, name) for team_id, pid, name in missing if team_id == home_id][:6]
+            away_missing = [(pid, name) for team_id, pid, name in missing if team_id == away_id][:6]
+            if squad_cache is None:
+                squad_cache = {}
+            lam_h, home_notes = cut_roles(lam_h, home_missing, squad_roles(home_id, key, squad_cache))
+            lam_a, away_notes = cut_roles(lam_a, away_missing, squad_roles(away_id, key, squad_cache))
+            injury_note = "无关键位置伤停"
+            if home_notes or away_notes:
                 injury_note = "缺阵 " + "；".join(
-                    [f"主队 {'、'.join(home_missing)}" if home_missing else "", f"客队 {'、'.join(away_missing)}" if away_missing else ""]
+                    [f"主队 {'、'.join(home_notes)}" if home_notes else "", f"客队 {'、'.join(away_notes)}" if away_notes else ""]
                 ).strip("；")
-            model = score_matrix(lam_h, lam_a)
+            try:
+                _adj, needs, _text = match_context(league_table(fixture, key, table_cache), home_id, away_id, "", "", "主胜")
+            except Exception:
+                needs = {}
+            lam_h, lam_a, rest_note = rest_stars(lam_h, lam_a, needs)
+            if rest_note:
+                injury_note = f"{injury_note}。{rest_note}"
+            model = score_matrix(lam_h, lam_a, rated["rho"])
     except Exception as exc:
         injury_note = f"动态数据不完整：{exc}"[:80]
     model_points = to_points(model) if model else None
@@ -892,12 +1189,12 @@ def score_direction(fixture, key, geo_cache, table_cache):
             context = "积分榜暂时没取到，不判断必须赢或必须平。"
     if home_rate and away_rate and lam_h is not None:
         context += (
-            f"实力：主队近期进{home_rate['attack']:.2f}失{home_rate['defense']:.2f}，"
-            f"客队进{away_rate['attack']:.2f}失{away_rate['defense']:.2f}。"
-            f"本场期望进球{lam_h:.2f}对{lam_a:.2f}。"
+            f"实力：主队进攻{home_rate['attack']:+.2f}、防守{home_rate['defense']:+.2f}，"
+            f"客队进攻{away_rate['attack']:+.2f}、防守{away_rate['defense']:+.2f}。"
+            f"主场优势{rated['home_adv']:.2f}。本场期望进球{lam_h:.2f}对{lam_a:.2f}。"
         )
     elif not model_points:
-        context += "两队近期完场不足，这场先列出，方向还没算出来。"
+        context += "这场联赛的完场还不够，进攻和防守没估出来。"
     return {
         "match_no": "",
         "league": FOCUS_LEAGUE_IDS.get(league.get("id")) or (league.get("name") or ""),
@@ -1042,6 +1339,8 @@ def main():
     odds_state = load("odds_state.json", {})
     geo_cache = load("geo_cache.json", {})
     table_cache = {}
+    squad_cache = {}
+    book = RatingBook(key) if key else None
     sources = {"lottery": {}, "api_football": {"ok": False, "message": "未配置 API_FOOTBALL_KEY"}, "weather": {"ok": False, "message": "未请求"}}
     try:
         lottery, sources["lottery"] = fetch_lottery(force=force_lottery)
@@ -1076,6 +1375,7 @@ def main():
         market = devig(match["odds"])
         model = None
         injury_note = "未取到伤停"
+        context_rest = ""
         lineup = "未公布"
         lineup_confirmed = False
         weather = {"label": "—", "harsh": False}
@@ -1096,34 +1396,42 @@ def main():
             except Exception:
                 weather = {"label": "天气暂不可用", "harsh": False}
             try:
-                recent_home = api_get(f"/fixtures?team={home_id}&last=20&status=FT", key)
-                recent_away = api_get(f"/fixtures?team={away_id}&last=20&status=FT", key)
-                home_rate = team_strength(recent_home.get("response") or [], home_id, now_cst())
-                away_rate = team_strength(recent_away.get("response") or [], away_id, now_cst())
-                if home_rate and away_rate:
-                    lam_h, lam_a = model_lambdas(home_rate, away_rate)
+                rated = book.rates(fixture, now_cst()) if book else None
+                if rated:
+                    home_rate = rated["home"]
+                    away_rate = rated["away"]
+                    lam_h, lam_a = rated["lam_h"], rated["lam_a"]
                     if weather.get("harsh"):
                         lam_h *= 0.94
                         lam_a *= 0.94
                     injury_payload = api_get(f"/injuries?fixture={api_fixture_id}", key)
                     missing = []
                     for item in injury_payload.get("response") or []:
-                        player = (item.get("player") or {}).get("name")
+                        player = item.get("player") or {}
                         team_id = (item.get("team") or {}).get("id")
-                        if player:
-                            missing.append((team_id, player))
-                    home_missing = [name for team_id, name in missing if team_id == home_id][:4]
-                    away_missing = [name for team_id, name in missing if team_id == away_id][:4]
-                    if len(home_missing) >= 2:
-                        lam_h *= max(0.90, 1 - 0.03 * len(home_missing))
-                    if len(away_missing) >= 2:
-                        lam_a *= max(0.90, 1 - 0.03 * len(away_missing))
-                    injury_note = "无伤停记录"
-                    if home_missing or away_missing:
+                        if player.get("name"):
+                            missing.append((team_id, player.get("id"), player.get("name")))
+                    home_missing = [(pid, name) for team_id, pid, name in missing if team_id == home_id][:6]
+                    away_missing = [(pid, name) for team_id, pid, name in missing if team_id == away_id][:6]
+                    lam_h, home_notes = cut_roles(lam_h, home_missing, squad_roles(home_id, key, squad_cache))
+                    lam_a, away_notes = cut_roles(lam_a, away_missing, squad_roles(away_id, key, squad_cache))
+                    injury_note = "无关键位置伤停"
+                    if home_notes or away_notes:
                         injury_note = "缺阵 " + "；".join(
-                            [f"主队 {'、'.join(home_missing)}" if home_missing else "", f"客队 {'、'.join(away_missing)}" if away_missing else ""]
+                            [f"主队 {'、'.join(home_notes)}" if home_notes else "", f"客队 {'、'.join(away_notes)}" if away_notes else ""]
                         ).strip("；")
-                    model = score_matrix(lam_h, lam_a)
+                    try:
+                        _adj, needs, _text = match_context(
+                            league_table(fixture, key, table_cache), home_id, away_id, "", "", "主胜",
+                        )
+                    except Exception:
+                        needs = {}
+                    lam_h, lam_a, rest_note = rest_stars(lam_h, lam_a, needs)
+                    if rest_note:
+                        context_rest = rest_note
+                    else:
+                        context_rest = ""
+                    model = score_matrix(lam_h, lam_a, rated["rho"])
                     lineups = api_get(f"/fixtures/lineups?fixture={api_fixture_id}", key)
                     ready = [item for item in (lineups.get("response") or []) if item.get("startXI")]
                     if len(ready) >= 2:
@@ -1166,14 +1474,16 @@ def main():
                 context = "积分榜暂时没取到，不判断必须赢或必须平"
         if home_rate and away_rate and lam_h is not None:
             context += (
-                f"实力：主队近期进{home_rate['attack']:.2f}失{home_rate['defense']:.2f}，"
-                f"客队进{away_rate['attack']:.2f}失{away_rate['defense']:.2f}。"
-                f"本场期望进球{lam_h:.2f}对{lam_a:.2f}。"
+                f"实力：主队进攻{home_rate['attack']:+.2f}、防守{home_rate['defense']:+.2f}，"
+                f"客队进攻{away_rate['attack']:+.2f}、防守{away_rate['defense']:+.2f}。"
+                f"主场优势{rated['home_adv']:.2f}。本场期望进球{lam_h:.2f}对{lam_a:.2f}。"
             )
         else:
-            context += "两队近期完场不足，实力数字没有写。"
+            context += "这场联赛的完场还不够，进攻和防守没估出来。"
+        if context_rest:
+            context += context_rest
         strength = min(40, round(single_rate * 0.55))
-        grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + motive_adj))
+        grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + motive_adj + (4 if lineup_confirmed else 0)))
         confidence = grade
         reasons = []
         if not fixture:
@@ -1288,7 +1598,8 @@ def main():
             "legs": [public(leg) for leg in legs],
         }
 
-    direction_rows = []
+    blended_rows = []
+    model_rows = []
     used_ids = set()
     for item in scored:
         if not listable_league(item.get("league")) or not item.get("single_pick"):
@@ -1298,22 +1609,24 @@ def main():
             continue
         if item.get("api_fixture_id"):
             used_ids.add(item["api_fixture_id"])
-        direction_rows.append(item)
-    if key and fixtures:
+        if item.get("market_points"):
+            blended_rows.append(item)
+        else:
+            model_rows.append(item)
+    if key and fixtures and len(blended_rows) < DIRECTION_CAP:
         try:
             for fixture in direction_candidates(fixtures):
                 fid = (fixture.get("fixture") or {}).get("id")
                 if fid in used_ids:
                     continue
-                row = score_direction(fixture, key, geo_cache, table_cache)
+                row = score_direction(fixture, key, geo_cache, table_cache, squad_cache, book)
                 if row.get("single_pick"):
-                    direction_rows.append(row)
+                    model_rows.append(row)
         except Exception as exc:
             sources["api_football"]["message"] = (sources["api_football"].get("message") or "") + f"；方向赛程未完成：{exc}"[:180]
-    direction_rows = sorted(
-        (item for item in direction_rows if item.get("single_pick")),
-        key=lambda item: -(item.get("single_rate") or 0),
-    )[:DIRECTION_CAP]
+    blended_rows.sort(key=lambda item: -(item.get("single_rate") or 0))
+    model_rows.sort(key=lambda item: -(item.get("single_rate") or 0))
+    direction_rows = (blended_rows + model_rows)[:DIRECTION_CAP]
     kept_ids = {f"dir-{item.get('api_fixture_id') or item.get('match_no')}" for item in direction_rows}
     history["direction"] = [
         row for row in (history.get("direction") or [])
@@ -1441,6 +1754,8 @@ def main():
     save("history.json", history)
     save("ledger.json", ledger)
     save("odds_state.json", odds_state)
+    if book:
+        book.save()
     print(f"board matches={len(scored)} primary={len(primary)} secondary={len(secondary)} direction={len(direction_rows)} api={sources['api_football']['message']}")
 
 

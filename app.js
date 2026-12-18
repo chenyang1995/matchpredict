@@ -142,19 +142,24 @@ function combinations(list, size) {
   const avg = (group) => group.reduce((sum, row) => sum + (row.confidence || 0), 0) / group.length;
   return out.sort((a, b) => avg(b) - avg(a)).slice(0, 6);
 }
+function ticketRate(group) {
+  const rate = group.reduce((chance, row) => chance * ((row.single_rate || 0) / 100), 1);
+  return Math.round(rate * 100);
+}
 function comboGroupCard(group, index) {
   const score = Math.round(group.reduce((sum, row) => sum + (row.confidence || 0), 0) / group.length);
   const names = group.map((row) => `${row.home} ${(row.single_pick || row.pick || []).join("或")}`).join("<br>");
   const detail = group.map((row) => `${kickDate(row)} ${kickTime(row)} ${row.league} · ${row.home} VS ${row.away}`).join("<br>");
-  return `<article class="green-card"><div class="card-top"><b>第${index + 1}组</b><span class="confidence">合分 ${score}</span></div><div class="big">${names}</div><p>${detail}</p></article>`;
+  return `<article class="green-card"><div class="card-top"><b>第${index + 1}组</b><span class="confidence">合分 ${score} · 票约 ${ticketRate(group)}%</span></div><div class="big">${names}</div><p>${detail}</p></article>`;
 }
 function renderCombos() {
   const size = mode === "4串一" ? 4 : mode === "3串1" ? 3 : 2;
   const poolRows = listedPool();
   const groups = poolRows.length >= size ? combinations(poolRows, size) : [];
   const best = groups[0] ? Math.round(groups[0].reduce((sum, row) => sum + (row.confidence || 0), 0) / groups[0].length) : "—";
+  const ticket = groups[0] ? ticketRate(groups[0]) : "—";
   document.getElementById("comboTitle").textContent = groups.length ? `${mode} 推荐 ${groups.length} 组` : `${mode} 场次不足`;
-  document.getElementById("comboScore").textContent = `最高合分：${best}分`;
+  document.getElementById("comboScore").textContent = `最高合分：${best}分　票约 ${ticket}%`;
   document.getElementById("comboPill").textContent = `今日开绿 ${groups.length}组`;
   document.getElementById("comboCards").innerHTML = groups.length
     ? groups.map(comboGroupCard).join("")
@@ -239,6 +244,111 @@ document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("
 document.getElementById("toggle").addEventListener("click", (event) => {
   event.currentTarget.textContent = event.currentTarget.textContent === "●" ? "○" : "●";
 });
+document.querySelectorAll(".plan-copy").forEach((btn) => btn.addEventListener("click", async () => {
+  const node = document.getElementById(btn.dataset.copy);
+  const text = (node?.innerText || "").trim();
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+  showToast("已复制");
+}));
+
+function renderStake(plan) {
+  const openNode = document.getElementById("planStakeOpen");
+  if (!openNode) return;
+  const stake = plan?.stake;
+  const pending = stake?.open;
+  const profit = stake?.profit || 0;
+  const amountNode = document.getElementById("planStakeAmount");
+  const profitNode = document.getElementById("planStakeProfit");
+  const bustNode = document.getElementById("planStakeBust");
+  if (amountNode) amountNode.textContent = pending ? pending.amount : "—";
+  if (profitNode) {
+    profitNode.textContent = profit > 0 ? `+${profit}` : String(profit);
+    profitNode.className = profit > 0 ? "up" : profit < 0 ? "down" : "";
+  }
+  if (bustNode) bustNode.textContent = stake?.busts || 0;
+  openNode.textContent = pending
+    ? `${pending.issue} · ${(pending.codes || []).join(" ")} · 投入 ${pending.amount} · 待开奖`
+    : "等待下一期";
+  const log = document.getElementById("planStakeLog");
+  if (!log) return;
+  log.innerHTML = (stake?.rows || []).slice().reverse().map((row) => {
+    const sign = row.profit > 0 ? `+${row.profit}` : row.profit;
+    const mark = row.profit > 0 ? "ok" : "";
+    return `<li><div class="meta"><b>${row.issue}</b><span>${row.result} · 百位 ${row.digit}</span></div><div>投入 ${row.amount} · ${(row.codes || []).join(" ")} · <b class="${mark}">${row.text} ${sign}</b> · 累计 ${row.total}</div></li>`;
+  }).join("");
+}
+function planMark(hit) {
+  if (hit == null) return "待开奖";
+  return hit ? `<b class="ok">中</b>` : "未中";
+}
+function planLogRow(row, pending) {
+  const hit = row.hit || {};
+  return `<li><div class="meta"><b>${row.issue}</b><span>${pending ? "待开奖" : row.result}</span></div><div>10注 <span class="nums">${(row.straight || []).join(" ")}</span> ${planMark(pending ? null : hit.straight)}</div><div>组选 <span class="nums">${(row.zu || []).join(" ")}</span> ${planMark(pending ? null : hit.zu)}</div><div>100注 ${planMark(pending ? null : hit.n100)}</div><div>500注 ${planMark(pending ? null : hit.n500)}</div></li>`;
+}
+async function renderPlanBook() {
+  const body = document.querySelector("#planRateTable tbody");
+  const log = document.getElementById("planLog");
+  if (!body || !log) return;
+  let plan = null;
+  try {
+    const response = await fetch("data/fc3d-plan.json", { cache: "no-store" });
+    plan = await response.json();
+  } catch {
+    plan = null;
+  }
+  renderStake(plan);
+  const rates = plan?.rates || {};
+  body.innerHTML = [
+    ["10注直选", "straight"],
+    ["10注组选", "zu"],
+    ["100注", "n100"],
+    ["500注", "n500"]
+  ].map(([label, key]) => {
+    const cell = rates[key] || { hit: 0, n: 0 };
+    const text = cell.n ? `${(100 * cell.hit / cell.n).toFixed(2)}%` : "—";
+    return `<tr><td>${label}</td><td><b>${text}</b></td></tr>`;
+  }).join("");
+  const open = plan?.open;
+  if (!open) return;
+  const writePicks = (id, nums) => {
+    const node = document.getElementById(id);
+    if (node && nums?.length) node.textContent = nums.join(" ");
+  };
+  writePicks("plan10Picks", open.straight);
+  writePicks("plan10zuPicks", open.zu);
+  writePicks("plan100Picks", open.pick100);
+  writePicks("plan500Picks", open.pick500);
+  document.querySelectorAll("#plan10 .plan-issue b, #plan10zu .plan-issue b, #plan100 .plan-issue b, #plan500 .plan-issue b").forEach((node) => {
+    node.textContent = open.issue;
+  });
+  const hundreds = plan.hundreds || {};
+  const balls = document.getElementById("planHundredsPicks");
+  if (balls && hundreds.codes?.length) balls.innerHTML = hundreds.codes.map((code) => `<i>${code}</i>`).join("");
+  const why = document.querySelector("#planHundreds .plan-why");
+  if (why && hundreds.why) why.textContent = hundreds.why;
+  const steps = document.querySelector("#planHundreds .plan-steps");
+  if (steps && hundreds.lines?.length) {
+    steps.innerHTML = hundreds.lines.map((line) => `<li class="${line.open ? "on" : ""}"><span>${line.span}</span><span>${line.text}${line.hit ? ' <b class="ok">中</b>' : ""}</span></li>`).join("");
+  }
+  const windowStart = (hundreds.lines || []).find((line) => line.open);
+  const hundredsIssue = document.querySelector("#planHundreds .plan-issue b");
+  if (hundredsIssue && windowStart?.start) hundredsIssue.textContent = windowStart.start;
+  const past = (plan.history || []).slice().reverse();
+  log.innerHTML = [planLogRow(open, true), ...past.map((row) => planLogRow(row, false))].join("");
+}
+renderPlanBook();
 
 let simBalance = 1000, simInvested = 0, simCount = 0, simStrategy = "单场模拟";
 let simOrders = [], dailyAutoInvested = 0;
