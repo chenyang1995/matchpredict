@@ -131,12 +131,14 @@ function renderSaleList() {
   if (!box) return;
   const rows = saleRows();
   box.innerHTML = rows.map((row) => {
-    const { single } = zones(row);
+    const { single, cover } = zones(row);
     const when = `${kickDate(row)} ${kickTime(row)}`.trim();
     const rawState = row.qualified ? "已上榜" : (row.why_out || "未上榜");
     const state = rawState.length > 28 ? rawState.slice(0, 28) + "…" : rawState;
-    const pick = row.single_rate ? `单选 ${single} ${row.single_rate}%` : "未合成方向";
-    return `<article class="sale-row${row.qualified ? " on" : ""}"><span class="sale-time">${when}</span><span class="sale-teams"><b>${row.home || ""}</b><span class="vs">VS</span><b>${row.away || ""}</b></span><span class="sale-score">${row.confidence ?? "—"}</span><span class="sale-meta">${row.league || ""} · ${row.match_no || ""} · ${pick} · ${state}</span></article>`;
+    const ready = Boolean(row.single_rate || (row.pick && row.pick.length));
+    const singleText = ready ? `单选 ${single} ${row.single_rate || 0}%` : "单选 —";
+    const dualText = ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "双选 —";
+    return `<article class="sale-row${row.qualified ? " on" : ""}"><span class="sale-time">${when}</span><span class="sale-teams"><b>${row.home || ""}</b><span class="vs">VS</span><b>${row.away || ""}</b></span><span class="sale-score">${row.confidence ?? "—"}</span><span class="sale-meta">${row.league || ""} · ${row.match_no || ""} · ${singleText} · ${dualText} · ${state}</span></article>`;
   }).join("") || `<div class="analysis">今天没有体彩在售场次。</div>`;
 }
 function listedPool() {
