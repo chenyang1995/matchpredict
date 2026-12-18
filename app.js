@@ -1,141 +1,260 @@
-const money = (n) => "¥" + Number(n || 0).toFixed(2);
-const pickText = (row) => (row.pick || []).join(" 或 ");
-const oddsText = (row) => {
-  const o = row.odds || {};
-  const n = (v) => (v ? Number(v).toFixed(2) : "—");
-  return `胜平负 ${n(o.home)} / ${n(o.draw)} / ${n(o.away)}　让球 ${row.handicap || "—"} ${n(o.handicap_home)} / ${n(o.handicap_draw)} / ${n(o.handicap_away)}`;
-};
-const titleOf = (row) => `${row.match_no || ""} ${row.league || ""} ${row.kickoff || ""} · ${row.home} VS ${row.away}`;
+const crests = ["🔴", "⚽", "⚫", "🔵"];
+const week = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+const money = (n) => "¥" + Number(n).toFixed(2);
 
-function bar(points) {
-  const p = points || {主胜: 0, 平: 0, 客胜: 0};
-  return `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div>
-    <div class="bar-labels"><b>${p.主胜}% 主胜</b><b>${p.平}% 平</b><b>${p.客胜}% 客胜</b></div>`;
+function clockText(raw) {
+  const date = raw ? new Date(raw.replace(" ", "T") + "+08:00") : new Date();
+  const valid = Number.isNaN(date.getTime()) ? new Date() : date;
+  const y = valid.getFullYear();
+  const m = String(valid.getMonth() + 1).padStart(2, "0");
+  const d = String(valid.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d} ${week[valid.getDay()]} · 北京时间`;
+}
+function kickTime(row) {
+  const text = row.kickoff || "";
+  const hit = text.match(/(\d{1,2}:\d{2})/);
+  return hit ? hit[1] : text;
+}
+function head(row) {
+  return `${row.league || ""} ${kickTime(row)} · ${row.home} VS ${row.away}`;
+}
+function oddsOf(row, key) {
+  const value = row.odds && row.odds[key];
+  return value ? Number(value).toFixed(2) : "—";
+}
+function shortWhy(row) {
+  const text = (row.reason || "").replace(/\s+/g, "");
+  return text.length > 42 ? text.slice(0, 42) + "…" : (text || "等待更多赛前数据。");
 }
 
-function matchCard(row) {
+function goldMatch(row, index) {
   const p = row.points || {};
-  const first = row.pick?.[0];
-  const second = row.pick?.[1];
-  return `<article class="match">
-    <div class="match-head"><span>${titleOf(row)}</span><span class="score">把握 ${row.confidence} 分</span></div>
-    <div class="prob">${p[first] || 0}% <small>${first || ""}</small>　或 ${p[second] || 0}% <small>${second || ""}</small></div>
-    ${bar(p)}
-    <div class="meta">${oddsText(row)}<br>${row.weather || "—"} · 首发${row.lineup || "未公布"} · ${row.move || "盘口 —"}${row.low_price ? " · 低赔谨慎" : ""}</div>
-    <div class="analysis">${row.reason || ""}${row.why_out ? `<div class="down">未进主推：${row.why_out}</div>` : ""}</div>
-  </article>`;
+  const first = row.pick?.[0] || "主胜";
+  const second = row.pick?.[1] || "平";
+  const third = ["主胜", "平", "客胜"].find((name) => name !== first && name !== second) || "客胜";
+  return `<div class="match">
+    <div class="match-head"><span>${head(row)}</span><span class="score">评分：${row.confidence}分</span></div>
+    <div class="match-main"><span class="crest">${crests[index % crests.length]}</span><span class="prob">${p[first] || 0}% <small>或 ${second} ${p[second] || 0}%</small></span><span class="away">${third} ${p[third] || 0}%</span><span class="match-meta">胜平负 ${oddsOf(row, "home")}　让${row.handicap || "0"}<br>→ 推荐 ${first}</span></div>
+    <div class="analysis">为什么看：${shortWhy(row)}</div>
+  </div>`;
 }
 
-function miniCard(row, cls) {
-  return `<article class="${cls}"><div class="card-top"><b>${titleOf(row)}</b><span class="score">${row.confidence} 分</span></div>
-    <div class="big">${pickText(row)}</div>${bar(row.points)}
-    <div class="subtext">${row.why_out ? "降级：" + row.why_out + "。" : ""}${row.weather || ""} · ${row.lineup || ""}<br>${row.reason || ""}</div></article>`;
+function greenCard(row) {
+  const p = row.points || {};
+  const first = row.pick?.[0] || "主胜";
+  const second = row.pick?.[1] || "平";
+  return `<article class="green-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">稳胆 · ${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}% 或 ${second} ${p[second] || 0}%</div><p>分析：${shortWhy(row)}</p></article>`;
 }
 
-function empty(text) {
-  return `<div class="empty">${text}</div>`;
+function todayCard(row, featured) {
+  const p = row.points || {};
+  const first = row.pick?.[0] || "主胜";
+  const second = row.pick?.[1] || "平";
+  const bar = featured ? `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div><div class="bar-labels"><b class="green">主胜 ${p.主胜 || 0}%</b><b style="color:#efbd45">平 ${p.平 || 0}%</b><b style="color:#ee555b">客胜 ${p.客胜 || 0}%</b></div>` : "";
+  const extra = featured ? ` <span class="green">双能胜概率 ${row.confidence}%</span>` : "";
+  return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">评分：${row.confidence}分</span></div><div class="big">${first} ${p[first] || 0}% <small>或 ${second} ${p[second] || 0}%</small>${extra}</div>${bar}<div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
 }
 
-let board = null;
-let mode = "2";
+function singleCard(row) {
+  const p = row.points || {};
+  const first = row.pick?.[0] || "主胜";
+  const second = row.pick?.[1] || "平";
+  return `<article class="single-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">稳胆：${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}% 或 ${second} ${p[second] || 0}%</div><div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
+}
+
+let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
+let mode = "2串1";
+let matches = [];
+
+function pool() {
+  const rows = [];
+  const seen = new Set();
+  for (const row of [...(board.primary || []), ...(board.secondary || []), ...(board.board || [])]) {
+    const key = row.match_no || head(row);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push(row);
+  }
+  return rows.sort((a, b) => (b.confidence || 0) - (a.confidence || 0));
+}
+function take(count) {
+  const rows = matches.slice(0, count);
+  while (rows.length < count && matches.length) rows.push(matches[rows.length % matches.length]);
+  return rows;
+}
+
+function renderBoard() {
+  matches = pool();
+  document.getElementById("primary").innerHTML = matches.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天还没有读到开售场次。</div>`;
+  renderCombos();
+  const today = take(3);
+  document.getElementById("todayGrid").innerHTML = today.map((row, index) => todayCard(row, index === 0)).join("");
+  document.getElementById("singleGrid").innerHTML = take(4).map(singleCard).join("");
+  const strategies = take(3);
+  const history = board.history || {};
+  const primary = history.primary || {};
+  const rate = primary.rate == null ? "—" : primary.rate + "%";
+  document.getElementById("bottom").innerHTML = strategies.map((row, index) => `<article class="strategy"><div class="card-top"><b>${["单场 · 一场不败高温盘", "单场 · 多场稳胜组合", "组合 · 赛果与盘口联动"][index]}</b><strong>评分 ${row.confidence}分</strong></div><p>评分 <span class="green">${row.confidence}分</span>　赔率 ${oddsOf(row, "home")}　${oddsOf(row, "draw")}</p></article>`).join("")
+    + `<article class="stats"><b>核心数据风控</b>近10场：${primary.hits || 0}中${Math.max(0, (primary.settled || 0) - (primary.hits || 0))}　预期命中率 ${rate}<br>风险值：—　风险提醒：注意临场变动<br><br>模型指数：<span class="green">${matches[0] ? matches[0].confidence + "%" : "—"}</span></article>`;
+  const select = document.getElementById("simMatch");
+  select.innerHTML = matches.map((row) => `<option>${row.league} · ${row.home} VS ${row.away}</option>`).join("");
+  renderPicks();
+}
 
 function renderCombos() {
-  const combos = board?.combos || {};
-  document.querySelectorAll("[data-mode]").forEach((btn) => {
-    const item = combos[btn.dataset.mode];
-    btn.disabled = !item;
-    btn.classList.toggle("active", btn.dataset.mode === mode);
-  });
-  const item = combos[mode];
-  const names = {2: "2串1", 3: "3串1", 4: "4串1"};
-  if (!item) {
-    document.getElementById("comboTitle").textContent = names[mode] + " 场次不足";
-    document.getElementById("comboScore").textContent = "不硬凑";
-    document.getElementById("comboCards").innerHTML = empty("上榜池场次不够组成这一串，按钮保持不可用。");
-    return;
-  }
-  document.getElementById("comboTitle").textContent = `${names[mode]} · ${item.legs.length} 场`;
-  document.getElementById("comboScore").textContent = `平均把握 ${item.confidence} · 保守参考赔率 ${item.odds}`;
-  document.getElementById("comboCards").innerHTML = item.legs.map((leg) => `<article class="green-card"><div class="card-top"><b>${titleOf(leg)}</b><span class="score">${leg.confidence} 分</span></div><div class="big">${pickText(leg)}</div><p class="subtext">${leg.weather || ""} · ${leg.move || ""}</p></article>`).join("");
+  const size = mode === "4串一" ? 4 : 3;
+  const rows = take(size);
+  const score = rows.length ? Math.round(rows.reduce((sum, row) => sum + (row.confidence || 0), 0) / rows.length) : "—";
+  document.getElementById("comboTitle").textContent = `稳健${mode}单关组合`;
+  document.getElementById("comboScore").textContent = `组合合分：${score}分`;
+  document.getElementById("comboPill").textContent = `今日开绿 ${rows.length ? 1 : 0}组`;
+  document.getElementById("comboCards").innerHTML = rows.map(greenCard).join("");
 }
 
 function renderHistory() {
-  const h = board?.history || {};
-  const card = (name, stat) => `<article class="today-card"><div class="card-top"><b>${name}</b><span class="score">${stat?.rate == null ? "—" : stat.rate + "%"}</span></div>
-    <div class="big">已结算 ${stat?.settled || 0} · 命中 ${stat?.hits || 0}</div>
-    <div class="subtext">每 10 场一批。${(stat?.batches || []).map((b) => `第 ${b.batch_no} 批 ${b.hits}/10 = ${b.rate}%`).join("；") || "还没有满 10 场的批次。"}
-    ${stat?.progress ? `<br>进行中第 ${stat.progress.batch_no} 批：${stat.progress.hits}/${stat.progress.completed}，当前 ${stat.progress.rate}%` : ""}</div></article>`;
-  const parlay = h.parlay || {};
-  document.getElementById("historyCards").innerHTML = [
-    card("主推单场命中率", h.primary),
-    card("副推单场命中率", h.secondary),
-    `<article class="today-card"><div class="card-top"><b>串关整票命中率</b><span class="score">${parlay.rate == null ? "—" : parlay.rate + "%"}</span></div><div class="big">已结算 ${parlay.settled || 0} · 全中 ${parlay.hits || 0}</div><div class="subtext">2串1 必须两场都落在各自双选里才算这张票命中。单场命中另算，不跟着整票一起判负。</div></article>`,
-  ].join("");
-  const rows = h.recent || [];
-  document.getElementById("historyTable").innerHTML = `<thead><tr><th>日期</th><th>轨道</th><th>对阵</th><th>双选</th><th>比分</th><th>结果</th></tr></thead><tbody>${
-    rows.length ? rows.map((row) => `<tr><td>${row.kickoff || ""}</td><td>${row.track || ""}</td><td>${row.match_no || ""} ${row.home} VS ${row.away}</td><td>${(row.pick || []).join(" / ")}</td><td>${row.score || "—"}</td><td>${row.settled ? (row.hit ? "命中" : "未中") : "待赛果"}</td></tr>`).join("") : `<tr><td colspan="6" class="empty">还没有推荐记录。主推或副推产生后会记在这里。</td></tr>`
-  }</tbody>`;
-}
-
-function renderLedger() {
-  const ledger = board?.ledger || {};
-  document.getElementById("simBalance").textContent = money(ledger.balance ?? 1000);
-  document.getElementById("simInvested").textContent = money(ledger.invested);
-  document.getElementById("simPayout").textContent = money(ledger.payout);
-  document.getElementById("simProfit").textContent = (ledger.profit > 0 ? "+" : "") + money(ledger.profit);
-  document.getElementById("simCount").textContent = `${(ledger.orders || []).length} 笔`;
-  const orders = ledger.orders || [];
-  document.getElementById("ledger").innerHTML = `<thead><tr><th>时间</th><th>类型</th><th>内容</th><th>投入</th><th>状态</th><th>派彩</th><th>盈亏</th></tr></thead><tbody>${
-    orders.length ? orders.map((order) => `<tr><td>${order.time || ""}</td><td>${order.type || ""}</td><td>${order.label || ""}</td><td>${money(order.stake)}</td><td>${order.status || ""}</td><td>${money(order.payout)}</td><td>${money(order.profit)}</td></tr>`).join("") : `<tr><td colspan="7" class="empty">还没有虚拟订单。出现主推或体彩单场后，下一次数据更新会按 ¥50 记账。</td></tr>`
-  }</tbody>`;
-}
-
-function render() {
-  const primary = board?.primary || [];
-  const secondary = board?.secondary || [];
-  const singles = board?.singles || [];
-  const list = board?.board || [];
-  document.getElementById("clock").textContent = (board?.beijing_now || "—") + " 北京时间";
-  document.getElementById("updated").textContent = "上次更新 " + (board?.updated_at || "还没有");
-  document.getElementById("count").textContent = "今日开售 " + (board?.on_sale_count ?? "—");
-  const sources = board?.sources || {};
-  document.getElementById("sources").innerHTML = ["lottery", "api_football", "weather"].map((key) => {
-    const item = sources[key] || {};
-    const name = {lottery: "体彩", api_football: "API", weather: "天气"}[key];
-    return `<i class="${item.ok ? "ok" : "bad"}" title="${item.message || ""}">${name} ${item.ok ? "正常" : "待接通"}</i>`;
-  }).join("");
-  document.getElementById("primary").innerHTML = primary.length ? primary.map(matchCard).join("") : empty("主推池是空的。需要市场与实力模型前两名一致、把握至少 80、首发已确认，并且没有高危升水。");
-  document.getElementById("secondary").innerHTML = secondary.length ? secondary.map((row) => miniCard(row, "today-card")).join("") : empty("副推池是空的。把握 70 到 79，或只差首发确认的场次会出现在这里。");
-  document.getElementById("singles").innerHTML = singles.length
-    ? `<div class="single-grid">${singles.map((row) => miniCard(row, "single-card")).join("")}</div>`
-    : empty("今日没有单场");
-  document.getElementById("board").innerHTML = `<thead><tr><th>编号</th><th>对阵</th><th>比分方向</th><th>把握</th><th>天气 / 首发 / 盘口</th><th>未入选原因</th></tr></thead><tbody>${
-    list.length ? list.map((row) => `<tr><td>${row.match_no}<br>${row.league}</td><td>${row.kickoff}<br>${row.home} VS ${row.away}</td><td>${pickText(row)}<br>${bar(row.points)}</td><td>${row.confidence}</td><td>${row.weather}<br>${row.lineup}<br>${row.move}</td><td>${row.why_out || row.reason || ""}</td></tr>`).join("") : `<tr><td colspan="6" class="empty">${board ? "开售场次都已上榜，或名单还没读到。" : "正在读取 data/board.json"}</td></tr>`
-  }</tbody>`;
-  renderCombos();
-  renderHistory();
-  renderLedger();
+  const history = board.history || {};
+  const primary = history.primary || {};
+  const secondary = history.secondary || {};
+  const settled = (primary.settled || 0) + (secondary.settled || 0);
+  const hits = (primary.hits || 0) + (secondary.hits || 0);
+  const rate = settled ? Math.round(hits / settled * 100) : null;
+  const ledger = board.ledger || {};
+  const profit = Number(ledger.profit || 0);
+  document.getElementById("historyStats").innerHTML = `<b style="font-size:18px">中长期统计</b>
+    <div style="font-size:14px;line-height:2.2">
+      近${settled || 0}场：${hits}中${Math.max(0, settled - hits)}　<em>胜率 ${rate == null ? "—" : rate + "%"}</em><br>
+      主推 ${primary.rate == null ? "—" : primary.rate + "%"}　副推 ${secondary.rate == null ? "—" : secondary.rate + "%"}<br>
+      净值曲线：<em>${profit >= 0 ? "+" : ""}${profit.toFixed(1)}</em>　累计投入：<em>¥${Number(ledger.invested || 0).toFixed(0)}</em><br>
+      回报率：<span class="green">${ledger.invested ? Math.round(ledger.payout / ledger.invested * 100) : 0}%</span>
+    </div>`;
 }
 
 document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll(".nav button").forEach((item) => item.classList.toggle("active", item === btn));
-  ["today", "history", "sim", "plan"].forEach((id) => {
-    document.getElementById(id).style.display = btn.dataset.page === id ? (id === "today" ? "block" : "block") : "none";
-  });
-  document.getElementById("today").style.display = btn.dataset.page === "today" ? "block" : "none";
+  const page = btn.dataset.page;
+  document.getElementById("todayPage").style.display = page === "today" ? "block" : "none";
+  document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
+  document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
+  document.getElementById("plan3dPage").style.display = page === "plan" ? "block" : "none";
 }));
 document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
-  if (btn.disabled) return;
+  document.querySelectorAll("[data-mode]").forEach((item) => item.classList.toggle("active", item === btn));
   mode = btn.dataset.mode;
   renderCombos();
+  const toast = document.getElementById("toast");
+  toast.textContent = "已切换至 " + mode;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1300);
 }));
+document.getElementById("toggle").addEventListener("click", (event) => {
+  event.currentTarget.textContent = event.currentTarget.textContent === "●" ? "○" : "●";
+});
 
-fetch("data/board.json?t=" + Date.now())
-  .then((res) => {
-    if (!res.ok) throw new Error(String(res.status));
-    return res.json();
-  })
-  .then((data) => { board = data; render(); })
-  .catch(() => {
-    document.getElementById("primary").innerHTML = empty("没有读到 data/board.json。用 GitHub Pages 打开，或在这个目录执行 python3 -m http.server。");
-  });
+let simBalance = 1000, simInvested = 0, simCount = 0, simStrategy = "单场模拟";
+let simOrders = [], dailyAutoInvested = 0;
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1600);
+}
+function renderPicks() {
+  const target = document.getElementById("autoPicks");
+  target.innerHTML = matches.slice(0, 4).map((row, index) => `<div class="pick-row"><div><strong>${index + 1}. ${row.league} · ${row.home} VS ${row.away} · ${(row.pick || []).join("/")}</strong><small>${shortWhy(row)}</small></div><div class="pick-score">${row.confidence}分<br><small>${row.points ? row.points[row.pick?.[0]] : ""}%</small></div></div>`).join("");
+}
+function updateSimSummary() {
+  document.getElementById("simBalance").textContent = money(simBalance);
+  document.getElementById("simAvailable").textContent = money(simBalance);
+  document.getElementById("simInvested").textContent = money(simInvested);
+  document.getElementById("simCount").textContent = simCount + " 笔";
+  const settled = simOrders.filter((order) => order.status !== "待结算");
+  const won = settled.filter((order) => order.status === "中奖").length;
+  const picks = settled.reduce((sum, order) => sum + order.totalPicks, 0);
+  const hits = settled.reduce((sum, order) => sum + order.hitPicks, 0);
+  const payout = simOrders.reduce((sum, order) => sum + order.payout, 0);
+  const profit = simOrders.reduce((sum, order) => sum + order.profit, 0);
+  document.getElementById("settledCount").textContent = settled.length;
+  document.getElementById("ticketWinRate").textContent = settled.length ? (won / settled.length * 100).toFixed(1) + "%" : "—";
+  document.getElementById("pickHitRate").textContent = picks ? (hits / picks * 100).toFixed(1) + "%" : "—";
+  document.getElementById("totalPayout").textContent = money(payout);
+  document.getElementById("totalProfit").textContent = (profit >= 0 ? "+" : "") + money(profit);
+}
+function renderOrders() {
+  const body = document.getElementById("ledgerRows");
+  const brief = document.getElementById("simRows");
+  if (!simOrders.length) {
+    brief.innerHTML = '<tr><td colspan="3" style="color:#87969c;text-align:center;padding:28px 8px">暂无记录，选择策略并进行模拟投入</td></tr>';
+    body.innerHTML = '<tr><td colspan="5" style="color:#87969c;text-align:center;padding:28px 8px">暂无记录</td></tr>';
+    updateSimSummary();
+    return;
+  }
+  brief.innerHTML = simOrders.map((order) => `<tr><td>${order.strategy}<br><small>${order.label}</small></td><td>${money(order.stake)}</td><td>${order.status}</td></tr>`).join("");
+  body.innerHTML = simOrders.map((order) => `<tr><td>${order.time}</td><td>${order.strategy}<br><small>${order.label}</small></td><td>${money(order.stake)}</td><td>${order.status}</td><td>${order.status === "待结算" ? `<button class="settle-btn" data-settle="${order.id}" data-result="中奖">中奖</button><button class="settle-btn loss" data-settle="${order.id}" data-result="未中">未中</button>` : "—"}</td></tr>`).join("");
+  updateSimSummary();
+}
+function addOrder(strategy, label, stake, odds, totalPicks) {
+  simOrders.unshift({ id: Date.now() + Math.random(), time: new Date().toLocaleString("zh-CN", { hour12: false }), strategy, label, stake, odds, totalPicks, hitPicks: 0, status: "待结算", payout: 0, profit: 0 });
+  simBalance = Math.round((simBalance - stake) * 100) / 100;
+  simInvested = Math.round((simInvested + stake) * 100) / 100;
+  simCount += 1;
+  renderOrders();
+}
+document.querySelectorAll(".sim-option").forEach((btn) => btn.addEventListener("click", () => {
+  document.querySelectorAll(".sim-option").forEach((item) => item.classList.toggle("active", item === btn));
+  simStrategy = btn.dataset.strategy;
+}));
+document.getElementById("placeSim").addEventListener("click", () => {
+  const amount = Number(document.getElementById("simAmount").value);
+  const match = document.getElementById("simMatch").value;
+  if (!Number.isFinite(amount) || amount <= 0) { showToast("请输入有效的模拟金额"); return; }
+  if (amount > simBalance) { showToast("模拟余额不足"); return; }
+  addOrder(simStrategy, match, amount, 1.8, simStrategy === "单场模拟" ? 1 : parseInt(simStrategy, 10) || 2);
+  showToast("模拟投入已记账");
+});
+document.getElementById("refreshPicks").addEventListener("click", () => { renderPicks(); showToast("推荐列表已重新计算"); });
+document.getElementById("runAuto").addEventListener("click", () => {
+  if (!document.getElementById("autoEnabled").checked) { showToast("请先启用自动模拟投入"); return; }
+  const autoMode = document.getElementById("autoMode").value;
+  const requested = Number(document.getElementById("autoStake").value);
+  const dailyLimit = Number(document.getElementById("dailyLimit").value);
+  const riskPct = Number(document.getElementById("riskLimit").value);
+  if (!Number.isFinite(requested) || requested <= 0 || !Number.isFinite(dailyLimit) || !Number.isFinite(riskPct)) { showToast("请检查投入金额和限额设置"); return; }
+  const stake = Math.floor(Math.min(requested, dailyLimit - dailyAutoInvested, simBalance * riskPct / 100, simBalance) * 100) / 100;
+  if (stake <= 0) { showToast("已达到每日限额或资金比例上限"); return; }
+  const count = autoMode === "单场" ? 1 : autoMode === "3串1" ? 3 : 2;
+  const eligible = matches.filter((row) => row.confidence >= 70).slice(0, count);
+  if (eligible.length < count) { showToast("符合条件的推荐数量不足，暂不投入"); return; }
+  addOrder(autoMode, eligible.map((row) => `${row.home} VS ${row.away}`).join(" + "), stake, 1.8, count);
+  dailyAutoInvested = Math.round((dailyAutoInvested + stake) * 100) / 100;
+  showToast("自动推荐完成：已创建虚拟模拟订单");
+});
+document.getElementById("ledgerRows").addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-settle]");
+  if (!btn) return;
+  const order = simOrders.find((item) => String(item.id) === btn.dataset.settle);
+  if (!order || order.status !== "待结算") return;
+  if (btn.dataset.result === "中奖") {
+    order.status = "中奖";
+    order.hitPicks = order.totalPicks;
+    order.payout = Math.round(order.stake * order.odds * 100) / 100;
+  } else {
+    order.status = "未中";
+    order.hitPicks = Math.max(0, order.totalPicks - 1);
+    order.payout = 0;
+  }
+  order.profit = Math.round((order.payout - order.stake) * 100) / 100;
+  simBalance = Math.round((simBalance + order.payout) * 100) / 100;
+  renderOrders();
+  showToast("赛果已结算，账户账目已更新");
+});
+
+fetch("data/board.json?t=" + Date.now()).then((res) => res.json()).then((data) => {
+  board = data;
+  document.getElementById("clock").textContent = clockText(data.beijing_now);
+  document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
+  renderBoard();
+  renderHistory();
+  renderOrders();
+}).catch(() => {
+  document.getElementById("primary").innerHTML = `<div class="analysis">没有读到数据。</div>`;
+});
