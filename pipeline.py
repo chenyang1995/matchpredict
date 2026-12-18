@@ -1,0 +1,951 @@
+#!/usr/bin/env python3
+"""Build MatchPredict board.json.
+
+Lottery sale list: 足彩网, cached about 10 hours.
+Dynamic data: API-Football Pro (API_FOOTBALL_KEY) and Open-Meteo.
+The key is read from the environment and is never written into JSON or the page.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import ssl
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+CST = timezone(timedelta(hours=8))
+API = "https://v3.football.api-sports.io"
+LOTTERY_URL = "https://cp.zgzcw.com/lottery/jchtplayvsForJsp.action?lotteryId=47&type=jcmini"
+LOTTERY_TTL = 10 * 3600
+STAKE = 50.0
+RHO = -0.08
+
+# 足彩网常用简称 -> API-Football 英文队名片段（小写、无重音）
+ALIASES = {
+    "曼城": ["manchester city"], "曼联": ["manchester united"], "阿森纳": ["arsenal"],
+    "利物浦": ["liverpool"], "切尔西": ["chelsea"], "热刺": ["tottenham"],
+    "纽卡斯尔": ["newcastle"], "阿斯顿维拉": ["aston villa"], "维拉": ["aston villa"],
+    "布莱顿": ["brighton"], "西汉姆": ["west ham"], "埃弗顿": ["everton"],
+    "狼队": ["wolves", "wolverhampton"], "伯恩茅斯": ["bournemouth"], "富勒姆": ["fulham"],
+    "水晶宫": ["crystal palace"], "布伦特福德": ["brentford"], "诺丁汉": ["nottingham forest"],
+    "森林": ["nottingham forest"], "莱斯特": ["leicester"], "利兹": ["leeds"],
+    "南安普顿": ["southampton"], "伊普斯维奇": ["ipswich"], "伯恩利": ["burnley"],
+    "谢菲联": ["sheffield united"], "谢周三": ["sheffield wednesday"],
+    "西布罗姆": ["west brom"], "桑德兰": ["sunderland"], "米德尔斯堡": ["middlesbrough"],
+    "诺维奇": ["norwich"], "考文垂": ["coventry"], "赫尔城": ["hull city"],
+    "斯托克": ["stoke"], "沃特福德": ["watford"], "斯旺西": ["swansea"],
+    "皇马": ["real madrid"], "皇家马德里": ["real madrid"], "巴萨": ["barcelona"],
+    "巴塞罗那": ["barcelona"], "马竞": ["atletico madrid"], "马德里竞技": ["atletico madrid"],
+    "塞维利亚": ["sevilla"], "皇家社会": ["real sociedad"], "毕尔巴鄂": ["athletic club"],
+    "比利亚雷亚尔": ["villarreal"], "贝蒂斯": ["real betis"], "巴列卡诺": ["rayo vallecano"],
+    "赫罗纳": ["girona"], "奥萨苏纳": ["osasuna"], "马洛卡": ["mallorca"],
+    "赫塔费": ["getafe"], "塞尔塔": ["celta"], "巴伦西亚": ["valencia"],
+    "阿拉维斯": ["alaves"], "拉斯帕尔马斯": ["las palmas"], "莱加内斯": ["leganes"],
+    "拜仁": ["bayern"], "多特": ["borussia dortmund"], "多特蒙德": ["borussia dortmund"],
+    "勒沃库森": ["bayer leverkusen"], "莱比锡": ["rb leipzig"], "莱红牛": ["rb leipzig"],
+    "法兰克福": ["eintracht frankfurt"], "门兴": ["borussia monchengladbach"],
+    "沃尔夫斯堡": ["wolfsburg"], "弗赖堡": ["freiburg"], "霍芬海姆": ["hoffenheim"],
+    "美因茨": ["mainz"], "奥格斯堡": ["augsburg"], "不来梅": ["werder bremen"],
+    "云达不来梅": ["werder bremen"], "斯图加特": ["stuttgart"], "柏林联合": ["union berlin"],
+    "海登海姆": ["heidenheim"], "基尔": ["holstein kiel"], "波鸿": ["bochum"],
+    "汉堡": ["hamburger", "hamburg"], "科隆": ["koln", "cologne"],
+    "纽伦堡": ["nurnberg", "nuremberg"], "奥斯纳布": ["osnabruck"],
+    "沙尔克": ["schalke"], "赫塔": ["hertha"], "杜塞": ["fortuna dusseldorf"],
+    "国米": ["inter"], "国际米兰": ["inter"], "米兰": ["ac milan"], "AC米兰": ["ac milan"],
+    "尤文": ["juventus"], "尤文图斯": ["juventus"], "那不勒斯": ["napoli"],
+    "罗马": ["as roma", "roma"], "拉齐奥": ["lazio"], "亚特兰大": ["atalanta"],
+    "佛罗伦萨": ["fiorentina"], "博洛尼亚": ["bologna"], "都灵": ["torino"],
+    "乌迪内斯": ["udinese"], "热那亚": ["genoa"], "卡利亚里": ["cagliari"],
+    "维罗纳": ["hellas verona", "verona"], "莱切": ["lecce"], "恩波利": ["empoli"],
+    "蒙扎": ["monza"], "科莫": ["como"], "帕尔马": ["parma"], "威尼斯": ["venezia"],
+    "弗洛西诺": ["frosinone"], "萨索洛": ["sassuolo"], "克雷莫纳": ["cremonese"],
+    "巴黎": ["paris saint germain", "psg"], "巴黎圣日耳曼": ["paris saint germain"],
+    "马赛": ["marseille"], "摩纳哥": ["monaco"], "里昂": ["lyon"], "里尔": ["lille"],
+    "尼斯": ["nice"], "朗斯": ["lens"], "雷恩": ["rennes"], "斯特拉斯堡": ["strasbourg"],
+    "图卢兹": ["toulouse"], "南特": ["nantes"], "布雷斯特": ["brest"],
+    "蒙彼利埃": ["montpellier"], "兰斯": ["reims"], "勒阿弗尔": ["le havre"],
+    "阿贾克斯": ["ajax"], "埃因霍温": ["psv"], "费耶诺德": ["feyenoord"],
+    "阿尔克马": ["az alkmaar"], "特温特": ["twente"], "乌得勒支": ["utrecht"],
+    "赫拉克勒": ["heracles"], "格拉夫": ["de graafschap"], "福图纳": ["fortuna sittard"],
+    "本菲卡": ["benfica"], "波尔图": ["porto"], "葡萄牙体育": ["sporting cp"],
+    "凯尔特人": ["celtic"], "流浪者": ["rangers"],
+    "悉尼FC": ["sydney fc"], "珀斯光荣": ["perth glory"], "墨尔本胜利": ["melbourne victory"],
+    "墨尔本城": ["melbourne city"], "西悉尼": ["western sydney"],
+    "温哥华": ["vancouver whitecaps"], "新英格兰": ["new england"],
+    "洛杉矶FC": ["los angeles fc"], "洛杉矶银河": ["la galaxy"],
+    "迈阿密国际": ["inter miami"], "纽约城": ["new york city"],
+    "西雅图": ["seattle sounders"], "亚特兰大联": ["atlanta united"],
+    "浦和": ["urawa"], "川崎": ["kawasaki"], "横滨水手": ["yokohama f marinos"],
+    "神户胜利船": ["vissel kobe"], "鹿岛": ["kashima"],
+    "首尔FC": ["fc seoul"], "全北": ["jeonbuk"], "蔚山": ["ulsan"],
+    "利雅得胜利": ["al nassr"], "利雅得新月": ["al hilal"], "吉达联合": ["al ahli"],
+    "开罗国民": ["al ahly"], "萨尔茨堡": ["salzburg"], "布鲁日": ["club brugge"],
+    "加拉塔萨雷": ["galatasaray"], "费内巴切": ["fenerbahce"], "贝西克塔斯": ["besiktas"],
+    "奥林匹亚科斯": ["olympiacos"], "本菲卡B": ["benfica"],
+}
+
+
+def now_cst():
+    return datetime.now(CST)
+
+
+def iso(dt):
+    return dt.astimezone(CST).isoformat(timespec="seconds")
+
+
+def load(name, default):
+    path = DATA / name
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return default
+
+
+def save(name, obj):
+    DATA.mkdir(exist_ok=True)
+    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def http_get(url, headers=None, timeout=25):
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": "MatchPredict/1.0"})
+    ctx = None
+    if os.environ.get("INSECURE_SSL") == "1":
+        ctx = ssl._create_unverified_context()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as res:
+            body = res.read()
+            return res.status, dict(res.headers), body
+    except urllib.error.HTTPError as exc:
+        return exc.code, dict(exc.headers or {}), exc.read()
+
+
+def norm_en(value):
+    text = unicodedata.normalize("NFKD", value or "")
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.lower().replace("&", " ")
+    text = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", text)
+    return " ".join(text.split())
+
+
+def parse_lottery(html):
+    rows = []
+    for match in re.finditer(r"<tr\b([^>]*)>(.*?)</tr>", html, flags=re.S | re.I):
+        attrs, body = match.group(1), match.group(2)
+        number = re.search(r'\bmN="([^"]+)"', attrs)
+        if not number:
+            continue
+        klass = re.search(r'\bclass="([^"]*)"', attrs)
+        klass = klass.group(1) if klass else ""
+        if "beginBet" not in klass:
+            continue
+
+        def attr(name):
+            found = re.search(rf'\b{name}="([^"]*)"', attrs)
+            return found.group(1) if found else ""
+
+        def title_in(cls):
+            block = re.search(rf'class="{cls}[^"]*"[^>]*>(.*?)</td>', body, flags=re.S)
+            if not block:
+                return ""
+            named = re.search(r'<a[^>]*soccer/team[^>]*title="([^"]+)"', block.group(1))
+            if not named:
+                named = re.search(r'<a[^>]*title="([^"]+)"', block.group(1))
+            return named.group(1).strip() if named else ""
+
+        kick = re.search(r"比赛时间:([^\"<]+)", body)
+        prices = re.search(r'class="spArr"\s+value="([^"]+)"', body)
+        home_odds = draw_odds = away_odds = ""
+        hcap_home = hcap_draw = hcap_away = ""
+        if prices:
+            parts = prices.group(1).split("|")
+            one = parts[0].split()
+            two = parts[1].split() if len(parts) > 1 else []
+            if len(one) >= 3:
+                home_odds, draw_odds, away_odds = one[:3]
+            if len(two) >= 3:
+                hcap_home, hcap_draw, hcap_away = two[:3]
+        single = attr("dg") == "1" or 'isdg="1"' in body
+        rows.append({
+            "match_no": number.group(1),
+            "league": attr("m"),
+            "home": title_in("wh-4"),
+            "away": title_in("wh-6"),
+            "handicap": attr("rq"),
+            "cutoff": attr("t"),
+            "kickoff": (kick.group(1).strip() if kick else attr("t")),
+            "single": single,
+            "odds": {
+                "home": num(home_odds), "draw": num(draw_odds), "away": num(away_odds),
+                "handicap_home": num(hcap_home), "handicap_draw": num(hcap_draw),
+                "handicap_away": num(hcap_away),
+            },
+            "fixture_id": re.search(r'id="tr_(\d+)"', attrs).group(1) if re.search(r'id="tr_(\d+)"', attrs) else "",
+        })
+    return rows
+
+
+def num(value):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number > 1 else None
+
+
+def fetch_lottery(force=False):
+    cache = load("lottery_cache.json", {})
+    fetched = cache.get("fetched_at")
+    fresh = False
+    if fetched and not force:
+        try:
+            then = datetime.fromisoformat(fetched)
+            fresh = (now_cst() - then).total_seconds() < LOTTERY_TTL and cache.get("matches")
+        except ValueError:
+            fresh = False
+    if fresh:
+        return cache["matches"], {"ok": True, "message": f"使用 {fetched} 缓存的开售名单", "count": len(cache["matches"]), "cached": True}
+    status, _headers, body = http_get(LOTTERY_URL, headers={
+        "User-Agent": "Mozilla/5.0",
+        "Accept-Language": "zh-CN,zh;q=0.9",
+        "Referer": "https://cp.zgzcw.com/",
+    })
+    if status != 200:
+        if cache.get("matches"):
+            return cache["matches"], {"ok": False, "message": f"体彩页 HTTP {status}，沿用上一轮名单", "count": len(cache["matches"]), "cached": True}
+        return [], {"ok": False, "message": f"体彩页 HTTP {status}", "count": 0, "cached": False}
+    text = body.decode("utf-8", "replace")
+    if any(flag in text[:4000] for flag in ("验证码", "访问过于频繁", "安全验证")):
+        if cache.get("matches"):
+            return cache["matches"], {"ok": False, "message": "体彩页出现验证，沿用上一轮名单", "count": len(cache["matches"]), "cached": True}
+        return [], {"ok": False, "message": "体彩页出现验证，已停止", "count": 0, "cached": False}
+    matches = parse_lottery(text)
+    save("lottery_cache.json", {"fetched_at": iso(now_cst()), "matches": matches})
+    return matches, {"ok": True, "message": f"读取开售名单 {len(matches)} 场", "count": len(matches), "cached": False}
+
+
+def api_get(path, key):
+    status, headers, body = http_get(API + path, headers={"x-apisports-key": key})
+    try:
+        payload = json.loads(body.decode("utf-8", "replace"))
+    except json.JSONDecodeError:
+        payload = {"errors": {"body": body[:180].decode("utf-8", "replace")}}
+    payload["_status"] = status
+    remaining = headers.get("x-ratelimit-requests-remaining") or headers.get("X-RateLimit-Remaining")
+    if remaining is not None:
+        payload["_remaining"] = remaining
+    return payload
+
+
+def upcoming(matches):
+    kept = []
+    current = now_cst()
+    for match in matches:
+        try:
+            kick = datetime.strptime(match["kickoff"], "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+        except ValueError:
+            kept.append(match)
+            continue
+        if kick > current - timedelta(minutes=5):
+            match["kickoff_dt"] = kick.isoformat()
+            kept.append(match)
+    return kept
+
+
+def alias_hits(chinese, english):
+    target = norm_en(english)
+    names = ALIASES.get(chinese) or []
+    if chinese and norm_en(chinese) and norm_en(chinese) in target:
+        return True
+    return any(alias in target or target in alias for alias in names)
+
+
+def fetch_fixtures(key, dates):
+    found = []
+    errors = []
+    for day in dates:
+        page = 1
+        while page <= 8:
+            payload = api_get(f"/fixtures?date={day}&timezone=Asia/Shanghai&page={page}", key)
+            if payload.get("_status") != 200 or payload.get("errors"):
+                errors.append(f"{day} HTTP {payload.get('_status')} {payload.get('errors') or payload.get('message')}")
+                break
+            found.extend(payload.get("response") or [])
+            paging = payload.get("paging") or {}
+            if page >= int(paging.get("total") or 1):
+                break
+            page += 1
+    return found, errors
+
+
+def choose_fixture(match, fixtures):
+    kickoff = None
+    try:
+        kickoff = datetime.strptime(match["kickoff"], "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+    except ValueError:
+        pass
+    best = None
+    best_gap = None
+    for fixture in fixtures:
+        teams = fixture.get("teams") or {}
+        home = ((teams.get("home") or {}).get("name")) or ""
+        away = ((teams.get("away") or {}).get("name")) or ""
+        if not (alias_hits(match["home"], home) and alias_hits(match["away"], away)):
+            continue
+        gap = 0
+        if kickoff:
+            raw = ((fixture.get("fixture") or {}).get("date")) or ""
+            try:
+                when = datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(CST)
+                gap = abs((when - kickoff).total_seconds())
+            except ValueError:
+                gap = 10**9
+            if gap > 6 * 3600:
+                continue
+        if best is None or gap < best_gap:
+            best, best_gap = fixture, gap
+    return best
+
+
+def side_rates(fixtures, team_id):
+    scored = conceded = played = 0
+    rating = 0.0
+    ordered = sorted(fixtures, key=lambda item: ((item.get("fixture") or {}).get("date") or ""))
+    for fixture in ordered:
+        teams = fixture.get("teams") or {}
+        goals = fixture.get("goals") or {}
+        home_id = (teams.get("home") or {}).get("id")
+        gh, ga = goals.get("home"), goals.get("away")
+        if gh is None or ga is None:
+            continue
+        is_home = home_id == team_id
+        gf = gh if is_home else ga
+        gc = ga if is_home else gh
+        scored += gf
+        conceded += gc
+        played += 1
+        result = 1 if gf > gc else 0 if gf == gc else -1
+        expected = 1 / (1 + math.exp(-(rating + (0.35 if is_home else -0.35)) / 1.6))
+        actual = 1 if result > 0 else 0.5 if result == 0 else 0
+        rating += 0.35 * (actual - expected) * 2
+    if played == 0:
+        return None
+    return {"gf": scored / played, "ga": conceded / played, "rating": rating, "played": played}
+
+
+def poisson(k, lam):
+    return math.exp(-lam) * lam**k / math.factorial(k)
+
+
+def tau(home_goals, away_goals, lam_h, lam_a):
+    if home_goals == 0 and away_goals == 0:
+        return 1 - lam_h * lam_a * RHO
+    if home_goals == 0 and away_goals == 1:
+        return 1 + lam_h * RHO
+    if home_goals == 1 and away_goals == 0:
+        return 1 + lam_a * RHO
+    if home_goals == 1 and away_goals == 1:
+        return 1 - RHO
+    return 1.0
+
+
+def score_matrix(lam_h, lam_a):
+    home = draw = away = 0.0
+    for hg in range(7):
+        for ag in range(7):
+            weight = poisson(hg, lam_h) * poisson(ag, lam_a) * max(0.01, tau(hg, ag, lam_h, lam_a))
+            if hg > ag:
+                home += weight
+            elif hg == ag:
+                draw += weight
+            else:
+                away += weight
+    total = home + draw + away
+    if total <= 0:
+        return None
+    return home / total, draw / total, away / total
+
+
+def lambdas_from_rates(home_rate, away_rate):
+    league = 1.35
+    attack_h = home_rate["gf"] / league
+    defence_h = home_rate["ga"] / league
+    attack_a = away_rate["gf"] / league
+    defence_a = away_rate["ga"] / league
+    lam_h = max(0.15, league * attack_h * defence_a * 1.12)
+    lam_a = max(0.15, league * attack_a * defence_h * 0.92)
+    shrink_h = max(0.15, 0.7 * home_rate["gf"] + 0.3 * league)
+    shrink_a = max(0.15, 0.7 * away_rate["gf"] + 0.3 * league)
+    pi_h = max(0.15, 1.4 * math.exp(0.12 * (home_rate["rating"] - away_rate["rating"])))
+    pi_a = max(0.15, 1.15 * math.exp(0.12 * (away_rate["rating"] - home_rate["rating"])))
+    return (lam_h + pi_h + shrink_h) / 3, (lam_a + pi_a + shrink_a) / 3
+
+
+def devig(odds):
+    home, draw, away = odds.get("home"), odds.get("draw"), odds.get("away")
+    if not home or not draw or not away:
+        return None
+    inverse = (1 / home, 1 / draw, 1 / away)
+    total = sum(inverse)
+    return tuple(part / total for part in inverse)
+
+
+def to_points(triple):
+    raw = [max(0, round(part * 100)) for part in triple]
+    drift = 100 - sum(raw)
+    raw[raw.index(max(raw))] += drift
+    return {"主胜": raw[0], "平": raw[1], "客胜": raw[2]}
+
+
+def top_two(points):
+    order = {"平": 0, "主胜": 1, "客胜": 2}
+    ranked = sorted(points.items(), key=lambda item: (-item[1], order[item[0]]))
+    return [ranked[0][0], ranked[1][0]]
+
+
+LABEL_ODDS = {"主胜": "home", "平": "draw", "客胜": "away"}
+
+
+def weather_for(city, kickoff, geo_cache):
+    if not city:
+        return None, "无球场城市"
+    if city not in geo_cache:
+        query = urllib.parse.urlencode({"name": city, "count": 1, "language": "en"})
+        status, _headers, body = http_get("https://geocoding-api.open-meteo.com/v1/search?" + query)
+        if status != 200:
+            return None, "天气坐标暂不可用"
+        payload = json.loads(body.decode("utf-8", "replace"))
+        results = payload.get("results") or []
+        if not results:
+            geo_cache[city] = None
+        else:
+            geo_cache[city] = {"lat": results[0]["latitude"], "lon": results[0]["longitude"]}
+        save("geo_cache.json", geo_cache)
+    point = geo_cache.get(city)
+    if not point:
+        return None, "没有匹配到球场坐标"
+    try:
+        when = datetime.strptime(kickoff, "%Y-%m-%d %H:%M")
+    except ValueError:
+        return None, "开赛时间无法对齐天气"
+    params = urllib.parse.urlencode({
+        "latitude": point["lat"], "longitude": point["lon"],
+        "hourly": "temperature_2m,precipitation,weather_code,wind_speed_10m",
+        "timezone": "Asia/Shanghai",
+        "start_date": when.date().isoformat(), "end_date": when.date().isoformat(),
+    })
+    status, _headers, body = http_get("https://api.open-meteo.com/v1/forecast?" + params)
+    if status != 200:
+        return None, "天气预报暂不可用"
+    hourly = (json.loads(body.decode("utf-8", "replace")).get("hourly") or {})
+    times = hourly.get("time") or []
+    stamp = when.strftime("%Y-%m-%dT%H:00")
+    if stamp not in times:
+        return None, "开赛小时没有天气"
+    index = times.index(stamp)
+    temp = hourly["temperature_2m"][index]
+    rain = hourly["precipitation"][index] or 0
+    code = hourly["weather_code"][index]
+    wind = hourly["wind_speed_10m"][index] or 0
+    if code in (0,):
+        state = "晴"
+    elif code in (1, 2, 3):
+        state = "多云"
+    elif code in (45, 48):
+        state = "雾"
+    elif code in (71, 73, 75, 77, 85, 86):
+        state = "降雪"
+    elif code in (95, 96, 99) or rain >= 4:
+        state = "中到大雨"
+    elif code in (51, 53, 55, 61, 63, 80, 81):
+        state = "小雨"
+    else:
+        state = "阴"
+    harsh = state in ("中到大雨", "降雪") or wind >= 35 or temp <= 0
+    return {"temp": temp, "state": state, "wind": wind, "harsh": harsh, "label": f"{round(temp)}°C {state}"}, ""
+
+
+def fmt_move(current, base):
+    if not current or not base:
+        return None
+    return (current - base) / base
+
+
+def move_label(target_key, state):
+    if not state or not state.get("current"):
+        return "暂无盘口对比", False
+    if (state.get("opening") or {}).get("ts") == (state.get("current") or {}).get("ts"):
+        return "刚记下初盘", False
+    current = state["current"].get(target_key)
+    opening = (state.get("opening") or {}).get(target_key)
+    previous = (state.get("previous") or {}).get(target_key)
+    parts = []
+    danger = False
+    open_move = fmt_move(current, opening)
+    hour_move = fmt_move(current, previous)
+    if open_move is not None:
+        parts.append(f"较初盘 {open_move * 100:+.1f}%")
+        if open_move > 0.08:
+            danger = True
+    if hour_move is not None and state.get("previous") and state["previous"].get("ts") != state["current"].get("ts"):
+        parts.append(f"近1小时 {hour_move * 100:+.1f}%")
+        if hour_move > 0.05:
+            danger = True
+    if not parts:
+        return "正常", False
+    if danger:
+        parts.append("高危升水")
+    elif open_move is not None and -0.08 <= open_move <= -0.03:
+        parts.append("方向确认")
+    else:
+        parts.append("正常")
+    return " · ".join(parts), danger
+
+
+def remember(history, track, row):
+    bucket = history.setdefault(track, [])
+    if any(item.get("id") == row["id"] for item in bucket):
+        return
+    bucket.append(row)
+
+
+def batch_stats(rows):
+    settled = [row for row in rows if row.get("settled")]
+    hits = sum(1 for row in settled if row.get("hit"))
+    total = len(settled)
+    batches = []
+    for index in range(0, len(settled), 10):
+        chunk = settled[index:index + 10]
+        if len(chunk) < 10:
+            break
+        chunk_hits = sum(1 for row in chunk if row.get("hit"))
+        batches.append({"batch_no": index // 10 + 1, "hits": chunk_hits, "rate": round(chunk_hits / 10 * 100, 1)})
+    progress = None
+    if total % 10:
+        chunk = settled[-(total % 10):]
+        chunk_hits = sum(1 for row in chunk if row.get("hit"))
+        progress = {"batch_no": total // 10 + 1, "completed": len(chunk), "hits": chunk_hits, "rate": round(chunk_hits / len(chunk) * 100, 1)}
+    return {
+        "settled": total,
+        "hits": hits,
+        "rate": round(hits / total * 100, 1) if total else None,
+        "batches": batches,
+        "progress": progress,
+    }
+
+
+def result_label(home_goals, away_goals):
+    if home_goals > away_goals:
+        return "主胜"
+    if home_goals == away_goals:
+        return "平"
+    return "客胜"
+
+
+def settle(history, ledger, key):
+    pending_ids = []
+    for track in ("primary", "secondary"):
+        for row in history.get(track) or []:
+            if not row.get("settled") and row.get("api_fixture_id"):
+                pending_ids.append(str(row["api_fixture_id"]))
+    for order in ledger.get("orders") or []:
+        if order.get("status") == "待结算":
+            for leg in order.get("legs") or []:
+                if leg.get("api_fixture_id"):
+                    pending_ids.append(str(leg["api_fixture_id"]))
+    pending_ids = list(dict.fromkeys(pending_ids))
+    finished = {}
+    if key and pending_ids:
+        for offset in range(0, len(pending_ids), 20):
+            chunk = "-".join(pending_ids[offset:offset + 20])
+            payload = api_get(f"/fixtures?ids={chunk}", key)
+            for fixture in payload.get("response") or []:
+                short = ((fixture.get("fixture") or {}).get("status") or {}).get("short")
+                goals = fixture.get("goals") or {}
+                if short in ("FT", "AET", "PEN") and goals.get("home") is not None and goals.get("away") is not None:
+                    finished[str(fixture["fixture"]["id"])] = (goals["home"], goals["away"])
+    for track in ("primary", "secondary"):
+        for row in history.get(track) or []:
+            if row.get("settled"):
+                continue
+            score = finished.get(str(row.get("api_fixture_id")))
+            if not score:
+                continue
+            label = result_label(*score)
+            row["settled"] = True
+            row["score"] = f"{score[0]}:{score[1]}"
+            row["result"] = label
+            row["hit"] = label in (row.get("pick") or [])
+    for order in ledger.get("orders") or []:
+        if order.get("status") != "待结算":
+            continue
+        legs = order.get("legs") or []
+        if not legs or any(str(leg.get("api_fixture_id")) not in finished for leg in legs):
+            continue
+        hit = True
+        price = 1.0
+        for leg in legs:
+            score = finished[str(leg["api_fixture_id"])]
+            label = result_label(*score)
+            leg["result"] = label
+            leg["score"] = f"{score[0]}:{score[1]}"
+            if label not in (leg.get("pick") or []):
+                hit = False
+            else:
+                odd = (leg.get("odds") or {}).get(LABEL_ODDS[label])
+                price *= odd or 1
+        order["status"] = "中奖" if hit else "未中"
+        order["payout"] = round(order["stake"] * price, 2) if hit else 0
+        order["profit"] = round(order["payout"] - order["stake"], 2)
+        ledger["balance"] = round(ledger.get("balance", 0) + order["payout"], 2)
+        ledger["payout"] = round(ledger.get("payout", 0) + order["payout"], 2)
+    for track in ("primary", "secondary", "parlays"):
+        for row in history.get(track) or []:
+            if track == "parlays" and not row.get("settled"):
+                ids = [str(item) for item in row.get("api_fixture_ids") or []]
+                if ids and all(item in finished for item in ids):
+                    row["settled"] = True
+                    row["hit"] = all(result_label(*finished[item]) in pick for item, pick in zip(ids, row.get("picks") or []))
+
+
+def place_order(ledger, order):
+    if any(item.get("id") == order["id"] for item in ledger.get("orders") or []):
+        return
+    if ledger.get("balance", 0) < STAKE:
+        return
+    ledger["balance"] = round(ledger["balance"] - STAKE, 2)
+    ledger["invested"] = round(ledger.get("invested", 0) + STAKE, 2)
+    order["stake"] = STAKE
+    order["status"] = "待结算"
+    order["payout"] = 0
+    order["profit"] = 0
+    order["time"] = iso(now_cst())
+    ledger.setdefault("orders", []).insert(0, order)
+
+
+def leg_from(match):
+    return {
+        "match_no": match["match_no"],
+        "label": f"{match['home']} VS {match['away']}",
+        "api_fixture_id": match.get("api_fixture_id"),
+        "pick": match["pick"],
+        "odds": match["odds"],
+    }
+
+
+def main():
+    DATA.mkdir(exist_ok=True)
+    key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
+    force_lottery = os.environ.get("REFRESH_LOTTERY", "").lower() in ("1", "true", "yes")
+    history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
+    ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
+    odds_state = load("odds_state.json", {})
+    geo_cache = load("geo_cache.json", {})
+    sources = {"lottery": {}, "api_football": {"ok": False, "message": "未配置 API_FOOTBALL_KEY"}, "weather": {"ok": False, "message": "未请求"}}
+    try:
+        lottery, sources["lottery"] = fetch_lottery(force=force_lottery)
+    except Exception as exc:
+        cached = load("lottery_cache.json", {}).get("matches") or []
+        lottery = cached
+        sources["lottery"] = {"ok": False, "message": f"体彩名单读取失败：{exc}", "count": len(cached), "cached": bool(cached)}
+    pool = upcoming(lottery)
+    fixtures = []
+    api_errors = []
+    if key:
+        dates = sorted({(match.get("kickoff") or "")[:10] for match in pool if len(match.get("kickoff") or "") >= 10})
+        if not dates:
+            dates = [now_cst().date().isoformat()]
+        try:
+            fixtures, api_errors = fetch_fixtures(key, dates)
+            sources["api_football"] = {
+                "ok": not api_errors,
+                "message": "赛程已读取" if not api_errors else "；".join(api_errors)[:240],
+                "fixtures": len(fixtures),
+            }
+        except Exception as exc:
+            sources["api_football"] = {"ok": False, "message": str(exc)[:240]}
+    else:
+        sources["api_football"] = {"ok": False, "message": "仓库 Secret API_FOOTBALL_KEY 还没有配置，实力模型、伤停、首发和自动结算未运行"}
+
+    scored = []
+    weather_ok = 0
+    for match in pool:
+        fixture = choose_fixture(match, fixtures) if fixtures else None
+        market = devig(match["odds"])
+        model = None
+        injury_note = "未取到伤停"
+        lineup = "未公布"
+        lineup_confirmed = False
+        weather = {"label": "—", "harsh": False}
+        api_fixture_id = None
+        home_id = away_id = None
+        if fixture:
+            api_fixture_id = fixture["fixture"]["id"]
+            home_id = fixture["teams"]["home"]["id"]
+            away_id = fixture["teams"]["away"]["id"]
+            venue = (fixture.get("fixture") or {}).get("venue") or {}
+            try:
+                found, _why = weather_for(venue.get("city") or "", match["kickoff"], geo_cache)
+                if found:
+                    weather = found
+                    weather_ok += 1
+            except Exception:
+                weather = {"label": "天气暂不可用", "harsh": False}
+            try:
+                recent_home = api_get(f"/fixtures?team={home_id}&last=8&status=FT", key)
+                recent_away = api_get(f"/fixtures?team={away_id}&last=8&status=FT", key)
+                home_rate = side_rates(recent_home.get("response") or [], home_id)
+                away_rate = side_rates(recent_away.get("response") or [], away_id)
+                if home_rate and away_rate and home_rate["played"] >= 4 and away_rate["played"] >= 4:
+                    lam_h, lam_a = lambdas_from_rates(home_rate, away_rate)
+                    if weather.get("harsh"):
+                        lam_h *= 0.92
+                        lam_a *= 0.92
+                    injury_payload = api_get(f"/injuries?fixture={api_fixture_id}", key)
+                    missing = []
+                    for item in injury_payload.get("response") or []:
+                        player = (item.get("player") or {}).get("name")
+                        team_id = (item.get("team") or {}).get("id")
+                        if player:
+                            missing.append((team_id, player))
+                    home_missing = [name for team_id, name in missing if team_id == home_id][:4]
+                    away_missing = [name for team_id, name in missing if team_id == away_id][:4]
+                    if home_missing:
+                        lam_h *= max(0.82, 1 - 0.05 * len(home_missing))
+                    if away_missing:
+                        lam_a *= max(0.82, 1 - 0.05 * len(away_missing))
+                    injury_note = "无伤停记录"
+                    if home_missing or away_missing:
+                        injury_note = "缺阵 " + "；".join(
+                            [f"主队 {'、'.join(home_missing)}" if home_missing else "", f"客队 {'、'.join(away_missing)}" if away_missing else ""]
+                        ).strip("；")
+                    model = score_matrix(lam_h, lam_a)
+                    lineups = api_get(f"/fixtures/lineups?fixture={api_fixture_id}", key)
+                    ready = [item for item in (lineups.get("response") or []) if item.get("startXI")]
+                    if len(ready) >= 2:
+                        lineup = "已确认"
+                        lineup_confirmed = True
+                    else:
+                        lineup = "未公布"
+            except Exception as exc:
+                injury_note = f"动态数据不完整：{exc}"[:80]
+        odds_key = match["fixture_id"] or match["match_no"]
+        previous_state = odds_state.get(odds_key) or {}
+        current_odds = {"home": match["odds"]["home"], "draw": match["odds"]["draw"], "away": match["odds"]["away"], "ts": iso(now_cst())}
+        opening = previous_state.get("opening") or current_odds
+        previous = previous_state.get("current") or current_odds
+        state = {"opening": opening, "previous": previous, "current": current_odds}
+        odds_state[odds_key] = state
+        if not market:
+            continue
+        market_points = to_points(market)
+        model_points = to_points(model) if model else None
+        if model_points:
+            blended = {
+                "主胜": (market_points["主胜"] + model_points["主胜"]) / 2,
+                "平": (market_points["平"] + model_points["平"]) / 2,
+                "客胜": (market_points["客胜"] + model_points["客胜"]) / 2,
+            }
+            shown = to_points((blended["主胜"] / 100, blended["平"] / 100, blended["客胜"] / 100))
+        else:
+            shown = market_points
+        pick = top_two(shown)
+        confidence = shown[pick[0]] + shown[pick[1]]
+        market_pick = top_two(market_points)
+        model_pick = top_two(model_points) if model_points else None
+        agree = bool(model_pick) and set(market_pick) == set(model_pick)
+        target_key = LABEL_ODDS[pick[0]]
+        move_text, danger = move_label(target_key, state)
+        low_price = (match["odds"].get(target_key) or 99) < 1.30
+        reasons = []
+        if not fixture:
+            reasons.append("未匹配到 API-Football 场次")
+        if not model_points:
+            reasons.append("实力模型样本不足或未取到近期赛果")
+        elif not agree:
+            reasons.append("市场与实力模型的前两名不一致")
+        if not lineup_confirmed:
+            reasons.append("首发未确认")
+        if danger:
+            reasons.append("目标方向高危升水")
+        if confidence < 80:
+            reasons.append(f"双选把握 {confidence} 分，未到 80")
+        if low_price:
+            reasons.append("单选赔率低于 1.30，容错有限")
+        if weather.get("harsh"):
+            reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
+        primary_ok = agree and confidence >= 80 and lineup_confirmed and not danger and bool(model_points)
+        secondary_ok = (not primary_ok) and agree and confidence >= 70 and not danger and bool(model_points)
+        summary = (
+            f"市场去水 {market_points['主胜']}/{market_points['平']}/{market_points['客胜']}。"
+            + (f"实力模型 {model_points['主胜']}/{model_points['平']}/{model_points['客胜']}。" if model_points else "实力模型未合成。")
+            + f"推荐 {pick[0]} 或 {pick[1]}，把握 {confidence}。伤停：{injury_note}。天气：{weather.get('label')}。盘口：{move_text}。首发：{lineup}。"
+        )
+        scored.append({
+            **{k: match[k] for k in ("match_no", "league", "home", "away", "handicap", "cutoff", "kickoff", "single", "odds")},
+            "api_fixture_id": api_fixture_id,
+            "points": shown,
+            "pick": pick,
+            "confidence": confidence,
+            "lineup": lineup,
+            "lineup_confirmed": lineup_confirmed,
+            "injury": injury_note,
+            "weather": weather.get("label") or "—",
+            "move": move_text,
+            "danger": danger,
+            "low_price": low_price,
+            "agree": agree,
+            "reason": summary,
+            "blockers": reasons,
+            "primary_ok": primary_ok,
+            "secondary_ok": secondary_ok,
+        })
+
+    if weather_ok:
+        sources["weather"] = {"ok": True, "message": f"已取 {weather_ok} 场开赛时段天气"}
+    elif key:
+        sources["weather"] = {"ok": False, "message": "没有可用的球场坐标或预报"}
+
+    primary = sorted([item for item in scored if item["primary_ok"]], key=lambda item: -item["confidence"])[:4]
+    secondary = sorted([item for item in scored if item["secondary_ok"]], key=lambda item: -item["confidence"])[:4]
+    chosen = {item["match_no"] for item in primary + secondary}
+    board = []
+    for item in sorted(scored, key=lambda row: -row["confidence"]):
+        if item["match_no"] in chosen:
+            continue
+        item = dict(item)
+        item["why_out"] = "；".join(item["blockers"]) or "名额已满，分数靠后"
+        if item["secondary_ok"] and item["match_no"] not in {row["match_no"] for row in secondary}:
+            item["why_out"] = "副推池只保留分数最高的 4 场"
+        board.append(item)
+
+    def public(item, extra=""):
+        return {
+            "match_no": item["match_no"], "league": item["league"], "home": item["home"], "away": item["away"],
+            "kickoff": item["kickoff"], "cutoff": item["cutoff"], "handicap": item["handicap"],
+            "points": item["points"], "pick": item["pick"], "confidence": item["confidence"],
+            "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
+            "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
+            "reason": item["reason"], "why_out": extra or item.get("why_out") or "",
+            "single": item["single"], "api_fixture_id": item.get("api_fixture_id"),
+        }
+
+    def combo(size):
+        source = primary + [item for item in secondary if item["match_no"] not in {row["match_no"] for row in primary}]
+        if len(source) < size:
+            return None
+        legs = source[:size]
+        price = 1.0
+        for leg in legs:
+            shortest = min(leg["odds"].get(LABEL_ODDS[name]) or 99 for name in leg["pick"])
+            price *= shortest if shortest < 90 else 1
+        return {
+            "size": size,
+            "confidence": round(sum(leg["confidence"] for leg in legs) / size),
+            "odds": round(price, 2),
+            "legs": [public(leg) for leg in legs],
+        }
+
+    singles = [public(item) for item in scored if item["single"]]
+    for item in primary:
+        remember(history, "primary", {
+            "id": f"{item['kickoff'][:10]}-{item['match_no']}",
+            "track": "主推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
+            "kickoff": item["kickoff"], "pick": item["pick"], "api_fixture_id": item.get("api_fixture_id"),
+            "settled": False, "hit": None, "score": "",
+        })
+        place_order(ledger, {
+            "id": f"primary-{item['kickoff'][:10]}-{item['match_no']}",
+            "type": "首推单场",
+            "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(item['pick'])}",
+            "legs": [leg_from(item)],
+        })
+    for item in secondary:
+        remember(history, "secondary", {
+            "id": f"{item['kickoff'][:10]}-{item['match_no']}",
+            "track": "副推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
+            "kickoff": item["kickoff"], "pick": item["pick"], "api_fixture_id": item.get("api_fixture_id"),
+            "settled": False, "hit": None, "score": "",
+        })
+    two = combo(2)
+    if two and len(primary) >= 2:
+        legs = primary[:2]
+        remember(history, "parlays", {
+            "id": "parlay2-" + "-".join(leg["match_no"] for leg in legs),
+            "kind": "2串1",
+            "api_fixture_ids": [leg.get("api_fixture_id") for leg in legs],
+            "picks": [leg["pick"] for leg in legs],
+            "settled": False, "hit": None,
+        })
+        place_order(ledger, {
+            "id": "order-parlay2-" + "-".join(f"{leg['kickoff'][:10]}-{leg['match_no']}" for leg in legs),
+            "type": "2串1",
+            "label": " + ".join(f"{leg['match_no']} {'/'.join(leg['pick'])}" for leg in legs),
+            "legs": [leg_from(leg) for leg in legs],
+        })
+    for item in scored:
+        if not item["single"] or not item.get("api_fixture_id"):
+            continue
+        place_order(ledger, {
+            "id": f"single-{item['kickoff'][:10]}-{item['match_no']}",
+            "type": "体彩单场",
+            "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(item['pick'])}",
+            "legs": [leg_from(item)],
+        })
+    if key:
+        try:
+            settle(history, ledger, key)
+        except Exception as exc:
+            sources["api_football"]["message"] = (sources["api_football"].get("message") or "") + f"；结算未完成：{exc}"[:180]
+
+    parlay_rows = history.get("parlays") or []
+    parlay_settled = [row for row in parlay_rows if row.get("settled")]
+    board_doc = {
+        "ok": True,
+        "updated_at": iso(now_cst()),
+        "beijing_now": now_cst().strftime("%Y-%m-%d %H:%M"),
+        "on_sale_count": len(pool),
+        "sources": sources,
+        "primary": [public(item) for item in primary],
+        "secondary": [public(item, "；".join(item["blockers"])) for item in secondary],
+        "combos": {"2": combo(2), "3": combo(3), "4": combo(4)},
+        "singles": singles,
+        "board": [public(item) for item in board],
+        "history": {
+            "primary": batch_stats(history.get("primary") or []),
+            "secondary": batch_stats(history.get("secondary") or []),
+            "parlay": {
+                "settled": len(parlay_settled),
+                "hits": sum(1 for row in parlay_settled if row.get("hit")),
+                "rate": round(sum(1 for row in parlay_settled if row.get("hit")) / len(parlay_settled) * 100, 1) if parlay_settled else None,
+            },
+            "recent": list(reversed((history.get("primary") or []) + (history.get("secondary") or [])))[:30],
+        },
+        "ledger": {
+            "initial": ledger.get("initial", 1000),
+            "balance": round(ledger.get("balance", 1000), 2),
+            "invested": round(ledger.get("invested", 0), 2),
+            "payout": round(ledger.get("payout", 0), 2),
+            "profit": round(ledger.get("payout", 0) - ledger.get("invested", 0), 2),
+            "orders": ledger.get("orders") or [],
+        },
+        "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
+    }
+    save("board.json", board_doc)
+    save("history.json", history)
+    save("ledger.json", ledger)
+    save("odds_state.json", odds_state)
+    print(f"board matches={len(scored)} primary={len(primary)} secondary={len(secondary)} api={sources['api_football']['message']}")
+
+
+if __name__ == "__main__":
+    main()

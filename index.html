@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatchPredict · 足球赛事预测</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">MatchPredict</div>
+  <nav class="nav" aria-label="页面">
+    <button class="active" data-page="today">今日主推</button>
+    <button data-page="history">历史战绩</button>
+    <button data-page="sim">模拟投入</button>
+    <button data-page="plan">3D 计划</button>
+  </nav>
+  <div class="header-right">
+    <span id="clock">北京时间 —</span>
+    <span id="updated">上次更新 —</span>
+    <span id="count">今日开售 —</span>
+    <span id="sources" class="sources"></span>
+  </div>
+</header>
+<main id="today">
+  <section class="top">
+    <div>
+      <h2 class="section-title"><span class="emoji">🔥</span>主推池 <span class="pill">2–4 场 · 把握 ≥ 80</span></h2>
+      <div class="gold-panel"><div class="ribbon">主推 · 核心推荐</div><div id="primary"></div></div>
+    </div>
+    <div>
+      <h2 class="section-title"><span class="emoji">🎯</span>组合推荐 <span class="pill" id="comboPill">2串1 / 3串1 / 4串1</span></h2>
+      <div class="combo-panel">
+        <div class="combo-head"><strong id="comboTitle">等待数据</strong><span class="pill" id="comboScore">—</span></div>
+        <div class="combo-controls" role="group" aria-label="串关">
+          <button class="active" data-mode="2">2串1</button>
+          <button data-mode="3">3串1</button>
+          <button data-mode="4">4串1</button>
+        </div>
+        <div class="combo-cards" id="comboCards"></div>
+      </div>
+    </div>
+  </section>
+  <section class="lower">
+    <h2 class="section-title"><span class="emoji">🥈</span>副推池 <span class="pill">2–4 场 · 注明未进主推原因</span></h2>
+    <div class="today-grid" id="secondary"></div>
+  </section>
+  <section class="single">
+    <h2 class="section-title"><span class="emoji">⚡</span>体彩单场</h2>
+    <div id="singles"></div>
+  </section>
+  <section class="lower">
+    <h2 class="section-title"><span class="emoji">📋</span>下方打分与原因清单</h2>
+    <div class="table-wrap"><table class="board" id="board"></table></div>
+  </section>
+</main>
+<section id="history" class="sim-page">
+  <h2 class="section-title"><span class="emoji">📊</span>历史战绩</h2>
+  <div class="today-grid" id="historyCards"></div>
+  <div class="table-wrap" style="margin-top:14px"><table class="board" id="historyTable"></table></div>
+</section>
+<section id="sim" class="sim-page">
+  <h2 class="section-title"><span class="emoji">🧮</span>模拟投入</h2>
+  <div class="sim-shell">
+    <div class="sim-balance">
+      <div><small>虚拟备用金</small><strong id="simBalance">¥1,000.00</strong><small>初始 ¥1,000 · 每笔默认 ¥50 · 不产生真实交易</small></div>
+      <div class="sim-metrics">
+        <div>累计投入<b id="simInvested">¥0.00</b></div>
+        <div>累计派彩<b id="simPayout">¥0.00</b></div>
+        <div>累计盈亏<b id="simProfit">¥0.00</b></div>
+        <div>订单<b id="simCount">0 笔</b></div>
+      </div>
+    </div>
+    <p class="sim-note">订单由每小时任务写入：主推每场 ¥50、主推里的 2串1 ¥50、体彩单场 ¥50。余额不足则停止。完场赛果回来后自动结算。</p>
+    <div class="table-wrap"><table class="board" id="ledger"></table></div>
+  </div>
+</section>
+<section id="plan" class="sim-page">
+  <h2 class="section-title"><span class="emoji">🧊</span>3D 计划</h2>
+  <div class="sim-shell empty-plan"><div><div class="big-icon">📅</div><h3>3D 推荐暂时不用</h3><p>这个入口先留着，当前不产出 3D 推荐。</p></div></div>
+</section>
+<p class="footer-note">个人自用的公开信息整理与虚拟复盘，不是购彩建议，也不提供任何交易入口。</p>
+<script src="app.js"></script>
+</body>
+</html>
