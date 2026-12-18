@@ -83,5 +83,10 @@
   "Mainz": {
     "lat": 49.98185,
     "lon": 8.28008
-  }
+  },
+  "Nagasaki": {
+    "lat": 32.75,
+    "lon": 129.88333
+  },
+  "Bayer Leverkusen": null
 }

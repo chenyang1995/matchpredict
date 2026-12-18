@@ -1,8 +1,13 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T12:44:25+08:00",
-  "beijing_now": "2026-12-18 12:44",
+  "updated_at": "2026-12-18T12:53:55+08:00",
+  "beijing_now": "2026-12-18 12:53",
   "on_sale_count": 8,
+  "listed_count": 6,
+  "sale_dates": [
+    "12月18日",
+    "12月19日"
+  ],
   "sources": {
     "lottery": {
       "ok": true,
@@ -232,9 +237,7 @@
       "why_out": "",
       "single": false,
       "api_fixture_id": 1593720
-    }
-  ],
-  "secondary": [
+    },
     {
       "match_no": "周五003",
       "league": "德乙",
@@ -342,6 +345,7 @@
       "api_fixture_id": 1653662
     }
   ],
+  "secondary": [],
   "combos": {
     "2": {
       "size": 2,
@@ -937,7 +941,7 @@
       "low_price": false,
       "qualified": false,
       "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜两队近期完场不足，实力数字没有写。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
-      "why_out": "未匹配到 API-Football 场次；数学模型样本不足，不能只用体彩赔率",
+      "why_out": "未匹配到 API-Football 场次",
       "single": false,
       "api_fixture_id": null
     }
@@ -978,7 +982,7 @@
         "draw": null,
         "away": null
       },
-      "weather": "11°C 多云",
+      "weather": "天气暂不可用",
       "lineup": "方向不看首发",
       "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
       "move": "不看体彩赔率",
@@ -1024,7 +1028,7 @@
         "draw": null,
         "away": null
       },
-      "weather": "天气暂不可用",
+      "weather": "4°C 多云",
       "lineup": "方向不看首发",
       "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
       "move": "不看体彩赔率",
@@ -1346,7 +1350,7 @@
         "draw": null,
         "away": null
       },
-      "weather": "天气暂不可用",
+      "weather": "12°C 多云",
       "lineup": "方向不看首发",
       "injury": "无伤停记录",
       "move": "不看体彩赔率",
@@ -1392,7 +1396,7 @@
         "draw": null,
         "away": null
       },
-      "weather": "12°C 多云",
+      "weather": "天气暂不可用",
       "lineup": "方向不看首发",
       "injury": "无伤停记录",
       "move": "不看体彩赔率",
@@ -1609,7 +1613,7 @@
       ],
       "single_rate": 50,
       "dual_rate": 76,
-      "context": "西甲 Regular Season - 17。双循环共38轮，降级区3队，安全线是第17名的13分。主队第5名26分，已赛16场。客队第10名21分，已赛16场。主队输这场后全胜仍有89分，不低于现在的安全线13分。客队输这场后全胜仍有84分，不低于现在的安全线13分。实力：主队近期进2.21失1.40，客队进1.59失2.08。本场期望进球1.74对1.14。",
+      "context": "西甲 Regular Season - 17。双循环共38轮，降级区3队，安全线是第17名的13分。主队第5名26分，已赛16场。客队第10名21分，已赛16场。主队输这场后全胜仍有89分，不低于现在的安全线13分。客队输这场后全胜仍有84分，不低于现在的安全线13分。实力：主队近期进2.21失1.40，客队进1.59失2.08。本场期望进球1.73对1.14。",
       "confidence": 50,
       "model_points": {
         "主胜": 50,
@@ -1714,7 +1718,7 @@
         "draw": null,
         "away": null
       },
-      "weather": "天气暂不可用",
+      "weather": "—",
       "lineup": "方向不看首发",
       "injury": "缺阵 主队 R. Andrich、K. Eichhorn、M. Terrier；客队 R. Koch",
       "move": "不看体彩赔率",
