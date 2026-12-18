@@ -310,30 +310,87 @@ def choose_fixture(match, fixtures):
     return best
 
 
-def side_rates(fixtures, team_id):
-    scored = conceded = played = 0
+# Dixon-Coles time decay. xi=0.005 is about a 140-day half-life, between the
+# long half-life used by football-predictor and the faster decay in footymodel.
+XI = 0.005
+PRIOR_MATCHES = 8
+LEAGUE_GOALS = 1.35
+
+
+def fixture_age_days(fixture, now):
+    raw = ((fixture.get("fixture") or {}).get("date")) or ""
+    try:
+        when = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return 120
+    return max(0.0, (now - when).total_seconds() / 86400)
+
+
+def shrink(rate, sample, prior):
+    sample = max(0.0, sample)
+    return (sample * rate + PRIOR_MATCHES * prior) / (sample + PRIOR_MATCHES)
+
+
+def team_strength(fixtures, team_id, now):
+    """Time-decayed attack, defence and a Pi-style rating. Recent games count more."""
+    scored = conceded = total_w = 0.0
+    home_scored = home_conceded = home_w = 0.0
+    away_scored = away_conceded = away_w = 0.0
     rating = 0.0
     ordered = sorted(fixtures, key=lambda item: ((item.get("fixture") or {}).get("date") or ""))
     for fixture in ordered:
         teams = fixture.get("teams") or {}
         goals = fixture.get("goals") or {}
-        home_id = (teams.get("home") or {}).get("id")
         gh, ga = goals.get("home"), goals.get("away")
         if gh is None or ga is None:
             continue
-        is_home = home_id == team_id
+        is_home = (teams.get("home") or {}).get("id") == team_id
         gf = gh if is_home else ga
         gc = ga if is_home else gh
-        scored += gf
-        conceded += gc
-        played += 1
-        result = 1 if gf > gc else 0 if gf == gc else -1
-        expected = 1 / (1 + math.exp(-(rating + (0.35 if is_home else -0.35)) / 1.6))
-        actual = 1 if result > 0 else 0.5 if result == 0 else 0
-        rating += 0.35 * (actual - expected) * 2
-    if played == 0:
+        weight = math.exp(-XI * fixture_age_days(fixture, now))
+        scored += weight * gf
+        conceded += weight * gc
+        total_w += weight
+        if is_home:
+            home_scored += weight * gf
+            home_conceded += weight * gc
+            home_w += weight
+        else:
+            away_scored += weight * gf
+            away_conceded += weight * gc
+            away_w += weight
+        margin = gf - gc
+        rating += weight * 0.12 * margin
+    if total_w < 6:
         return None
-    return {"gf": scored / played, "ga": conceded / played, "rating": rating, "played": played}
+    return {
+        "attack": scored / total_w,
+        "defense": conceded / total_w,
+        "home_attack": home_scored / home_w if home_w else scored / total_w,
+        "home_defense": home_conceded / home_w if home_w else conceded / total_w,
+        "away_attack": away_scored / away_w if away_w else scored / total_w,
+        "away_defense": away_conceded / away_w if away_w else conceded / total_w,
+        "n": total_w,
+        "home_n": home_w,
+        "away_n": away_w,
+        "rating": rating / total_w,
+    }
+
+
+def model_lambdas(home, away):
+    """Dixon-Coles rates, shrunk to the league mean, then blended with the Pi rating.
+
+    Home advantage is already inside the home/away split, so it is not added again.
+    """
+    h_att = shrink(home["home_attack"] if home["home_n"] >= 3 else home["attack"], home["home_n"] or home["n"], LEAGUE_GOALS)
+    h_def = shrink(home["home_defense"] if home["home_n"] >= 3 else home["defense"], home["home_n"] or home["n"], LEAGUE_GOALS)
+    a_att = shrink(away["away_attack"] if away["away_n"] >= 3 else away["attack"], away["away_n"] or away["n"], LEAGUE_GOALS)
+    a_def = shrink(away["away_defense"] if away["away_n"] >= 3 else away["defense"], away["away_n"] or away["n"], LEAGUE_GOALS)
+    lam_h = max(0.2, min(3.2, h_att * a_def / LEAGUE_GOALS))
+    lam_a = max(0.2, min(3.2, a_att * h_def / LEAGUE_GOALS))
+    pi_h = max(0.2, min(3.2, LEAGUE_GOALS * math.exp(0.35 * (home["rating"] - away["rating"]))))
+    pi_a = max(0.2, min(3.2, LEAGUE_GOALS * math.exp(0.35 * (away["rating"] - home["rating"]))))
+    return 0.75 * lam_h + 0.25 * pi_h, 0.75 * lam_a + 0.25 * pi_a
 
 
 def poisson(k, lam):
@@ -369,19 +426,6 @@ def score_matrix(lam_h, lam_a):
     return home / total, draw / total, away / total
 
 
-def lambdas_from_rates(home_rate, away_rate):
-    league = 1.35
-    attack_h = home_rate["gf"] / league
-    defence_h = home_rate["ga"] / league
-    attack_a = away_rate["gf"] / league
-    defence_a = away_rate["ga"] / league
-    lam_h = max(0.15, league * attack_h * defence_a * 1.12)
-    lam_a = max(0.15, league * attack_a * defence_h * 0.92)
-    shrink_h = max(0.15, 0.7 * home_rate["gf"] + 0.3 * league)
-    shrink_a = max(0.15, 0.7 * away_rate["gf"] + 0.3 * league)
-    pi_h = max(0.15, 1.4 * math.exp(0.12 * (home_rate["rating"] - away_rate["rating"])))
-    pi_a = max(0.15, 1.15 * math.exp(0.12 * (away_rate["rating"] - home_rate["rating"])))
-    return (lam_h + pi_h + shrink_h) / 3, (lam_a + pi_a + shrink_a) / 3
 
 
 def devig(odds):
@@ -695,15 +739,15 @@ def main():
             except Exception:
                 weather = {"label": "天气暂不可用", "harsh": False}
             try:
-                recent_home = api_get(f"/fixtures?team={home_id}&last=8&status=FT", key)
-                recent_away = api_get(f"/fixtures?team={away_id}&last=8&status=FT", key)
-                home_rate = side_rates(recent_home.get("response") or [], home_id)
-                away_rate = side_rates(recent_away.get("response") or [], away_id)
-                if home_rate and away_rate and home_rate["played"] >= 4 and away_rate["played"] >= 4:
-                    lam_h, lam_a = lambdas_from_rates(home_rate, away_rate)
+                recent_home = api_get(f"/fixtures?team={home_id}&last=20&status=FT", key)
+                recent_away = api_get(f"/fixtures?team={away_id}&last=20&status=FT", key)
+                home_rate = team_strength(recent_home.get("response") or [], home_id, now_cst())
+                away_rate = team_strength(recent_away.get("response") or [], away_id, now_cst())
+                if home_rate and away_rate:
+                    lam_h, lam_a = model_lambdas(home_rate, away_rate)
                     if weather.get("harsh"):
-                        lam_h *= 0.92
-                        lam_a *= 0.92
+                        lam_h *= 0.94
+                        lam_a *= 0.94
                     injury_payload = api_get(f"/injuries?fixture={api_fixture_id}", key)
                     missing = []
                     for item in injury_payload.get("response") or []:
@@ -713,10 +757,10 @@ def main():
                             missing.append((team_id, player))
                     home_missing = [name for team_id, name in missing if team_id == home_id][:4]
                     away_missing = [name for team_id, name in missing if team_id == away_id][:4]
-                    if home_missing:
-                        lam_h *= max(0.82, 1 - 0.05 * len(home_missing))
-                    if away_missing:
-                        lam_a *= max(0.82, 1 - 0.05 * len(away_missing))
+                    if len(home_missing) >= 2:
+                        lam_h *= max(0.90, 1 - 0.03 * len(home_missing))
+                    if len(away_missing) >= 2:
+                        lam_a *= max(0.90, 1 - 0.03 * len(away_missing))
                     injury_note = "无伤停记录"
                     if home_missing or away_missing:
                         injury_note = "缺阵 " + "；".join(
@@ -756,7 +800,7 @@ def main():
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
         qualified = bool(model_points) and confidence >= 70
         summary = (
-            (f"数学模型 主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}。" if model_points else "数学模型未算出。")
+            (f"Dixon-Coles 主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}。" if model_points else "数学模型未算出。")
             + (f"推荐 {pick[0]} 或 {pick[1]}，胜率 {confidence}%。" if pick else "未达 70%，不推荐。")
             + "体彩赔率只展示，不参与计算。"
             + f"伤停：{injury_note}。天气：{weather.get('label')}。首发：{lineup}。"
