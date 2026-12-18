@@ -1,8 +1,8 @@
 {
   "initial": 1000,
-  "balance": 200.0,
+  "balance": 279.0,
   "invested": 800.0,
-  "payout": 0,
+  "payout": 79.0,
   "orders": [
     {
       "id": "single-2026-12-20-周六016",
@@ -449,13 +449,15 @@
             "handicap_home": 2.84,
             "handicap_draw": 3.4,
             "handicap_away": 2.03
-          }
+          },
+          "result": "主胜",
+          "score": "2:1"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 79.0,
+      "profit": 29.0,
       "time": "2026-12-18T11:03:26+08:00"
     },
     {

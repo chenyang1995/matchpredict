@@ -60,9 +60,11 @@
         "平"
       ],
       "api_fixture_id": 1593720,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:1",
+      "result": "主胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五006",
@@ -202,9 +204,11 @@
         "平"
       ],
       "api_fixture_id": 1593720,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:1",
+      "result": "主胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五004",
