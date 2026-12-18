@@ -469,12 +469,14 @@ function renderRefresh(scriptRaw) {
   const button = document.getElementById("manualRefreshBtn");
   if (!last || !button) return;
   last.textContent = script ? script.text : "—";
-  const stale = !script || Date.now() - script.ms > 60 * 60 * 1000;
   const late = document.getElementById("refreshLate");
+  const overdue = Boolean(script) && Date.now() - script.ms > 60 * 60 * 1000;
   if (late) {
-    late.hidden = !stale;
-    late.textContent = script ? "延迟了" : "一个小时没跑了";
-    late.className = stale ? "late" : "";
+    if (!script) late.textContent = "一个小时没跑了";
+    else if (overdue) late.textContent = "延迟了";
+    else late.textContent = "";
+    late.hidden = !late.textContent;
+    late.className = late.hidden ? "" : "late";
   }
   const saved = beijingParts(localStorage.getItem("mp-manual-refresh"));
   if (manual) manual.hidden = !saved;
