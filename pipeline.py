@@ -282,6 +282,7 @@ LOWER_LEAGUES = (
 )
 JUICE_LIMIT = 0.16
 LIST_CAP = 15
+DIRECTION_MIN = 55
 
 
 def listable_league(name):
@@ -1309,7 +1310,21 @@ def main():
                     direction_rows.append(row)
         except Exception as exc:
             sources["api_football"]["message"] = (sources["api_football"].get("message") or "") + f"；方向赛程未完成：{exc}"[:180]
-    direction_rows = sorted(direction_rows, key=lambda item: -(item.get("single_rate") or 0))[:LIST_CAP]
+    def direction_keep(item):
+        if (item.get("single_rate") or 0) < DIRECTION_MIN:
+            return False
+        if item.get("market_points") and not item.get("agree"):
+            return False
+        return True
+    direction_rows = sorted(
+        (item for item in direction_rows if direction_keep(item)),
+        key=lambda item: -(item.get("single_rate") or 0),
+    )[:LIST_CAP]
+    kept_ids = {f"dir-{item.get('api_fixture_id') or item.get('match_no')}" for item in direction_rows}
+    history["direction"] = [
+        row for row in (history.get("direction") or [])
+        if row.get("settled") or row.get("id") in kept_ids or (row.get("single_rate") or 0) >= DIRECTION_MIN
+    ]
     for item in direction_rows:
         if not item.get("single_pick"):
             continue

@@ -200,7 +200,7 @@ function renderDirection() {
     const { single, cover } = zones(row);
     const ready = row.single_pick && row.single_pick.length;
     return `<article class="today-card direction-card"><div class="card-top"><b>${kickDate(row)} ${kickTime(row)} ${row.league || ""}</b><span class="score">方向分 ${row.single_rate || 0}</span></div>${teamsHtml(row)}<div class="big">${ready ? `单选 ${single} ${row.single_rate || 0}%` : "暂无方向"}</div><div class="subtext">${ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "这场还没有方向"}</div></article>`;
-  }).join("") || `<div class="analysis">这两天没有乙级及以上、水位正常的方向场次。</div>`;
+  }).join("") || `<div class="analysis">今天没有方向分达到 55 的场次。接近五五开的比赛不进命中率。</div>`;
 }
 function renderRate() {
   const history = board.direction_history || {};
