@@ -495,38 +495,87 @@ def table_row(table, team_id):
     return None
 
 
-def stake_zone(row, size):
-    if not row:
-        return False
-    text = (row.get("description") or "").lower()
-    rank = row.get("rank") or 99
-    if "relegat" in text or "promotion" in text or "champion" in text:
-        return True
-    return rank <= 4 or rank > max(4, size - 3)
+def played_of(row):
+    played = ((row.get("all") or {}).get("played"))
+    return played if isinstance(played, int) else None
 
 
-def match_context(table, home_id, away_id, round_text, single):
-    """Ranking and motivation. Missing table does not invent a penalty."""
+def max_points(points, remaining, result):
+    if remaining is None:
+        return None
+    if remaining <= 0:
+        return points
+    bonus = {"win": 3, "draw": 1, "loss": 0}[result]
+    return points + bonus + 3 * (remaining - 1)
+
+
+def survival_need(row, safety_points, total_games):
+    """What this match is worth for staying above the current safety line.
+
+    The line is the points of the last team outside the drop zone, assuming that
+    team adds no more points. It is not a guess about future results.
+    """
+    played = played_of(row)
+    if played is None or total_games is None or safety_points is None:
+        return "unknown", "剩余场次或安全线不齐，不写必须赢"
+    remaining = total_games - played
+    if remaining <= 0:
+        return "none", "联赛场次已踢完，本场不按保级公式"
+    points = row.get("points") or 0
+    after_loss = max_points(points, remaining, "loss")
+    after_draw = max_points(points, remaining, "draw")
+    if after_draw < safety_points:
+        return "must_win", f"必须赢才追得上安全线（平这场后全胜也只有{after_draw}分，安全线现为{safety_points}分）。"
+    if after_loss < safety_points:
+        return "must_draw", f"不能输，平局仍追得上（输这场后全胜只有{after_loss}分，安全线现为{safety_points}分）。"
+    return "none", f"输这场后全胜仍有{after_loss}分，不低于现在的安全线{safety_points}分。"
+
+
+def match_context(table, home_id, away_id, league_name, round_text, single):
+    """Collected match type, stage, table and survival math. No invented stakes."""
     home, away = table_row(table, home_id), table_row(table, away_id)
+    stage = f"{league_name or '未知赛事'} {round_text or '轮次未标明'}"
     if not home or not away:
-        return 0, 4, "没有联赛积分榜，排名和欲望按中性计"
-    size = max(len(table), 1)
-    hr, ar = home.get("rank") or size, away.get("rank") or size
-    hp, ap = home.get("points") or 0, away.get("points") or 0
-    gap = abs(hr - ar)
-    played = round_number(round_text)
-    stakes = stake_zone(home, size) or stake_zone(away, size) or abs(hp - ap) <= 3 or (played or 0) >= 30
-    dead = not stakes and abs(hp - ap) >= 8 and (played or 99) < 28
-    if single == "主胜":
-        rank_adj = 12 if hr + 3 < ar else (-10 if hr > ar + 5 else 4)
-    elif single == "客胜":
-        rank_adj = 12 if ar + 3 < hr else (-10 if ar > hr + 5 else 4)
-    else:
-        rank_adj = 8 if gap <= 2 else (-4 if gap >= 8 else 2)
-    motive_adj = 12 if stakes else (-8 if dead else 4)
-    desire = "本场影响排名" if stakes else ("排名压力不大" if dead else "排名欲望一般")
-    note = f"实力对照排名：主队第{hr}名{hp}分，客队第{ar}名{ap}分。{desire}"
-    return rank_adj, motive_adj, note
+        return 0, {"home": "unknown", "away": "unknown"}, f"{stage}。没有这两队的积分榜，不判断保级或必须赢。"
+    size = len(table)
+    played_values = [played_of(row) for row in table]
+    if size < 8 or any(value is None for value in played_values) or max(played_values) - min(played_values) > 4:
+        return 0, {"home": "unknown", "away": "unknown"}, f"{stage}。不是完整、齐整的联赛积分榜，不套保级公式。"
+    total_games = 2 * (size - 1)
+    drop_rows = [row for row in table if "relegat" in (row.get("description") or "").lower()]
+    if not drop_rows:
+        return 0, {"home": "unknown", "away": "unknown"}, (
+            f"{stage}。已赛约{min(played_values)}到{max(played_values)}场，联赛共{total_games}轮。"
+            "接口没有标明降级区，不写必须赢或必须平。"
+        )
+    drop_n = len(drop_rows)
+    safe_rank = size - drop_n
+    safe_row = next((row for row in table if row.get("rank") == safe_rank), None)
+    safety_points = None if not safe_row else (safe_row.get("points") or 0)
+    needs = {}
+    lines = [
+        f"{stage}。双循环共{total_games}轮，降级区{drop_n}队，安全线是第{safe_rank}名的{safety_points}分。",
+        f"主队第{home.get('rank')}名{home.get('points')}分，已赛{played_of(home)}场。",
+        f"客队第{away.get('rank')}名{away.get('points')}分，已赛{played_of(away)}场。",
+    ]
+    for side, row in (("home", home), ("away", away)):
+        code, sentence = survival_need(row, safety_points, total_games)
+        needs[side] = code
+        lines.append(("主队" if side == "home" else "客队") + sentence)
+    motive_adj = 0
+    if single == "主胜" and needs["home"] == "must_win":
+        motive_adj = 8
+    elif single == "客胜" and needs["away"] == "must_win":
+        motive_adj = 8
+    elif single == "平" and "must_win" in needs.values():
+        motive_adj = -8
+    elif single == "主胜" and needs["home"] == "must_draw":
+        motive_adj = 4
+    elif single == "客胜" and needs["away"] == "must_draw":
+        motive_adj = 4
+    elif single == "平" and "must_draw" in needs.values() and "must_win" not in needs.values():
+        motive_adj = 6
+    return motive_adj, needs, "".join(lines)
 
 
 LABEL_ODDS = {"主胜": "home", "平": "draw", "客胜": "away"}
@@ -808,6 +857,8 @@ def main():
         weather = {"label": "—", "harsh": False}
         api_fixture_id = None
         home_id = away_id = None
+        home_rate = away_rate = None
+        lam_h = lam_a = None
         if fixture:
             api_fixture_id = fixture["fixture"]["id"]
             home_id = fixture["teams"]["home"]["id"]
@@ -879,17 +930,26 @@ def main():
         market_top = top_two(market_points)[0] if market_points else None
         agree = bool(model_top and market_top and model_top == market_top)
         move_text, _danger = move_label(LABEL_ODDS[single_name], state) if single_name else ("没有合成方向", False)
-        rank_adj, motive_adj, context = 0, 0, "未评估排名"
+        motive_adj, context = 0, "未取到赛事阶段和积分榜"
         if fixture and key and single_name:
             try:
+                league = fixture.get("league") or {}
                 table = league_table(fixture, key, table_cache)
-                rank_adj, motive_adj, context = match_context(
-                    table, home_id, away_id, (fixture.get("league") or {}).get("round") or "", single_name,
+                motive_adj, _needs, context = match_context(
+                    table, home_id, away_id, league.get("name") or match.get("league") or "", league.get("round") or "", single_name,
                 )
             except Exception:
-                context = "积分榜暂时没取到"
+                context = "积分榜暂时没取到，不判断必须赢或必须平"
+        if home_rate and away_rate and lam_h is not None:
+            context += (
+                f"实力：主队近期进{home_rate['attack']:.2f}失{home_rate['defense']:.2f}，"
+                f"客队进{away_rate['attack']:.2f}失{away_rate['defense']:.2f}。"
+                f"本场期望进球{lam_h:.2f}对{lam_a:.2f}。"
+            )
+        else:
+            context += "两队近期完场不足，实力数字没有写。"
         strength = min(40, round(single_rate * 0.55))
-        grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + rank_adj + motive_adj))
+        grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + motive_adj))
         confidence = grade
         reasons = []
         if not fixture:
