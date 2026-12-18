@@ -1,9 +1,53 @@
 {
   "initial": 1000,
-  "balance": 500.0,
-  "invested": 500.0,
+  "balance": 450.0,
+  "invested": 550.0,
   "payout": 0,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-19-周五005-2026-12-19-周五006",
+      "type": "2串1",
+      "label": "周五005 客胜 + 周五006 主胜",
+      "legs": [
+        {
+          "match_no": "周五005",
+          "label": "格拉夫 VS 赫拉克勒",
+          "api_fixture_id": 1551928,
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 4.18,
+            "draw": 4.2,
+            "away": 1.51,
+            "handicap_home": 2.17,
+            "handicap_draw": 3.7,
+            "handicap_away": 2.45
+          }
+        },
+        {
+          "match_no": "周五006",
+          "label": "拜仁 VS 不来梅",
+          "api_fixture_id": 1575257,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.25,
+            "draw": 5.35,
+            "away": 6.55,
+            "handicap_home": 1.74,
+            "handicap_draw": 4.1,
+            "handicap_away": 3.12
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T11:45:18+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周五008",
       "type": "2串1",

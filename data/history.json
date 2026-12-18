@@ -271,6 +271,24 @@
       ],
       "settled": false,
       "hit": null
+    },
+    {
+      "id": "parlay2-周五005-周五006",
+      "kind": "2串1",
+      "api_fixture_ids": [
+        1551928,
+        1575257
+      ],
+      "picks": [
+        [
+          "客胜"
+        ],
+        [
+          "主胜"
+        ]
+      ],
+      "settled": false,
+      "hit": null
     }
   ]
 }
