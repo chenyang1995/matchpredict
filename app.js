@@ -86,7 +86,7 @@ function take(count) {
 function renderBoard() {
   matches = pool();
   const qualified = listedPool();
-  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有数学模型胜率达到 70% 的场次。</div>`;
+  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有模型与市场同向、合成胜率达到 70% 的场次。</div>`;
   renderCombos();
   const today = qualified.slice(0, 3);
   document.getElementById("todayGrid").innerHTML = today.map((row, index) => todayCard(row, index === 0)).join("");

@@ -450,6 +450,16 @@ def top_two(points):
     return [ranked[0][0], ranked[1][0]]
 
 
+# Results-only Dixon-Coles loses to the market on published tests.
+# Direction is a 30/70 blend: the model supplies the score structure,
+# de-vigged lottery odds supply injuries, rotation and money.
+MODEL_WEIGHT = 0.30
+
+
+def blend_triple(model, market):
+    return tuple(MODEL_WEIGHT * left + (1 - MODEL_WEIGHT) * right for left, right in zip(model, market))
+
+
 LABEL_ODDS = {"主胜": "home", "平": "draw", "客胜": "away"}
 
 
@@ -785,24 +795,43 @@ def main():
         odds_state[odds_key] = state
         model_points = to_points(model) if model else None
         market_points = to_points(market) if market else None
-        shown = model_points or {"主胜": 0, "平": 0, "客胜": 0}
-        pick = top_two(shown) if model_points else []
+        blended = blend_triple(model, market) if model and market else None
+        shown = to_points(blended) if blended else {"主胜": 0, "平": 0, "客胜": 0}
+        pick = top_two(shown) if blended else []
         confidence = (shown[pick[0]] + shown[pick[1]]) if pick else 0
-        move_text, _danger = move_label(LABEL_ODDS[pick[0]], state) if pick else ("体彩赔率不参与定方向", False)
+        model_top = top_two(model_points)[0] if model_points else None
+        market_top = top_two(market_points)[0] if market_points else None
+        agree = bool(model_top and market_top and model_top == market_top)
+        move_text, _danger = move_label(LABEL_ODDS[pick[0]], state) if pick else ("没有合成方向", False)
         reasons = []
         if not fixture:
             reasons.append("未匹配到 API-Football 场次")
         if not model_points:
-            reasons.append("数学模型样本不足，不能用体彩赔率代替")
+            reasons.append("数学模型样本不足，不能只用体彩赔率")
+        elif not market_points:
+            reasons.append("没有体彩赔率，不能合成方向")
+        elif not agree:
+            reasons.append(f"模型看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif confidence < 70:
-            reasons.append(f"模型胜率 {confidence}%，未到 70%")
+            reasons.append(f"合成胜率 {confidence}%，未到 70%")
         if weather.get("harsh"):
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
-        qualified = bool(model_points) and confidence >= 70
+        qualified = bool(blended) and agree and confidence >= 70
+        if model_points and market_points:
+            direction = (
+                f"合成主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"
+                f"模型主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}，"
+                f"市场主胜{market_points['主胜']} 平{market_points['平']} 客胜{market_points['客胜']}。"
+                + (f"两边都看{model_top}。" if agree else f"模型看{model_top}，市场看{market_top}，方向相反。")
+            )
+        elif model_points:
+            direction = f"只有模型主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}，没有市场，不推荐。"
+        else:
+            direction = "数学模型未算出，不用赔率单独定方向。"
         summary = (
-            (f"Dixon-Coles 主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}。" if model_points else "数学模型未算出。")
-            + (f"推荐 {pick[0]} 或 {pick[1]}，胜率 {confidence}%。" if pick else "未达 70%，不推荐。")
-            + "体彩赔率只展示，不参与计算。"
+            direction
+            + (f"推荐 {pick[0]} 或 {pick[1]}，胜率 {confidence}%。" if qualified else "未达推荐条件。")
+            + "方向按模型 30%、去水位赔率 70% 合成。"
             + f"伤停：{injury_note}。天气：{weather.get('label')}。首发：{lineup}。"
         )
         scored.append({
@@ -818,7 +847,7 @@ def main():
             "move": move_text,
             "danger": False,
             "low_price": False,
-            "agree": False,
+            "agree": agree,
             "market_points": market_points,
             "reason": summary,
             "blockers": reasons,
