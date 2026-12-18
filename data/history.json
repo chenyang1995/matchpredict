@@ -94,9 +94,11 @@
         "客胜"
       ],
       "api_fixture_id": 1653662,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "3:1",
+      "result": "主胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五003",
@@ -254,9 +256,11 @@
         "客胜"
       ],
       "api_fixture_id": 1653662,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "3:1",
+      "result": "主胜",
+      "hit_dual": false
     },
     {
       "id": "2026-12-19-周五006",
@@ -410,6 +414,26 @@
       ],
       "confidence": 51,
       "api_fixture_id": 1570496,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-19-周六011",
+      "track": "副推",
+      "match_no": "周六011",
+      "home": "伯恩茅斯",
+      "away": "考文垂",
+      "kickoff": "2026-12-19 23:00",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "confidence": 63,
+      "api_fixture_id": 1557518,
       "settled": false,
       "hit": null,
       "score": ""
