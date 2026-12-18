@@ -34,7 +34,7 @@ function goldMatch(row, index) {
   const third = ["主胜", "平", "客胜"].find((name) => name !== first && name !== second) || "客胜";
   return `<div class="match">
     <div class="match-head"><span>${head(row)}</span><span class="score">胜率：${row.confidence}%</span></div>
-    <div class="match-main"><span class="crest">${crests[index % crests.length]}</span><span class="prob">${p[first] || 0}% <small>或 ${second} ${p[second] || 0}%</small></span><span class="away">${third} ${p[third] || 0}%</span><span class="match-meta">胜平负 ${oddsOf(row, "home")}　让${row.handicap || "0"}<br>→ 推荐 ${first}</span></div>
+    <div class="match-main"><span class="crest">${crests[index % crests.length]}</span><span class="prob">${first} ${p[first] || 0}%</span><span class="away">${second} ${p[second] || 0}%　${third} ${p[third] || 0}%</span><span class="match-meta">模型 ${(row.model_points || {})[first] ?? "—"}%　市场 ${(row.market_points || {})[first] ?? "—"}%<br>→ 单选 ${first}</span></div>
     <div class="analysis">为什么看：${shortWhy(row)}</div>
   </div>`;
 }
@@ -42,24 +42,20 @@ function goldMatch(row, index) {
 function greenCard(row) {
   const p = row.points || {};
   const first = row.pick?.[0] || "主胜";
-  const second = row.pick?.[1] || "平";
-  return `<article class="green-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">稳胆 · ${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}% 或 ${second} ${p[second] || 0}%</div><p>分析：${shortWhy(row)}</p></article>`;
+  return `<article class="green-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">单选 · ${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}%</div><p>分析：${shortWhy(row)}</p></article>`;
 }
 
 function todayCard(row, featured) {
   const p = row.points || {};
   const first = row.pick?.[0] || "主胜";
-  const second = row.pick?.[1] || "平";
   const bar = featured ? `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div><div class="bar-labels"><b class="green">主胜 ${p.主胜 || 0}%</b><b style="color:#efbd45">平 ${p.平 || 0}%</b><b style="color:#ee555b">客胜 ${p.客胜 || 0}%</b></div>` : "";
-  const extra = featured ? ` <span class="green">双能胜概率 ${row.confidence}%</span>` : "";
-  return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">胜率：${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}% <small>或 ${second} ${p[second] || 0}%</small>${extra}</div>${bar}<div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
+  return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">胜率：${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}%</div>${bar}<div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
 }
 
 function singleCard(row) {
   const p = row.points || {};
   const first = row.pick?.[0] || "主胜";
-  const second = row.pick?.[1] || "平";
-  return `<article class="single-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">稳胆：${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}% 或 ${second} ${p[second] || 0}%</div><div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
+  return `<article class="single-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">单选：${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}%</div><div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
 }
 
 let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
@@ -86,7 +82,7 @@ function take(count) {
 function renderBoard() {
   matches = pool();
   const qualified = listedPool();
-  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有模型与市场同向、合成胜率达到 70% 的场次。</div>`;
+  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有模型与市场同向、单选胜率达到 70% 的场次。</div>`;
   renderCombos();
   const today = qualified.slice(0, 3);
   document.getElementById("todayGrid").innerHTML = today.map((row, index) => todayCard(row, index === 0)).join("");
@@ -94,9 +90,9 @@ function renderBoard() {
   const strategies = qualified.slice(0, 3);
   const history = board.history || {};
   const primary = history.primary || {};
-  const rate = primary.rate == null ? "—" : primary.rate + "%";
-  document.getElementById("bottom").innerHTML = strategies.map((row, index) => `<article class="strategy"><div class="card-top"><b>${["单场 · 一场不败高温盘", "单场 · 多场稳胜组合", "组合 · 赛果与盘口联动"][index]}</b><strong>胜率 ${row.confidence}%</strong></div><p>胜率 <span class="green">${row.confidence}%</span>　赔率 ${oddsOf(row, "home")}　${oddsOf(row, "draw")}</p></article>`).join("")
-    + `<article class="stats"><b>核心数据风控</b>近10场：${primary.hits || 0}中${Math.max(0, (primary.settled || 0) - (primary.hits || 0))}　预期命中率 ${rate}<br>风险值：—　风险提醒：注意临场变动<br><br>模型指数：<span class="green">${matches[0] ? matches[0].confidence + "%" : "—"}</span></article>`;
+  const rate = primary.rate == null ? "未满10场" : primary.rate + "%";
+  document.getElementById("bottom").innerHTML = strategies.map((row, index) => `<article class="strategy"><div class="card-top"><b>${["单场 · 一场不败高温盘", "单场 · 多场稳胜组合", "组合 · 赛果与盘口联动"][index]}</b><strong>胜率 ${row.confidence}%</strong></div><p>胜率 <span class="green">${row.confidence}%</span>　模型 ${((row.model_points || {})[row.pick?.[0]]) ?? "—"}%　市场 ${((row.market_points || {})[row.pick?.[0]]) ?? "—"}%</p></article>`).join("")
+    + `<article class="stats"><b>核心数据风控</b>上榜胜率来自模型和赔率。历史命中率 ${rate}<br>未满 10 场不计算。完赛后写入历史战绩。<br><br>本场合成胜率：<span class="green">${matches[0] ? matches[0].confidence + "%" : "—"}</span></article>`;
   const select = document.getElementById("simMatch");
   select.innerHTML = matches.map((row) => `<option>${row.league} · ${row.home} VS ${row.away}</option>`).join("");
   renderPicks();
@@ -149,22 +145,33 @@ function renderCombos() {
     : `<article class="green-card"><div class="big">上榜 ${poolRows.length} 场</div><p>要凑成${mode}，上榜池至少要 ${size} 场。不够的场次不硬凑。</p></article>`;
 }
 
+function trackLine(title, stats) {
+  const done = (stats.batches || []).map((batch) => `第${batch.batch_no}个10场：${batch.hits}中${10 - batch.hits}　命中率 ${batch.rate}%`).join("<br>");
+  const progress = stats.progress
+    ? `当前第${stats.progress.batch_no}个10场已完赛 ${stats.progress.completed}/10，未满 10 场不算命中率`
+    : "还没有满 10 场的结算";
+  const rate = stats.rate == null ? "未满10场" : `${stats.rate}%`;
+  return `<b>${title}</b>　已结算 ${stats.settled || 0} 场　命中率 ${rate}<br>${done}${done ? "<br>" : ""}${progress}`;
+}
 function renderHistory() {
   const history = board.history || {};
-  const primary = history.primary || {};
-  const secondary = history.secondary || {};
-  const settled = (primary.settled || 0) + (secondary.settled || 0);
-  const hits = (primary.hits || 0) + (secondary.hits || 0);
-  const rate = settled ? Math.round(hits / settled * 100) : null;
   const ledger = board.ledger || {};
   const profit = Number(ledger.profit || 0);
-  document.getElementById("historyStats").innerHTML = `<b style="font-size:18px">中长期统计</b>
+  const recent = history.recent || [];
+  const rows = recent.map((row) => {
+    const state = row.settled ? (row.hit ? "中" : "未中") : "待完赛";
+    return `<tr><td>${row.match_no || ""} ${row.home || ""} VS ${row.away || ""}</td><td>${(row.pick || []).join("/")}</td><td>${row.confidence == null ? "—" : row.confidence + "%"}</td><td>${row.score || "—"} ${row.result || ""}</td><td>${state}</td></tr>`;
+  }).join("");
+  document.getElementById("historyStats").innerHTML = `<b style="font-size:18px">历史战绩</b>
     <div style="font-size:14px;line-height:2.2">
-      近${settled || 0}场：${hits}中${Math.max(0, settled - hits)}　<em>胜率 ${rate == null ? "—" : rate + "%"}</em><br>
-      主推 ${primary.rate == null ? "—" : primary.rate + "%"}　副推 ${secondary.rate == null ? "—" : secondary.rate + "%"}<br>
-      净值曲线：<em>${profit >= 0 ? "+" : ""}${profit.toFixed(1)}</em>　累计投入：<em>¥${Number(ledger.invested || 0).toFixed(0)}</em><br>
-      回报率：<span class="green">${ledger.invested ? Math.round(ledger.payout / ledger.invested * 100) : 0}%</span>
+      ${trackLine("主推", history.primary || {})}<br>
+      ${trackLine("副推", history.secondary || {})}<br>
+      模拟盈亏：<em>${profit >= 0 ? "+" : ""}${profit.toFixed(1)}</em>
     </div>`;
+  const body = document.getElementById("historyBody");
+  if (body) {
+    body.innerHTML = `<table class="sim-record"><thead><tr><th>上榜记录</th><th>推荐</th><th>当时胜率</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="5" style="color:#87969c;text-align:center;padding:28px 8px">上榜后才会记在这里，完场后再比对</td></tr>`}</tbody></table>`;
+  }
 }
 
 document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", () => {

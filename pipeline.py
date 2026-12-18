@@ -583,11 +583,13 @@ def batch_stats(rows):
     if total % 10:
         chunk = settled[-(total % 10):]
         chunk_hits = sum(1 for row in chunk if row.get("hit"))
-        progress = {"batch_no": total // 10 + 1, "completed": len(chunk), "hits": chunk_hits, "rate": round(chunk_hits / len(chunk) * 100, 1)}
+        progress = {"batch_no": total // 10 + 1, "completed": len(chunk), "hits": chunk_hits}
+    full = len(batches) * 10
+    full_hits = sum(item["hits"] for item in batches)
     return {
         "settled": total,
         "hits": hits,
-        "rate": round(hits / total * 100, 1) if total else None,
+        "rate": round(full_hits / full * 100, 1) if full else None,
         "batches": batches,
         "progress": progress,
     }
@@ -799,8 +801,9 @@ def main():
         market_points = to_points(market) if market else None
         blended = blend_triple(model, market) if model and market else None
         shown = to_points(blended) if blended else {"主胜": 0, "平": 0, "客胜": 0}
-        pick = top_two(shown) if blended else []
-        confidence = (shown[pick[0]] + shown[pick[1]]) if pick else 0
+        ranked = top_two(shown) if blended else []
+        pick = ranked[:1]
+        confidence = shown[pick[0]] if pick else 0
         model_top = top_two(model_points)[0] if model_points else None
         market_top = top_two(market_points)[0] if market_points else None
         agree = bool(model_top and market_top and model_top == market_top)
@@ -815,7 +818,7 @@ def main():
         elif not agree:
             reasons.append(f"模型看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif confidence < 70:
-            reasons.append(f"合成胜率 {confidence}%，未到 70%")
+            reasons.append(f"单选{pick[0]} {confidence}%，未到 70%")
         if weather.get("harsh"):
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
         qualified = bool(blended) and agree and confidence >= 70
@@ -832,8 +835,8 @@ def main():
             direction = "数学模型未算出，不用赔率单独定方向。"
         summary = (
             direction
-            + (f"推荐 {pick[0]} 或 {pick[1]}，胜率 {confidence}%。" if qualified else "未达推荐条件。")
-            + "方向按模型 20%、去水位赔率 80% 合成。"
+            + (f"上榜看合成胜率：单选 {pick[0]} {confidence}%。" if qualified else "合成胜率未到 70%，不上榜。")
+            + "这场胜率按模型 20%、去水位赔率 80% 合成。命中率不在赛前计算，完场后每满 10 场记一次。"
             + f"伤停：{injury_note}。天气：{weather.get('label')}。首发：{lineup}。"
         )
         scored.append({
@@ -850,6 +853,7 @@ def main():
             "danger": False,
             "low_price": False,
             "agree": agree,
+            "model_points": model_points,
             "market_points": market_points,
             "reason": summary,
             "blockers": reasons,
@@ -882,6 +886,7 @@ def main():
             "match_no": item["match_no"], "league": item["league"], "home": item["home"], "away": item["away"],
             "kickoff": item["kickoff"], "cutoff": item["cutoff"], "handicap": item["handicap"],
             "points": item["points"], "pick": item["pick"], "confidence": item["confidence"],
+            "model_points": item.get("model_points"), "market_points": item.get("market_points"),
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
             "qualified": bool(item.get("qualified")),
@@ -910,7 +915,8 @@ def main():
         remember(history, "primary", {
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
             "track": "主推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
-            "kickoff": item["kickoff"], "pick": item["pick"], "api_fixture_id": item.get("api_fixture_id"),
+            "kickoff": item["kickoff"], "pick": item["pick"], "confidence": item["confidence"],
+            "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
         place_order(ledger, {
@@ -923,7 +929,8 @@ def main():
         remember(history, "secondary", {
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
             "track": "副推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
-            "kickoff": item["kickoff"], "pick": item["pick"], "api_fixture_id": item.get("api_fixture_id"),
+            "kickoff": item["kickoff"], "pick": item["pick"], "confidence": item["confidence"],
+            "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
     two = combo(2)
