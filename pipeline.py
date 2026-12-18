@@ -273,17 +273,11 @@ def fetch_fixtures(key, dates):
     found = []
     errors = []
     for day in dates:
-        page = 1
-        while page <= 8:
-            payload = api_get(f"/fixtures?date={day}&timezone=Asia/Shanghai&page={page}", key)
-            if payload.get("_status") != 200 or payload.get("errors"):
-                errors.append(f"{day} HTTP {payload.get('_status')} {payload.get('errors') or payload.get('message')}")
-                break
-            found.extend(payload.get("response") or [])
-            paging = payload.get("paging") or {}
-            if page >= int(paging.get("total") or 1):
-                break
-            page += 1
+        payload = api_get(f"/fixtures?date={day}&timezone=Asia/Shanghai", key)
+        if payload.get("_status") != 200 or payload.get("errors"):
+            errors.append(f"{day} HTTP {payload.get('_status')} {payload.get('errors') or payload.get('message')}")
+            continue
+        found.extend(payload.get("response") or [])
     return found, errors
 
 
