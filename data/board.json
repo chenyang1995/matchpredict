@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T13:03:33+08:00",
-  "beijing_now": "2026-12-18 13:03",
+  "updated_at": "2026-12-18T13:10:13+08:00",
+  "beijing_now": "2026-12-18 13:10",
   "on_sale_count": 8,
   "listed_count": 4,
   "sale_dates": [
@@ -1152,6 +1152,296 @@
       "why_out": "",
       "single": false,
       "api_fixture_id": 1551928
+    },
+    {
+      "match_no": "",
+      "league": "荷乙",
+      "home": "Jong PSV U21",
+      "away": "FC Eindhoven",
+      "kickoff": "2026-12-19 03:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 54,
+        "平": 24,
+        "客胜": 22
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 54,
+      "dual_rate": 78,
+      "context": "荷乙 Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.63失1.67，客队进1.46失2.09。本场期望进球1.91对1.16。",
+      "confidence": 54,
+      "model_points": {
+        "主胜": 54,
+        "平": 24,
+        "客胜": 22
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "10°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "方向推进按模型打分。不打票，命中率单独算。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1551936
+    },
+    {
+      "match_no": "周五001",
+      "league": "澳超",
+      "home": "悉尼FC",
+      "away": "珀斯光荣",
+      "kickoff": "2026-12-18 16:40",
+      "cutoff": "2026-12-18 16:20",
+      "handicap": "-1",
+      "points": {
+        "主胜": 53,
+        "平": 25,
+        "客胜": 22
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 53,
+      "dual_rate": 78,
+      "context": "A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。",
+      "confidence": 54,
+      "model_points": {
+        "主胜": 42,
+        "平": 30,
+        "客胜": 28
+      },
+      "market_points": {
+        "主胜": 56,
+        "平": 24,
+        "客胜": 20
+      },
+      "odds": {
+        "home": 1.58,
+        "draw": 3.65,
+        "away": 4.3,
+        "handicap_home": 2.84,
+        "handicap_draw": 3.4,
+        "handicap_away": 2.03
+      },
+      "weather": "21°C 小雨",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence",
+      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜53 平25 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 53%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence。天气：21°C 小雨。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1593720
+    },
+    {
+      "match_no": "",
+      "league": "荷乙",
+      "home": "NAC Breda",
+      "away": "Roda",
+      "kickoff": "2026-12-19 03:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 53,
+        "平": 24,
+        "客胜": 23
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 53,
+      "dual_rate": 77,
+      "context": "荷乙 Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进2.43失1.32，客队进1.33失1.14。本场期望进球1.94对1.20。",
+      "confidence": 53,
+      "model_points": {
+        "主胜": 53,
+        "平": 24,
+        "客胜": 23
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "10°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "方向推进按模型打分。不打票，命中率单独算。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1551933
+    },
+    {
+      "match_no": "",
+      "league": "荷乙",
+      "home": "Waalwijk",
+      "away": "阿贾克斯",
+      "kickoff": "2026-12-19 03:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 53,
+        "平": 22,
+        "客胜": 25
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 53,
+      "dual_rate": 78,
+      "context": "荷乙 Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.98失1.26，客队进1.99失1.94。本场期望进球2.11对1.43。",
+      "confidence": 53,
+      "model_points": {
+        "主胜": 53,
+        "平": 22,
+        "客胜": 25
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "10°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "方向推进按模型打分。不打票，命中率单独算。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1551934
+    },
+    {
+      "match_no": "周五003",
+      "league": "德乙",
+      "home": "纽伦堡",
+      "away": "奥斯纳布",
+      "kickoff": "2026-12-19 01:30",
+      "cutoff": "2026-12-18 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 52,
+        "平": 24,
+        "客胜": 24
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 52,
+      "dual_rate": 76,
+      "context": "2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队近期进1.97失1.71，客队进1.12失1.52。本场期望进球1.81对1.43。",
+      "confidence": 54,
+      "model_points": {
+        "主胜": 45,
+        "平": 25,
+        "客胜": 30
+      },
+      "market_points": {
+        "主胜": 54,
+        "平": 24,
+        "客胜": 22
+      },
+      "odds": {
+        "home": 1.62,
+        "draw": 3.72,
+        "away": 3.95,
+        "handicap_home": 2.9,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.95
+      },
+      "weather": "3°C 多云",
+      "lineup": "未公布",
+      "injury": "无伤停记录",
+      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜52 平24 客胜24。模型看主胜，市场看主胜。双选 主胜或平，胜率 76%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队近期进1.97失1.71，客队进1.12失1.52。本场期望进球1.81对1.43。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：3°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1576275
+    },
+    {
+      "match_no": "",
+      "league": "法国杯",
+      "home": "Bayonne",
+      "away": "Angers",
+      "kickoff": "2026-12-19 03:45",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 48,
+        "平": 27,
+        "客胜": 25
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 48,
+      "dual_rate": 75,
+      "context": "法国杯 Round of 64。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进1.29失0.77，客队进1.19失2.07。本场期望进球1.63对1.10。",
+      "confidence": 48,
+      "model_points": {
+        "主胜": 48,
+        "平": 27,
+        "客胜": 25
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "—",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "方向推进按模型打分。不打票，命中率单独算。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1653649
     }
   ],
   "direction_history": {
@@ -1170,6 +1460,138 @@
       "progress": null
     },
     "recent": [
+      {
+        "id": "dir-1653649",
+        "league": "法国杯",
+        "match_no": "",
+        "home": "Bayonne",
+        "away": "Angers",
+        "kickoff": "2026-12-19 03:45",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 48,
+        "dual_rate": 75,
+        "api_fixture_id": 1653649,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1576275",
+        "league": "德乙",
+        "match_no": "周五003",
+        "home": "纽伦堡",
+        "away": "奥斯纳布",
+        "kickoff": "2026-12-19 01:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 52,
+        "dual_rate": 76,
+        "api_fixture_id": 1576275,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1551934",
+        "league": "荷乙",
+        "match_no": "",
+        "home": "Waalwijk",
+        "away": "阿贾克斯",
+        "kickoff": "2026-12-19 03:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 53,
+        "dual_rate": 78,
+        "api_fixture_id": 1551934,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1551933",
+        "league": "荷乙",
+        "match_no": "",
+        "home": "NAC Breda",
+        "away": "Roda",
+        "kickoff": "2026-12-19 03:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 53,
+        "dual_rate": 77,
+        "api_fixture_id": 1551933,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1593720",
+        "league": "澳超",
+        "match_no": "周五001",
+        "home": "悉尼FC",
+        "away": "珀斯光荣",
+        "kickoff": "2026-12-18 16:40",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 53,
+        "dual_rate": 78,
+        "api_fixture_id": 1593720,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1551936",
+        "league": "荷乙",
+        "match_no": "",
+        "home": "Jong PSV U21",
+        "away": "FC Eindhoven",
+        "kickoff": "2026-12-19 03:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 54,
+        "dual_rate": 78,
+        "api_fixture_id": 1551936,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
       {
         "id": "dir-1551928",
         "league": "荷乙",
@@ -1237,72 +1659,6 @@
         "score": ""
       },
       {
-        "id": "dir-1575264",
-        "league": "德甲",
-        "match_no": "",
-        "home": "SV Elversberg",
-        "away": "汉堡",
-        "kickoff": "2026-12-19 22:30",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 57,
-        "dual_rate": 79,
-        "api_fixture_id": 1575264,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1556194",
-        "league": "日职联",
-        "match_no": "",
-        "home": "鹿岛",
-        "away": "Tokyo Verdy",
-        "kickoff": "2026-12-19 14:00",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 56,
-        "dual_rate": 81,
-        "api_fixture_id": 1556194,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1556197",
-        "league": "日职联",
-        "match_no": "",
-        "home": "Mito Hollyhock",
-        "away": "FC Tokyo",
-        "kickoff": "2026-12-19 13:00",
-        "pick": [
-          "客胜"
-        ],
-        "dual": [
-          "客胜",
-          "平"
-        ],
-        "single_rate": 57,
-        "dual_rate": 82,
-        "api_fixture_id": 1556197,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
         "id": "dir-1575257",
         "league": "德甲",
         "match_no": "",
@@ -1318,28 +1674,6 @@
         ],
         "single_rate": 62,
         "dual_rate": 82,
-        "api_fixture_id": 1575257,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-2026-12-19-周五006",
-        "league": "德甲",
-        "match_no": "周五006",
-        "home": "拜仁",
-        "away": "不来梅",
-        "kickoff": "2026-12-19 03:30",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 69,
-        "dual_rate": 86,
         "api_fixture_id": 1575257,
         "settled": false,
         "hit": null,

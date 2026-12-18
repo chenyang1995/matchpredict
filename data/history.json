@@ -293,28 +293,6 @@
   ],
   "direction": [
     {
-      "id": "dir-2026-12-19-周五006",
-      "league": "德甲",
-      "match_no": "周五006",
-      "home": "拜仁",
-      "away": "不来梅",
-      "kickoff": "2026-12-19 03:30",
-      "pick": [
-        "主胜"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "single_rate": 69,
-      "dual_rate": 86,
-      "api_fixture_id": 1575257,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
-    {
       "id": "dir-1575257",
       "league": "德甲",
       "match_no": "",
@@ -331,72 +309,6 @@
       "single_rate": 62,
       "dual_rate": 82,
       "api_fixture_id": 1575257,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
-    {
-      "id": "dir-1556197",
-      "league": "日职联",
-      "match_no": "",
-      "home": "Mito Hollyhock",
-      "away": "FC Tokyo",
-      "kickoff": "2026-12-19 13:00",
-      "pick": [
-        "客胜"
-      ],
-      "dual": [
-        "客胜",
-        "平"
-      ],
-      "single_rate": 57,
-      "dual_rate": 82,
-      "api_fixture_id": 1556197,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
-    {
-      "id": "dir-1556194",
-      "league": "日职联",
-      "match_no": "",
-      "home": "鹿岛",
-      "away": "Tokyo Verdy",
-      "kickoff": "2026-12-19 14:00",
-      "pick": [
-        "主胜"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "single_rate": 56,
-      "dual_rate": 81,
-      "api_fixture_id": 1556194,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
-    {
-      "id": "dir-1575264",
-      "league": "德甲",
-      "match_no": "",
-      "home": "SV Elversberg",
-      "away": "汉堡",
-      "kickoff": "2026-12-19 22:30",
-      "pick": [
-        "主胜"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "single_rate": 57,
-      "dual_rate": 79,
-      "api_fixture_id": 1575264,
       "settled": false,
       "hit": null,
       "hit_dual": null,
@@ -463,6 +375,138 @@
       "single_rate": 55,
       "dual_rate": 78,
       "api_fixture_id": 1551928,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1551936",
+      "league": "荷乙",
+      "match_no": "",
+      "home": "Jong PSV U21",
+      "away": "FC Eindhoven",
+      "kickoff": "2026-12-19 03:00",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "single_rate": 54,
+      "dual_rate": 78,
+      "api_fixture_id": 1551936,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1593720",
+      "league": "澳超",
+      "match_no": "周五001",
+      "home": "悉尼FC",
+      "away": "珀斯光荣",
+      "kickoff": "2026-12-18 16:40",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "single_rate": 53,
+      "dual_rate": 78,
+      "api_fixture_id": 1593720,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1551933",
+      "league": "荷乙",
+      "match_no": "",
+      "home": "NAC Breda",
+      "away": "Roda",
+      "kickoff": "2026-12-19 03:00",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "single_rate": 53,
+      "dual_rate": 77,
+      "api_fixture_id": 1551933,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1551934",
+      "league": "荷乙",
+      "match_no": "",
+      "home": "Waalwijk",
+      "away": "阿贾克斯",
+      "kickoff": "2026-12-19 03:00",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "客胜"
+      ],
+      "single_rate": 53,
+      "dual_rate": 78,
+      "api_fixture_id": 1551934,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1576275",
+      "league": "德乙",
+      "match_no": "周五003",
+      "home": "纽伦堡",
+      "away": "奥斯纳布",
+      "kickoff": "2026-12-19 01:30",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "single_rate": 52,
+      "dual_rate": 76,
+      "api_fixture_id": 1576275,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1653649",
+      "league": "法国杯",
+      "match_no": "",
+      "home": "Bayonne",
+      "away": "Angers",
+      "kickoff": "2026-12-19 03:45",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "single_rate": 48,
+      "dual_rate": 75,
+      "api_fixture_id": 1653649,
       "settled": false,
       "hit": null,
       "hit_dual": null,
