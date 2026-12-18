@@ -1,5 +1,70 @@
 {
   "primary": [],
-  "secondary": [],
+  "secondary": [
+    {
+      "id": "2026-12-19-周五008",
+      "track": "副推",
+      "match_no": "周五008",
+      "home": "温哥华",
+      "away": "新英格兰",
+      "kickoff": "2026-12-19 10:00",
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "api_fixture_id": 1657004,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-18-周五001",
+      "track": "副推",
+      "match_no": "周五001",
+      "home": "悉尼FC",
+      "away": "珀斯光荣",
+      "kickoff": "2026-12-18 16:40",
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "api_fixture_id": 1593720,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-19-周五004",
+      "track": "副推",
+      "match_no": "周五004",
+      "home": "弗洛西诺",
+      "away": "拉齐奥",
+      "kickoff": "2026-12-19 01:30",
+      "pick": [
+        "客胜",
+        "主胜"
+      ],
+      "api_fixture_id": 1550241,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-19-周五003",
+      "track": "副推",
+      "match_no": "周五003",
+      "home": "纽伦堡",
+      "away": "奥斯纳布",
+      "kickoff": "2026-12-19 01:30",
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "api_fixture_id": 1576275,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    }
+  ],
   "parlays": []
 }
