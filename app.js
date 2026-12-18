@@ -33,7 +33,7 @@ function goldMatch(row, index) {
   const second = row.pick?.[1] || "平";
   const third = ["主胜", "平", "客胜"].find((name) => name !== first && name !== second) || "客胜";
   return `<div class="match">
-    <div class="match-head"><span>${head(row)}</span><span class="score">评分：${row.confidence}分</span></div>
+    <div class="match-head"><span>${head(row)}</span><span class="score">胜率：${row.confidence}%</span></div>
     <div class="match-main"><span class="crest">${crests[index % crests.length]}</span><span class="prob">${p[first] || 0}% <small>或 ${second} ${p[second] || 0}%</small></span><span class="away">${third} ${p[third] || 0}%</span><span class="match-meta">胜平负 ${oddsOf(row, "home")}　让${row.handicap || "0"}<br>→ 推荐 ${first}</span></div>
     <div class="analysis">为什么看：${shortWhy(row)}</div>
   </div>`;
@@ -52,7 +52,7 @@ function todayCard(row, featured) {
   const second = row.pick?.[1] || "平";
   const bar = featured ? `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div><div class="bar-labels"><b class="green">主胜 ${p.主胜 || 0}%</b><b style="color:#efbd45">平 ${p.平 || 0}%</b><b style="color:#ee555b">客胜 ${p.客胜 || 0}%</b></div>` : "";
   const extra = featured ? ` <span class="green">双能胜概率 ${row.confidence}%</span>` : "";
-  return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">评分：${row.confidence}分</span></div><div class="big">${first} ${p[first] || 0}% <small>或 ${second} ${p[second] || 0}%</small>${extra}</div>${bar}<div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
+  return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">胜率：${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}% <small>或 ${second} ${p[second] || 0}%</small>${extra}</div>${bar}<div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
 }
 
 function singleCard(row) {
@@ -85,16 +85,17 @@ function take(count) {
 
 function renderBoard() {
   matches = pool();
-  document.getElementById("primary").innerHTML = matches.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天还没有读到开售场次。</div>`;
+  const qualified = listedPool();
+  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有数学模型胜率达到 70% 的场次。</div>`;
   renderCombos();
-  const today = take(3);
+  const today = qualified.slice(0, 3);
   document.getElementById("todayGrid").innerHTML = today.map((row, index) => todayCard(row, index === 0)).join("");
-  document.getElementById("singleGrid").innerHTML = take(4).map(singleCard).join("");
-  const strategies = take(3);
+  document.getElementById("singleGrid").innerHTML = qualified.slice(0, 4).map(singleCard).join("");
+  const strategies = qualified.slice(0, 3);
   const history = board.history || {};
   const primary = history.primary || {};
   const rate = primary.rate == null ? "—" : primary.rate + "%";
-  document.getElementById("bottom").innerHTML = strategies.map((row, index) => `<article class="strategy"><div class="card-top"><b>${["单场 · 一场不败高温盘", "单场 · 多场稳胜组合", "组合 · 赛果与盘口联动"][index]}</b><strong>评分 ${row.confidence}分</strong></div><p>评分 <span class="green">${row.confidence}分</span>　赔率 ${oddsOf(row, "home")}　${oddsOf(row, "draw")}</p></article>`).join("")
+  document.getElementById("bottom").innerHTML = strategies.map((row, index) => `<article class="strategy"><div class="card-top"><b>${["单场 · 一场不败高温盘", "单场 · 多场稳胜组合", "组合 · 赛果与盘口联动"][index]}</b><strong>胜率 ${row.confidence}%</strong></div><p>胜率 <span class="green">${row.confidence}%</span>　赔率 ${oddsOf(row, "home")}　${oddsOf(row, "draw")}</p></article>`).join("")
     + `<article class="stats"><b>核心数据风控</b>近10场：${primary.hits || 0}中${Math.max(0, (primary.settled || 0) - (primary.hits || 0))}　预期命中率 ${rate}<br>风险值：—　风险提醒：注意临场变动<br><br>模型指数：<span class="green">${matches[0] ? matches[0].confidence + "%" : "—"}</span></article>`;
   const select = document.getElementById("simMatch");
   select.innerHTML = matches.map((row) => `<option>${row.league} · ${row.home} VS ${row.away}</option>`).join("");

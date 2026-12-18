@@ -739,50 +739,27 @@ def main():
         previous = previous_state.get("current") or current_odds
         state = {"opening": opening, "previous": previous, "current": current_odds}
         odds_state[odds_key] = state
-        if not market:
-            continue
-        market_points = to_points(market)
         model_points = to_points(model) if model else None
-        if model_points:
-            blended = {
-                "主胜": (market_points["主胜"] + model_points["主胜"]) / 2,
-                "平": (market_points["平"] + model_points["平"]) / 2,
-                "客胜": (market_points["客胜"] + model_points["客胜"]) / 2,
-            }
-            shown = to_points((blended["主胜"] / 100, blended["平"] / 100, blended["客胜"] / 100))
-        else:
-            shown = market_points
-        pick = top_two(shown)
-        confidence = shown[pick[0]] + shown[pick[1]]
-        market_pick = top_two(market_points)
-        model_pick = top_two(model_points) if model_points else None
-        agree = bool(model_pick) and set(market_pick) == set(model_pick)
-        target_key = LABEL_ODDS[pick[0]]
-        move_text, danger = move_label(target_key, state)
-        low_price = (match["odds"].get(target_key) or 99) < 1.30
+        market_points = to_points(market) if market else None
+        shown = model_points or {"主胜": 0, "平": 0, "客胜": 0}
+        pick = top_two(shown) if model_points else []
+        confidence = (shown[pick[0]] + shown[pick[1]]) if pick else 0
+        move_text, _danger = move_label(LABEL_ODDS[pick[0]], state) if pick else ("体彩赔率不参与定方向", False)
         reasons = []
         if not fixture:
             reasons.append("未匹配到 API-Football 场次")
         if not model_points:
-            reasons.append("实力模型样本不足或未取到近期赛果")
-        elif not agree:
-            reasons.append("市场与实力模型的前两名不一致")
-        if not lineup_confirmed:
-            reasons.append("首发未确认")
-        if danger:
-            reasons.append("目标方向高危升水")
-        if confidence < 80:
-            reasons.append(f"双选把握 {confidence} 分，未到 80")
-        if low_price:
-            reasons.append("单选赔率低于 1.30，容错有限")
+            reasons.append("数学模型样本不足，不能用体彩赔率代替")
+        elif confidence < 70:
+            reasons.append(f"模型胜率 {confidence}%，未到 70%")
         if weather.get("harsh"):
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
-        primary_ok = agree and confidence >= 80 and lineup_confirmed and not danger and bool(model_points)
-        secondary_ok = (not primary_ok) and agree and confidence >= 70 and not danger and bool(model_points)
+        qualified = bool(model_points) and confidence >= 70
         summary = (
-            f"市场去水 {market_points['主胜']}/{market_points['平']}/{market_points['客胜']}。"
-            + (f"实力模型 {model_points['主胜']}/{model_points['平']}/{model_points['客胜']}。" if model_points else "实力模型未合成。")
-            + f"推荐 {pick[0]} 或 {pick[1]}，把握 {confidence}。伤停：{injury_note}。天气：{weather.get('label')}。盘口：{move_text}。首发：{lineup}。"
+            (f"数学模型 主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}。" if model_points else "数学模型未算出。")
+            + (f"推荐 {pick[0]} 或 {pick[1]}，胜率 {confidence}%。" if pick else "未达 70%，不推荐。")
+            + "体彩赔率只展示，不参与计算。"
+            + f"伤停：{injury_note}。天气：{weather.get('label')}。首发：{lineup}。"
         )
         scored.append({
             **{k: match[k] for k in ("match_no", "league", "home", "away", "handicap", "cutoff", "kickoff", "single", "odds")},
@@ -795,13 +772,15 @@ def main():
             "injury": injury_note,
             "weather": weather.get("label") or "—",
             "move": move_text,
-            "danger": danger,
-            "low_price": low_price,
-            "agree": agree,
+            "danger": False,
+            "low_price": False,
+            "agree": False,
+            "market_points": market_points,
             "reason": summary,
             "blockers": reasons,
-            "primary_ok": primary_ok,
-            "secondary_ok": secondary_ok,
+            "qualified": qualified,
+            "primary_ok": qualified,
+            "secondary_ok": False,
         })
 
     if weather_ok:
@@ -809,8 +788,9 @@ def main():
     elif key:
         sources["weather"] = {"ok": False, "message": "没有可用的球场坐标或预报"}
 
-    primary = sorted([item for item in scored if item["primary_ok"]], key=lambda item: -item["confidence"])[:4]
-    secondary = sorted([item for item in scored if item["secondary_ok"]], key=lambda item: -item["confidence"])[:4]
+    qualified_rows = sorted([item for item in scored if item["qualified"]], key=lambda item: -item["confidence"])
+    primary = qualified_rows[:4]
+    secondary = qualified_rows[4:]
     chosen = {item["match_no"] for item in primary + secondary}
     board = []
     for item in sorted(scored, key=lambda row: -row["confidence"]):
@@ -829,6 +809,7 @@ def main():
             "points": item["points"], "pick": item["pick"], "confidence": item["confidence"],
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
+            "qualified": bool(item.get("qualified")),
             "reason": item["reason"], "why_out": extra or item.get("why_out") or "",
             "single": item["single"], "api_fixture_id": item.get("api_fixture_id"),
         }
