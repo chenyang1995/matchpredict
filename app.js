@@ -18,6 +18,12 @@ function kickTime(row) {
 function head(row) {
   return `${row.league || ""} ${kickTime(row)} · ${row.home} VS ${row.away}`;
 }
+function metaHead(row) {
+  return `${row.league || ""} ${kickTime(row)}`.trim();
+}
+function teamsHtml(row) {
+  return `<div class="teams"><b class="home-name">${row.home || ""}</b><span class="vs">VS</span><b class="away-name">${row.away || ""}</b></div>`;
+}
 function oddsOf(row, key) {
   const value = row.odds && row.odds[key];
   return value ? Number(value).toFixed(2) : "—";
@@ -37,7 +43,8 @@ function goldMatch(row, index) {
   const { single, cover } = zones(row);
   const third = ["主胜", "平", "客胜"].find((name) => name !== single && name !== cover) || "客胜";
   return `<div class="match">
-    <div class="match-head"><span>${head(row)}</span><span class="score">综合分 ${row.confidence}</span></div>
+    <div class="match-head"><span>${metaHead(row)}</span><span class="score">综合分 ${row.confidence}</span></div>
+    ${teamsHtml(row)}
     <div class="match-main"><span class="crest">${crests[index % crests.length]}</span><span class="prob">单选 ${single} ${row.single_rate || p[single] || 0}%</span><span class="away">双选 ${single}或${cover} ${row.dual_rate || 0}%</span><span class="match-meta">模型 ${(row.model_points || {})[single] ?? "—"}%　市场 ${(row.market_points || {})[single] ?? "—"}%<br>${third} ${p[third] || 0}%</span></div>
     <div class="analysis">为什么看：${row.context || shortWhy(row)}</div>
   </div>`;
@@ -45,19 +52,19 @@ function goldMatch(row, index) {
 
 function greenCard(row) {
   const { single, cover } = zones(row);
-  return `<article class="green-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">综合分 ${row.confidence}</span></div><div class="big">单选 ${single} ${row.single_rate || 0}%</div><p>双选 ${single}或${cover} ${row.dual_rate || 0}%。${row.context || shortWhy(row)}</p></article>`;
+  return `<article class="green-card"><div class="card-top"><b>${metaHead(row)}</b><span class="confidence">综合分 ${row.confidence}</span></div>${teamsHtml(row)}<div class="big">单选 ${single} ${row.single_rate || 0}%</div><p>双选 ${single}或${cover} ${row.dual_rate || 0}%。${row.context || shortWhy(row)}</p></article>`;
 }
 
 function todayCard(row, featured) {
   const p = row.points || {};
   const { single, cover } = zones(row);
   const bar = featured ? `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div><div class="bar-labels"><b class="green">主胜 ${p.主胜 || 0}%</b><b style="color:#efbd45">平 ${p.平 || 0}%</b><b style="color:#ee555b">客胜 ${p.客胜 || 0}%</b></div>` : "";
-  return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">综合分 ${row.confidence}</span></div><div class="big">单选 ${single} ${row.single_rate || 0}% <small>双选 ${single}或${cover} ${row.dual_rate || 0}%</small></div>${bar}<div class="subtext">为什么看：${row.context || shortWhy(row)}</div></article>`;
+  return `<article class="today-card"><div class="card-top"><b>${metaHead(row)}</b><span class="score">综合分 ${row.confidence}</span></div>${teamsHtml(row)}<div class="big">单选 ${single} ${row.single_rate || 0}% <small>双选 ${single}或${cover} ${row.dual_rate || 0}%</small></div>${bar}<div class="subtext">为什么看：${row.context || shortWhy(row)}</div></article>`;
 }
 
 function singleCard(row) {
   const { single, cover } = zones(row);
-  return `<article class="single-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">单选 ${row.single_rate || 0}%</span></div><div class="big">${single}</div><div class="subtext">双选 ${single}或${cover}。${row.context || shortWhy(row)}</div></article>`;
+  return `<article class="single-card"><div class="card-top"><b>${metaHead(row)}</b><span class="confidence">单选 ${row.single_rate || 0}%</span></div>${teamsHtml(row)}<div class="big">${single}</div><div class="subtext">双选 ${single}或${cover}。${row.context || shortWhy(row)}</div></article>`;
 }
 
 let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
@@ -188,8 +195,8 @@ function renderDirection() {
   body.innerHTML = rows.map((row) => {
     const { single, cover } = zones(row);
     const ready = row.single_pick && row.single_pick.length;
-    return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">${row.kickoff || ""}</span></div><div class="big">${ready ? `单选 ${single} ${row.single_rate || 0}%` : "暂无方向"}</div><div class="subtext">${ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "这场还没有合成胜率"}。${row.context || ""}</div></article>`;
-  }).join("") || `<div class="analysis">当前开售里没有五大联赛、韩K或日本比赛。</div>`;
+    return `<article class="today-card"><div class="card-top"><b>${metaHead(row)}</b><span class="score">${kickTime(row)}</span></div>${teamsHtml(row)}<div class="big">${ready ? `单选 ${single} ${row.single_rate || 0}%` : "暂无方向"}</div><div class="subtext">${ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "近期完场不够，方向还没算出来"}。${row.context || ""}</div></article>`;
+  }).join("") || `<div class="analysis">近 4 天没有五大联赛、韩K、日职或日职乙的未完赛比赛。</div>`;
 }
 function renderRate() {
   const history = board.direction_history || {};

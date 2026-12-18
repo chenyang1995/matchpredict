@@ -717,10 +717,179 @@ FOCUS_LEAGUES = (
     "韩K", "韩职", "韩国职业",
     "日职", "日乙", "日本职业", "日本乙级",
 )
+# API-Football league ids. Direction uses these, not the 体彩 sale list.
+FOCUS_LEAGUE_IDS = {
+    39: "英超",
+    140: "西甲",
+    135: "意甲",
+    78: "德甲",
+    61: "法甲",
+    98: "日职联",
+    99: "日职乙",
+    292: "韩K联",
+}
+DIRECTION_LIMIT = 20
+FINISHED_STATUS = {"FT", "AET", "PEN", "AWD", "WO", "CANC", "ABD"}
 
 
 def focus_league(name):
     return any(key in (name or "") for key in FOCUS_LEAGUES)
+
+
+def chinese_team(english):
+    """Prefer a known Chinese name. Short aliases only match the whole API name."""
+    target = norm_en(english)
+    if not target:
+        return english or ""
+    best = None
+    best_len = 0
+    for zh, aliases in ALIASES.items():
+        for alias in aliases:
+            if not alias:
+                continue
+            if len(alias) >= 4 and alias in target and len(alias) > best_len:
+                best, best_len = zh, len(alias)
+    return best or english
+
+
+def direction_candidates(fixtures, limit=DIRECTION_LIMIT):
+    """Upcoming focus-league fixtures. Today first, then later kickoffs until `limit`."""
+    now = now_cst()
+    start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    horizon = start + timedelta(days=4)
+    chosen = []
+    seen = set()
+    for fixture in fixtures:
+        info = fixture.get("fixture") or {}
+        league = fixture.get("league") or {}
+        if league.get("id") not in FOCUS_LEAGUE_IDS:
+            continue
+        status = ((info.get("status") or {}).get("short")) or ""
+        if status in FINISHED_STATUS:
+            continue
+        raw = info.get("date") or ""
+        try:
+            when = datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(CST)
+        except ValueError:
+            continue
+        if when < start or when >= horizon:
+            continue
+        fid = info.get("id")
+        if not fid or fid in seen:
+            continue
+        seen.add(fid)
+        chosen.append((when, fixture))
+    chosen.sort(key=lambda item: item[0])
+    return [fixture for _when, fixture in chosen[:limit]]
+
+
+def score_direction(fixture, key, geo_cache, table_cache):
+    """Model-only single and double. No 体彩 odds and no listing grade."""
+    info = fixture.get("fixture") or {}
+    league = fixture.get("league") or {}
+    teams = fixture.get("teams") or {}
+    home_id = (teams.get("home") or {}).get("id")
+    away_id = (teams.get("away") or {}).get("id")
+    when = datetime.fromisoformat((info.get("date") or "").replace("Z", "+00:00")).astimezone(CST)
+    kickoff = when.strftime("%Y-%m-%d %H:%M")
+    fid = info.get("id")
+    injury_note = "未取到伤停"
+    weather = {"label": "—", "harsh": False}
+    home_rate = away_rate = None
+    lam_h = lam_a = None
+    model = None
+    try:
+        found, _why = weather_for((info.get("venue") or {}).get("city") or "", kickoff, geo_cache)
+        if found:
+            weather = found
+    except Exception:
+        weather = {"label": "天气暂不可用", "harsh": False}
+    try:
+        recent_home = api_get(f"/fixtures?team={home_id}&last=20&status=FT", key)
+        recent_away = api_get(f"/fixtures?team={away_id}&last=20&status=FT", key)
+        home_rate = team_strength(recent_home.get("response") or [], home_id, now_cst())
+        away_rate = team_strength(recent_away.get("response") or [], away_id, now_cst())
+        if home_rate and away_rate:
+            lam_h, lam_a = model_lambdas(home_rate, away_rate)
+            if weather.get("harsh"):
+                lam_h *= 0.94
+                lam_a *= 0.94
+            injury_payload = api_get(f"/injuries?fixture={fid}", key)
+            missing = []
+            for item in injury_payload.get("response") or []:
+                player = (item.get("player") or {}).get("name")
+                team_id = (item.get("team") or {}).get("id")
+                if player:
+                    missing.append((team_id, player))
+            home_missing = [name for team_id, name in missing if team_id == home_id][:4]
+            away_missing = [name for team_id, name in missing if team_id == away_id][:4]
+            if len(home_missing) >= 2:
+                lam_h *= max(0.90, 1 - 0.03 * len(home_missing))
+            if len(away_missing) >= 2:
+                lam_a *= max(0.90, 1 - 0.03 * len(away_missing))
+            injury_note = "无伤停记录"
+            if home_missing or away_missing:
+                injury_note = "缺阵 " + "；".join(
+                    [f"主队 {'、'.join(home_missing)}" if home_missing else "", f"客队 {'、'.join(away_missing)}" if away_missing else ""]
+                ).strip("；")
+            model = score_matrix(lam_h, lam_a)
+    except Exception as exc:
+        injury_note = f"动态数据不完整：{exc}"[:80]
+    model_points = to_points(model) if model else None
+    shown = model_points or {"主胜": 0, "平": 0, "客胜": 0}
+    ranked = top_two(shown) if model_points else []
+    single_pick = ranked[:1]
+    single_name = single_pick[0] if single_pick else None
+    context = "方向只看模型，不看体彩赔率，也不打综合分。"
+    if key and single_name:
+        try:
+            table = league_table(fixture, key, table_cache)
+            _adj, _needs, context = match_context(
+                table, home_id, away_id, FOCUS_LEAGUE_IDS.get(league.get("id")) or "", league.get("round") or "", single_name,
+            )
+        except Exception:
+            context = "积分榜暂时没取到，不判断必须赢或必须平。"
+    if home_rate and away_rate and lam_h is not None:
+        context += (
+            f"实力：主队近期进{home_rate['attack']:.2f}失{home_rate['defense']:.2f}，"
+            f"客队进{away_rate['attack']:.2f}失{away_rate['defense']:.2f}。"
+            f"本场期望进球{lam_h:.2f}对{lam_a:.2f}。"
+        )
+    elif not model_points:
+        context += "两队近期完场不足，这场先列出，方向还没算出来。"
+    return {
+        "match_no": "",
+        "league": FOCUS_LEAGUE_IDS.get(league.get("id")) or (league.get("name") or ""),
+        "home": chinese_team((teams.get("home") or {}).get("name")),
+        "away": chinese_team((teams.get("away") or {}).get("name")),
+        "handicap": "",
+        "cutoff": "",
+        "kickoff": kickoff,
+        "single": False,
+        "odds": {"home": None, "draw": None, "away": None},
+        "api_fixture_id": fid,
+        "points": shown,
+        "pick": ranked,
+        "single_pick": single_pick,
+        "single_rate": shown[single_name] if single_name else 0,
+        "dual_rate": (shown[ranked[0]] + shown[ranked[1]]) if len(ranked) == 2 else 0,
+        "context": context,
+        "confidence": shown[single_name] if single_name else 0,
+        "lineup": "方向不看首发",
+        "lineup_confirmed": False,
+        "injury": injury_note,
+        "weather": weather.get("label") or "—",
+        "move": "不看体彩赔率",
+        "low_price": False,
+        "agree": False,
+        "model_points": model_points,
+        "market_points": None,
+        "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+        "why_out": "",
+        "qualified": False,
+        "primary_ok": False,
+        "secondary_ok": False,
+    }
 
 
 def result_label(home_goals, away_goals):
@@ -843,9 +1012,10 @@ def main():
     fixtures = []
     api_errors = []
     if key:
-        dates = sorted({(match.get("kickoff") or "")[:10] for match in pool if len(match.get("kickoff") or "") >= 10})
-        if not dates:
-            dates = [now_cst().date().isoformat()]
+        today = now_cst().date()
+        dates = {(match.get("kickoff") or "")[:10] for match in pool if len(match.get("kickoff") or "") >= 10}
+        dates.update((today + timedelta(days=offset)).isoformat() for offset in range(4))
+        dates = sorted(dates)
         try:
             fixtures, api_errors = fetch_fixtures(key, dates)
             sources["api_football"] = {
@@ -1077,15 +1247,18 @@ def main():
             "legs": [public(leg) for leg in legs],
         }
 
-    direction_rows = sorted(
-        [item for item in scored if focus_league(item.get("league"))],
-        key=lambda item: item.get("kickoff") or "",
-    )
+    direction_rows = []
+    if key and fixtures:
+        try:
+            for fixture in direction_candidates(fixtures):
+                direction_rows.append(score_direction(fixture, key, geo_cache, table_cache))
+        except Exception as exc:
+            sources["api_football"]["message"] = (sources["api_football"].get("message") or "") + f"；方向赛程未完成：{exc}"[:180]
     for item in direction_rows:
         if not item.get("single_pick"):
             continue
         remember(history, "direction", {
-            "id": f"dir-{item['kickoff'][:10]}-{item['match_no']}",
+            "id": f"dir-{item.get('api_fixture_id')}",
             "league": item["league"], "match_no": item["match_no"],
             "home": item["home"], "away": item["away"], "kickoff": item["kickoff"],
             "pick": item.get("single_pick") or [], "dual": item.get("pick") or [],
@@ -1201,7 +1374,7 @@ def main():
     save("history.json", history)
     save("ledger.json", ledger)
     save("odds_state.json", odds_state)
-    print(f"board matches={len(scored)} primary={len(primary)} secondary={len(secondary)} api={sources['api_football']['message']}")
+    print(f"board matches={len(scored)} primary={len(primary)} secondary={len(secondary)} direction={len(direction_rows)} api={sources['api_football']['message']}")
 
 
 if __name__ == "__main__":
