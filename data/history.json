@@ -290,5 +290,51 @@
       "settled": false,
       "hit": null
     }
+  ],
+  "direction": [
+    {
+      "id": "dir-2026-12-19-周五004",
+      "league": "意甲",
+      "match_no": "周五004",
+      "home": "弗洛西诺",
+      "away": "拉齐奥",
+      "kickoff": "2026-12-19 01:30",
+      "pick": [
+        "客胜"
+      ],
+      "dual": [
+        "客胜",
+        "主胜"
+      ],
+      "single_rate": 44,
+      "dual_rate": 77,
+      "api_fixture_id": 1550241,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-2026-12-19-周五006",
+      "league": "德甲",
+      "match_no": "周五006",
+      "home": "拜仁",
+      "away": "不来梅",
+      "kickoff": "2026-12-19 03:30",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "single_rate": 69,
+      "dual_rate": 86,
+      "api_fixture_id": 1575257,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T11:58:00+08:00",
-  "beijing_now": "2026-12-18 11:58",
+  "updated_at": "2026-12-18T12:32:41+08:00",
+  "beijing_now": "2026-12-18 12:32",
   "on_sale_count": 8,
   "sources": {
     "lottery": {
@@ -63,13 +63,13 @@
         "handicap_draw": 4.1,
         "handicap_away": 3.12
       },
-      "weather": "6°C 多云",
+      "weather": "4°C 多云",
       "lineup": "未公布",
       "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：6°C 多云。首发：未公布。",
+      "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：4°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1575257
@@ -224,11 +224,11 @@
       },
       "weather": "21°C 小雨",
       "lineup": "未公布",
-      "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof",
+      "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜53 平25 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 53%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof。天气：21°C 小雨。首发：未公布。",
+      "reason": "合成主胜53 平25 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 53%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence。天气：21°C 小雨。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1593720
@@ -277,13 +277,13 @@
         "handicap_draw": 3.55,
         "handicap_away": 1.95
       },
-      "weather": "4°C 多云",
+      "weather": "3°C 多云",
       "lineup": "未公布",
       "injury": "无伤停记录",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜52 平24 客胜24。模型看主胜，市场看主胜。双选 主胜或平，胜率 76%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队近期进1.97失1.71，客队进1.12失1.52。本场期望进球1.81对1.43。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：4°C 多云。首发：未公布。",
+      "reason": "合成主胜52 平24 客胜24。模型看主胜，市场看主胜。双选 主胜或平，胜率 76%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队近期进1.97失1.71，客队进1.12失1.52。本场期望进球1.81对1.43。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：3°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1576275
@@ -390,13 +390,13 @@
             "handicap_draw": 4.1,
             "handicap_away": 3.12
           },
-          "weather": "6°C 多云",
+          "weather": "4°C 多云",
           "lineup": "未公布",
           "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：6°C 多云。首发：未公布。",
+          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：4°C 多云。首发：未公布。",
           "why_out": "",
           "single": false,
           "api_fixture_id": 1575257
@@ -503,13 +503,13 @@
             "handicap_draw": 4.1,
             "handicap_away": 3.12
           },
-          "weather": "6°C 多云",
+          "weather": "4°C 多云",
           "lineup": "未公布",
           "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：6°C 多云。首发：未公布。",
+          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：4°C 多云。首发：未公布。",
           "why_out": "",
           "single": false,
           "api_fixture_id": 1575257
@@ -669,13 +669,13 @@
             "handicap_draw": 4.1,
             "handicap_away": 3.12
           },
-          "weather": "6°C 多云",
+          "weather": "4°C 多云",
           "lineup": "未公布",
           "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：6°C 多云。首发：未公布。",
+          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：4°C 多云。首发：未公布。",
           "why_out": "",
           "single": false,
           "api_fixture_id": 1575257
@@ -830,11 +830,11 @@
           },
           "weather": "21°C 小雨",
           "lineup": "未公布",
-          "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof",
+          "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "合成主胜53 平25 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 53%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof。天气：21°C 小雨。首发：未公布。",
+          "reason": "合成主胜53 平25 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 53%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence。天气：21°C 小雨。首发：未公布。",
           "why_out": "",
           "single": false,
           "api_fixture_id": 1593720
@@ -866,7 +866,7 @@
       ],
       "single_rate": 44,
       "dual_rate": 77,
-      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.52。",
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.51。",
       "confidence": 34,
       "model_points": {
         "主胜": 37,
@@ -892,7 +892,7 @@
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": false,
-      "reason": "合成主胜33 平23 客胜44。模型看主胜，市场看客胜。双选 客胜或主胜，胜率 77%。单选 客胜，胜率 44%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.52。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
+      "reason": "合成主胜33 平23 客胜44。模型看主胜，市场看客胜。双选 客胜或主胜，胜率 77%。单选 客胜，胜率 44%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.51。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
       "why_out": "模型看主胜，市场看客胜，第一方向相反，不进推荐",
       "single": false,
       "api_fixture_id": 1550241
@@ -942,6 +942,176 @@
       "api_fixture_id": null
     }
   ],
+  "direction": [
+    {
+      "match_no": "周五004",
+      "league": "意甲",
+      "home": "弗洛西诺",
+      "away": "拉齐奥",
+      "kickoff": "2026-12-19 01:30",
+      "cutoff": "2026-12-18 21:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 33,
+        "平": 23,
+        "客胜": 44
+      },
+      "pick": [
+        "客胜",
+        "主胜"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 44,
+      "dual_rate": 77,
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.51。",
+      "confidence": 34,
+      "model_points": {
+        "主胜": 37,
+        "平": 26,
+        "客胜": 37
+      },
+      "market_points": {
+        "主胜": 32,
+        "平": 23,
+        "客胜": 45
+      },
+      "odds": {
+        "home": 2.71,
+        "draw": 3.85,
+        "away": 1.96,
+        "handicap_home": 1.61,
+        "handicap_draw": 4.1,
+        "handicap_away": 3.65
+      },
+      "weather": "11°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
+      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "low_price": false,
+      "qualified": false,
+      "reason": "合成主胜33 平23 客胜44。模型看主胜，市场看客胜。双选 客胜或主胜，胜率 77%。单选 客胜，胜率 44%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.51。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1550241
+    },
+    {
+      "match_no": "周五006",
+      "league": "德甲",
+      "home": "拜仁",
+      "away": "不来梅",
+      "kickoff": "2026-12-19 03:30",
+      "cutoff": "2026-12-18 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 69,
+        "平": 17,
+        "客胜": 14
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 69,
+      "dual_rate": 86,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。",
+      "confidence": 63,
+      "model_points": {
+        "主胜": 62,
+        "平": 20,
+        "客胜": 18
+      },
+      "market_points": {
+        "主胜": 71,
+        "平": 16,
+        "客胜": 13
+      },
+      "odds": {
+        "home": 1.25,
+        "draw": 5.35,
+        "away": 6.55,
+        "handicap_home": 1.74,
+        "handicap_draw": 4.1,
+        "handicap_away": 3.12
+      },
+      "weather": "4°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
+      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：4°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575257
+    }
+  ],
+  "direction_history": {
+    "single": {
+      "settled": 0,
+      "hits": 0,
+      "rate": null,
+      "batches": [],
+      "progress": null
+    },
+    "dual": {
+      "settled": 0,
+      "hits": 0,
+      "rate": null,
+      "batches": [],
+      "progress": null
+    },
+    "recent": [
+      {
+        "id": "dir-2026-12-19-周五006",
+        "league": "德甲",
+        "match_no": "周五006",
+        "home": "拜仁",
+        "away": "不来梅",
+        "kickoff": "2026-12-19 03:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 69,
+        "dual_rate": 86,
+        "api_fixture_id": 1575257,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-2026-12-19-周五004",
+        "league": "意甲",
+        "match_no": "周五004",
+        "home": "弗洛西诺",
+        "away": "拉齐奥",
+        "kickoff": "2026-12-19 01:30",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "主胜"
+        ],
+        "single_rate": 44,
+        "dual_rate": 77,
+        "api_fixture_id": 1550241,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      }
+    ]
+  },
   "history": {
     "primary": {
       "settled": 0,
