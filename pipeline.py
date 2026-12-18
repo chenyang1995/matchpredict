@@ -462,6 +462,73 @@ def blend_triple(model, market):
     return tuple(MODEL_WEIGHT * left + (1 - MODEL_WEIGHT) * right for left, right in zip(model, market))
 
 
+def round_number(text):
+    numbers = re.findall(r"\d+", text or "")
+    return int(numbers[-1]) if numbers else None
+
+
+def league_table(fixture, key, cache):
+    league = (fixture or {}).get("league") or {}
+    league_id, season = league.get("id"), league.get("season")
+    if not league_id or season is None:
+        return []
+    token = f"{league_id}-{season}"
+    if token not in cache:
+        payload = api_get(f"/standings?league={league_id}&season={season}", key)
+        rows = []
+        for block in payload.get("response") or []:
+            groups = ((block.get("league") or {}).get("standings") or [])
+            if groups and isinstance(groups[0], list):
+                rows = groups[0]
+            elif groups and isinstance(groups[0], dict):
+                rows = groups
+            if rows:
+                break
+        cache[token] = rows
+    return cache[token]
+
+
+def table_row(table, team_id):
+    for row in table or []:
+        if ((row.get("team") or {}).get("id")) == team_id:
+            return row
+    return None
+
+
+def stake_zone(row, size):
+    if not row:
+        return False
+    text = (row.get("description") or "").lower()
+    rank = row.get("rank") or 99
+    if "relegat" in text or "promotion" in text or "champion" in text:
+        return True
+    return rank <= 4 or rank > max(4, size - 3)
+
+
+def match_context(table, home_id, away_id, round_text, single):
+    """Ranking and motivation. Missing table does not invent a penalty."""
+    home, away = table_row(table, home_id), table_row(table, away_id)
+    if not home or not away:
+        return 0, 4, "没有联赛积分榜，排名和欲望按中性计"
+    size = max(len(table), 1)
+    hr, ar = home.get("rank") or size, away.get("rank") or size
+    hp, ap = home.get("points") or 0, away.get("points") or 0
+    gap = abs(hr - ar)
+    played = round_number(round_text)
+    stakes = stake_zone(home, size) or stake_zone(away, size) or abs(hp - ap) <= 3 or (played or 0) >= 30
+    dead = not stakes and abs(hp - ap) >= 8 and (played or 99) < 28
+    if single == "主胜":
+        rank_adj = 12 if hr + 3 < ar else (-10 if hr > ar + 5 else 4)
+    elif single == "客胜":
+        rank_adj = 12 if ar + 3 < hr else (-10 if ar > hr + 5 else 4)
+    else:
+        rank_adj = 8 if gap <= 2 else (-4 if gap >= 8 else 2)
+    motive_adj = 12 if stakes else (-8 if dead else 4)
+    desire = "本场影响排名" if stakes else ("排名压力不大" if dead else "排名欲望一般")
+    note = f"实力对照排名：主队第{hr}名{hp}分，客队第{ar}名{ap}分。{desire}"
+    return rank_adj, motive_adj, note
+
+
 LABEL_ODDS = {"主胜": "home", "平": "draw", "客胜": "away"}
 
 
@@ -702,6 +769,7 @@ def main():
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
     odds_state = load("odds_state.json", {})
     geo_cache = load("geo_cache.json", {})
+    table_cache = {}
     sources = {"lottery": {}, "api_football": {"ok": False, "message": "未配置 API_FOOTBALL_KEY"}, "weather": {"ok": False, "message": "未请求"}}
     try:
         lottery, sources["lottery"] = fetch_lottery(force=force_lottery)
@@ -802,12 +870,27 @@ def main():
         blended = blend_triple(model, market) if model and market else None
         shown = to_points(blended) if blended else {"主胜": 0, "平": 0, "客胜": 0}
         ranked = top_two(shown) if blended else []
-        pick = ranked[:1]
-        confidence = shown[pick[0]] if pick else 0
+        pick = ranked
+        single_pick = ranked[:1]
+        single_name = single_pick[0] if single_pick else None
+        single_rate = shown[single_name] if single_name else 0
+        dual_rate = (shown[ranked[0]] + shown[ranked[1]]) if len(ranked) == 2 else 0
         model_top = top_two(model_points)[0] if model_points else None
         market_top = top_two(market_points)[0] if market_points else None
         agree = bool(model_top and market_top and model_top == market_top)
-        move_text, _danger = move_label(LABEL_ODDS[pick[0]], state) if pick else ("没有合成方向", False)
+        move_text, _danger = move_label(LABEL_ODDS[single_name], state) if single_name else ("没有合成方向", False)
+        rank_adj, motive_adj, context = 0, 0, "未评估排名"
+        if fixture and key and single_name:
+            try:
+                table = league_table(fixture, key, table_cache)
+                rank_adj, motive_adj, context = match_context(
+                    table, home_id, away_id, (fixture.get("league") or {}).get("round") or "", single_name,
+                )
+            except Exception:
+                context = "积分榜暂时没取到"
+        strength = min(40, round(single_rate * 0.55))
+        grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + rank_adj + motive_adj))
+        confidence = grade
         reasons = []
         if not fixture:
             reasons.append("未匹配到 API-Football 场次")
@@ -817,26 +900,30 @@ def main():
             reasons.append("没有体彩赔率，不能合成方向")
         elif not agree:
             reasons.append(f"模型看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
-        elif confidence < 70:
-            reasons.append(f"单选{pick[0]} {confidence}%，未到 70%")
+        elif _danger:
+            reasons.append("赔率急升，方向不稳，不上榜")
+        elif grade < 60:
+            reasons.append(f"综合分 {grade}，未到 60")
         if weather.get("harsh"):
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
-        qualified = bool(blended) and agree and confidence >= 70
-        if model_points and market_points:
+        qualified = bool(blended) and agree and not _danger and grade >= 60
+        if model_points and market_points and single_name:
             direction = (
                 f"合成主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"
-                f"模型主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}，"
-                f"市场主胜{market_points['主胜']} 平{market_points['平']} 客胜{market_points['客胜']}。"
-                + (f"两边都看{model_top}。" if agree else f"模型看{model_top}，市场看{market_top}，方向相反。")
+                f"模型看{model_top}，市场看{market_top}。"
+                f"双选 {ranked[0]}或{ranked[1]}，胜率 {dual_rate}%。"
+                f"单选 {single_name}，胜率 {single_rate}%。"
             )
         elif model_points:
-            direction = f"只有模型主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}，没有市场，不推荐。"
+            direction = f"只有模型，没有体彩赔率，不合成胜率。"
         else:
             direction = "数学模型未算出，不用赔率单独定方向。"
         summary = (
             direction
-            + (f"上榜看合成胜率：单选 {pick[0]} {confidence}%。" if qualified else "合成胜率未到 70%，不上榜。")
-            + "这场胜率按模型 20%、去水位赔率 80% 合成。命中率不在赛前计算，完场后每满 10 场记一次。"
+            + (f"综合分 {grade}，上榜。" if qualified else "综合分不够，不上榜。")
+            + "前提是体彩在售。胜率按模型 20%、去水位赔率 80%。"
+            + f"{context}。"
+            + "命中率等完场后每满 10 场再算。"
             + f"伤停：{injury_note}。天气：{weather.get('label')}。首发：{lineup}。"
         )
         scored.append({
@@ -844,6 +931,10 @@ def main():
             "api_fixture_id": api_fixture_id,
             "points": shown,
             "pick": pick,
+            "single_pick": single_pick,
+            "single_rate": single_rate,
+            "dual_rate": dual_rate,
+            "context": context,
             "confidence": confidence,
             "lineup": lineup,
             "lineup_confirmed": lineup_confirmed,
@@ -885,7 +976,9 @@ def main():
         return {
             "match_no": item["match_no"], "league": item["league"], "home": item["home"], "away": item["away"],
             "kickoff": item["kickoff"], "cutoff": item["cutoff"], "handicap": item["handicap"],
-            "points": item["points"], "pick": item["pick"], "confidence": item["confidence"],
+            "points": item["points"], "pick": item["pick"], "single_pick": item.get("single_pick") or [],
+            "single_rate": item.get("single_rate") or 0, "dual_rate": item.get("dual_rate") or 0,
+            "context": item.get("context") or "", "confidence": item["confidence"],
             "model_points": item.get("model_points"), "market_points": item.get("market_points"),
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
@@ -901,7 +994,8 @@ def main():
         legs = source[:size]
         price = 1.0
         for leg in legs:
-            shortest = min(leg["odds"].get(LABEL_ODDS[name]) or 99 for name in leg["pick"])
+            names = leg.get("single_pick") or leg["pick"][:1]
+            shortest = min(leg["odds"].get(LABEL_ODDS[name]) or 99 for name in names)
             price *= shortest if shortest < 90 else 1
         return {
             "size": size,
@@ -915,48 +1009,59 @@ def main():
         remember(history, "primary", {
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
             "track": "主推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
-            "kickoff": item["kickoff"], "pick": item["pick"], "confidence": item["confidence"],
+            "kickoff": item["kickoff"], "pick": item.get("single_pick") or item["pick"][:1],
+            "dual": item["pick"], "confidence": item["confidence"],
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
+        placed = dict(item)
+        placed["pick"] = item.get("single_pick") or item["pick"][:1]
         place_order(ledger, {
             "id": f"primary-{item['kickoff'][:10]}-{item['match_no']}",
             "type": "首推单场",
-            "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(item['pick'])}",
-            "legs": [leg_from(item)],
+            "label": f"{item['match_no']} {item['home']} VS {item['away']} 单选{'/'.join(placed['pick'])} 双选{'/'.join(item['pick'])}",
+            "legs": [leg_from(placed)],
         })
     for item in secondary:
         remember(history, "secondary", {
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
             "track": "副推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
-            "kickoff": item["kickoff"], "pick": item["pick"], "confidence": item["confidence"],
+            "kickoff": item["kickoff"], "pick": item.get("single_pick") or item["pick"][:1],
+            "dual": item["pick"], "confidence": item["confidence"],
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
     two = combo(2)
     if two and len(primary) >= 2:
         legs = primary[:2]
+        singles_only = []
+        for leg in legs:
+            copied = dict(leg)
+            copied["pick"] = leg.get("single_pick") or leg["pick"][:1]
+            singles_only.append(copied)
         remember(history, "parlays", {
             "id": "parlay2-" + "-".join(leg["match_no"] for leg in legs),
             "kind": "2串1",
             "api_fixture_ids": [leg.get("api_fixture_id") for leg in legs],
-            "picks": [leg["pick"] for leg in legs],
+            "picks": [leg["pick"] for leg in singles_only],
             "settled": False, "hit": None,
         })
         place_order(ledger, {
             "id": "order-parlay2-" + "-".join(f"{leg['kickoff'][:10]}-{leg['match_no']}" for leg in legs),
             "type": "2串1",
-            "label": " + ".join(f"{leg['match_no']} {'/'.join(leg['pick'])}" for leg in legs),
-            "legs": [leg_from(leg) for leg in legs],
+            "label": " + ".join(f"{leg['match_no']} {'/'.join(leg['pick'])}" for leg in singles_only),
+            "legs": [leg_from(leg) for leg in singles_only],
         })
     for item in scored:
-        if not item["single"] or not item.get("api_fixture_id"):
+        if not item["single"] or not item.get("qualified") or not item.get("api_fixture_id"):
             continue
+        placed = dict(item)
+        placed["pick"] = item.get("single_pick") or item["pick"][:1]
         place_order(ledger, {
             "id": f"single-{item['kickoff'][:10]}-{item['match_no']}",
             "type": "体彩单场",
-            "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(item['pick'])}",
-            "legs": [leg_from(item)],
+            "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(placed['pick'])}",
+            "legs": [leg_from(placed)],
         })
     if key:
         try:

@@ -27,35 +27,37 @@ function shortWhy(row) {
   return text.length > 42 ? text.slice(0, 42) + "…" : (text || "等待更多赛前数据。");
 }
 
+function zones(row) {
+  const single = row.single_pick?.[0] || row.pick?.[0] || "主胜";
+  const cover = (row.pick || []).find((name) => name !== single) || "平";
+  return { single, cover };
+}
 function goldMatch(row, index) {
   const p = row.points || {};
-  const first = row.pick?.[0] || "主胜";
-  const second = row.pick?.[1] || "平";
-  const third = ["主胜", "平", "客胜"].find((name) => name !== first && name !== second) || "客胜";
+  const { single, cover } = zones(row);
+  const third = ["主胜", "平", "客胜"].find((name) => name !== single && name !== cover) || "客胜";
   return `<div class="match">
-    <div class="match-head"><span>${head(row)}</span><span class="score">胜率：${row.confidence}%</span></div>
-    <div class="match-main"><span class="crest">${crests[index % crests.length]}</span><span class="prob">${first} ${p[first] || 0}%</span><span class="away">${second} ${p[second] || 0}%　${third} ${p[third] || 0}%</span><span class="match-meta">模型 ${(row.model_points || {})[first] ?? "—"}%　市场 ${(row.market_points || {})[first] ?? "—"}%<br>→ 单选 ${first}</span></div>
-    <div class="analysis">为什么看：${shortWhy(row)}</div>
+    <div class="match-head"><span>${head(row)}</span><span class="score">综合分 ${row.confidence}</span></div>
+    <div class="match-main"><span class="crest">${crests[index % crests.length]}</span><span class="prob">单选 ${single} ${row.single_rate || p[single] || 0}%</span><span class="away">双选 ${single}或${cover} ${row.dual_rate || 0}%</span><span class="match-meta">模型 ${(row.model_points || {})[single] ?? "—"}%　市场 ${(row.market_points || {})[single] ?? "—"}%<br>${third} ${p[third] || 0}%</span></div>
+    <div class="analysis">为什么看：${row.context || shortWhy(row)}</div>
   </div>`;
 }
 
 function greenCard(row) {
-  const p = row.points || {};
-  const first = row.pick?.[0] || "主胜";
-  return `<article class="green-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">单选 · ${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}%</div><p>分析：${shortWhy(row)}</p></article>`;
+  const { single, cover } = zones(row);
+  return `<article class="green-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">综合分 ${row.confidence}</span></div><div class="big">单选 ${single} ${row.single_rate || 0}%</div><p>双选 ${single}或${cover} ${row.dual_rate || 0}%。${row.context || shortWhy(row)}</p></article>`;
 }
 
 function todayCard(row, featured) {
   const p = row.points || {};
-  const first = row.pick?.[0] || "主胜";
+  const { single, cover } = zones(row);
   const bar = featured ? `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div><div class="bar-labels"><b class="green">主胜 ${p.主胜 || 0}%</b><b style="color:#efbd45">平 ${p.平 || 0}%</b><b style="color:#ee555b">客胜 ${p.客胜 || 0}%</b></div>` : "";
-  return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">胜率：${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}%</div>${bar}<div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
+  return `<article class="today-card"><div class="card-top"><b>${head(row)}</b><span class="score">综合分 ${row.confidence}</span></div><div class="big">单选 ${single} ${row.single_rate || 0}% <small>双选 ${single}或${cover} ${row.dual_rate || 0}%</small></div>${bar}<div class="subtext">为什么看：${row.context || shortWhy(row)}</div></article>`;
 }
 
 function singleCard(row) {
-  const p = row.points || {};
-  const first = row.pick?.[0] || "主胜";
-  return `<article class="single-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">单选：${row.confidence}%</span></div><div class="big">${first} ${p[first] || 0}%</div><div class="subtext">为什么看：${shortWhy(row)}</div></article>`;
+  const { single, cover } = zones(row);
+  return `<article class="single-card"><div class="card-top"><b>${head(row)}</b><span class="confidence">单选 ${row.single_rate || 0}%</span></div><div class="big">${single}</div><div class="subtext">双选 ${single}或${cover}。${row.context || shortWhy(row)}</div></article>`;
 }
 
 let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
@@ -82,7 +84,7 @@ function take(count) {
 function renderBoard() {
   matches = pool();
   const qualified = listedPool();
-  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有模型与市场同向、单选胜率达到 70% 的场次。</div>`;
+  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有体彩在售、模型与市场同向、综合分达到 60 的场次。</div>`;
   renderCombos();
   const today = qualified.slice(0, 3);
   document.getElementById("todayGrid").innerHTML = today.map((row, index) => todayCard(row, index === 0)).join("");
@@ -91,8 +93,11 @@ function renderBoard() {
   const history = board.history || {};
   const primary = history.primary || {};
   const rate = primary.rate == null ? "未满10场" : primary.rate + "%";
-  document.getElementById("bottom").innerHTML = strategies.map((row, index) => `<article class="strategy"><div class="card-top"><b>${["单场 · 一场不败高温盘", "单场 · 多场稳胜组合", "组合 · 赛果与盘口联动"][index]}</b><strong>胜率 ${row.confidence}%</strong></div><p>胜率 <span class="green">${row.confidence}%</span>　模型 ${((row.model_points || {})[row.pick?.[0]]) ?? "—"}%　市场 ${((row.market_points || {})[row.pick?.[0]]) ?? "—"}%</p></article>`).join("")
-    + `<article class="stats"><b>核心数据风控</b>上榜胜率来自模型和赔率。历史命中率 ${rate}<br>未满 10 场不计算。完赛后写入历史战绩。<br><br>本场合成胜率：<span class="green">${matches[0] ? matches[0].confidence + "%" : "—"}</span></article>`;
+  document.getElementById("bottom").innerHTML = strategies.map((row) => {
+    const { single, cover } = zones(row);
+    return `<article class="strategy"><div class="card-top"><b>综合分 ${row.confidence}</b><strong>单选 ${single}</strong></div><p>单选胜率 <span class="green">${row.single_rate || 0}%</span>　双选 ${single}或${cover} ${row.dual_rate || 0}%</p></article>`;
+  }).join("")
+    + `<article class="stats"><b>核心数据风控</b>上榜看综合分：实力、赔率、排名、欲望。历史命中率 ${rate}<br>未满 10 场不计算。<br><br>当前最高综合分：<span class="green">${matches[0] ? matches[0].confidence : "—"}</span></article>`;
   const select = document.getElementById("simMatch");
   select.innerHTML = matches.map((row) => `<option>${row.league} · ${row.home} VS ${row.away}</option>`).join("");
   renderPicks();
@@ -128,7 +133,7 @@ function combinations(list, size) {
 }
 function comboGroupCard(group, index) {
   const score = Math.round(group.reduce((sum, row) => sum + (row.confidence || 0), 0) / group.length);
-  const names = group.map((row) => `${row.home} ${(row.pick || []).join("或")}`).join("<br>");
+  const names = group.map((row) => `${row.home} ${(row.single_pick || row.pick || []).join("或")}`).join("<br>");
   const detail = group.map((row) => `${row.league} ${kickTime(row)} · ${row.home} VS ${row.away}`).join("<br>");
   return `<article class="green-card"><div class="card-top"><b>第${index + 1}组</b><span class="confidence">合分 ${score}</span></div><div class="big">${names}</div><p>${detail}</p></article>`;
 }
@@ -160,7 +165,8 @@ function renderHistory() {
   const recent = history.recent || [];
   const rows = recent.map((row) => {
     const state = row.settled ? (row.hit ? "中" : "未中") : "待完赛";
-    return `<tr><td>${row.match_no || ""} ${row.home || ""} VS ${row.away || ""}</td><td>${(row.pick || []).join("/")}</td><td>${row.confidence == null ? "—" : row.confidence + "%"}</td><td>${row.score || "—"} ${row.result || ""}</td><td>${state}</td></tr>`;
+    const dual = (row.dual || []).join("或");
+    return `<tr><td>${row.match_no || ""} ${row.home || ""} VS ${row.away || ""}</td><td>单选 ${(row.pick || []).join("/")}　双选 ${dual || "—"}</td><td>${row.confidence == null ? "—" : row.confidence}</td><td>${row.score || "—"} ${row.result || ""}</td><td>${state}</td></tr>`;
   }).join("");
   document.getElementById("historyStats").innerHTML = `<b style="font-size:18px">历史战绩</b>
     <div style="font-size:14px;line-height:2.2">
@@ -170,7 +176,7 @@ function renderHistory() {
     </div>`;
   const body = document.getElementById("historyBody");
   if (body) {
-    body.innerHTML = `<table class="sim-record"><thead><tr><th>上榜记录</th><th>推荐</th><th>当时胜率</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="5" style="color:#87969c;text-align:center;padding:28px 8px">上榜后才会记在这里，完场后再比对</td></tr>`}</tbody></table>`;
+    body.innerHTML = `<table class="sim-record"><thead><tr><th>上榜记录</th><th>推荐</th><th>综合分</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="5" style="color:#87969c;text-align:center;padding:28px 8px">上榜后才会记在这里，完场后再比对</td></tr>`}</tbody></table>`;
   }
 }
 
