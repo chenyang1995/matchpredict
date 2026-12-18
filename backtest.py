@@ -16,12 +16,10 @@ from datetime import datetime, timezone
 
 import pipeline as mp
 
-LEAGUES = {39: "英超", 40: "英冠", 78: "德甲", 135: "意甲", 61: "法甲", 94: "葡超"}
+LEAGUES = {39: "英超"}
 SEASONS = (2025, 2026)
-ODDS_DATES = (
-    "2026-11-22", "2026-11-23", "2026-11-29", "2026-11-30",
-    "2026-12-06", "2026-12-07", "2026-12-13", "2026-12-14",
-)
+RECENT_FROM = datetime(2026, 9, 18, tzinfo=timezone.utc)
+RECENT_N = 250
 PREFERRED_BOOKS = (4, 8)  # Pinnacle, Bet365
 
 
@@ -153,10 +151,10 @@ def main():
 
     odds_by_id = {}
     odds_book = ""
-    for day in ODDS_DATES:
-        rows, err = paged(f"/odds?date={day}", key)
+    for season in SEASONS:
+        rows, err = paged(f"/odds?league=39&season={season}", key)
         if err:
-            errors.append(f"odds {day}: {err}")
+            errors.append(f"odds {season}: {err}")
         for item in rows:
             fixture_id = ((item.get("fixture") or {}).get("id"))
             prices, book = one_x_two(item)
@@ -164,17 +162,8 @@ def main():
                 odds_by_id[fixture_id] = prices
                 odds_book = odds_book or book
 
-    model_all = empty_bucket()
-    model_gate = empty_bucket()
-    market_all = empty_bucket()
-    blend_all = empty_bucket()
-    listed = empty_bucket()
-    baseline = empty_bucket()
-    by_league = defaultdict(empty_bucket)
     skipped = 0
-    with_odds = 0
-    disagree = 0
-
+    records = []
     for fixture in fixtures:
         when = kickoff(fixture)
         actual = outcome(fixture)
@@ -182,6 +171,8 @@ def main():
         home_id = (teams.get("home") or {}).get("id")
         away_id = (teams.get("away") or {}).get("id")
         if not when or not actual or not home_id or not away_id:
+            continue
+        if (fixture.get("_league")) != "英超":
             continue
         home = mp.team_strength(prior(index, home_id, when), home_id, when)
         away = mp.team_strength(prior(index, away_id, when), away_id, when)
@@ -194,53 +185,72 @@ def main():
             skipped += 1
             continue
         model_points = mp.to_points(model)
-        add(model_all, model_points, actual)
-        add(by_league[fixture.get("_league") or "其他"], model_points, actual)
-        if sum(model_points[name] for name in mp.top_two(model_points)) >= 70:
-            add(model_gate, model_points, actual)
-        add(baseline, {"主胜": 46, "平": 27, "客胜": 27}, actual)
         prices = odds_by_id.get((fixture.get("fixture") or {}).get("id"))
-        if not prices:
-            continue
-        with_odds += 1
-        market = mp.devig(prices)
-        if not market:
-            continue
-        market_points = mp.to_points(market)
-        blended = mp.to_points(mp.blend_triple(model, market))
-        add(market_all, market_points, actual)
-        add(blend_all, blended, actual)
-        model_top = mp.top_two(model_points)[0]
-        market_top = mp.top_two(market_points)[0]
-        if model_top != market_top:
-            disagree += 1
-            continue
-        if sum(blended[name] for name in mp.top_two(blended)) >= 70:
-            add(listed, blended, actual)
+        market = mp.devig(prices) if prices else None
+        market_points = mp.to_points(market) if market else None
+        blended = mp.to_points(mp.blend_triple(model, market)) if market else None
+        records.append({
+            "when": when,
+            "actual": actual,
+            "model": model_points,
+            "market": market_points,
+            "blend": blended,
+        })
 
+    def slice_report(rows):
+        model_all = empty_bucket()
+        model_gate = empty_bucket()
+        market_all = empty_bucket()
+        blend_all = empty_bucket()
+        listed = empty_bucket()
+        baseline = empty_bucket()
+        disagree = 0
+        for row in rows:
+            add(model_all, row["model"], row["actual"])
+            if sum(row["model"][name] for name in mp.top_two(row["model"])) >= 70:
+                add(model_gate, row["model"], row["actual"])
+            add(baseline, {"主胜": 46, "平": 27, "客胜": 27}, row["actual"])
+            if not row["market"] or not row["blend"]:
+                continue
+            add(market_all, row["market"], row["actual"])
+            add(blend_all, row["blend"], row["actual"])
+            if mp.top_two(row["model"])[0] != mp.top_two(row["market"])[0]:
+                disagree += 1
+                continue
+            if sum(row["blend"][name] for name in mp.top_two(row["blend"])) >= 70:
+                add(listed, row["blend"], row["actual"])
+        first = min((row["when"] for row in rows), default=None)
+        last = max((row["when"] for row in rows), default=None)
+        return {
+            "n": len(rows),
+            "from": first.date().isoformat() if first else None,
+            "to": last.date().isoformat() if last else None,
+            "model_only": finish(model_all),
+            "model_only_when_top2_at_least_70": finish(model_gate),
+            "always_home_or_draw": finish(baseline),
+            "with_pinnacle_or_bet365": {
+                "market": finish(market_all),
+                "blend_20_80": finish(blend_all),
+                "listed_agree_and_top2_at_least_70": finish(listed),
+                "direction_disagree": disagree,
+            },
+        }
+
+    records.sort(key=lambda row: row["when"])
+    recent = [row for row in records if row["when"] >= RECENT_FROM]
+    latest = records[-RECENT_N:]
     report = {
         "generated_at": mp.iso(mp.now_cst()),
-        "method": "同一套 Dixon-Coles + Pi，方向 20% 模型 + 80% 去水位赔率。只使用开赛前的完场。",
+        "method": "英超完场。同一套 Dixon-Coles + Pi。胜率按页面规则：两个结果都算中。只使用开赛前的完场。赔率是 Pinnacle，没有则用 Bet365，不是体彩。",
         "sample": {
-            "leagues": LEAGUES,
-            "seasons": list(SEASONS),
             "finished_fixtures": len(fixtures),
-            "scored": model_all["n"],
+            "scored": len(records),
             "skipped_short_history": skipped,
-            "odds_dates": list(ODDS_DATES),
             "odds_book": odds_book,
-            "with_odds": with_odds,
-            "direction_disagree": disagree,
+            "odds_matched": sum(1 for row in records if row["market"]),
         },
-        "model_only": finish(model_all),
-        "model_only_when_top2_at_least_70": finish(model_gate),
-        "always_home_or_draw": finish(baseline),
-        "on_matches_with_odds": {
-            "market": finish(market_all),
-            "blend_20_80": finish(blend_all),
-            "listed_agree_and_top2_at_least_70": finish(listed),
-        },
-        "model_by_league": {name: finish(bucket) for name, bucket in sorted(by_league.items())},
+        "last_3_months": slice_report(recent),
+        "latest_250": slice_report(latest),
         "errors": [str(item)[:180] for item in errors],
     }
     mp.save("backtest.json", report)
