@@ -169,8 +169,6 @@ def main():
         away_id = (teams.get("away") or {}).get("id")
         if not when or not actual or not home_id or not away_id:
             continue
-        if (fixture.get("_league")) != "英超":
-            continue
         home = mp.team_strength(prior(index, home_id, when), home_id, when)
         away = mp.team_strength(prior(index, away_id, when), away_id, when)
         if not home or not away:
