@@ -581,28 +581,6 @@
       "score": ""
     },
     {
-      "id": "dir-1576275",
-      "league": "德乙",
-      "match_no": "周五003",
-      "home": "纽伦堡",
-      "away": "奥斯纳布",
-      "kickoff": "2026-12-19 01:30",
-      "pick": [
-        "主胜"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "single_rate": 52,
-      "dual_rate": 76,
-      "api_fixture_id": 1576275,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
-    {
       "id": "dir-1557524",
       "league": "英超",
       "match_no": "周六013",
@@ -729,6 +707,28 @@
       "single_rate": 52,
       "dual_rate": 76,
       "api_fixture_id": 1575262,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1575265",
+      "league": "德甲",
+      "match_no": "周六009",
+      "home": "美因茨",
+      "away": "科隆",
+      "kickoff": "2026-12-19 22:30",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "客胜"
+      ],
+      "single_rate": 51,
+      "dual_rate": 76,
+      "api_fixture_id": 1575265,
       "settled": false,
       "hit": null,
       "hit_dual": null,
