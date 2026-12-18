@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T12:53:55+08:00",
-  "beijing_now": "2026-12-18 12:53",
+  "updated_at": "2026-12-18T12:56:38+08:00",
+  "beijing_now": "2026-12-18 12:56",
   "on_sale_count": 8,
   "listed_count": 6,
   "sale_dates": [
@@ -982,7 +982,7 @@
         "draw": null,
         "away": null
       },
-      "weather": "天气暂不可用",
+      "weather": "11°C 多云",
       "lineup": "方向不看首发",
       "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
       "move": "不看体彩赔率",
@@ -1396,7 +1396,7 @@
         "draw": null,
         "away": null
       },
-      "weather": "天气暂不可用",
+      "weather": "12°C 多云",
       "lineup": "方向不看首发",
       "injury": "无伤停记录",
       "move": "不看体彩赔率",
