@@ -1,9 +1,8 @@
 name: 3D Plan
 on:
   schedule:
-    # 北京时间 21:30 采开奖。若官网稍晚，22:00 再采一次。只和事先记下的号码比对。
+    # 北京时间 21:30。开奖 21:20 已结束。春节、国庆停售，其余每晚都有开奖。
     - cron: "30 13 * * *"
-    - cron: "0 14 * * *"
   workflow_dispatch:
 permissions:
   contents: write
