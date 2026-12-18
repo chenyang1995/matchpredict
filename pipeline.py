@@ -261,6 +261,42 @@ def upcoming(matches):
     return kept
 
 
+def sale_window():
+    """体彩经常一次开今天和明天。窗口是北京时间今天 0 点起的两天。"""
+    start = now_cst().replace(hour=0, minute=0, second=0, microsecond=0)
+    return start, start + timedelta(days=2)
+
+
+def within_two_days(match):
+    start, end = sale_window()
+    try:
+        kick = datetime.strptime(match.get("kickoff") or "", "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+    except ValueError:
+        return False
+    return start <= kick < end and kick > now_cst() - timedelta(minutes=5)
+
+
+LOWER_LEAGUES = (
+    "英甲", "英乙", "德丙", "德丁", "意丙", "法丙", "荷丙", "荷丁", "葡乙",
+    "友谊", "热身", "女足", "女超", "女甲", "U19", "U20", "U21", "U23", "预备", "青年",
+)
+JUICE_LIMIT = 0.16
+LIST_CAP = 15
+
+
+def listable_league(name):
+    """乙级、甲级和杯赛可以上榜。丙级、女足、青年赛和友谊赛不要。"""
+    text = name or ""
+    return not any(key in text for key in LOWER_LEAGUES)
+
+
+def overround(odds):
+    vals = [odds.get("home"), odds.get("draw"), odds.get("away")]
+    if not all(vals):
+        return None
+    return sum(1 / value for value in vals) - 1
+
+
 def alias_hits(chinese, english):
     target = norm_en(english)
     names = ALIASES.get(chinese) or []
@@ -1008,7 +1044,7 @@ def main():
         cached = load("lottery_cache.json", {}).get("matches") or []
         lottery = cached
         sources["lottery"] = {"ok": False, "message": f"体彩名单读取失败：{exc}", "count": len(cached), "cached": bool(cached)}
-    pool = upcoming(lottery)
+    pool = [match for match in upcoming(lottery) if within_two_days(match)]
     fixtures = []
     api_errors = []
     if key:
@@ -1113,6 +1149,9 @@ def main():
         market_top = top_two(market_points)[0] if market_points else None
         agree = bool(model_top and market_top and model_top == market_top)
         move_text, _danger = move_label(LABEL_ODDS[single_name], state) if single_name else ("没有合成方向", False)
+        margin = overround(match["odds"])
+        juicy = margin is None or margin > JUICE_LIMIT
+        tier_ok = listable_league(match.get("league"))
         motive_adj, context = 0, "未取到赛事阶段和积分榜"
         if fixture and key and single_name:
             try:
@@ -1135,12 +1174,17 @@ def main():
         grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + motive_adj))
         confidence = grade
         reasons = []
-        if not fixture:
+        if not tier_ok:
+            reasons.append("低于乙级或青年、女足、友谊赛，不上榜")
+        elif not fixture:
             reasons.append("未匹配到 API-Football 场次")
-        if not model_points:
+        elif not model_points:
             reasons.append("数学模型样本不足，不能只用体彩赔率")
         elif not market_points:
             reasons.append("没有体彩赔率，不能合成方向")
+        elif juicy:
+            shown_margin = "没有赔率" if margin is None else f"{margin * 100:.1f}%"
+            reasons.append(f"水位 {shown_margin}，水分偏高，不上榜")
         elif not agree:
             reasons.append(f"模型看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif _danger:
@@ -1149,7 +1193,7 @@ def main():
             reasons.append(f"综合分 {grade}，未到 50")
         if weather.get("harsh"):
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
-        qualified = bool(blended) and agree and not _danger and grade >= 50
+        qualified = bool(blended) and tier_ok and not juicy and agree and not _danger and grade >= 50
         if model_points and market_points and single_name:
             direction = (
                 f"合成主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"
@@ -1202,8 +1246,8 @@ def main():
         sources["weather"] = {"ok": False, "message": "没有可用的球场坐标或预报"}
 
     qualified_rows = sorted([item for item in scored if item["qualified"]], key=lambda item: -item["confidence"])
-    primary = qualified_rows[:4]
-    secondary = qualified_rows[4:]
+    primary = qualified_rows[:LIST_CAP]
+    secondary = []
     chosen = {item["match_no"] for item in primary + secondary}
     board = []
     for item in sorted(scored, key=lambda row: -row["confidence"]):
@@ -1267,6 +1311,7 @@ def main():
             "settled": False, "hit": None, "hit_dual": None, "score": "",
         })
     singles = [public(item) for item in scored if item["single"]]
+    stake_rows = primary[:4]
     for item in primary:
         remember(history, "primary", {
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
@@ -1276,6 +1321,8 @@ def main():
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
+        if item not in stake_rows:
+            continue
         placed = dict(item)
         placed["pick"] = item.get("single_pick") or item["pick"][:1]
         place_order(ledger, {
@@ -1314,8 +1361,8 @@ def main():
             "label": " + ".join(f"{leg['match_no']} {'/'.join(leg['pick'])}" for leg in singles_only),
             "legs": [leg_from(leg) for leg in singles_only],
         })
-    for item in scored:
-        if not item["single"] or not item.get("qualified") or not item.get("api_fixture_id"):
+    for item in stake_rows:
+        if not item["single"] or not item.get("api_fixture_id"):
             continue
         placed = dict(item)
         placed["pick"] = item.get("single_pick") or item["pick"][:1]
@@ -1338,6 +1385,8 @@ def main():
         "updated_at": iso(now_cst()),
         "beijing_now": now_cst().strftime("%Y-%m-%d %H:%M"),
         "on_sale_count": len(pool),
+        "listed_count": len(primary),
+        "sale_dates": [day.strftime("%m月%d日") for day in (sale_window()[0], sale_window()[0] + timedelta(days=1))],
         "sources": sources,
         "primary": [public(item) for item in primary],
         "secondary": [public(item, "；".join(item["blockers"])) for item in secondary],
