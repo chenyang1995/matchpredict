@@ -448,15 +448,58 @@ document.getElementById("ledgerRows").addEventListener("click", (event) => {
   showToast("赛果已结算，账户账目已更新");
 });
 
-fetch("data/board.json?t=" + Date.now()).then((res) => res.json()).then((data) => {
-  board = data;
-  document.getElementById("clock").textContent = clockText(data.beijing_now);
-  document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
-  renderBoard();
-  renderHistory();
-  renderDirection();
-  renderRate();
-  renderOrders();
-}).catch(() => {
+function beijingParts(raw) {
+  const date = raw ? new Date(String(raw).replace(" ", "T") + "+08:00") : null;
+  if (!date || Number.isNaN(date.getTime())) return null;
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const hour = String(date.getHours()).padStart(2, "0");
+  const minute = String(date.getMinutes()).padStart(2, "0");
+  return { ms: date.getTime(), text: `${month}-${day} ${hour}:${minute}` };
+}
+function nowBeijingText() {
+  const text = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+  return text.replace("T", " ").slice(0, 16);
+}
+function renderRefresh(scriptRaw) {
+  const script = beijingParts(scriptRaw);
+  const last = document.getElementById("lastRefresh");
+  const manual = document.getElementById("manualRefresh");
+  const manualTime = document.getElementById("manualRefreshTime");
+  const button = document.getElementById("manualRefreshBtn");
+  if (!last || !button) return;
+  last.textContent = script ? script.text : "—";
+  const stale = !script || Date.now() - script.ms > 60 * 60 * 1000;
+  const late = document.getElementById("refreshLate");
+  if (late) {
+    late.hidden = !stale;
+    late.textContent = script ? "延迟了" : "一个小时没跑了";
+    late.className = stale ? "late" : "";
+  }
+  const saved = beijingParts(localStorage.getItem("mp-manual-refresh"));
+  if (manual) manual.hidden = !saved;
+  if (manualTime && saved) manualTime.textContent = saved.text;
+}
+function loadBoard() {
+  return fetch("data/board.json?t=" + Date.now()).then((res) => res.json()).then((data) => {
+    board = data;
+    document.getElementById("clock").textContent = clockText(data.beijing_now);
+    document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
+    renderBoard();
+    renderHistory();
+    renderDirection();
+    renderRate();
+    renderOrders();
+    renderRefresh(data.beijing_now);
+  });
+}
+document.getElementById("manualRefreshBtn").addEventListener("click", () => {
+  localStorage.setItem("mp-manual-refresh", nowBeijingText());
+  loadBoard().then(() => renderPlanBook()).catch(() => {
+    document.getElementById("primary").innerHTML = `<div class="analysis">没有读到数据。</div>`;
+  });
+});
+setInterval(() => renderRefresh(board && board.beijing_now), 60000);
+loadBoard().catch(() => {
   document.getElementById("primary").innerHTML = `<div class="analysis">没有读到数据。</div>`;
 });
