@@ -1,9 +1,165 @@
 {
   "initial": 1000,
-  "balance": 450.0,
-  "invested": 550.0,
+  "balance": 200.0,
+  "invested": 800.0,
   "payout": 0,
   "orders": [
+    {
+      "id": "single-2026-12-20-周六016",
+      "type": "体彩单场",
+      "label": "周六016 利物浦 VS 热刺 主胜",
+      "legs": [
+        {
+          "match_no": "周六016",
+          "label": "利物浦 VS 热刺",
+          "api_fixture_id": 1557523,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.63,
+            "draw": 3.75,
+            "away": 3.85,
+            "handicap_home": 2.9,
+            "handicap_draw": 3.55,
+            "handicap_away": 1.95
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T17:33:34+08:00"
+    },
+    {
+      "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周六013",
+      "type": "2串1",
+      "label": "周五006 主胜 + 周六013 主胜",
+      "legs": [
+        {
+          "match_no": "周五006",
+          "label": "拜仁 VS 不来梅",
+          "api_fixture_id": 1575257,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.22,
+            "draw": 5.45,
+            "away": 7.35,
+            "handicap_home": 1.69,
+            "handicap_draw": 4.1,
+            "handicap_away": 3.3
+          }
+        },
+        {
+          "match_no": "周六013",
+          "label": "曼城 VS 赫尔城",
+          "api_fixture_id": 1557524,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.12,
+            "draw": 6.75,
+            "away": 10.2,
+            "handicap_home": 2.46,
+            "handicap_draw": 3.9,
+            "handicap_away": 2.1
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T17:33:34+08:00"
+    },
+    {
+      "id": "primary-2026-12-19-周六011",
+      "type": "首推单场",
+      "label": "周六011 伯恩茅斯 VS 考文垂 单选主胜 双选主胜/平",
+      "legs": [
+        {
+          "match_no": "周六011",
+          "label": "伯恩茅斯 VS 考文垂",
+          "api_fixture_id": 1557518,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.26,
+            "draw": 4.75,
+            "away": 7.4,
+            "handicap_home": 1.87,
+            "handicap_draw": 3.65,
+            "handicap_away": 3.02
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T17:33:34+08:00"
+    },
+    {
+      "id": "primary-2026-12-21-周日012",
+      "type": "首推单场",
+      "label": "周日012 阿森纳 VS 曼联 单选主胜 双选主胜/平",
+      "legs": [
+        {
+          "match_no": "周日012",
+          "label": "阿森纳 VS 曼联",
+          "api_fixture_id": 1557517,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.24,
+            "draw": 5.0,
+            "away": 7.5,
+            "handicap_home": 1.8,
+            "handicap_draw": 3.75,
+            "handicap_away": 3.15
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T17:33:34+08:00"
+    },
+    {
+      "id": "primary-2026-12-19-周六013",
+      "type": "首推单场",
+      "label": "周六013 曼城 VS 赫尔城 单选主胜 双选主胜/平",
+      "legs": [
+        {
+          "match_no": "周六013",
+          "label": "曼城 VS 赫尔城",
+          "api_fixture_id": 1557524,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.12,
+            "draw": 6.75,
+            "away": 10.2,
+            "handicap_home": 2.46,
+            "handicap_draw": 3.9,
+            "handicap_away": 2.1
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T17:33:34+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-19-周五005-2026-12-19-周五006",
       "type": "2串1",

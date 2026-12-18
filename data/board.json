@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T16:18:28+08:00",
-  "beijing_now": "2026-12-18 16:18",
-  "on_sale_count": 8,
+  "updated_at": "2026-12-18T17:33:35+08:00",
+  "beijing_now": "2026-12-18 17:33",
+  "on_sale_count": 37,
   "listed_count": 4,
   "sale_dates": [
     "12月18日",
@@ -11,18 +11,18 @@
   "sources": {
     "lottery": {
       "ok": true,
-      "message": "使用 2026-12-18T10:20:03+08:00 缓存的开售名单",
-      "count": 8,
-      "cached": true
+      "message": "读取开售名单 37 场",
+      "count": 37,
+      "cached": false
     },
     "api_football": {
       "ok": true,
       "message": "赛程已读取",
-      "fixtures": 1709
+      "fixtures": 1721
     },
     "weather": {
       "ok": true,
-      "message": "已取 4 场开赛时段天气"
+      "message": "已取 17 场开赛时段天气"
     }
   },
   "primary": [
@@ -35,9 +35,168 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "-1",
       "points": {
+        "主胜": 74,
+        "平": 15,
+        "客胜": 11
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 74,
+      "dual_rate": 89,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。",
+      "confidence": 65,
+      "model_points": {
+        "主胜": 80,
+        "平": 13,
+        "客胜": 7
+      },
+      "market_points": {
+        "主胜": 72,
+        "平": 16,
+        "客胜": 12
+      },
+      "odds": {
+        "home": 1.22,
+        "draw": 5.45,
+        "away": 7.35,
+        "handicap_home": 1.69,
+        "handicap_draw": 4.1,
+        "handicap_away": 3.3
+      },
+      "weather": "2°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）",
+      "move": "较初盘 -2.4% · 近1小时 -2.4% · 正常",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜74 平15 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 74%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）。天气：2°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575257
+    },
+    {
+      "match_no": "周六013",
+      "league": "英超",
+      "home": "曼城",
+      "away": "赫尔城",
+      "kickoff": "2026-12-19 23:00",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-2",
+      "points": {
+        "主胜": 73,
+        "平": 16,
+        "客胜": 11
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 73,
+      "dual_rate": 89,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。",
+      "confidence": 65,
+      "model_points": {
+        "主胜": 50,
+        "平": 30,
+        "客胜": 20
+      },
+      "market_points": {
+        "主胜": 78,
+        "平": 13,
+        "客胜": 9
+      },
+      "odds": {
+        "home": 1.12,
+        "draw": 6.75,
+        "away": 10.2,
+        "handicap_home": 2.46,
+        "handicap_draw": 3.9,
+        "handicap_away": 2.1
+      },
+      "weather": "8°C 晴",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜73 平16 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 73%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）。天气：8°C 晴。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1557524
+    },
+    {
+      "match_no": "周日012",
+      "league": "英超",
+      "home": "阿森纳",
+      "away": "曼联",
+      "kickoff": "2026-12-21 00:30",
+      "cutoff": "2026-12-20 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 71,
+        "平": 18,
+        "客胜": 11
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 71,
+      "dual_rate": 89,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。",
+      "confidence": 64,
+      "model_points": {
         "主胜": 69,
-        "平": 17,
-        "客胜": 14
+        "平": 21,
+        "客胜": 10
+      },
+      "market_points": {
+        "主胜": 70,
+        "平": 18,
+        "客胜": 12
+      },
+      "odds": {
+        "home": 1.24,
+        "draw": 5.0,
+        "away": 7.5,
+        "handicap_home": 1.8,
+        "handicap_draw": 3.75,
+        "handicap_away": 3.15
+      },
+      "weather": "7°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜71 平18 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 71%。综合分 64，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）。天气：7°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1557517
+    },
+    {
+      "match_no": "周六011",
+      "league": "英超",
+      "home": "伯恩茅斯",
+      "away": "考文垂",
+      "kickoff": "2026-12-19 23:00",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 69,
+        "平": 19,
+        "客胜": 12
       },
       "pick": [
         "主胜",
@@ -47,37 +206,92 @@
         "主胜"
       ],
       "single_rate": 69,
-      "dual_rate": 86,
-      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。",
+      "dual_rate": 88,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第11名22分，已赛15场。客队第15名15分，已赛15场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有81分，不低于现在的安全线13分。实力：主队进攻+0.14、防守+0.00，客队进攻-0.19、防守-0.46。主场优势0.21。本场期望进球2.46对0.92。",
       "confidence": 63,
       "model_points": {
-        "主胜": 62,
-        "平": 20,
-        "客胜": 18
+        "主胜": 70,
+        "平": 19,
+        "客胜": 11
       },
       "market_points": {
-        "主胜": 71,
-        "平": 16,
-        "客胜": 13
+        "主胜": 70,
+        "平": 18,
+        "客胜": 12
       },
       "odds": {
-        "home": 1.25,
-        "draw": 5.35,
-        "away": 6.55,
-        "handicap_home": 1.74,
-        "handicap_draw": 4.1,
-        "handicap_away": 3.12
+        "home": 1.26,
+        "draw": 4.75,
+        "away": 7.4,
+        "handicap_home": 1.87,
+        "handicap_draw": 3.65,
+        "handicap_away": 3.02
       },
-      "weather": "天气暂不可用",
+      "weather": "10°C 多云",
       "lineup": "未公布",
-      "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "injury": "缺阵 主队 J. Araujo（后卫）、J. Sanchez（后卫）、A. Toth（中场）；客队 T. Awoniyi（前锋）、J. Eccles（中场）",
+      "move": "刚记下初盘",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：天气暂不可用。首发：未公布。",
+      "reason": "合成主胜69 平19 客胜12。模型看主胜，市场看主胜。双选 主胜或平，胜率 88%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第11名22分，已赛15场。客队第15名15分，已赛15场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有81分，不低于现在的安全线13分。实力：主队进攻+0.14、防守+0.00，客队进攻-0.19、防守-0.46。主场优势0.21。本场期望进球2.46对0.92。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Araujo（后卫）、J. Sanchez（后卫）、A. Toth（中场）；客队 T. Awoniyi（前锋）、J. Eccles（中场）。天气：10°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
-      "api_fixture_id": 1575257
+      "api_fixture_id": 1557518
+    }
+  ],
+  "secondary": [
+    {
+      "match_no": "周五005",
+      "league": "荷乙",
+      "home": "格拉夫",
+      "away": "赫拉克勒",
+      "kickoff": "2026-12-19 03:00",
+      "cutoff": "2026-12-18 21:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 19,
+        "平": 19,
+        "客胜": 62
+      },
+      "pick": [
+        "客胜",
+        "平"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 62,
+      "dual_rate": 81,
+      "context": "Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队进攻+0.01、防守-0.01，客队进攻+0.63、防守+0.33。主场优势0.25。本场期望进球1.32对2.70。",
+      "confidence": 59,
+      "model_points": {
+        "主胜": 17,
+        "平": 16,
+        "客胜": 67
+      },
+      "market_points": {
+        "主胜": 20,
+        "平": 20,
+        "客胜": 60
+      },
+      "odds": {
+        "home": 4.45,
+        "draw": 4.35,
+        "away": 1.46,
+        "handicap_home": 2.26,
+        "handicap_draw": 3.7,
+        "handicap_away": 2.35
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "无关键位置伤停",
+      "move": "较初盘 -3.3% · 近1小时 -3.3% · 方向确认",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜19 平19 客胜62。模型看客胜，市场看客胜。双选 客胜或平，胜率 81%。单选 客胜，胜率 62%。综合分 59，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队进攻+0.01、防守-0.01，客队进攻+0.63、防守+0.33。主场优势0.25。本场期望进球1.32对2.70。。命中率等完场后每满 10 场再算。伤停：无关键位置伤停。天气：—。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1551928
     },
     {
       "match_no": "周五008",
@@ -88,116 +302,10 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "-1",
       "points": {
-        "主胜": 58,
-        "平": 24,
-        "客胜": 18
-      },
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "single_pick": [
-        "主胜"
-      ],
-      "single_rate": 58,
-      "dual_rate": 82,
-      "context": "Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。",
-      "confidence": 57,
-      "model_points": {
-        "主胜": 47,
-        "平": 26,
-        "客胜": 27
-      },
-      "market_points": {
         "主胜": 62,
         "平": 23,
         "客胜": 15
       },
-      "odds": {
-        "home": 1.43,
-        "draw": 3.75,
-        "away": 5.75,
-        "handicap_home": 2.38,
-        "handicap_draw": 3.36,
-        "handicap_away": 2.37
-      },
-      "weather": "—",
-      "lineup": "未公布",
-      "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-      "low_price": false,
-      "qualified": true,
-      "reason": "合成主胜58 平24 客胜18。模型看主胜，市场看主胜。双选 主胜或平，胜率 82%。单选 主胜，胜率 58%。综合分 57，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1657004
-    },
-    {
-      "match_no": "周五005",
-      "league": "荷乙",
-      "home": "格拉夫",
-      "away": "赫拉克勒",
-      "kickoff": "2026-12-19 03:00",
-      "cutoff": "2026-12-18 21:40",
-      "handicap": "+1",
-      "points": {
-        "主胜": 23,
-        "平": 22,
-        "客胜": 55
-      },
-      "pick": [
-        "客胜",
-        "主胜"
-      ],
-      "single_pick": [
-        "客胜"
-      ],
-      "single_rate": 55,
-      "dual_rate": 78,
-      "context": "Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.38失1.57，客队进3.17失1.06。本场期望进球1.51对1.87。",
-      "confidence": 55,
-      "model_points": {
-        "主胜": 31,
-        "平": 24,
-        "客胜": 45
-      },
-      "market_points": {
-        "主胜": 21,
-        "平": 21,
-        "客胜": 58
-      },
-      "odds": {
-        "home": 4.18,
-        "draw": 4.2,
-        "away": 1.51,
-        "handicap_home": 2.17,
-        "handicap_draw": 3.7,
-        "handicap_away": 2.45
-      },
-      "weather": "—",
-      "lineup": "未公布",
-      "injury": "无伤停记录",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-      "low_price": false,
-      "qualified": true,
-      "reason": "合成主胜23 平22 客胜55。模型看客胜，市场看客胜。双选 客胜或主胜，胜率 78%。单选 客胜，胜率 55%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.38失1.57，客队进3.17失1.06。本场期望进球1.51对1.87。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：—。首发：未公布。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1551928
-    },
-    {
-      "match_no": "周五001",
-      "league": "澳超",
-      "home": "悉尼FC",
-      "away": "珀斯光荣",
-      "kickoff": "2026-12-18 16:40",
-      "cutoff": "2026-12-18 16:20",
-      "handicap": "-1",
-      "points": {
-        "主胜": 53,
-        "平": 25,
-        "客胜": 22
-      },
       "pick": [
         "主胜",
         "平"
@@ -205,41 +313,39 @@
       "single_pick": [
         "主胜"
       ],
-      "single_rate": 53,
-      "dual_rate": 78,
-      "context": "A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。",
-      "confidence": 54,
+      "single_rate": 62,
+      "dual_rate": 85,
+      "context": "Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻+0.27、防守+0.38，客队进攻-0.02、防守+0.16。主场优势0.25。本场期望进球1.73对0.84。",
+      "confidence": 59,
       "model_points": {
-        "主胜": 42,
-        "平": 30,
-        "客胜": 28
+        "主胜": 59,
+        "平": 23,
+        "客胜": 18
       },
       "market_points": {
-        "主胜": 56,
-        "平": 24,
-        "客胜": 20
+        "主胜": 63,
+        "平": 23,
+        "客胜": 14
       },
       "odds": {
-        "home": 1.58,
-        "draw": 3.65,
-        "away": 4.3,
-        "handicap_home": 2.84,
-        "handicap_draw": 3.4,
-        "handicap_away": 2.03
+        "home": 1.41,
+        "draw": 3.75,
+        "away": 6.1,
+        "handicap_home": 2.42,
+        "handicap_draw": 3.2,
+        "handicap_away": 2.42
       },
-      "weather": "21°C 小雨",
-      "lineup": "已确认",
-      "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 S. Adekugbe（后卫）、R. Elloumi（前锋）、J. Badwal（中场）；客队 M. Polster（中场）、G. Yow（前锋）",
+      "move": "较初盘 -1.4% · 近1小时 -1.4% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜53 平25 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 53%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence。天气：21°C 小雨。首发：已确认。",
+      "reason": "合成主胜62 平23 客胜15。模型看主胜，市场看主胜。双选 主胜或平，胜率 85%。单选 主胜，胜率 62%。综合分 59，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻+0.27、防守+0.38，客队进攻-0.02、防守+0.16。主场优势0.25。本场期望进球1.73对0.84。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 S. Adekugbe（后卫）、R. Elloumi（前锋）、J. Badwal（中场）；客队 M. Polster（中场）、G. Yow（前锋）。天气：—。首发：未公布。",
       "why_out": "",
       "single": false,
-      "api_fixture_id": 1593720
-    }
-  ],
-  "secondary": [
+      "api_fixture_id": 1657004
+    },
     {
       "match_no": "周五003",
       "league": "德乙",
@@ -249,9 +355,115 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "-1",
       "points": {
-        "主胜": 52,
+        "主胜": 57,
+        "平": 23,
+        "客胜": 20
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 57,
+      "dual_rate": 80,
+      "context": "2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队进攻+0.14、防守+0.03，客队进攻-0.38、防守+0.06。主场优势0.31。本场期望进球1.73对0.78。",
+      "confidence": 56,
+      "model_points": {
+        "主胜": 59,
+        "平": 25,
+        "客胜": 16
+      },
+      "market_points": {
+        "主胜": 57,
+        "平": 22,
+        "客胜": 21
+      },
+      "odds": {
+        "home": 1.54,
+        "draw": 3.92,
+        "away": 4.25,
+        "handicap_home": 2.97,
+        "handicap_draw": 3.15,
+        "handicap_away": 2.06
+      },
+      "weather": "3°C 多云",
+      "lineup": "未公布",
+      "injury": "无关键位置伤停",
+      "move": "较初盘 -4.9% · 近1小时 -4.9% · 方向确认",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜57 平23 客胜20。模型看主胜，市场看主胜。双选 主胜或平，胜率 80%。单选 主胜，胜率 57%。综合分 56，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队进攻+0.14、防守+0.03，客队进攻-0.38、防守+0.06。主场优势0.31。本场期望进球1.73对0.78。。命中率等完场后每满 10 场再算。伤停：无关键位置伤停。天气：3°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1576275
+    },
+    {
+      "match_no": "周六016",
+      "league": "英超",
+      "home": "利物浦",
+      "away": "热刺",
+      "kickoff": "2026-12-20 01:30",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 54,
         "平": 24,
-        "客胜": 24
+        "客胜": 22
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 54,
+      "dual_rate": 78,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第4名26分，已赛15场。客队第12名20分，已赛15场。主队输这场后全胜仍有92分，不低于现在的安全线13分。客队输这场后全胜仍有86分，不低于现在的安全线13分。实力：主队进攻+0.17、防守+0.11，客队进攻-0.14、防守+0.05。主场优势0.21。本场期望进球1.58对0.83。",
+      "confidence": 55,
+      "model_points": {
+        "主胜": 54,
+        "平": 28,
+        "客胜": 18
+      },
+      "market_points": {
+        "主胜": 54,
+        "平": 23,
+        "客胜": 23
+      },
+      "odds": {
+        "home": 1.63,
+        "draw": 3.75,
+        "away": 3.85,
+        "handicap_home": 2.9,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.95
+      },
+      "weather": "7°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 W. Endo（中场）、R. Gravenberch（中场）；客队 M. Mudryk（前锋）、Savio（前锋）、T. Adarabioyo（后卫）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜54 平24 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 54%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第4名26分，已赛15场。客队第12名20分，已赛15场。主队输这场后全胜仍有92分，不低于现在的安全线13分。客队输这场后全胜仍有86分，不低于现在的安全线13分。实力：主队进攻+0.17、防守+0.11，客队进攻-0.14、防守+0.05。主场优势0.21。本场期望进球1.58对0.83。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 W. Endo（中场）、R. Gravenberch（中场）；客队 M. Mudryk（前锋）、Savio（前锋）、T. Adarabioyo（后卫）。天气：7°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": true,
+      "api_fixture_id": 1557523
+    },
+    {
+      "match_no": "周六019",
+      "league": "意甲",
+      "home": "罗马",
+      "away": "尤文图斯",
+      "kickoff": "2026-12-20 03:45",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 52,
+        "平": 25,
+        "客胜": 23
       },
       "pick": [
         "主胜",
@@ -261,37 +473,965 @@
         "主胜"
       ],
       "single_rate": 52,
-      "dual_rate": 76,
-      "context": "2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队近期进1.97失1.71，客队进1.12失1.52。本场期望进球1.81对1.43。",
+      "dual_rate": 77,
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第4名33分，已赛15场。客队第7名24分，已赛15场。主队输这场后全胜仍有99分，不低于现在的安全线12分。客队输这场后全胜仍有90分，不低于现在的安全线12分。实力：主队进攻+0.48、防守+0.36，客队进攻+0.23、防守+0.25。主场优势0.15。本场期望进球1.53对0.91。",
       "confidence": 54,
       "model_points": {
-        "主胜": 45,
+        "主胜": 52,
         "平": 25,
-        "客胜": 30
+        "客胜": 23
       },
       "market_points": {
+        "主胜": 51,
+        "平": 25,
+        "客胜": 24
+      },
+      "odds": {
+        "home": 1.72,
+        "draw": 3.45,
+        "away": 3.73,
+        "handicap_home": 3.28,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.81
+      },
+      "weather": "15°C 小雨",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、D. Rensch（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜52 平25 客胜23。模型看主胜，市场看主胜。双选 主胜或平，胜率 77%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第4名33分，已赛15场。客队第7名24分，已赛15场。主队输这场后全胜仍有99分，不低于现在的安全线12分。客队输这场后全胜仍有90分，不低于现在的安全线12分。实力：主队进攻+0.48、防守+0.36，客队进攻+0.23、防守+0.25。主场优势0.15。本场期望进球1.53对0.91。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、D. Rensch（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）。天气：15°C 小雨。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1550238
+    },
+    {
+      "match_no": "周日013",
+      "league": "德甲",
+      "home": "柏林联合",
+      "away": "霍芬海姆",
+      "kickoff": "2026-12-21 00:30",
+      "cutoff": "2026-12-20 22:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 24,
+        "平": 24,
+        "客胜": 52
+      },
+      "pick": [
+        "客胜",
+        "平"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 52,
+      "dual_rate": 76,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第17名7分，已赛13场。客队第13名16分，已赛13场。主队输这场后全胜仍有67分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻-0.29、防守-0.14，客队进攻+0.13、防守-0.02。主场优势0.28。本场期望进球1.20对1.56。",
+      "confidence": 54,
+      "model_points": {
+        "主胜": 29,
+        "平": 26,
+        "客胜": 45
+      },
+      "market_points": {
+        "主胜": 23,
+        "平": 23,
+        "客胜": 54
+      },
+      "odds": {
+        "home": 3.75,
+        "draw": 3.8,
+        "away": 1.64,
+        "handicap_home": 1.95,
+        "handicap_draw": 3.71,
+        "handicap_away": 2.8
+      },
+      "weather": "6°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 J. Juranovic（后卫）、R. Khedira（中场）、D. Kohn（中场）、A. Markgraf（后卫）、R. Skov（中场）；客队 Bernardo（后卫）、W. Burger（中场）、N. De Cat（中场）、V. Gendrey（后卫）、A. Hajdari（后卫）、O. Kabak（后卫）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜24 平24 客胜52。模型看客胜，市场看客胜。双选 客胜或平，胜率 76%。单选 客胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第17名7分，已赛13场。客队第13名16分，已赛13场。主队输这场后全胜仍有67分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻-0.29、防守-0.14，客队进攻+0.13、防守-0.02。主场优势0.28。本场期望进球1.20对1.56。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Juranovic（后卫）、R. Khedira（中场）、D. Kohn（中场）、A. Markgraf（后卫）、R. Skov（中场）；客队 Bernardo（后卫）、W. Burger（中场）、N. De Cat（中场）、V. Gendrey（后卫）、A. Hajdari（后卫）、O. Kabak（后卫）。天气：6°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575262
+    },
+    {
+      "match_no": "周六009",
+      "league": "德甲",
+      "home": "美因茨",
+      "away": "科隆",
+      "kickoff": "2026-12-19 22:30",
+      "cutoff": "2026-12-19 22:10",
+      "handicap": "-1",
+      "points": {
+        "主胜": 51,
+        "平": 24,
+        "客胜": 25
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 51,
+      "dual_rate": 76,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第12名16分，已赛13场。客队第11名16分，已赛13场。主队输这场后全胜仍有76分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻+0.00、防守-0.08，客队进攻-0.06、防守+0.00。主场优势0.28。本场期望进球1.66对1.22。",
+      "confidence": 53,
+      "model_points": {
+        "主胜": 47,
+        "平": 25,
+        "客胜": 28
+      },
+      "market_points": {
+        "主胜": 52,
+        "平": 24,
+        "客胜": 24
+      },
+      "odds": {
+        "home": 1.68,
+        "draw": 3.7,
+        "away": 3.65,
+        "handicap_home": 3.0,
+        "handicap_draw": 3.68,
+        "handicap_away": 1.87
+      },
+      "weather": "天气暂不可用",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 K. Potulski（后卫）、K. Sano（中场）；客队 A. Castro-Montes（后卫）、T. Dallinga（前锋）、I. Rondic（前锋）、J. Schmied（后卫）、M. Schwabe（门将）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜51 平24 客胜25。模型看主胜，市场看主胜。双选 主胜或客胜，胜率 76%。单选 主胜，胜率 51%。综合分 53，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第12名16分，已赛13场。客队第11名16分，已赛13场。主队输这场后全胜仍有76分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻+0.00、防守-0.08，客队进攻-0.06、防守+0.00。主场优势0.28。本场期望进球1.66对1.22。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 K. Potulski（后卫）、K. Sano（中场）；客队 A. Castro-Montes（后卫）、T. Dallinga（前锋）、I. Rondic（前锋）、J. Schmied（后卫）、M. Schwabe（门将）。天气：天气暂不可用。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575265
+    },
+    {
+      "match_no": "周日009",
+      "league": "意甲",
+      "home": "都灵",
+      "away": "卡利亚里",
+      "kickoff": "2026-12-20 22:00",
+      "cutoff": "2026-12-20 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 47,
+        "平": 28,
+        "客胜": 25
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 47,
+      "dual_rate": 75,
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第13名16分，已赛15场。客队第12名17分，已赛15场。主队输这场后全胜仍有82分，不低于现在的安全线12分。客队输这场后全胜仍有83分，不低于现在的安全线12分。实力：主队进攻+0.03、防守-0.18，客队进攻-0.28、防守-0.01。主场优势0.15。本场期望进球1.27对0.95。",
+      "confidence": 51,
+      "model_points": {
+        "主胜": 45,
+        "平": 27,
+        "客胜": 28
+      },
+      "market_points": {
+        "主胜": 48,
+        "平": 28,
+        "客胜": 24
+      },
+      "odds": {
+        "home": 1.84,
+        "draw": 3.1,
+        "away": 3.66,
+        "handicap_home": 3.8,
+        "handicap_draw": 3.45,
+        "handicap_away": 1.71
+      },
+      "weather": "9°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 R. Belghali（后卫）、A. Cacciamani（中场）、P. Comuzzo（后卫）、R. Rodriguez（后卫）；客队 M. Felici（前锋）、R. Kofler（后卫）、J. Liteta（中场）、P. Mendy（前锋）、Y. Mina（后卫）、N. Grandu（中场）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜47 平28 客胜25。模型看主胜，市场看主胜。双选 主胜或平，胜率 75%。单选 主胜，胜率 47%。综合分 51，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第13名16分，已赛15场。客队第12名17分，已赛15场。主队输这场后全胜仍有82分，不低于现在的安全线12分。客队输这场后全胜仍有83分，不低于现在的安全线12分。实力：主队进攻+0.03、防守-0.18，客队进攻-0.28、防守-0.01。主场优势0.15。本场期望进球1.27对0.95。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 R. Belghali（后卫）、A. Cacciamani（中场）、P. Comuzzo（后卫）、R. Rodriguez（后卫）；客队 M. Felici（前锋）、R. Kofler（后卫）、J. Liteta（中场）、P. Mendy（前锋）、Y. Mina（后卫）、N. Grandu（中场）。天气：9°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1550245
+    },
+    {
+      "match_no": "周日011",
+      "league": "西甲",
+      "home": "塞尔塔",
+      "away": "马竞",
+      "kickoff": "2026-12-20 23:15",
+      "cutoff": "2026-12-20 22:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 25,
+        "平": 27,
+        "客胜": 48
+      },
+      "pick": [
+        "客胜",
+        "平"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 48,
+      "dual_rate": 75,
+      "context": "La Liga Regular Season - 17。双循环共38轮，降级区3队，安全线是第17名的13分。主队第16名14分，已赛16场。客队第3名35分，已赛17场。主队输这场后全胜仍有77分，不低于现在的安全线13分。客队输这场后全胜仍有95分，不低于现在的安全线13分。实力：主队进攻-0.09、防守+0.15，客队进攻+0.35、防守+0.16。主场优势0.25。本场期望进球1.04对1.28。",
+      "confidence": 51,
+      "model_points": {
+        "主胜": 29,
+        "平": 30,
+        "客胜": 41
+      },
+      "market_points": {
+        "主胜": 24,
+        "平": 27,
+        "客胜": 49
+      },
+      "odds": {
+        "home": 3.65,
+        "draw": 3.3,
+        "away": 1.78,
+        "handicap_home": 1.76,
+        "handicap_draw": 3.4,
+        "handicap_away": 3.62
+      },
+      "weather": "13°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 I. Aspas（前锋）、S. Caceres（后卫）、A. Febas（中场）、A. Nunez（后卫）、B. Iglesias（前锋）；客队 J. Alvarez（前锋）、A. Baena（前锋）、M. Hjulmand（中场）、A. Lookman（前锋）、A. Sorloth（前锋）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜25 平27 客胜48。模型看客胜，市场看客胜。双选 客胜或平，胜率 75%。单选 客胜，胜率 48%。综合分 51，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。La Liga Regular Season - 17。双循环共38轮，降级区3队，安全线是第17名的13分。主队第16名14分，已赛16场。客队第3名35分，已赛17场。主队输这场后全胜仍有77分，不低于现在的安全线13分。客队输这场后全胜仍有95分，不低于现在的安全线13分。实力：主队进攻-0.09、防守+0.15，客队进攻+0.35、防守+0.16。主场优势0.25。本场期望进球1.04对1.28。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 I. Aspas（前锋）、S. Caceres（后卫）、A. Febas（中场）、A. Nunez（后卫）、B. Iglesias（前锋）；客队 J. Alvarez（前锋）、A. Baena（前锋）、M. Hjulmand（中场）、A. Lookman（前锋）、A. Sorloth（前锋）。天气：13°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1570496
+    }
+  ],
+  "combos": {
+    "2": {
+      "size": 2,
+      "confidence": 65,
+      "odds": 1.37,
+      "legs": [
+        {
+          "match_no": "周五006",
+          "league": "德甲",
+          "home": "拜仁",
+          "away": "不来梅",
+          "kickoff": "2026-12-19 03:30",
+          "cutoff": "2026-12-18 21:40",
+          "handicap": "-1",
+          "points": {
+            "主胜": 74,
+            "平": 15,
+            "客胜": 11
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 74,
+          "dual_rate": 89,
+          "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。",
+          "confidence": 65,
+          "model_points": {
+            "主胜": 80,
+            "平": 13,
+            "客胜": 7
+          },
+          "market_points": {
+            "主胜": 72,
+            "平": 16,
+            "客胜": 12
+          },
+          "odds": {
+            "home": 1.22,
+            "draw": 5.45,
+            "away": 7.35,
+            "handicap_home": 1.69,
+            "handicap_draw": 4.1,
+            "handicap_away": 3.3
+          },
+          "weather": "2°C 多云",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）",
+          "move": "较初盘 -2.4% · 近1小时 -2.4% · 正常",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜74 平15 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 74%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）。天气：2°C 多云。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1575257
+        },
+        {
+          "match_no": "周六013",
+          "league": "英超",
+          "home": "曼城",
+          "away": "赫尔城",
+          "kickoff": "2026-12-19 23:00",
+          "cutoff": "2026-12-19 22:40",
+          "handicap": "-2",
+          "points": {
+            "主胜": 73,
+            "平": 16,
+            "客胜": 11
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 73,
+          "dual_rate": 89,
+          "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。",
+          "confidence": 65,
+          "model_points": {
+            "主胜": 50,
+            "平": 30,
+            "客胜": 20
+          },
+          "market_points": {
+            "主胜": 78,
+            "平": 13,
+            "客胜": 9
+          },
+          "odds": {
+            "home": 1.12,
+            "draw": 6.75,
+            "away": 10.2,
+            "handicap_home": 2.46,
+            "handicap_draw": 3.9,
+            "handicap_away": 2.1
+          },
+          "weather": "8°C 晴",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）",
+          "move": "刚记下初盘",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜73 平16 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 73%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）。天气：8°C 晴。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1557524
+        }
+      ]
+    },
+    "3": {
+      "size": 3,
+      "confidence": 65,
+      "odds": 1.69,
+      "legs": [
+        {
+          "match_no": "周五006",
+          "league": "德甲",
+          "home": "拜仁",
+          "away": "不来梅",
+          "kickoff": "2026-12-19 03:30",
+          "cutoff": "2026-12-18 21:40",
+          "handicap": "-1",
+          "points": {
+            "主胜": 74,
+            "平": 15,
+            "客胜": 11
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 74,
+          "dual_rate": 89,
+          "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。",
+          "confidence": 65,
+          "model_points": {
+            "主胜": 80,
+            "平": 13,
+            "客胜": 7
+          },
+          "market_points": {
+            "主胜": 72,
+            "平": 16,
+            "客胜": 12
+          },
+          "odds": {
+            "home": 1.22,
+            "draw": 5.45,
+            "away": 7.35,
+            "handicap_home": 1.69,
+            "handicap_draw": 4.1,
+            "handicap_away": 3.3
+          },
+          "weather": "2°C 多云",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）",
+          "move": "较初盘 -2.4% · 近1小时 -2.4% · 正常",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜74 平15 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 74%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）。天气：2°C 多云。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1575257
+        },
+        {
+          "match_no": "周六013",
+          "league": "英超",
+          "home": "曼城",
+          "away": "赫尔城",
+          "kickoff": "2026-12-19 23:00",
+          "cutoff": "2026-12-19 22:40",
+          "handicap": "-2",
+          "points": {
+            "主胜": 73,
+            "平": 16,
+            "客胜": 11
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 73,
+          "dual_rate": 89,
+          "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。",
+          "confidence": 65,
+          "model_points": {
+            "主胜": 50,
+            "平": 30,
+            "客胜": 20
+          },
+          "market_points": {
+            "主胜": 78,
+            "平": 13,
+            "客胜": 9
+          },
+          "odds": {
+            "home": 1.12,
+            "draw": 6.75,
+            "away": 10.2,
+            "handicap_home": 2.46,
+            "handicap_draw": 3.9,
+            "handicap_away": 2.1
+          },
+          "weather": "8°C 晴",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）",
+          "move": "刚记下初盘",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜73 平16 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 73%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）。天气：8°C 晴。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1557524
+        },
+        {
+          "match_no": "周日012",
+          "league": "英超",
+          "home": "阿森纳",
+          "away": "曼联",
+          "kickoff": "2026-12-21 00:30",
+          "cutoff": "2026-12-20 22:40",
+          "handicap": "-1",
+          "points": {
+            "主胜": 71,
+            "平": 18,
+            "客胜": 11
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 71,
+          "dual_rate": 89,
+          "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。",
+          "confidence": 64,
+          "model_points": {
+            "主胜": 69,
+            "平": 21,
+            "客胜": 10
+          },
+          "market_points": {
+            "主胜": 70,
+            "平": 18,
+            "客胜": 12
+          },
+          "odds": {
+            "home": 1.24,
+            "draw": 5.0,
+            "away": 7.5,
+            "handicap_home": 1.8,
+            "handicap_draw": 3.75,
+            "handicap_away": 3.15
+          },
+          "weather": "7°C 多云",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）",
+          "move": "刚记下初盘",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜71 平18 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 71%。综合分 64，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）。天气：7°C 多云。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1557517
+        }
+      ]
+    },
+    "4": {
+      "size": 4,
+      "confidence": 64,
+      "odds": 2.13,
+      "legs": [
+        {
+          "match_no": "周五006",
+          "league": "德甲",
+          "home": "拜仁",
+          "away": "不来梅",
+          "kickoff": "2026-12-19 03:30",
+          "cutoff": "2026-12-18 21:40",
+          "handicap": "-1",
+          "points": {
+            "主胜": 74,
+            "平": 15,
+            "客胜": 11
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 74,
+          "dual_rate": 89,
+          "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。",
+          "confidence": 65,
+          "model_points": {
+            "主胜": 80,
+            "平": 13,
+            "客胜": 7
+          },
+          "market_points": {
+            "主胜": 72,
+            "平": 16,
+            "客胜": 12
+          },
+          "odds": {
+            "home": 1.22,
+            "draw": 5.45,
+            "away": 7.35,
+            "handicap_home": 1.69,
+            "handicap_draw": 4.1,
+            "handicap_away": 3.3
+          },
+          "weather": "2°C 多云",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）",
+          "move": "较初盘 -2.4% · 近1小时 -2.4% · 正常",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜74 平15 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 74%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）。天气：2°C 多云。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1575257
+        },
+        {
+          "match_no": "周六013",
+          "league": "英超",
+          "home": "曼城",
+          "away": "赫尔城",
+          "kickoff": "2026-12-19 23:00",
+          "cutoff": "2026-12-19 22:40",
+          "handicap": "-2",
+          "points": {
+            "主胜": 73,
+            "平": 16,
+            "客胜": 11
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 73,
+          "dual_rate": 89,
+          "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。",
+          "confidence": 65,
+          "model_points": {
+            "主胜": 50,
+            "平": 30,
+            "客胜": 20
+          },
+          "market_points": {
+            "主胜": 78,
+            "平": 13,
+            "客胜": 9
+          },
+          "odds": {
+            "home": 1.12,
+            "draw": 6.75,
+            "away": 10.2,
+            "handicap_home": 2.46,
+            "handicap_draw": 3.9,
+            "handicap_away": 2.1
+          },
+          "weather": "8°C 晴",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）",
+          "move": "刚记下初盘",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜73 平16 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 73%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）。天气：8°C 晴。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1557524
+        },
+        {
+          "match_no": "周日012",
+          "league": "英超",
+          "home": "阿森纳",
+          "away": "曼联",
+          "kickoff": "2026-12-21 00:30",
+          "cutoff": "2026-12-20 22:40",
+          "handicap": "-1",
+          "points": {
+            "主胜": 71,
+            "平": 18,
+            "客胜": 11
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 71,
+          "dual_rate": 89,
+          "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。",
+          "confidence": 64,
+          "model_points": {
+            "主胜": 69,
+            "平": 21,
+            "客胜": 10
+          },
+          "market_points": {
+            "主胜": 70,
+            "平": 18,
+            "客胜": 12
+          },
+          "odds": {
+            "home": 1.24,
+            "draw": 5.0,
+            "away": 7.5,
+            "handicap_home": 1.8,
+            "handicap_draw": 3.75,
+            "handicap_away": 3.15
+          },
+          "weather": "7°C 多云",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）",
+          "move": "刚记下初盘",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜71 平18 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 71%。综合分 64，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）。天气：7°C 多云。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1557517
+        },
+        {
+          "match_no": "周六011",
+          "league": "英超",
+          "home": "伯恩茅斯",
+          "away": "考文垂",
+          "kickoff": "2026-12-19 23:00",
+          "cutoff": "2026-12-19 22:40",
+          "handicap": "-1",
+          "points": {
+            "主胜": 69,
+            "平": 19,
+            "客胜": 12
+          },
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "single_pick": [
+            "主胜"
+          ],
+          "single_rate": 69,
+          "dual_rate": 88,
+          "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第11名22分，已赛15场。客队第15名15分，已赛15场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有81分，不低于现在的安全线13分。实力：主队进攻+0.14、防守+0.00，客队进攻-0.19、防守-0.46。主场优势0.21。本场期望进球2.46对0.92。",
+          "confidence": 63,
+          "model_points": {
+            "主胜": 70,
+            "平": 19,
+            "客胜": 11
+          },
+          "market_points": {
+            "主胜": 70,
+            "平": 18,
+            "客胜": 12
+          },
+          "odds": {
+            "home": 1.26,
+            "draw": 4.75,
+            "away": 7.4,
+            "handicap_home": 1.87,
+            "handicap_draw": 3.65,
+            "handicap_away": 3.02
+          },
+          "weather": "10°C 多云",
+          "lineup": "未公布",
+          "injury": "缺阵 主队 J. Araujo（后卫）、J. Sanchez（后卫）、A. Toth（中场）；客队 T. Awoniyi（前锋）、J. Eccles（中场）",
+          "move": "刚记下初盘",
+          "low_price": false,
+          "qualified": true,
+          "reason": "合成主胜69 平19 客胜12。模型看主胜，市场看主胜。双选 主胜或平，胜率 88%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第11名22分，已赛15场。客队第15名15分，已赛15场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有81分，不低于现在的安全线13分。实力：主队进攻+0.14、防守+0.00，客队进攻-0.19、防守-0.46。主场优势0.21。本场期望进球2.46对0.92。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Araujo（后卫）、J. Sanchez（后卫）、A. Toth（中场）；客队 T. Awoniyi（前锋）、J. Eccles（中场）。天气：10°C 多云。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1557518
+        }
+      ]
+    }
+  },
+  "singles": [
+    {
+      "match_no": "周六016",
+      "league": "英超",
+      "home": "利物浦",
+      "away": "热刺",
+      "kickoff": "2026-12-20 01:30",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-1",
+      "points": {
         "主胜": 54,
         "平": 24,
         "客胜": 22
       },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 54,
+      "dual_rate": 78,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第4名26分，已赛15场。客队第12名20分，已赛15场。主队输这场后全胜仍有92分，不低于现在的安全线13分。客队输这场后全胜仍有86分，不低于现在的安全线13分。实力：主队进攻+0.17、防守+0.11，客队进攻-0.14、防守+0.05。主场优势0.21。本场期望进球1.58对0.83。",
+      "confidence": 55,
+      "model_points": {
+        "主胜": 54,
+        "平": 28,
+        "客胜": 18
+      },
+      "market_points": {
+        "主胜": 54,
+        "平": 23,
+        "客胜": 23
+      },
       "odds": {
-        "home": 1.62,
-        "draw": 3.72,
-        "away": 3.95,
+        "home": 1.63,
+        "draw": 3.75,
+        "away": 3.85,
         "handicap_home": 2.9,
         "handicap_draw": 3.55,
         "handicap_away": 1.95
       },
-      "weather": "3°C 多云",
+      "weather": "7°C 多云",
       "lineup": "未公布",
-      "injury": "无伤停记录",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "injury": "缺阵 主队 W. Endo（中场）、R. Gravenberch（中场）；客队 M. Mudryk（前锋）、Savio（前锋）、T. Adarabioyo（后卫）",
+      "move": "刚记下初盘",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜52 平24 客胜24。模型看主胜，市场看主胜。双选 主胜或平，胜率 76%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队近期进1.97失1.71，客队进1.12失1.52。本场期望进球1.81对1.43。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：3°C 多云。首发：未公布。",
+      "reason": "合成主胜54 平24 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 54%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第4名26分，已赛15场。客队第12名20分，已赛15场。主队输这场后全胜仍有92分，不低于现在的安全线13分。客队输这场后全胜仍有86分，不低于现在的安全线13分。实力：主队进攻+0.17、防守+0.11，客队进攻-0.14、防守+0.05。主场优势0.21。本场期望进球1.58对0.83。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 W. Endo（中场）、R. Gravenberch（中场）；客队 M. Mudryk（前锋）、Savio（前锋）、T. Adarabioyo（后卫）。天气：7°C 多云。首发：未公布。",
       "why_out": "",
+      "single": true,
+      "api_fixture_id": 1557523
+    }
+  ],
+  "board": [
+    {
+      "match_no": "周日014",
+      "league": "德甲",
+      "home": "沙尔克",
+      "away": "门兴",
+      "kickoff": "2026-12-21 02:30",
+      "cutoff": "2026-12-20 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 42,
+        "平": 27,
+        "客胜": 31
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 42,
+      "dual_rate": 73,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第16名10分，已赛13场。客队第18名6分，已赛13场。主队输这场后全胜仍有70分，不低于现在的安全线13分。客队输这场后全胜仍有66分，不低于现在的安全线13分。实力：主队进攻-0.61、防守+0.04，客队进攻-0.14、防守-0.14。主场优势0.28。本场期望进球0.98对0.99。",
+      "confidence": 48,
+      "model_points": {
+        "主胜": 34,
+        "平": 32,
+        "客胜": 34
+      },
+      "market_points": {
+        "主胜": 45,
+        "平": 25,
+        "客胜": 30
+      },
+      "odds": {
+        "home": 1.97,
+        "draw": 3.48,
+        "away": 2.9,
+        "handicap_home": 3.82,
+        "handicap_draw": 3.95,
+        "handicap_away": 1.6
+      },
+      "weather": "8°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 J. Dina Ebimbe（中场）、B. Lasme（前锋）、R. Schallenberg（中场）、L. Vozar（中场）、M. Wober（后卫）；客队 D. Hashioka（后卫）、E. Leopold（中场）、J. Leszczynski（后卫）、L. Ullrich（后卫）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": false,
+      "reason": "合成主胜42 平27 客胜31。模型看主胜，市场看主胜。双选 主胜或客胜，胜率 73%。单选 主胜，胜率 42%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第16名10分，已赛13场。客队第18名6分，已赛13场。主队输这场后全胜仍有70分，不低于现在的安全线13分。客队输这场后全胜仍有66分，不低于现在的安全线13分。实力：主队进攻-0.61、防守+0.04，客队进攻-0.14、防守-0.14。主场优势0.28。本场期望进球0.98对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Dina Ebimbe（中场）、B. Lasme（前锋）、R. Schallenberg（中场）、L. Vozar（中场）、M. Wober（后卫）；客队 D. Hashioka（后卫）、E. Leopold（中场）、J. Leszczynski（后卫）、L. Ullrich（后卫）。天气：8°C 多云。首发：未公布。",
+      "why_out": "综合分 48，未到 50",
       "single": false,
-      "api_fixture_id": 1576275
+      "api_fixture_id": 1575263
+    },
+    {
+      "match_no": "周日006",
+      "league": "英超",
+      "home": "桑德兰",
+      "away": "水晶宫",
+      "kickoff": "2026-12-20 22:00",
+      "cutoff": "2026-12-20 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 40,
+        "平": 30,
+        "客胜": 30
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 40,
+      "dual_rate": 70,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第17名13分，已赛15场。客队第20名11分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻-0.26、防守+0.03，客队进攻-0.08、防守-0.26。主场优势0.21。本场期望进球1.32对0.95。",
+      "confidence": 47,
+      "model_points": {
+        "主胜": 44,
+        "平": 31,
+        "客胜": 25
+      },
+      "market_points": {
+        "主胜": 40,
+        "平": 29,
+        "客胜": 31
+      },
+      "odds": {
+        "home": 2.23,
+        "draw": 3.0,
+        "away": 2.8,
+        "handicap_home": 5.15,
+        "handicap_draw": 3.85,
+        "handicap_away": 1.46
+      },
+      "weather": "天气暂不可用",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 O. Alderete（后卫）、D. Ballard（后卫）、A. Browne（中场）、W. Isidor（前锋）、R. Mundle（前锋）、C. Talbi（中场）；客队 T. Mitchell（后卫）、C. Riad（后卫）、I. Sarr（前锋）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": false,
+      "reason": "合成主胜40 平30 客胜30。模型看主胜，市场看主胜。双选 主胜或平，胜率 70%。单选 主胜，胜率 40%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第17名13分，已赛15场。客队第20名11分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻-0.26、防守+0.03，客队进攻-0.08、防守-0.26。主场优势0.21。本场期望进球1.32对0.95。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 O. Alderete（后卫）、D. Ballard（后卫）、A. Browne（中场）、W. Isidor（前锋）、R. Mundle（前锋）、C. Talbi（中场）；客队 T. Mitchell（后卫）、C. Riad（后卫）、I. Sarr（前锋）。天气：天气暂不可用。首发：未公布。",
+      "why_out": "综合分 47，未到 50",
+      "single": false,
+      "api_fixture_id": 1557526
+    },
+    {
+      "match_no": "周六015",
+      "league": "意甲",
+      "home": "AC米兰",
+      "away": "科莫",
+      "kickoff": "2026-12-20 01:00",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 36,
+        "平": 27,
+        "客胜": 37
+      },
+      "pick": [
+        "客胜",
+        "主胜"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 37,
+      "dual_rate": 73,
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第3名34分，已赛15场。客队第5名32分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线12分。客队输这场后全胜仍有98分，不低于现在的安全线12分。实力：主队进攻+0.25、防守+0.28，客队进攻+0.28、防守+0.49。主场优势0.15。本场期望进球0.96对1.04。",
+      "confidence": 45,
+      "model_points": {
+        "主胜": 33,
+        "平": 29,
+        "客胜": 38
+      },
+      "market_points": {
+        "主胜": 36,
+        "平": 27,
+        "客胜": 37
+      },
+      "odds": {
+        "home": 2.42,
+        "draw": 3.3,
+        "away": 2.37,
+        "handicap_home": 1.41,
+        "handicap_draw": 4.1,
+        "handicap_away": 5.4
+      },
+      "weather": "8°C 小雨",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 S. Chukwueze（前锋）、P. Estupinan（后卫）、M. Gabbia（后卫）、R. Loftus-Cheek（中场）、A. Rabiot（中场）、A. Saelemaekers（中场）；客队 M. Kean（前锋）、J. Rodriguez（前锋）、J. Addai（中场）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": false,
+      "reason": "合成主胜36 平27 客胜37。模型看客胜，市场看客胜。双选 客胜或主胜，胜率 73%。单选 客胜，胜率 37%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第3名34分，已赛15场。客队第5名32分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线12分。客队输这场后全胜仍有98分，不低于现在的安全线12分。实力：主队进攻+0.25、防守+0.28，客队进攻+0.28、防守+0.49。主场优势0.15。本场期望进球0.96对1.04。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 S. Chukwueze（前锋）、P. Estupinan（后卫）、M. Gabbia（后卫）、R. Loftus-Cheek（中场）、A. Rabiot（中场）、A. Saelemaekers（中场）；客队 M. Kean（前锋）、J. Rodriguez（前锋）、J. Addai（中场）。天气：8°C 小雨。首发：未公布。",
+      "why_out": "综合分 45，未到 50",
+      "single": false,
+      "api_fixture_id": 1550237
     },
     {
       "match_no": "周五002",
@@ -302,9 +1442,9 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "-1",
       "points": {
-        "主胜": 45,
-        "平": 25,
-        "客胜": 30
+        "主胜": 41,
+        "平": 28,
+        "客胜": 31
       },
       "pick": [
         "主胜",
@@ -313,542 +1453,39 @@
       "single_pick": [
         "主胜"
       ],
-      "single_rate": 45,
-      "dual_rate": 75,
-      "context": "Coupe de France Round of 64。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进1.68失1.20，客队进1.47失1.46。本场期望进球1.74对1.40。",
-      "confidence": 50,
+      "single_rate": 41,
+      "dual_rate": 72,
+      "context": "Coupe de France Round of 64。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻-0.02、防守-0.07，客队进攻+0.07、防守+0.05。主场优势0.22。本场期望进球1.39对1.38。",
+      "confidence": 38,
       "model_points": {
-        "主胜": 45,
-        "平": 25,
-        "客胜": 30
+        "主胜": 37,
+        "平": 26,
+        "客胜": 37
       },
       "market_points": {
-        "主胜": 45,
-        "平": 25,
+        "主胜": 41,
+        "平": 29,
         "客胜": 30
       },
       "odds": {
-        "home": 1.95,
-        "draw": 3.45,
-        "away": 2.97,
-        "handicap_home": 3.75,
-        "handicap_draw": 3.85,
-        "handicap_away": 1.63
+        "home": 2.11,
+        "draw": 3.06,
+        "away": 2.95,
+        "handicap_home": 4.55,
+        "handicap_draw": 3.7,
+        "handicap_away": 1.54
       },
       "weather": "12°C 小雨",
       "lineup": "未公布",
-      "injury": "无伤停记录",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "injury": "无关键位置伤停",
+      "move": "较初盘 +8.2% · 近1小时 +8.2% · 高危升水",
       "low_price": false,
-      "qualified": true,
-      "reason": "合成主胜45 平25 客胜30。模型看主胜，市场看主胜。双选 主胜或客胜，胜率 75%。单选 主胜，胜率 45%。综合分 50，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Coupe de France Round of 64。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进1.68失1.20，客队进1.47失1.46。本场期望进球1.74对1.40。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：12°C 小雨。首发：未公布。",
-      "why_out": "",
+      "qualified": false,
+      "reason": "合成主胜41 平28 客胜31。模型看主胜，市场看主胜。双选 主胜或客胜，胜率 72%。单选 主胜，胜率 41%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Coupe de France Round of 64。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻-0.02、防守-0.07，客队进攻+0.07、防守+0.05。主场优势0.22。本场期望进球1.39对1.38。。命中率等完场后每满 10 场再算。伤停：无关键位置伤停。天气：12°C 小雨。首发：未公布。",
+      "why_out": "赔率急升，方向不稳，不上榜",
       "single": false,
       "api_fixture_id": 1653662
-    }
-  ],
-  "combos": {
-    "2": {
-      "size": 2,
-      "confidence": 60,
-      "odds": 1.79,
-      "legs": [
-        {
-          "match_no": "周五006",
-          "league": "德甲",
-          "home": "拜仁",
-          "away": "不来梅",
-          "kickoff": "2026-12-19 03:30",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "-1",
-          "points": {
-            "主胜": 69,
-            "平": 17,
-            "客胜": 14
-          },
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "single_pick": [
-            "主胜"
-          ],
-          "single_rate": 69,
-          "dual_rate": 86,
-          "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。",
-          "confidence": 63,
-          "model_points": {
-            "主胜": 62,
-            "平": 20,
-            "客胜": 18
-          },
-          "market_points": {
-            "主胜": 71,
-            "平": 16,
-            "客胜": 13
-          },
-          "odds": {
-            "home": 1.25,
-            "draw": 5.35,
-            "away": 6.55,
-            "handicap_home": 1.74,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.12
-          },
-          "weather": "天气暂不可用",
-          "lineup": "未公布",
-          "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：天气暂不可用。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1575257
-        },
-        {
-          "match_no": "周五008",
-          "league": "美职联",
-          "home": "温哥华",
-          "away": "新英格兰",
-          "kickoff": "2026-12-19 10:00",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "-1",
-          "points": {
-            "主胜": 58,
-            "平": 24,
-            "客胜": 18
-          },
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "single_pick": [
-            "主胜"
-          ],
-          "single_rate": 58,
-          "dual_rate": 82,
-          "context": "Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。",
-          "confidence": 57,
-          "model_points": {
-            "主胜": 47,
-            "平": 26,
-            "客胜": 27
-          },
-          "market_points": {
-            "主胜": 62,
-            "平": 23,
-            "客胜": 15
-          },
-          "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
-          },
-          "weather": "—",
-          "lineup": "未公布",
-          "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜58 平24 客胜18。模型看主胜，市场看主胜。双选 主胜或平，胜率 82%。单选 主胜，胜率 58%。综合分 57，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1657004
-        }
-      ]
     },
-    "3": {
-      "size": 3,
-      "confidence": 58,
-      "odds": 2.7,
-      "legs": [
-        {
-          "match_no": "周五006",
-          "league": "德甲",
-          "home": "拜仁",
-          "away": "不来梅",
-          "kickoff": "2026-12-19 03:30",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "-1",
-          "points": {
-            "主胜": 69,
-            "平": 17,
-            "客胜": 14
-          },
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "single_pick": [
-            "主胜"
-          ],
-          "single_rate": 69,
-          "dual_rate": 86,
-          "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。",
-          "confidence": 63,
-          "model_points": {
-            "主胜": 62,
-            "平": 20,
-            "客胜": 18
-          },
-          "market_points": {
-            "主胜": 71,
-            "平": 16,
-            "客胜": 13
-          },
-          "odds": {
-            "home": 1.25,
-            "draw": 5.35,
-            "away": 6.55,
-            "handicap_home": 1.74,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.12
-          },
-          "weather": "天气暂不可用",
-          "lineup": "未公布",
-          "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：天气暂不可用。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1575257
-        },
-        {
-          "match_no": "周五008",
-          "league": "美职联",
-          "home": "温哥华",
-          "away": "新英格兰",
-          "kickoff": "2026-12-19 10:00",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "-1",
-          "points": {
-            "主胜": 58,
-            "平": 24,
-            "客胜": 18
-          },
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "single_pick": [
-            "主胜"
-          ],
-          "single_rate": 58,
-          "dual_rate": 82,
-          "context": "Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。",
-          "confidence": 57,
-          "model_points": {
-            "主胜": 47,
-            "平": 26,
-            "客胜": 27
-          },
-          "market_points": {
-            "主胜": 62,
-            "平": 23,
-            "客胜": 15
-          },
-          "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
-          },
-          "weather": "—",
-          "lineup": "未公布",
-          "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜58 平24 客胜18。模型看主胜，市场看主胜。双选 主胜或平，胜率 82%。单选 主胜，胜率 58%。综合分 57，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1657004
-        },
-        {
-          "match_no": "周五005",
-          "league": "荷乙",
-          "home": "格拉夫",
-          "away": "赫拉克勒",
-          "kickoff": "2026-12-19 03:00",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "+1",
-          "points": {
-            "主胜": 23,
-            "平": 22,
-            "客胜": 55
-          },
-          "pick": [
-            "客胜",
-            "主胜"
-          ],
-          "single_pick": [
-            "客胜"
-          ],
-          "single_rate": 55,
-          "dual_rate": 78,
-          "context": "Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.38失1.57，客队进3.17失1.06。本场期望进球1.51对1.87。",
-          "confidence": 55,
-          "model_points": {
-            "主胜": 31,
-            "平": 24,
-            "客胜": 45
-          },
-          "market_points": {
-            "主胜": 21,
-            "平": 21,
-            "客胜": 58
-          },
-          "odds": {
-            "home": 4.18,
-            "draw": 4.2,
-            "away": 1.51,
-            "handicap_home": 2.17,
-            "handicap_draw": 3.7,
-            "handicap_away": 2.45
-          },
-          "weather": "—",
-          "lineup": "未公布",
-          "injury": "无伤停记录",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜23 平22 客胜55。模型看客胜，市场看客胜。双选 客胜或主胜，胜率 78%。单选 客胜，胜率 55%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.38失1.57，客队进3.17失1.06。本场期望进球1.51对1.87。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：—。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1551928
-        }
-      ]
-    },
-    "4": {
-      "size": 4,
-      "confidence": 57,
-      "odds": 4.26,
-      "legs": [
-        {
-          "match_no": "周五006",
-          "league": "德甲",
-          "home": "拜仁",
-          "away": "不来梅",
-          "kickoff": "2026-12-19 03:30",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "-1",
-          "points": {
-            "主胜": 69,
-            "平": 17,
-            "客胜": 14
-          },
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "single_pick": [
-            "主胜"
-          ],
-          "single_rate": 69,
-          "dual_rate": 86,
-          "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。",
-          "confidence": 63,
-          "model_points": {
-            "主胜": 62,
-            "平": 20,
-            "客胜": 18
-          },
-          "market_points": {
-            "主胜": 71,
-            "平": 16,
-            "客胜": 13
-          },
-          "odds": {
-            "home": 1.25,
-            "draw": 5.35,
-            "away": 6.55,
-            "handicap_home": 1.74,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.12
-          },
-          "weather": "天气暂不可用",
-          "lineup": "未公布",
-          "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：天气暂不可用。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1575257
-        },
-        {
-          "match_no": "周五008",
-          "league": "美职联",
-          "home": "温哥华",
-          "away": "新英格兰",
-          "kickoff": "2026-12-19 10:00",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "-1",
-          "points": {
-            "主胜": 58,
-            "平": 24,
-            "客胜": 18
-          },
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "single_pick": [
-            "主胜"
-          ],
-          "single_rate": 58,
-          "dual_rate": 82,
-          "context": "Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。",
-          "confidence": 57,
-          "model_points": {
-            "主胜": 47,
-            "平": 26,
-            "客胜": 27
-          },
-          "market_points": {
-            "主胜": 62,
-            "平": 23,
-            "客胜": 15
-          },
-          "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
-          },
-          "weather": "—",
-          "lineup": "未公布",
-          "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜58 平24 客胜18。模型看主胜，市场看主胜。双选 主胜或平，胜率 82%。单选 主胜，胜率 58%。综合分 57，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1657004
-        },
-        {
-          "match_no": "周五005",
-          "league": "荷乙",
-          "home": "格拉夫",
-          "away": "赫拉克勒",
-          "kickoff": "2026-12-19 03:00",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "+1",
-          "points": {
-            "主胜": 23,
-            "平": 22,
-            "客胜": 55
-          },
-          "pick": [
-            "客胜",
-            "主胜"
-          ],
-          "single_pick": [
-            "客胜"
-          ],
-          "single_rate": 55,
-          "dual_rate": 78,
-          "context": "Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.38失1.57，客队进3.17失1.06。本场期望进球1.51对1.87。",
-          "confidence": 55,
-          "model_points": {
-            "主胜": 31,
-            "平": 24,
-            "客胜": 45
-          },
-          "market_points": {
-            "主胜": 21,
-            "平": 21,
-            "客胜": 58
-          },
-          "odds": {
-            "home": 4.18,
-            "draw": 4.2,
-            "away": 1.51,
-            "handicap_home": 2.17,
-            "handicap_draw": 3.7,
-            "handicap_away": 2.45
-          },
-          "weather": "—",
-          "lineup": "未公布",
-          "injury": "无伤停记录",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜23 平22 客胜55。模型看客胜，市场看客胜。双选 客胜或主胜，胜率 78%。单选 客胜，胜率 55%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.38失1.57，客队进3.17失1.06。本场期望进球1.51对1.87。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：—。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1551928
-        },
-        {
-          "match_no": "周五001",
-          "league": "澳超",
-          "home": "悉尼FC",
-          "away": "珀斯光荣",
-          "kickoff": "2026-12-18 16:40",
-          "cutoff": "2026-12-18 16:20",
-          "handicap": "-1",
-          "points": {
-            "主胜": 53,
-            "平": 25,
-            "客胜": 22
-          },
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "single_pick": [
-            "主胜"
-          ],
-          "single_rate": 53,
-          "dual_rate": 78,
-          "context": "A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。",
-          "confidence": 54,
-          "model_points": {
-            "主胜": 42,
-            "平": 30,
-            "客胜": 28
-          },
-          "market_points": {
-            "主胜": 56,
-            "平": 24,
-            "客胜": 20
-          },
-          "odds": {
-            "home": 1.58,
-            "draw": 3.65,
-            "away": 4.3,
-            "handicap_home": 2.84,
-            "handicap_draw": 3.4,
-            "handicap_away": 2.03
-          },
-          "weather": "21°C 小雨",
-          "lineup": "已确认",
-          "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "合成主胜53 平25 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 53%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence。天气：21°C 小雨。首发：已确认。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1593720
-        }
-      ]
-    }
-  },
-  "singles": [],
-  "board": [
     {
       "match_no": "周五004",
       "league": "意甲",
@@ -858,9 +1495,9 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "+1",
       "points": {
-        "主胜": 33,
-        "平": 23,
-        "客胜": 44
+        "主胜": 30,
+        "平": 22,
+        "客胜": 48
       },
       "pick": [
         "客胜",
@@ -869,38 +1506,197 @@
       "single_pick": [
         "客胜"
       ],
-      "single_rate": 44,
-      "dual_rate": 77,
-      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.53。",
-      "confidence": 34,
+      "single_rate": 48,
+      "dual_rate": 78,
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队进攻+0.61、防守-0.29，客队进攻+0.21、防守+0.24。主场优势0.15。本场期望进球1.81对1.79。",
+      "confidence": 36,
       "model_points": {
-        "主胜": 37,
-        "平": 26,
-        "客胜": 37
+        "主胜": 40,
+        "平": 21,
+        "客胜": 39
       },
       "market_points": {
-        "主胜": 32,
-        "平": 23,
-        "客胜": 45
+        "主胜": 27,
+        "平": 22,
+        "客胜": 51
       },
       "odds": {
-        "home": 2.71,
-        "draw": 3.85,
-        "away": 1.96,
-        "handicap_home": 1.61,
-        "handicap_draw": 4.1,
-        "handicap_away": 3.65
+        "home": 3.2,
+        "draw": 4.01,
+        "away": 1.73,
+        "handicap_home": 1.8,
+        "handicap_draw": 3.45,
+        "handicap_away": 3.4
       },
       "weather": "11°C 多云",
       "lineup": "未公布",
-      "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "injury": "缺阵 主队 D. Birligea（前锋）、I. Monterisi（后卫）；客队 A. Pedraza（后卫）、J. Sutalo（后卫）",
+      "move": "较初盘 -11.7% · 近1小时 -11.7% · 正常",
       "low_price": false,
       "qualified": false,
-      "reason": "合成主胜33 平23 客胜44。模型看主胜，市场看客胜。双选 客胜或主胜，胜率 77%。单选 客胜，胜率 44%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.53。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo。天气：11°C 多云。首发：未公布。",
+      "reason": "合成主胜30 平22 客胜48。模型看主胜，市场看客胜。双选 客胜或主胜，胜率 78%。单选 客胜，胜率 48%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队进攻+0.61、防守-0.29，客队进攻+0.21、防守+0.24。主场优势0.15。本场期望进球1.81对1.79。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 D. Birligea（前锋）、I. Monterisi（后卫）；客队 A. Pedraza（后卫）、J. Sutalo（后卫）。天气：11°C 多云。首发：未公布。",
       "why_out": "模型看主胜，市场看客胜，第一方向相反，不进推荐",
       "single": false,
       "api_fixture_id": 1550241
+    },
+    {
+      "match_no": "周六017",
+      "league": "德甲",
+      "home": "莱红牛",
+      "away": "多特蒙德",
+      "kickoff": "2026-12-20 01:30",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 43,
+        "平": 23,
+        "客胜": 34
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 43,
+      "dual_rate": 77,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第5名22分，已赛13场。客队第1名30分，已赛13场。主队输这场后全胜仍有82分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.36、防守+0.04，客队进攻+0.20、防守+0.52。主场优势0.28。本场期望进球1.36对1.39。",
+      "confidence": 34,
+      "model_points": {
+        "主胜": 36,
+        "平": 26,
+        "客胜": 38
+      },
+      "market_points": {
+        "主胜": 45,
+        "平": 23,
+        "客胜": 32
+      },
+      "odds": {
+        "home": 1.95,
+        "draw": 3.9,
+        "away": 2.7,
+        "handicap_home": 3.6,
+        "handicap_draw": 4.15,
+        "handicap_away": 1.61
+      },
+      "weather": "8°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 M. Guiu（前锋）、A. Ouedraogo（中场）、N. Seiwald（中场）；客队 S. Inacio（前锋）、G. Kobel（门将）、G. Konstantelias（中场）、F. Nmecha（中场）、L. Reggiani（后卫）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": false,
+      "reason": "合成主胜43 平23 客胜34。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 77%。单选 主胜，胜率 43%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第5名22分，已赛13场。客队第1名30分，已赛13场。主队输这场后全胜仍有82分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.36、防守+0.04，客队进攻+0.20、防守+0.52。主场优势0.28。本场期望进球1.36对1.39。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Guiu（前锋）、A. Ouedraogo（中场）、N. Seiwald（中场）；客队 S. Inacio（前锋）、G. Kobel（门将）、G. Konstantelias（中场）、F. Nmecha（中场）、L. Reggiani（后卫）。天气：8°C 多云。首发：未公布。",
+      "why_out": "模型看客胜，市场看主胜，第一方向相反，不进推荐",
+      "single": false,
+      "api_fixture_id": 1575258
+    },
+    {
+      "match_no": "周日003",
+      "league": "意甲",
+      "home": "佛罗伦萨",
+      "away": "博洛尼亚",
+      "kickoff": "2026-12-20 19:30",
+      "cutoff": "2026-12-20 19:10",
+      "handicap": "-1",
+      "points": {
+        "主胜": 42,
+        "平": 27,
+        "客胜": 31
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 42,
+      "dual_rate": 73,
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第16名12分，已赛15场。客队第8名22分，已赛15场。主队输这场后全胜仍有78分，不低于现在的安全线12分。客队输这场后全胜仍有88分，不低于现在的安全线12分。实力：主队进攻-0.05、防守-0.13，客队进攻+0.03、防守+0.12。主场优势0.15。本场期望进球1.08对1.24。",
+      "confidence": 33,
+      "model_points": {
+        "主胜": 33,
+        "平": 27,
+        "客胜": 40
+      },
+      "market_points": {
+        "主胜": 44,
+        "平": 27,
+        "客胜": 29
+      },
+      "odds": {
+        "home": 2.01,
+        "draw": 3.2,
+        "away": 3.05,
+        "handicap_home": 4.4,
+        "handicap_draw": 3.65,
+        "handicap_away": 1.57
+      },
+      "weather": "15°C 小雨",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 M. Pongracic（后卫）、V. Valdepenas（后卫）；客队 J. Enem（前锋）、L. Ferguson（中场）、E. Holm（后卫）、J. Miranda（中场）、R. Orsolini（前锋）、T. Pobega（中场）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": false,
+      "reason": "合成主胜42 平27 客胜31。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 73%。单选 主胜，胜率 42%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第16名12分，已赛15场。客队第8名22分，已赛15场。主队输这场后全胜仍有78分，不低于现在的安全线12分。客队输这场后全胜仍有88分，不低于现在的安全线12分。实力：主队进攻-0.05、防守-0.13，客队进攻+0.03、防守+0.12。主场优势0.15。本场期望进球1.08对1.24。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Pongracic（后卫）、V. Valdepenas（后卫）；客队 J. Enem（前锋）、L. Ferguson（中场）、E. Holm（后卫）、J. Miranda（中场）、R. Orsolini（前锋）、T. Pobega（中场）。天气：15°C 小雨。首发：未公布。",
+      "why_out": "模型看客胜，市场看主胜，第一方向相反，不进推荐",
+      "single": false,
+      "api_fixture_id": 1550240
+    },
+    {
+      "match_no": "周日008",
+      "league": "意甲",
+      "home": "威尼斯",
+      "away": "蒙扎",
+      "kickoff": "2026-12-20 22:00",
+      "cutoff": "2026-12-20 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 41,
+        "平": 26,
+        "客胜": 33
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 41,
+      "dual_rate": 74,
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第19名11分，已赛15场。客队第14名16分，已赛15场。主队输这场后全胜仍有77分，不低于现在的安全线12分。客队输这场后全胜仍有82分，不低于现在的安全线12分。实力：主队进攻-0.53、防守-0.14，客队进攻+0.29、防守-0.30。主场优势0.15。本场期望进球1.05对1.60。",
+      "confidence": 33,
+      "model_points": {
+        "主胜": 25,
+        "平": 24,
+        "客胜": 51
+      },
+      "market_points": {
+        "主胜": 44,
+        "平": 27,
+        "客胜": 29
+      },
+      "odds": {
+        "home": 1.99,
+        "draw": 3.25,
+        "away": 3.05,
+        "handicap_home": 4.17,
+        "handicap_draw": 3.7,
+        "handicap_away": 1.59
+      },
+      "weather": "12°C 小雨",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 B. Franjic（中场）；客队 S. Birindelli（后卫）、P. Ciurria（前锋）、L. Lucchesi（后卫）、C. Ngonge（前锋）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": false,
+      "reason": "合成主胜41 平26 客胜33。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 74%。单选 主胜，胜率 41%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第19名11分，已赛15场。客队第14名16分，已赛15场。主队输这场后全胜仍有77分，不低于现在的安全线12分。客队输这场后全胜仍有82分，不低于现在的安全线12分。实力：主队进攻-0.53、防守-0.14，客队进攻+0.29、防守-0.30。主场优势0.15。本场期望进球1.05对1.60。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Franjic（中场）；客队 S. Birindelli（后卫）、P. Ciurria（前锋）、L. Lucchesi（后卫）、C. Ngonge（前锋）。天气：12°C 小雨。首发：未公布。",
+      "why_out": "模型看客胜，市场看主胜，第一方向相反，不进推荐",
+      "single": false,
+      "api_fixture_id": 1550246
     },
     {
       "match_no": "周五007",
@@ -919,21 +1715,21 @@
       "single_pick": [],
       "single_rate": 0,
       "dual_rate": 0,
-      "context": "未取到赛事阶段和积分榜两队近期完场不足，实力数字没有写。",
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
       "confidence": 10,
       "model_points": null,
       "market_points": {
-        "主胜": 50,
-        "平": 27,
+        "主胜": 44,
+        "平": 33,
         "客胜": 23
       },
       "odds": {
-        "home": 1.77,
-        "draw": 3.2,
-        "away": 3.82,
-        "handicap_home": 3.45,
-        "handicap_draw": 3.45,
-        "handicap_away": 1.79
+        "home": 1.98,
+        "draw": 2.7,
+        "away": 3.8,
+        "handicap_home": 4.45,
+        "handicap_draw": 3.36,
+        "handicap_away": 1.62
       },
       "weather": "—",
       "lineup": "未公布",
@@ -941,7 +1737,667 @@
       "move": "没有合成方向",
       "low_price": false,
       "qualified": false,
-      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜两队近期完场不足，实力数字没有写。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六001",
+      "league": "日职联",
+      "home": "水户蜀葵",
+      "away": "FC东京",
+      "kickoff": "2026-12-19 13:00",
+      "cutoff": "2026-12-19 12:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 11,
+        "平": 20,
+        "客胜": 69
+      },
+      "odds": {
+        "home": 8.0,
+        "draw": 4.4,
+        "away": 1.27,
+        "handicap_home": 2.93,
+        "handicap_draw": 3.15,
+        "handicap_away": 2.08
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六002",
+      "league": "日职联",
+      "home": "长崎航海",
+      "away": "浦和红钻",
+      "kickoff": "2026-12-19 13:30",
+      "cutoff": "2026-12-19 13:10",
+      "handicap": "+1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 21,
+        "平": 23,
+        "客胜": 56
+      },
+      "odds": {
+        "home": 4.1,
+        "draw": 3.75,
+        "away": 1.59,
+        "handicap_home": 2.0,
+        "handicap_draw": 3.4,
+        "handicap_away": 2.9
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六003",
+      "league": "日职联",
+      "home": "神户胜利",
+      "away": "横滨水手",
+      "kickoff": "2026-12-19 14:00",
+      "cutoff": "2026-12-19 13:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 49,
+        "平": 25,
+        "客胜": 26
+      },
+      "odds": {
+        "home": 1.81,
+        "draw": 3.5,
+        "away": 3.32,
+        "handicap_home": 3.5,
+        "handicap_draw": 3.6,
+        "handicap_away": 1.74
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六004",
+      "league": "日职联",
+      "home": "川崎前锋",
+      "away": "柏太阳神",
+      "kickoff": "2026-12-19 15:00",
+      "cutoff": "2026-12-19 14:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 32,
+        "平": 24,
+        "客胜": 44
+      },
+      "odds": {
+        "home": 2.75,
+        "draw": 3.6,
+        "away": 2.01,
+        "handicap_home": 1.58,
+        "handicap_draw": 4.0,
+        "handicap_away": 3.9
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六005",
+      "league": "澳超",
+      "home": "墨尔本城",
+      "away": "墨胜利",
+      "kickoff": "2026-12-19 16:40",
+      "cutoff": "2026-12-19 16:20",
+      "handicap": "+1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 34,
+        "平": 28,
+        "客胜": 38
+      },
+      "odds": {
+        "home": 2.57,
+        "draw": 3.17,
+        "away": 2.3,
+        "handicap_home": 1.45,
+        "handicap_draw": 3.95,
+        "handicap_away": 5.1
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六006",
+      "league": "英超",
+      "home": "布伦特",
+      "away": "纽卡斯尔",
+      "kickoff": "2026-12-19 20:30",
+      "cutoff": "2026-12-19 20:10",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 51,
+        "平": 24,
+        "客胜": 25
+      },
+      "odds": {
+        "home": 1.75,
+        "draw": 3.6,
+        "away": 3.45,
+        "handicap_home": 3.2,
+        "handicap_draw": 3.7,
+        "handicap_away": 1.8
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六008",
+      "league": "西甲",
+      "home": "塞维利亚",
+      "away": "桑德竞技",
+      "kickoff": "2026-12-19 21:00",
+      "cutoff": "2026-12-19 20:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 63,
+        "平": 20,
+        "客胜": 17
+      },
+      "odds": {
+        "home": 1.38,
+        "draw": 4.5,
+        "away": 5.2,
+        "handicap_home": 2.18,
+        "handicap_draw": 3.6,
+        "handicap_away": 2.48
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六010",
+      "league": "德甲",
+      "home": "埃弗斯堡",
+      "away": "汉堡",
+      "kickoff": "2026-12-19 22:30",
+      "cutoff": "2026-12-19 22:10",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 54,
+        "平": 23,
+        "客胜": 23
+      },
+      "odds": {
+        "home": 1.64,
+        "draw": 3.8,
+        "away": 3.75,
+        "handicap_home": 2.9,
+        "handicap_draw": 3.65,
+        "handicap_away": 1.92
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六012",
+      "league": "英超",
+      "home": "利兹联",
+      "away": "富勒姆",
+      "kickoff": "2026-12-19 23:00",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 53,
+        "平": 26,
+        "客胜": 21
+      },
+      "odds": {
+        "home": 1.65,
+        "draw": 3.35,
+        "away": 4.25,
+        "handicap_home": 3.15,
+        "handicap_draw": 3.3,
+        "handicap_away": 1.93
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六014",
+      "league": "荷甲",
+      "home": "SBV精英",
+      "away": "阿尔克马",
+      "kickoff": "2026-12-19 23:30",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 20,
+        "平": 23,
+        "客胜": 57
+      },
+      "odds": {
+        "home": 4.3,
+        "draw": 3.9,
+        "away": 1.54,
+        "handicap_home": 2.07,
+        "handicap_draw": 3.45,
+        "handicap_away": 2.73
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周六018",
+      "league": "西甲",
+      "home": "奥萨苏纳",
+      "away": "比利亚雷",
+      "kickoff": "2026-12-20 01:30",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "+1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 29,
+        "平": 26,
+        "客胜": 45
+      },
+      "odds": {
+        "home": 3.0,
+        "draw": 3.35,
+        "away": 1.97,
+        "handicap_home": 1.61,
+        "handicap_draw": 3.75,
+        "handicap_away": 3.98
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周日001",
+      "league": "澳超",
+      "home": "阿德莱德",
+      "away": "纽喷气机",
+      "kickoff": "2026-12-20 16:00",
+      "cutoff": "2026-12-20 15:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 41,
+        "平": 23,
+        "客胜": 36
+      },
+      "odds": {
+        "home": 2.14,
+        "draw": 3.81,
+        "away": 2.44,
+        "handicap_home": 4.08,
+        "handicap_draw": 4.3,
+        "handicap_away": 1.51
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周日002",
+      "league": "荷甲",
+      "home": "奈梅亨",
+      "away": "海牙",
+      "kickoff": "2026-12-20 19:15",
+      "cutoff": "2026-12-20 18:55",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 65,
+        "平": 19,
+        "客胜": 16
+      },
+      "odds": {
+        "home": 1.34,
+        "draw": 4.65,
+        "away": 5.6,
+        "handicap_home": 2.05,
+        "handicap_draw": 3.7,
+        "handicap_away": 2.62
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周日004",
+      "league": "西甲",
+      "home": "巴列卡诺",
+      "away": "马拉加",
+      "kickoff": "2026-12-20 21:00",
+      "cutoff": "2026-12-20 20:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 63,
+        "平": 21,
+        "客胜": 16
+      },
+      "odds": {
+        "home": 1.4,
+        "draw": 4.15,
+        "away": 5.45,
+        "handicap_home": 2.3,
+        "handicap_draw": 3.48,
+        "handicap_away": 2.4
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null
+    },
+    {
+      "match_no": "周日005",
+      "league": "法国杯",
+      "home": "里昂",
+      "away": "南锡",
+      "kickoff": "2026-12-20 21:45",
+      "cutoff": "2026-12-20 21:25",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 70,
+        "平": 18,
+        "客胜": 12
+      },
+      "odds": {
+        "home": 1.25,
+        "draw": 4.85,
+        "away": 7.5,
+        "handicap_home": 1.85,
+        "handicap_draw": 3.6,
+        "handicap_away": 3.12
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
       "why_out": "未匹配到 API-Football 场次",
       "single": false,
       "api_fixture_id": null
@@ -957,9 +2413,168 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "-1",
       "points": {
+        "主胜": 74,
+        "平": 15,
+        "客胜": 11
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 74,
+      "dual_rate": 89,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。",
+      "confidence": 65,
+      "model_points": {
+        "主胜": 80,
+        "平": 13,
+        "客胜": 7
+      },
+      "market_points": {
+        "主胜": 72,
+        "平": 16,
+        "客胜": 12
+      },
+      "odds": {
+        "home": 1.22,
+        "draw": 5.45,
+        "away": 7.35,
+        "handicap_home": 1.69,
+        "handicap_draw": 4.1,
+        "handicap_away": 3.3
+      },
+      "weather": "2°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）",
+      "move": "较初盘 -2.4% · 近1小时 -2.4% · 正常",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜74 平15 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 74%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻+0.69、防守+0.37，客队进攻-0.10、防守-0.05。主场优势0.28。本场期望进球2.88对0.75。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane（前锋）、J. Kimmich（中场）、K. Laimer（后卫）、J. Musiala（中场）、M. Neuer（门将）、I. Saibari（中场）；客队 S. Alvero（中场）、O. Deman（后卫）、M. Friedl（后卫）、S. Musah（前锋）、M. N'Diaye（后卫）、K. Quetant（前锋）。天气：2°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575257
+    },
+    {
+      "match_no": "周六013",
+      "league": "英超",
+      "home": "曼城",
+      "away": "赫尔城",
+      "kickoff": "2026-12-19 23:00",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-2",
+      "points": {
+        "主胜": 73,
+        "平": 16,
+        "客胜": 11
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 73,
+      "dual_rate": 89,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。",
+      "confidence": 65,
+      "model_points": {
+        "主胜": 50,
+        "平": 30,
+        "客胜": 20
+      },
+      "market_points": {
+        "主胜": 78,
+        "平": 13,
+        "客胜": 9
+      },
+      "odds": {
+        "home": 1.12,
+        "draw": 6.75,
+        "away": 10.2,
+        "handicap_home": 2.46,
+        "handicap_draw": 3.9,
+        "handicap_away": 2.1
+      },
+      "weather": "8°C 晴",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜73 平16 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 73%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）。天气：8°C 晴。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1557524
+    },
+    {
+      "match_no": "周日012",
+      "league": "英超",
+      "home": "阿森纳",
+      "away": "曼联",
+      "kickoff": "2026-12-21 00:30",
+      "cutoff": "2026-12-20 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 71,
+        "平": 18,
+        "客胜": 11
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 71,
+      "dual_rate": 89,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。",
+      "confidence": 64,
+      "model_points": {
         "主胜": 69,
-        "平": 17,
-        "客胜": 14
+        "平": 21,
+        "客胜": 10
+      },
+      "market_points": {
+        "主胜": 70,
+        "平": 18,
+        "客胜": 12
+      },
+      "odds": {
+        "home": 1.24,
+        "draw": 5.0,
+        "away": 7.5,
+        "handicap_home": 1.8,
+        "handicap_draw": 3.75,
+        "handicap_away": 3.15
+      },
+      "weather": "7°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜71 平18 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 71%。综合分 64，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）。天气：7°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1557517
+    },
+    {
+      "match_no": "周六011",
+      "league": "英超",
+      "home": "伯恩茅斯",
+      "away": "考文垂",
+      "kickoff": "2026-12-19 23:00",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 69,
+        "平": 19,
+        "客胜": 12
       },
       "pick": [
         "主胜",
@@ -969,136 +2584,37 @@
         "主胜"
       ],
       "single_rate": 69,
-      "dual_rate": 86,
-      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。",
+      "dual_rate": 88,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第11名22分，已赛15场。客队第15名15分，已赛15场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有81分，不低于现在的安全线13分。实力：主队进攻+0.14、防守+0.00，客队进攻-0.19、防守-0.46。主场优势0.21。本场期望进球2.46对0.92。",
       "confidence": 63,
       "model_points": {
-        "主胜": 62,
-        "平": 20,
-        "客胜": 18
+        "主胜": 70,
+        "平": 19,
+        "客胜": 11
       },
       "market_points": {
-        "主胜": 71,
-        "平": 16,
-        "客胜": 13
+        "主胜": 70,
+        "平": 18,
+        "客胜": 12
       },
       "odds": {
-        "home": 1.25,
-        "draw": 5.35,
-        "away": 6.55,
-        "handicap_home": 1.74,
-        "handicap_draw": 4.1,
-        "handicap_away": 3.12
+        "home": 1.26,
+        "draw": 4.75,
+        "away": 7.4,
+        "handicap_home": 1.87,
+        "handicap_draw": 3.65,
+        "handicap_away": 3.02
       },
-      "weather": "天气暂不可用",
+      "weather": "10°C 多云",
       "lineup": "未公布",
-      "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "injury": "缺阵 主队 J. Araujo（后卫）、J. Sanchez（后卫）、A. Toth（中场）；客队 T. Awoniyi（前锋）、J. Eccles（中场）",
+      "move": "刚记下初盘",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：天气暂不可用。首发：未公布。",
+      "reason": "合成主胜69 平19 客胜12。模型看主胜，市场看主胜。双选 主胜或平，胜率 88%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第11名22分，已赛15场。客队第15名15分，已赛15场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有81分，不低于现在的安全线13分。实力：主队进攻+0.14、防守+0.00，客队进攻-0.19、防守-0.46。主场优势0.21。本场期望进球2.46对0.92。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Araujo（后卫）、J. Sanchez（后卫）、A. Toth（中场）；客队 T. Awoniyi（前锋）、J. Eccles（中场）。天气：10°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
-      "api_fixture_id": 1575257
-    },
-    {
-      "match_no": "",
-      "league": "荷乙",
-      "home": "FC Volendam",
-      "away": "Emmen",
-      "kickoff": "2026-12-19 03:00",
-      "cutoff": "",
-      "handicap": "",
-      "points": {
-        "主胜": 63,
-        "平": 19,
-        "客胜": 18
-      },
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "single_pick": [
-        "主胜"
-      ],
-      "single_rate": 63,
-      "dual_rate": 82,
-      "context": "荷乙 Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进2.10失1.90，客队进1.77失2.43。本场期望进球2.55对1.30。",
-      "confidence": 63,
-      "model_points": {
-        "主胜": 63,
-        "平": 19,
-        "客胜": 18
-      },
-      "market_points": null,
-      "odds": {
-        "home": null,
-        "draw": null,
-        "away": null
-      },
-      "weather": "9°C 多云",
-      "lineup": "方向不看首发",
-      "injury": "无伤停记录",
-      "move": "不看体彩赔率",
-      "low_price": false,
-      "qualified": false,
-      "reason": "方向推进按模型打分。不打票，命中率单独算。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1551930
-    },
-    {
-      "match_no": "周五008",
-      "league": "美职联",
-      "home": "温哥华",
-      "away": "新英格兰",
-      "kickoff": "2026-12-19 10:00",
-      "cutoff": "2026-12-18 21:40",
-      "handicap": "-1",
-      "points": {
-        "主胜": 58,
-        "平": 24,
-        "客胜": 18
-      },
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "single_pick": [
-        "主胜"
-      ],
-      "single_rate": 58,
-      "dual_rate": 82,
-      "context": "Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。",
-      "confidence": 57,
-      "model_points": {
-        "主胜": 47,
-        "平": 26,
-        "客胜": 27
-      },
-      "market_points": {
-        "主胜": 62,
-        "平": 23,
-        "客胜": 15
-      },
-      "odds": {
-        "home": 1.43,
-        "draw": 3.75,
-        "away": 5.75,
-        "handicap_home": 2.38,
-        "handicap_draw": 3.36,
-        "handicap_away": 2.37
-      },
-      "weather": "—",
-      "lineup": "未公布",
-      "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-      "low_price": false,
-      "qualified": true,
-      "reason": "合成主胜58 平24 客胜18。模型看主胜，市场看主胜。双选 主胜或平，胜率 82%。单选 主胜，胜率 58%。综合分 57，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进2.04失1.00，客队进1.66失1.21。本场期望进球1.65对1.22。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1657004
+      "api_fixture_id": 1557518
     },
     {
       "match_no": "周五005",
@@ -1109,58 +2625,164 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "+1",
       "points": {
-        "主胜": 23,
-        "平": 22,
-        "客胜": 55
+        "主胜": 19,
+        "平": 19,
+        "客胜": 62
       },
       "pick": [
         "客胜",
-        "主胜"
+        "平"
       ],
       "single_pick": [
         "客胜"
       ],
-      "single_rate": 55,
-      "dual_rate": 78,
-      "context": "Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.38失1.57，客队进3.17失1.06。本场期望进球1.51对1.87。",
-      "confidence": 55,
+      "single_rate": 62,
+      "dual_rate": 81,
+      "context": "Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队进攻+0.01、防守-0.01，客队进攻+0.63、防守+0.33。主场优势0.25。本场期望进球1.32对2.70。",
+      "confidence": 59,
       "model_points": {
-        "主胜": 31,
-        "平": 24,
-        "客胜": 45
+        "主胜": 17,
+        "平": 16,
+        "客胜": 67
       },
       "market_points": {
-        "主胜": 21,
-        "平": 21,
-        "客胜": 58
+        "主胜": 20,
+        "平": 20,
+        "客胜": 60
       },
       "odds": {
-        "home": 4.18,
-        "draw": 4.2,
-        "away": 1.51,
-        "handicap_home": 2.17,
+        "home": 4.45,
+        "draw": 4.35,
+        "away": 1.46,
+        "handicap_home": 2.26,
         "handicap_draw": 3.7,
-        "handicap_away": 2.45
+        "handicap_away": 2.35
       },
       "weather": "—",
       "lineup": "未公布",
-      "injury": "无伤停记录",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "injury": "无关键位置伤停",
+      "move": "较初盘 -3.3% · 近1小时 -3.3% · 方向确认",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜23 平22 客胜55。模型看客胜，市场看客胜。双选 客胜或主胜，胜率 78%。单选 客胜，胜率 55%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.38失1.57，客队进3.17失1.06。本场期望进球1.51对1.87。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：—。首发：未公布。",
+      "reason": "合成主胜19 平19 客胜62。模型看客胜，市场看客胜。双选 客胜或平，胜率 81%。单选 客胜，胜率 62%。综合分 59，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Eerste Divisie Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队进攻+0.01、防守-0.01，客队进攻+0.63、防守+0.33。主场优势0.25。本场期望进球1.32对2.70。。命中率等完场后每满 10 场再算。伤停：无关键位置伤停。天气：—。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1551928
     },
     {
-      "match_no": "",
-      "league": "荷乙",
-      "home": "Jong PSV U21",
-      "away": "FC Eindhoven",
-      "kickoff": "2026-12-19 03:00",
-      "cutoff": "",
-      "handicap": "",
+      "match_no": "周五008",
+      "league": "美职联",
+      "home": "温哥华",
+      "away": "新英格兰",
+      "kickoff": "2026-12-19 10:00",
+      "cutoff": "2026-12-18 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 62,
+        "平": 23,
+        "客胜": 15
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 62,
+      "dual_rate": 85,
+      "context": "Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻+0.27、防守+0.38，客队进攻-0.02、防守+0.16。主场优势0.25。本场期望进球1.73对0.84。",
+      "confidence": 59,
+      "model_points": {
+        "主胜": 59,
+        "平": 23,
+        "客胜": 18
+      },
+      "market_points": {
+        "主胜": 63,
+        "平": 23,
+        "客胜": 14
+      },
+      "odds": {
+        "home": 1.41,
+        "draw": 3.75,
+        "away": 6.1,
+        "handicap_home": 2.42,
+        "handicap_draw": 3.2,
+        "handicap_away": 2.42
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 S. Adekugbe（后卫）、R. Elloumi（前锋）、J. Badwal（中场）；客队 M. Polster（中场）、G. Yow（前锋）",
+      "move": "较初盘 -1.4% · 近1小时 -1.4% · 正常",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜62 平23 客胜15。模型看主胜，市场看主胜。双选 主胜或平，胜率 85%。单选 主胜，胜率 62%。综合分 59，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Major League Soccer Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻+0.27、防守+0.38，客队进攻-0.02、防守+0.16。主场优势0.25。本场期望进球1.73对0.84。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 S. Adekugbe（后卫）、R. Elloumi（前锋）、J. Badwal（中场）；客队 M. Polster（中场）、G. Yow（前锋）。天气：—。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1657004
+    },
+    {
+      "match_no": "周五003",
+      "league": "德乙",
+      "home": "纽伦堡",
+      "away": "奥斯纳布",
+      "kickoff": "2026-12-19 01:30",
+      "cutoff": "2026-12-18 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 57,
+        "平": 23,
+        "客胜": 20
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 57,
+      "dual_rate": 80,
+      "context": "2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队进攻+0.14、防守+0.03，客队进攻-0.38、防守+0.06。主场优势0.31。本场期望进球1.73对0.78。",
+      "confidence": 56,
+      "model_points": {
+        "主胜": 59,
+        "平": 25,
+        "客胜": 16
+      },
+      "market_points": {
+        "主胜": 57,
+        "平": 22,
+        "客胜": 21
+      },
+      "odds": {
+        "home": 1.54,
+        "draw": 3.92,
+        "away": 4.25,
+        "handicap_home": 2.97,
+        "handicap_draw": 3.15,
+        "handicap_away": 2.06
+      },
+      "weather": "3°C 多云",
+      "lineup": "未公布",
+      "injury": "无关键位置伤停",
+      "move": "较初盘 -4.9% · 近1小时 -4.9% · 方向确认",
+      "low_price": false,
+      "qualified": true,
+      "reason": "合成主胜57 平23 客胜20。模型看主胜，市场看主胜。双选 主胜或平，胜率 80%。单选 主胜，胜率 57%。综合分 56，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队进攻+0.14、防守+0.03，客队进攻-0.38、防守+0.06。主场优势0.31。本场期望进球1.73对0.78。。命中率等完场后每满 10 场再算。伤停：无关键位置伤停。天气：3°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1576275
+    },
+    {
+      "match_no": "周六016",
+      "league": "英超",
+      "home": "利物浦",
+      "away": "热刺",
+      "kickoff": "2026-12-20 01:30",
+      "cutoff": "2026-12-19 22:40",
+      "handicap": "-1",
       "points": {
         "主胜": 54,
         "平": 24,
@@ -1175,187 +2797,49 @@
       ],
       "single_rate": 54,
       "dual_rate": 78,
-      "context": "荷乙 Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.63失1.67，客队进1.46失2.09。本场期望进球1.91对1.16。",
-      "confidence": 54,
+      "context": "Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第4名26分，已赛15场。客队第12名20分，已赛15场。主队输这场后全胜仍有92分，不低于现在的安全线13分。客队输这场后全胜仍有86分，不低于现在的安全线13分。实力：主队进攻+0.17、防守+0.11，客队进攻-0.14、防守+0.05。主场优势0.21。本场期望进球1.58对0.83。",
+      "confidence": 55,
       "model_points": {
         "主胜": 54,
-        "平": 24,
-        "客胜": 22
-      },
-      "market_points": null,
-      "odds": {
-        "home": null,
-        "draw": null,
-        "away": null
-      },
-      "weather": "9°C 多云",
-      "lineup": "方向不看首发",
-      "injury": "无伤停记录",
-      "move": "不看体彩赔率",
-      "low_price": false,
-      "qualified": false,
-      "reason": "方向推进按模型打分。不打票，命中率单独算。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1551936
-    },
-    {
-      "match_no": "周五001",
-      "league": "澳超",
-      "home": "悉尼FC",
-      "away": "珀斯光荣",
-      "kickoff": "2026-12-18 16:40",
-      "cutoff": "2026-12-18 16:20",
-      "handicap": "-1",
-      "points": {
-        "主胜": 53,
-        "平": 25,
-        "客胜": 22
-      },
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "single_pick": [
-        "主胜"
-      ],
-      "single_rate": 53,
-      "dual_rate": 78,
-      "context": "A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。",
-      "confidence": 54,
-      "model_points": {
-        "主胜": 42,
-        "平": 30,
-        "客胜": 28
+        "平": 28,
+        "客胜": 18
       },
       "market_points": {
-        "主胜": 56,
-        "平": 24,
-        "客胜": 20
+        "主胜": 54,
+        "平": 23,
+        "客胜": 23
       },
       "odds": {
-        "home": 1.58,
-        "draw": 3.65,
-        "away": 4.3,
-        "handicap_home": 2.84,
-        "handicap_draw": 3.4,
-        "handicap_away": 2.03
+        "home": 1.63,
+        "draw": 3.75,
+        "away": 3.85,
+        "handicap_home": 2.9,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.95
       },
-      "weather": "21°C 小雨",
-      "lineup": "已确认",
-      "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "weather": "7°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 W. Endo（中场）、R. Gravenberch（中场）；客队 M. Mudryk（前锋）、Savio（前锋）、T. Adarabioyo（后卫）",
+      "move": "刚记下初盘",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜53 平25 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 53%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。A-League Regular Season - 9。已赛约5到7场，联赛共22轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.45失0.92，客队进1.19失1.23。本场期望进球1.28对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、J. Kucharski、T. Lawrence。天气：21°C 小雨。首发：已确认。",
+      "reason": "合成主胜54 平24 客胜22。模型看主胜，市场看主胜。双选 主胜或平，胜率 78%。单选 主胜，胜率 54%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第4名26分，已赛15场。客队第12名20分，已赛15场。主队输这场后全胜仍有92分，不低于现在的安全线13分。客队输这场后全胜仍有86分，不低于现在的安全线13分。实力：主队进攻+0.17、防守+0.11，客队进攻-0.14、防守+0.05。主场优势0.21。本场期望进球1.58对0.83。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 W. Endo（中场）、R. Gravenberch（中场）；客队 M. Mudryk（前锋）、Savio（前锋）、T. Adarabioyo（后卫）。天气：7°C 多云。首发：未公布。",
       "why_out": "",
-      "single": false,
-      "api_fixture_id": 1593720
+      "single": true,
+      "api_fixture_id": 1557523
     },
     {
-      "match_no": "",
-      "league": "荷乙",
-      "home": "NAC Breda",
-      "away": "Roda",
-      "kickoff": "2026-12-19 03:00",
-      "cutoff": "",
-      "handicap": "",
-      "points": {
-        "主胜": 53,
-        "平": 24,
-        "客胜": 23
-      },
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "single_pick": [
-        "主胜"
-      ],
-      "single_rate": 53,
-      "dual_rate": 77,
-      "context": "荷乙 Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进2.43失1.32，客队进1.33失1.14。本场期望进球1.94对1.20。",
-      "confidence": 53,
-      "model_points": {
-        "主胜": 53,
-        "平": 24,
-        "客胜": 23
-      },
-      "market_points": null,
-      "odds": {
-        "home": null,
-        "draw": null,
-        "away": null
-      },
-      "weather": "天气暂不可用",
-      "lineup": "方向不看首发",
-      "injury": "无伤停记录",
-      "move": "不看体彩赔率",
-      "low_price": false,
-      "qualified": false,
-      "reason": "方向推进按模型打分。不打票，命中率单独算。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1551933
-    },
-    {
-      "match_no": "",
-      "league": "荷乙",
-      "home": "Waalwijk",
-      "away": "阿贾克斯",
-      "kickoff": "2026-12-19 03:00",
-      "cutoff": "",
-      "handicap": "",
-      "points": {
-        "主胜": 53,
-        "平": 22,
-        "客胜": 25
-      },
-      "pick": [
-        "主胜",
-        "客胜"
-      ],
-      "single_pick": [
-        "主胜"
-      ],
-      "single_rate": 53,
-      "dual_rate": 78,
-      "context": "荷乙 Regular Season - 20。已赛约19到19场，联赛共38轮。接口没有标明降级区，不写必须赢或必须平。实力：主队近期进1.98失1.26，客队进1.99失1.94。本场期望进球2.11对1.43。",
-      "confidence": 53,
-      "model_points": {
-        "主胜": 53,
-        "平": 22,
-        "客胜": 25
-      },
-      "market_points": null,
-      "odds": {
-        "home": null,
-        "draw": null,
-        "away": null
-      },
-      "weather": "10°C 多云",
-      "lineup": "方向不看首发",
-      "injury": "无伤停记录",
-      "move": "不看体彩赔率",
-      "low_price": false,
-      "qualified": false,
-      "reason": "方向推进按模型打分。不打票，命中率单独算。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1551934
-    },
-    {
-      "match_no": "周五003",
-      "league": "德乙",
-      "home": "纽伦堡",
-      "away": "奥斯纳布",
-      "kickoff": "2026-12-19 01:30",
-      "cutoff": "2026-12-18 21:40",
+      "match_no": "周六019",
+      "league": "意甲",
+      "home": "罗马",
+      "away": "尤文图斯",
+      "kickoff": "2026-12-20 03:45",
+      "cutoff": "2026-12-19 22:40",
       "handicap": "-1",
       "points": {
         "主胜": 52,
-        "平": 24,
-        "客胜": 24
+        "平": 25,
+        "客胜": 23
       },
       "pick": [
         "主胜",
@@ -1365,83 +2849,90 @@
         "主胜"
       ],
       "single_rate": 52,
-      "dual_rate": 76,
-      "context": "2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队近期进1.97失1.71，客队进1.12失1.52。本场期望进球1.81对1.43。",
+      "dual_rate": 77,
+      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第4名33分，已赛15场。客队第7名24分，已赛15场。主队输这场后全胜仍有99分，不低于现在的安全线12分。客队输这场后全胜仍有90分，不低于现在的安全线12分。实力：主队进攻+0.48、防守+0.36，客队进攻+0.23、防守+0.25。主场优势0.15。本场期望进球1.53对0.91。",
       "confidence": 54,
       "model_points": {
-        "主胜": 45,
+        "主胜": 52,
         "平": 25,
-        "客胜": 30
+        "客胜": 23
       },
       "market_points": {
-        "主胜": 54,
-        "平": 24,
-        "客胜": 22
+        "主胜": 51,
+        "平": 25,
+        "客胜": 24
       },
       "odds": {
-        "home": 1.62,
-        "draw": 3.72,
-        "away": 3.95,
-        "handicap_home": 2.9,
+        "home": 1.72,
+        "draw": 3.45,
+        "away": 3.73,
+        "handicap_home": 3.28,
         "handicap_draw": 3.55,
-        "handicap_away": 1.95
+        "handicap_away": 1.81
       },
-      "weather": "3°C 多云",
+      "weather": "15°C 小雨",
       "lineup": "未公布",
-      "injury": "无伤停记录",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "injury": "缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、D. Rensch（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）",
+      "move": "刚记下初盘",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜52 平24 客胜24。模型看主胜，市场看主胜。双选 主胜或平，胜率 76%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。2. Bundesliga Regular Season - 16。双循环共34轮，降级区3队，安全线是第15名的14分。主队第5名25分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线14分。客队输这场后全胜仍有67分，不低于现在的安全线14分。实力：主队近期进1.97失1.71，客队进1.12失1.52。本场期望进球1.81对1.43。。命中率等完场后每满 10 场再算。伤停：无伤停记录。天气：3°C 多云。首发：未公布。",
+      "reason": "合成主胜52 平25 客胜23。模型看主胜，市场看主胜。双选 主胜或平，胜率 77%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第4名33分，已赛15场。客队第7名24分，已赛15场。主队输这场后全胜仍有99分，不低于现在的安全线12分。客队输这场后全胜仍有90分，不低于现在的安全线12分。实力：主队进攻+0.48、防守+0.36，客队进攻+0.23、防守+0.25。主场优势0.15。本场期望进球1.53对0.91。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、D. Rensch（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）。天气：15°C 小雨。首发：未公布。",
       "why_out": "",
       "single": false,
-      "api_fixture_id": 1576275
+      "api_fixture_id": 1550238
     },
     {
-      "match_no": "",
-      "league": "法国杯",
-      "home": "Bayonne",
-      "away": "Angers",
-      "kickoff": "2026-12-19 03:45",
-      "cutoff": "",
-      "handicap": "",
+      "match_no": "周日013",
+      "league": "德甲",
+      "home": "柏林联合",
+      "away": "霍芬海姆",
+      "kickoff": "2026-12-21 00:30",
+      "cutoff": "2026-12-20 22:40",
+      "handicap": "+1",
       "points": {
-        "主胜": 48,
-        "平": 27,
-        "客胜": 25
+        "主胜": 24,
+        "平": 24,
+        "客胜": 52
       },
       "pick": [
-        "主胜",
+        "客胜",
         "平"
       ],
       "single_pick": [
-        "主胜"
+        "客胜"
       ],
-      "single_rate": 48,
-      "dual_rate": 75,
-      "context": "法国杯 Round of 64。没有这两队的积分榜，不判断保级或必须赢。实力：主队近期进1.29失0.77，客队进1.19失2.07。本场期望进球1.63对1.10。",
-      "confidence": 48,
+      "single_rate": 52,
+      "dual_rate": 76,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第17名7分，已赛13场。客队第13名16分，已赛13场。主队输这场后全胜仍有67分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻-0.29、防守-0.14，客队进攻+0.13、防守-0.02。主场优势0.28。本场期望进球1.20对1.56。",
+      "confidence": 54,
       "model_points": {
-        "主胜": 48,
-        "平": 27,
-        "客胜": 25
+        "主胜": 29,
+        "平": 26,
+        "客胜": 45
       },
-      "market_points": null,
+      "market_points": {
+        "主胜": 23,
+        "平": 23,
+        "客胜": 54
+      },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null
+        "home": 3.75,
+        "draw": 3.8,
+        "away": 1.64,
+        "handicap_home": 1.95,
+        "handicap_draw": 3.71,
+        "handicap_away": 2.8
       },
-      "weather": "—",
-      "lineup": "方向不看首发",
-      "injury": "无伤停记录",
-      "move": "不看体彩赔率",
+      "weather": "6°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 J. Juranovic（后卫）、R. Khedira（中场）、D. Kohn（中场）、A. Markgraf（后卫）、R. Skov（中场）；客队 Bernardo（后卫）、W. Burger（中场）、N. De Cat（中场）、V. Gendrey（后卫）、A. Hajdari（后卫）、O. Kabak（后卫）",
+      "move": "刚记下初盘",
       "low_price": false,
-      "qualified": false,
-      "reason": "方向推进按模型打分。不打票，命中率单独算。",
+      "qualified": true,
+      "reason": "合成主胜24 平24 客胜52。模型看客胜，市场看客胜。双选 客胜或平，胜率 76%。单选 客胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第17名7分，已赛13场。客队第13名16分，已赛13场。主队输这场后全胜仍有67分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻-0.29、防守-0.14，客队进攻+0.13、防守-0.02。主场优势0.28。本场期望进球1.20对1.56。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Juranovic（后卫）、R. Khedira（中场）、D. Kohn（中场）、A. Markgraf（后卫）、R. Skov（中场）；客队 Bernardo（后卫）、W. Burger（中场）、N. De Cat（中场）、V. Gendrey（后卫）、A. Hajdari（后卫）、O. Kabak（后卫）。天气：6°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
-      "api_fixture_id": 1653649
+      "api_fixture_id": 1575262
     }
   ],
   "direction_history": {
@@ -1461,12 +2952,34 @@
     },
     "recent": [
       {
-        "id": "dir-1653649",
-        "league": "法国杯",
-        "match_no": "",
-        "home": "Bayonne",
-        "away": "Angers",
-        "kickoff": "2026-12-19 03:45",
+        "id": "dir-1575262",
+        "league": "德甲",
+        "match_no": "周日013",
+        "home": "柏林联合",
+        "away": "霍芬海姆",
+        "kickoff": "2026-12-21 00:30",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "平"
+        ],
+        "single_rate": 52,
+        "dual_rate": 76,
+        "api_fixture_id": 1575262,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1550238",
+        "league": "意甲",
+        "match_no": "周六019",
+        "home": "罗马",
+        "away": "尤文图斯",
+        "kickoff": "2026-12-20 03:45",
         "pick": [
           "主胜"
         ],
@@ -1474,9 +2987,97 @@
           "主胜",
           "平"
         ],
-        "single_rate": 48,
-        "dual_rate": 75,
-        "api_fixture_id": 1653649,
+        "single_rate": 52,
+        "dual_rate": 77,
+        "api_fixture_id": 1550238,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1557523",
+        "league": "英超",
+        "match_no": "周六016",
+        "home": "利物浦",
+        "away": "热刺",
+        "kickoff": "2026-12-20 01:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 54,
+        "dual_rate": 78,
+        "api_fixture_id": 1557523,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1557518",
+        "league": "英超",
+        "match_no": "周六011",
+        "home": "伯恩茅斯",
+        "away": "考文垂",
+        "kickoff": "2026-12-19 23:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 69,
+        "dual_rate": 88,
+        "api_fixture_id": 1557518,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1557517",
+        "league": "英超",
+        "match_no": "周日012",
+        "home": "阿森纳",
+        "away": "曼联",
+        "kickoff": "2026-12-21 00:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 71,
+        "dual_rate": 89,
+        "api_fixture_id": 1557517,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1557524",
+        "league": "英超",
+        "match_no": "周六013",
+        "home": "曼城",
+        "away": "赫尔城",
+        "kickoff": "2026-12-19 23:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 73,
+        "dual_rate": 89,
+        "api_fixture_id": 1557524,
         "settled": false,
         "hit": null,
         "hit_dual": null,
@@ -1499,94 +3100,6 @@
         "single_rate": 52,
         "dual_rate": 76,
         "api_fixture_id": 1576275,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1551934",
-        "league": "荷乙",
-        "match_no": "",
-        "home": "Waalwijk",
-        "away": "阿贾克斯",
-        "kickoff": "2026-12-19 03:00",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "客胜"
-        ],
-        "single_rate": 53,
-        "dual_rate": 78,
-        "api_fixture_id": 1551934,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1551933",
-        "league": "荷乙",
-        "match_no": "",
-        "home": "NAC Breda",
-        "away": "Roda",
-        "kickoff": "2026-12-19 03:00",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 53,
-        "dual_rate": 77,
-        "api_fixture_id": 1551933,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1593720",
-        "league": "澳超",
-        "match_no": "周五001",
-        "home": "悉尼FC",
-        "away": "珀斯光荣",
-        "kickoff": "2026-12-18 16:40",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 53,
-        "dual_rate": 78,
-        "api_fixture_id": 1593720,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1551936",
-        "league": "荷乙",
-        "match_no": "",
-        "home": "Jong PSV U21",
-        "away": "FC Eindhoven",
-        "kickoff": "2026-12-19 03:00",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 54,
-        "dual_rate": 78,
-        "api_fixture_id": 1551936,
         "settled": false,
         "hit": null,
         "hit_dual": null,
@@ -1637,28 +3150,6 @@
         "score": ""
       },
       {
-        "id": "dir-1551930",
-        "league": "荷乙",
-        "match_no": "",
-        "home": "FC Volendam",
-        "away": "Emmen",
-        "kickoff": "2026-12-19 03:00",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 63,
-        "dual_rate": 82,
-        "api_fixture_id": 1551930,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
         "id": "dir-1575257",
         "league": "德甲",
         "match_no": "",
@@ -1703,6 +3194,146 @@
       "rate": null
     },
     "recent": [
+      {
+        "id": "2026-12-20-周日011",
+        "track": "副推",
+        "match_no": "周日011",
+        "home": "塞尔塔",
+        "away": "马竞",
+        "kickoff": "2026-12-20 23:15",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "平"
+        ],
+        "confidence": 51,
+        "api_fixture_id": 1570496,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-20-周日009",
+        "track": "副推",
+        "match_no": "周日009",
+        "home": "都灵",
+        "away": "卡利亚里",
+        "kickoff": "2026-12-20 22:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "confidence": 51,
+        "api_fixture_id": 1550245,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-19-周六009",
+        "track": "副推",
+        "match_no": "周六009",
+        "home": "美因茨",
+        "away": "科隆",
+        "kickoff": "2026-12-19 22:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "confidence": 53,
+        "api_fixture_id": 1575265,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-21-周日013",
+        "track": "副推",
+        "match_no": "周日013",
+        "home": "柏林联合",
+        "away": "霍芬海姆",
+        "kickoff": "2026-12-21 00:30",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "平"
+        ],
+        "confidence": 54,
+        "api_fixture_id": 1575262,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-20-周六019",
+        "track": "副推",
+        "match_no": "周六019",
+        "home": "罗马",
+        "away": "尤文图斯",
+        "kickoff": "2026-12-20 03:45",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "confidence": 54,
+        "api_fixture_id": 1550238,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-20-周六016",
+        "track": "副推",
+        "match_no": "周六016",
+        "home": "利物浦",
+        "away": "热刺",
+        "kickoff": "2026-12-20 01:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "confidence": 55,
+        "api_fixture_id": 1557523,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-19-周五005",
+        "track": "副推",
+        "match_no": "周五005",
+        "home": "格拉夫",
+        "away": "赫拉克勒",
+        "kickoff": "2026-12-19 03:00",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "平"
+        ],
+        "confidence": 59,
+        "api_fixture_id": 1551928,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
       {
         "id": "2026-12-19-周五006",
         "track": "副推",
@@ -1795,6 +3426,66 @@
           "平"
         ],
         "api_fixture_id": 1657004,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-19-周六011",
+        "track": "主推",
+        "match_no": "周六011",
+        "home": "伯恩茅斯",
+        "away": "考文垂",
+        "kickoff": "2026-12-19 23:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "confidence": 63,
+        "api_fixture_id": 1557518,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-21-周日012",
+        "track": "主推",
+        "match_no": "周日012",
+        "home": "阿森纳",
+        "away": "曼联",
+        "kickoff": "2026-12-21 00:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "confidence": 64,
+        "api_fixture_id": 1557517,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-19-周六013",
+        "track": "主推",
+        "match_no": "周六013",
+        "home": "曼城",
+        "away": "赫尔城",
+        "kickoff": "2026-12-19 23:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "confidence": 65,
+        "api_fixture_id": 1557524,
         "settled": false,
         "hit": null,
         "score": ""
@@ -1915,11 +3606,167 @@
   },
   "ledger": {
     "initial": 1000,
-    "balance": 450.0,
-    "invested": 550.0,
+    "balance": 200.0,
+    "invested": 800.0,
     "payout": 0,
-    "profit": -550.0,
+    "profit": -800.0,
     "orders": [
+      {
+        "id": "single-2026-12-20-周六016",
+        "type": "体彩单场",
+        "label": "周六016 利物浦 VS 热刺 主胜",
+        "legs": [
+          {
+            "match_no": "周六016",
+            "label": "利物浦 VS 热刺",
+            "api_fixture_id": 1557523,
+            "pick": [
+              "主胜"
+            ],
+            "odds": {
+              "home": 1.63,
+              "draw": 3.75,
+              "away": 3.85,
+              "handicap_home": 2.9,
+              "handicap_draw": 3.55,
+              "handicap_away": 1.95
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T17:33:34+08:00"
+      },
+      {
+        "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周六013",
+        "type": "2串1",
+        "label": "周五006 主胜 + 周六013 主胜",
+        "legs": [
+          {
+            "match_no": "周五006",
+            "label": "拜仁 VS 不来梅",
+            "api_fixture_id": 1575257,
+            "pick": [
+              "主胜"
+            ],
+            "odds": {
+              "home": 1.22,
+              "draw": 5.45,
+              "away": 7.35,
+              "handicap_home": 1.69,
+              "handicap_draw": 4.1,
+              "handicap_away": 3.3
+            }
+          },
+          {
+            "match_no": "周六013",
+            "label": "曼城 VS 赫尔城",
+            "api_fixture_id": 1557524,
+            "pick": [
+              "主胜"
+            ],
+            "odds": {
+              "home": 1.12,
+              "draw": 6.75,
+              "away": 10.2,
+              "handicap_home": 2.46,
+              "handicap_draw": 3.9,
+              "handicap_away": 2.1
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T17:33:34+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周六011",
+        "type": "首推单场",
+        "label": "周六011 伯恩茅斯 VS 考文垂 单选主胜 双选主胜/平",
+        "legs": [
+          {
+            "match_no": "周六011",
+            "label": "伯恩茅斯 VS 考文垂",
+            "api_fixture_id": 1557518,
+            "pick": [
+              "主胜"
+            ],
+            "odds": {
+              "home": 1.26,
+              "draw": 4.75,
+              "away": 7.4,
+              "handicap_home": 1.87,
+              "handicap_draw": 3.65,
+              "handicap_away": 3.02
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T17:33:34+08:00"
+      },
+      {
+        "id": "primary-2026-12-21-周日012",
+        "type": "首推单场",
+        "label": "周日012 阿森纳 VS 曼联 单选主胜 双选主胜/平",
+        "legs": [
+          {
+            "match_no": "周日012",
+            "label": "阿森纳 VS 曼联",
+            "api_fixture_id": 1557517,
+            "pick": [
+              "主胜"
+            ],
+            "odds": {
+              "home": 1.24,
+              "draw": 5.0,
+              "away": 7.5,
+              "handicap_home": 1.8,
+              "handicap_draw": 3.75,
+              "handicap_away": 3.15
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T17:33:34+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周六013",
+        "type": "首推单场",
+        "label": "周六013 曼城 VS 赫尔城 单选主胜 双选主胜/平",
+        "legs": [
+          {
+            "match_no": "周六013",
+            "label": "曼城 VS 赫尔城",
+            "api_fixture_id": 1557524,
+            "pick": [
+              "主胜"
+            ],
+            "odds": {
+              "home": 1.12,
+              "draw": 6.75,
+              "away": 10.2,
+              "handicap_home": 2.46,
+              "handicap_draw": 3.9,
+              "handicap_away": 2.1
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T17:33:34+08:00"
+      },
       {
         "id": "order-parlay2-2026-12-19-周五005-2026-12-19-周五006",
         "type": "2串1",
