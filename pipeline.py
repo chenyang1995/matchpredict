@@ -755,16 +755,20 @@ FOCUS_LEAGUES = (
 )
 # API-Football league ids. Direction uses these, not the 体彩 sale list.
 FOCUS_LEAGUE_IDS = {
-    39: "英超",
-    140: "西甲",
-    135: "意甲",
-    78: "德甲",
-    61: "法甲",
-    98: "日职联",
-    99: "日职乙",
-    292: "韩K联",
+    39: "英超", 40: "英冠",
+    140: "西甲", 141: "西乙",
+    135: "意甲", 136: "意乙",
+    78: "德甲", 79: "德乙",
+    61: "法甲", 62: "法乙",
+    88: "荷甲", 89: "荷乙",
+    94: "葡超", 144: "比甲", 179: "苏超", 203: "土超",
+    98: "日职联", 99: "日职乙", 292: "韩K联",
+    253: "美职联", 188: "澳超",
+    2: "欧冠", 3: "欧联", 848: "欧协联",
+    45: "足总杯", 48: "英联赛杯", 66: "法国杯", 81: "德国杯",
+    137: "意大利杯", 143: "国王杯",
 }
-DIRECTION_LIMIT = 20
+DIRECTION_LIMIT = 24
 FINISHED_STATUS = {"FT", "AET", "PEN", "AWD", "WO", "CANC", "ABD"}
 
 
@@ -789,10 +793,10 @@ def chinese_team(english):
 
 
 def direction_candidates(fixtures, limit=DIRECTION_LIMIT):
-    """Upcoming focus-league fixtures. Today first, then later kickoffs until `limit`."""
+    """乙级及以上的未完赛场次，今天和明天，先按开赛时间收集。"""
     now = now_cst()
     start = now.replace(hour=0, minute=0, second=0, microsecond=0)
-    horizon = start + timedelta(days=4)
+    horizon = start + timedelta(days=2)
     chosen = []
     seen = set()
     for fixture in fixtures:
@@ -876,7 +880,7 @@ def score_direction(fixture, key, geo_cache, table_cache):
     ranked = top_two(shown) if model_points else []
     single_pick = ranked[:1]
     single_name = single_pick[0] if single_pick else None
-    context = "方向只看模型，不看体彩赔率，也不打综合分。"
+    context = "方向推进只记命中率，不打票、不投入。"
     if key and single_name:
         try:
             table = league_table(fixture, key, table_cache)
@@ -920,7 +924,7 @@ def score_direction(fixture, key, geo_cache, table_cache):
         "agree": False,
         "model_points": model_points,
         "market_points": None,
-        "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+        "reason": "方向推进按模型打分。不打票，命中率单独算。",
         "why_out": "",
         "qualified": False,
         "primary_ok": False,
@@ -1044,7 +1048,7 @@ def main():
         cached = load("lottery_cache.json", {}).get("matches") or []
         lottery = cached
         sources["lottery"] = {"ok": False, "message": f"体彩名单读取失败：{exc}", "count": len(cached), "cached": bool(cached)}
-    pool = [match for match in upcoming(lottery) if within_two_days(match)]
+    pool = upcoming(lottery)
     fixtures = []
     api_errors = []
     if key:
@@ -1149,9 +1153,6 @@ def main():
         market_top = top_two(market_points)[0] if market_points else None
         agree = bool(model_top and market_top and model_top == market_top)
         move_text, _danger = move_label(LABEL_ODDS[single_name], state) if single_name else ("没有合成方向", False)
-        margin = overround(match["odds"])
-        juicy = margin is None or margin > JUICE_LIMIT
-        tier_ok = listable_league(match.get("league"))
         motive_adj, context = 0, "未取到赛事阶段和积分榜"
         if fixture and key and single_name:
             try:
@@ -1174,17 +1175,12 @@ def main():
         grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + motive_adj))
         confidence = grade
         reasons = []
-        if not tier_ok:
-            reasons.append("低于乙级或青年、女足、友谊赛，不上榜")
-        elif not fixture:
+        if not fixture:
             reasons.append("未匹配到 API-Football 场次")
         elif not model_points:
             reasons.append("数学模型样本不足，不能只用体彩赔率")
         elif not market_points:
             reasons.append("没有体彩赔率，不能合成方向")
-        elif juicy:
-            shown_margin = "没有赔率" if margin is None else f"{margin * 100:.1f}%"
-            reasons.append(f"水位 {shown_margin}，水分偏高，不上榜")
         elif not agree:
             reasons.append(f"模型看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif _danger:
@@ -1193,7 +1189,7 @@ def main():
             reasons.append(f"综合分 {grade}，未到 50")
         if weather.get("harsh"):
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
-        qualified = bool(blended) and tier_ok and not juicy and agree and not _danger and grade >= 50
+        qualified = bool(blended) and agree and not _danger and grade >= 50
         if model_points and market_points and single_name:
             direction = (
                 f"合成主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"
@@ -1246,8 +1242,8 @@ def main():
         sources["weather"] = {"ok": False, "message": "没有可用的球场坐标或预报"}
 
     qualified_rows = sorted([item for item in scored if item["qualified"]], key=lambda item: -item["confidence"])
-    primary = qualified_rows[:LIST_CAP]
-    secondary = []
+    primary = qualified_rows[:4]
+    secondary = qualified_rows[4:]
     chosen = {item["match_no"] for item in primary + secondary}
     board = []
     for item in sorted(scored, key=lambda row: -row["confidence"]):
@@ -1292,17 +1288,33 @@ def main():
         }
 
     direction_rows = []
+    used_ids = set()
+    for item in scored:
+        if not listable_league(item.get("league")) or not item.get("single_pick"):
+            continue
+        margin = overround(item.get("odds") or {})
+        if margin is not None and margin > JUICE_LIMIT:
+            continue
+        if item.get("api_fixture_id"):
+            used_ids.add(item["api_fixture_id"])
+        direction_rows.append(item)
     if key and fixtures:
         try:
             for fixture in direction_candidates(fixtures):
-                direction_rows.append(score_direction(fixture, key, geo_cache, table_cache))
+                fid = (fixture.get("fixture") or {}).get("id")
+                if fid in used_ids:
+                    continue
+                row = score_direction(fixture, key, geo_cache, table_cache)
+                if row.get("single_pick"):
+                    direction_rows.append(row)
         except Exception as exc:
             sources["api_football"]["message"] = (sources["api_football"].get("message") or "") + f"；方向赛程未完成：{exc}"[:180]
+    direction_rows = sorted(direction_rows, key=lambda item: -(item.get("single_rate") or 0))[:LIST_CAP]
     for item in direction_rows:
         if not item.get("single_pick"):
             continue
         remember(history, "direction", {
-            "id": f"dir-{item.get('api_fixture_id')}",
+            "id": f"dir-{item.get('api_fixture_id') or item.get('match_no')}",
             "league": item["league"], "match_no": item["match_no"],
             "home": item["home"], "away": item["away"], "kickoff": item["kickoff"],
             "pick": item.get("single_pick") or [], "dual": item.get("pick") or [],
@@ -1311,7 +1323,6 @@ def main():
             "settled": False, "hit": None, "hit_dual": None, "score": "",
         })
     singles = [public(item) for item in scored if item["single"]]
-    stake_rows = primary[:4]
     for item in primary:
         remember(history, "primary", {
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
@@ -1321,8 +1332,6 @@ def main():
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
-        if item not in stake_rows:
-            continue
         placed = dict(item)
         placed["pick"] = item.get("single_pick") or item["pick"][:1]
         place_order(ledger, {
@@ -1361,8 +1370,8 @@ def main():
             "label": " + ".join(f"{leg['match_no']} {'/'.join(leg['pick'])}" for leg in singles_only),
             "legs": [leg_from(leg) for leg in singles_only],
         })
-    for item in stake_rows:
-        if not item["single"] or not item.get("api_fixture_id"):
+    for item in scored:
+        if not item["single"] or not item.get("qualified") or not item.get("api_fixture_id"):
             continue
         placed = dict(item)
         placed["pick"] = item.get("single_pick") or item["pick"][:1]

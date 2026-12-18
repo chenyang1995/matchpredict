@@ -23,7 +23,7 @@ function kickDate(row) {
   return hit ? `${Number(hit[1])}月${Number(hit[2])}日` : "";
 }
 function metaHead(row) {
-  return `${kickDate(row)} ${kickTime(row)} ${row.league || ""}`.trim();
+  return `${row.league || ""} ${kickTime(row)}`.trim();
 }
 function teamsHtml(row) {
   return `<div class="teams"><b class="home-name">${row.home || ""}</b><span class="vs">VS</span><b class="away-name">${row.away || ""}</b></div>`;
@@ -95,11 +95,11 @@ function take(count) {
 function renderBoard() {
   matches = pool();
   const qualified = listedPool();
-  document.getElementById("primary").innerHTML = qualified.map(goldMatch).join("") || `<div class="analysis">这两天没有乙级及以上、水位正常、模型与市场同向、综合分达到 50 的场次。</div>`;
+  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有体彩在售、模型与市场同向、综合分达到 50 的场次。</div>`;
   renderCombos();
-  const today = qualified.slice(0, 6);
+  const today = qualified.slice(0, 3);
   document.getElementById("todayGrid").innerHTML = today.map((row, index) => todayCard(row, index === 0)).join("");
-  document.getElementById("singleGrid").innerHTML = qualified.map(singleCard).join("");
+  document.getElementById("singleGrid").innerHTML = qualified.slice(0, 4).map(singleCard).join("");
   const strategies = qualified.slice(0, 3);
   const history = board.history || {};
   const primary = history.primary || {};
@@ -108,7 +108,7 @@ function renderBoard() {
     const { single, cover } = zones(row);
     return `<article class="strategy"><div class="card-top"><b>综合分 ${row.confidence}</b><strong>单选 ${single}</strong></div><p>单选胜率 <span class="green">${row.single_rate || 0}%</span>　双选 ${single}或${cover} ${row.dual_rate || 0}%</p></article>`;
   }).join("")
-    + `<article class="stats"><b>核心数据风控</b>上榜看综合分，只要乙级、甲级和杯赛，水位不超过 16%。英冠、法国杯这类也算。历史命中率 ${rate}<br>未满 10 场不计算。每小时自动更新，完场后自动对结果。<br><br>当前最高综合分：<span class="green">${qualified[0] ? qualified[0].confidence : "—"}</span></article>`;
+    + `<article class="stats"><b>核心数据风控</b>上榜看综合分：实力、赔率、排名、欲望。历史命中率 ${rate}<br>未满 10 场不计算。<br><br>当前最高综合分：<span class="green">${matches[0] ? matches[0].confidence : "—"}</span></article>`;
   const select = document.getElementById("simMatch");
   select.innerHTML = matches.map((row) => `<option>${row.league} · ${row.home} VS ${row.away}</option>`).join("");
   renderPicks();
@@ -199,8 +199,8 @@ function renderDirection() {
   body.innerHTML = rows.map((row) => {
     const { single, cover } = zones(row);
     const ready = row.single_pick && row.single_pick.length;
-    return `<article class="today-card"><div class="card-top"><b>${metaHead(row)}</b><span class="score">${kickTime(row)}</span></div>${teamsHtml(row)}<div class="big">${ready ? `单选 ${single} ${row.single_rate || 0}%` : "暂无方向"}</div><div class="subtext">${ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "近期完场不够，方向还没算出来"}。${row.context || ""}</div></article>`;
-  }).join("") || `<div class="analysis">近 4 天没有五大联赛、韩K、日职或日职乙的未完赛比赛。</div>`;
+    return `<article class="today-card direction-card"><div class="card-top"><b>${kickDate(row)} ${kickTime(row)} ${row.league || ""}</b><span class="score">方向分 ${row.single_rate || 0}</span></div>${teamsHtml(row)}<div class="big">${ready ? `单选 ${single} ${row.single_rate || 0}%` : "暂无方向"}</div><div class="subtext">${ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "这场还没有方向"}</div></article>`;
+  }).join("") || `<div class="analysis">这两天没有乙级及以上、水位正常的方向场次。</div>`;
 }
 function renderRate() {
   const history = board.direction_history || {};
@@ -340,14 +340,8 @@ document.getElementById("ledgerRows").addEventListener("click", (event) => {
 
 fetch("data/board.json?t=" + Date.now()).then((res) => res.json()).then((data) => {
   board = data;
-  const dates = data.sale_dates && data.sale_dates.length ? data.sale_dates : (() => {
-    const now = new Date();
-    const next = new Date(now.getTime() + 86400000);
-    const fmt = (day) => `${day.getMonth() + 1}月${day.getDate()}日`;
-    return [fmt(now), fmt(next)];
-  })();
-  document.getElementById("clock").textContent = dates.join("  ·  ");
-  document.getElementById("count").textContent = `上榜 ${listedPool().length} 场`;
+  document.getElementById("clock").textContent = clockText(data.beijing_now);
+  document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
   renderBoard();
   renderHistory();
   renderDirection();
