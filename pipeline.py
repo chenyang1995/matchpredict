@@ -962,11 +962,11 @@ def main():
             reasons.append(f"模型看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif _danger:
             reasons.append("赔率急升，方向不稳，不上榜")
-        elif grade < 60:
-            reasons.append(f"综合分 {grade}，未到 60")
+        elif grade < 50:
+            reasons.append(f"综合分 {grade}，未到 50")
         if weather.get("harsh"):
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
-        qualified = bool(blended) and agree and not _danger and grade >= 60
+        qualified = bool(blended) and agree and not _danger and grade >= 50
         if model_points and market_points and single_name:
             direction = (
                 f"合成主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"

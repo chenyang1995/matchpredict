@@ -84,7 +84,7 @@ function take(count) {
 function renderBoard() {
   matches = pool();
   const qualified = listedPool();
-  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有体彩在售、模型与市场同向、综合分达到 60 的场次。</div>`;
+  document.getElementById("primary").innerHTML = qualified.slice(0, 4).map(goldMatch).join("") || `<div class="analysis">今天没有体彩在售、模型与市场同向、综合分达到 50 的场次。</div>`;
   renderCombos();
   const today = qualified.slice(0, 3);
   document.getElementById("todayGrid").innerHTML = today.map((row, index) => todayCard(row, index === 0)).join("");
