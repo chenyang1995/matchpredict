@@ -15,5 +15,9 @@
     "lat": 41.63976,
     "lon": 13.34109
   },
-  "Dutinghem": null
+  "Dutinghem": null,
+  "Munich": {
+    "lat": 48.13743,
+    "lon": 11.57549
+  }
 }
