@@ -62,7 +62,7 @@ function greenCard(row) {
 function todayCard(row, featured) {
   const p = row.points || {};
   const { single, cover } = zones(row);
-  const bar = featured ? `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div><div class="bar-labels"><b class="green">主胜 ${p.主胜 || 0}%</b><b style="color:#efbd45">平 ${p.平 || 0}%</b><b style="color:#ee555b">客胜 ${p.客胜 || 0}%</b></div>` : "";
+  const bar = featured ? `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div><div class="bar-labels"><b class="green">主胜 ${p.主胜 || 0}%</b><b style="color:#8a6232">平 ${p.平 || 0}%</b><b style="color:#a33b40">客胜 ${p.客胜 || 0}%</b></div>` : "";
   return `<article class="today-card"><div class="card-top"><b>${metaHead(row)}</b><span class="score">综合分 ${row.confidence}</span></div>${teamsHtml(row)}<div class="big">单选 ${single} ${row.single_rate || 0}% <small>双选 ${single}或${cover} ${row.dual_rate || 0}%</small></div>${bar}<div class="subtext">为什么看：${row.context || shortWhy(row)}</div></article>`;
 }
 
@@ -193,7 +193,7 @@ function renderHistory() {
     </div>`;
   const body = document.getElementById("historyBody");
   if (body) {
-    body.innerHTML = `<table class="sim-record"><thead><tr><th>上榜记录</th><th>推荐</th><th>综合分</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="5" style="color:#87969c;text-align:center;padding:28px 8px">上榜后才会记在这里，完场后再比对</td></tr>`}</tbody></table>`;
+    body.innerHTML = `<table class="sim-record"><thead><tr><th>上榜记录</th><th>推荐</th><th>综合分</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="5" style="color:#8a847c;text-align:center;padding:28px 8px">上榜后才会记在这里，完场后再比对</td></tr>`}</tbody></table>`;
   }
 }
 
@@ -220,7 +220,7 @@ function renderRate() {
     const dual = (row.dual || []).join("或");
     return `<tr><td>${row.kickoff || ""} ${row.league || ""} ${row.home || ""} VS ${row.away || ""}</td><td>单选 ${(row.pick || []).join("/")}<br>双选 ${dual || "—"}</td><td>${row.score || "—"} ${row.result || ""}</td><td>${state}</td></tr>`;
   }).join("");
-  body.innerHTML = `<table class="sim-record"><thead><tr><th>场次</th><th>推荐</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="4" style="color:#87969c;text-align:center;padding:28px 8px">方向推进里的比赛会记在这里，完场后每 30 场算一次命中率</td></tr>`}</tbody></table>`;
+  body.innerHTML = `<table class="sim-record"><thead><tr><th>场次</th><th>推荐</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="4" style="color:#8a847c;text-align:center;padding:28px 8px">方向推进里的比赛会记在这里，完场后每 30 场算一次命中率</td></tr>`}</tbody></table>`;
 }
 document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll(".nav button").forEach((item) => item.classList.toggle("active", item === btn));
@@ -382,8 +382,8 @@ function renderOrders() {
   const body = document.getElementById("ledgerRows");
   const brief = document.getElementById("simRows");
   if (!simOrders.length) {
-    brief.innerHTML = '<tr><td colspan="3" style="color:#87969c;text-align:center;padding:28px 8px">暂无记录，选择策略并进行模拟投入</td></tr>';
-    body.innerHTML = '<tr><td colspan="5" style="color:#87969c;text-align:center;padding:28px 8px">暂无记录</td></tr>';
+    brief.innerHTML = '<tr><td colspan="3" style="color:#8a847c;text-align:center;padding:28px 8px">暂无记录，选择策略并进行模拟投入</td></tr>';
+    body.innerHTML = '<tr><td colspan="5" style="color:#8a847c;text-align:center;padding:28px 8px">暂无记录</td></tr>';
     updateSimSummary();
     return;
   }
