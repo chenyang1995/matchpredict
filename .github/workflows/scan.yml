@@ -28,7 +28,9 @@ jobs:
         run: |
           git config user.name "matchpredict-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/board.json data/history.json data/ledger.json data/odds_state.json data/lottery_cache.json data/team_cache.json data/geo_cache.json data/league_fixtures.json data/team_league.json
+          git add data/board.json data/history.json data/ledger.json data/odds_state.json data/lottery_cache.json data/team_cache.json data/geo_cache.json
+          if [ -f data/league_fixtures.json ]; then git add data/league_fixtures.json; fi
+          if [ -f data/team_league.json ]; then git add data/team_league.json; fi
           git diff --cached --quiet && exit 0
           git commit -m "update match board"
           git push

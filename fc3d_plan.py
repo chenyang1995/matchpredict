@@ -439,9 +439,21 @@ def main():
     else:
         plan = create_plan(draws)
     added_stake = ensure_stake(plan)
-    settled = settle(plan, draws)
-    published = publish_next(plan, draws)
-    open_stake(plan)
+    settled = False
+    published = False
+    known_issues = {row["issue"] for row in draws}
+    for _ in range(8):
+        open_before = (plan.get("open") or {}).get("issue")
+        did_settle = settle(plan, draws)
+        did_publish = publish_next(plan, draws)
+        open_stake(plan)
+        settled = settled or did_settle
+        published = published or did_publish
+        open_issue = (plan.get("open") or {}).get("issue")
+        if not open_issue or open_issue not in known_issues:
+            break
+        if open_issue == open_before and not did_settle:
+            break
     if settled or published or added or added_stake or not PLAN_PATH.exists():
         save_json(PLAN_PATH, plan)
     open_issue = (plan.get("open") or {}).get("issue")
