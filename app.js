@@ -101,14 +101,51 @@ function renderBoard() {
   renderPicks();
 }
 
+function listedPool() {
+  const rows = [];
+  const seen = new Set();
+  for (const row of [...(board.primary || []), ...(board.secondary || [])]) {
+    const key = row.match_no || head(row);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push(row);
+  }
+  return rows.sort((a, b) => (b.confidence || 0) - (a.confidence || 0));
+}
+function combinations(list, size) {
+  const out = [];
+  const walk = (start, chosen) => {
+    if (chosen.length === size) {
+      out.push(chosen.slice());
+      return;
+    }
+    for (let i = start; i < list.length; i += 1) {
+      chosen.push(list[i]);
+      walk(i + 1, chosen);
+      chosen.pop();
+    }
+  };
+  walk(0, []);
+  const avg = (group) => group.reduce((sum, row) => sum + (row.confidence || 0), 0) / group.length;
+  return out.sort((a, b) => avg(b) - avg(a)).slice(0, 6);
+}
+function comboGroupCard(group, index) {
+  const score = Math.round(group.reduce((sum, row) => sum + (row.confidence || 0), 0) / group.length);
+  const names = group.map((row) => `${row.home} ${(row.pick || []).join("或")}`).join("<br>");
+  const detail = group.map((row) => `${row.league} ${kickTime(row)} · ${row.home} VS ${row.away}`).join("<br>");
+  return `<article class="green-card"><div class="card-top"><b>第${index + 1}组</b><span class="confidence">合分 ${score}</span></div><div class="big">${names}</div><p>${detail}</p></article>`;
+}
 function renderCombos() {
   const size = mode === "4串一" ? 4 : mode === "3串1" ? 3 : 2;
-  const rows = take(size);
-  const score = rows.length ? Math.round(rows.reduce((sum, row) => sum + (row.confidence || 0), 0) / rows.length) : "—";
-  document.getElementById("comboTitle").textContent = `稳健${mode}单关组合`;
-  document.getElementById("comboScore").textContent = `组合合分：${score}分`;
-  document.getElementById("comboPill").textContent = `今日开绿 ${rows.length ? 1 : 0}组`;
-  document.getElementById("comboCards").innerHTML = rows.map(greenCard).join("");
+  const poolRows = listedPool();
+  const groups = poolRows.length >= size ? combinations(poolRows, size) : [];
+  const best = groups[0] ? Math.round(groups[0].reduce((sum, row) => sum + (row.confidence || 0), 0) / groups[0].length) : "—";
+  document.getElementById("comboTitle").textContent = groups.length ? `${mode} 推荐 ${groups.length} 组` : `${mode} 场次不足`;
+  document.getElementById("comboScore").textContent = `最高合分：${best}分`;
+  document.getElementById("comboPill").textContent = `今日开绿 ${groups.length}组`;
+  document.getElementById("comboCards").innerHTML = groups.length
+    ? groups.map(comboGroupCard).join("")
+    : `<article class="green-card"><div class="big">上榜 ${poolRows.length} 场</div><p>要凑成${mode}，上榜池至少要 ${size} 场。不够的场次不硬凑。</p></article>`;
 }
 
 function renderHistory() {
