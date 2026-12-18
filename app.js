@@ -303,8 +303,7 @@ async function renderPlanBook() {
   if (!body || !log) return;
   let plan = null;
   try {
-    const response = await fetch("data/fc3d-plan.json", { cache: "no-store" });
-    plan = await response.json();
+    plan = await fetchGithubJson("fc3d-plan.json");
   } catch {
     plan = null;
   }
@@ -482,8 +481,18 @@ function renderRefresh(scriptRaw) {
   if (manual) manual.hidden = !saved;
   if (manualTime && saved) manualTime.textContent = saved.text;
 }
+function fetchGithubJson(name) {
+  const stamp = Date.now();
+  const api = `https://api.github.com/repos/chenyang1995/matchpredict/contents/data/${name}?ref=main&t=${stamp}`;
+  const pages = `https://chenyang1995.github.io/matchpredict/data/${name}?t=${stamp}`;
+  const read = (url, headers) => fetch(url, { cache: "no-store", headers }).then((res) => {
+    if (!res.ok) throw new Error(String(res.status));
+    return res.json();
+  });
+  return read(api, { Accept: "application/vnd.github.raw" }).catch(() => read(pages));
+}
 function loadBoard() {
-  return fetch("data/board.json?t=" + Date.now()).then((res) => res.json()).then((data) => {
+  return fetchGithubJson("board.json").then((data) => {
     board = data;
     document.getElementById("clock").textContent = clockText(data.beijing_now);
     document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
@@ -496,9 +505,15 @@ function loadBoard() {
   });
 }
 document.getElementById("manualRefreshBtn").addEventListener("click", () => {
+  const button = document.getElementById("manualRefreshBtn");
+  button.disabled = true;
+  button.textContent = "连接中";
   localStorage.setItem("mp-manual-refresh", nowBeijingText());
   loadBoard().then(() => renderPlanBook()).catch(() => {
-    document.getElementById("primary").innerHTML = `<div class="analysis">没有读到数据。</div>`;
+    document.getElementById("primary").innerHTML = `<div class="analysis">没有连上 GitHub。</div>`;
+  }).finally(() => {
+    button.disabled = false;
+    button.textContent = "手动刷新";
   });
 });
 setInterval(() => renderRefresh(board && board.beijing_now), 60000);
