@@ -58,9 +58,13 @@ https://chenyang1995.github.io/matchpredict/
 - 四张推荐卡下面不要加公式说明
 - 本地 Python 访问福彩接口会证书失败，采集用 curl
 
+## 页面颜色
+
+只有两套，按北京日期每天换一次，其他不动。偶数日用原来的深色，`styles.css`。奇数日用浅色纸底，`styles-light.css`。今天如果是偶数日，打开还是深色。
+
 ## 文件
 
-- `index.html`、`app.js`、`styles.css`：页面。当前缓存 `styles.css?v=15`、`app.js?v=25`。改了静态资源就把版本号加一。
+- `index.html`、`app.js`、`styles.css`、`styles-light.css`：页面。当前缓存 `styles.css?v=19`、`styles-light.css?v=1`、`app.js?v=30`。改了静态资源就把版本号加一。
 - `pipeline.py`：足球扫描
 - `fc3d_plan.py`：3D 采集、比对、下一期、模拟投入
 - `data/fc3d.json`：官方开奖
