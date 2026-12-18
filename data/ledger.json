@@ -1,9 +1,142 @@
 {
   "initial": 1000,
-  "balance": 750.0,
-  "invested": 250.0,
+  "balance": 550.0,
+  "invested": 450.0,
   "payout": 0,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周五005",
+      "type": "2串1",
+      "label": "周五006 主胜/平 + 周五005 客胜/主胜",
+      "legs": [
+        {
+          "match_no": "周五006",
+          "label": "拜仁 VS 不来梅",
+          "api_fixture_id": 1575257,
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "odds": {
+            "home": 1.25,
+            "draw": 5.35,
+            "away": 6.55,
+            "handicap_home": 1.74,
+            "handicap_draw": 4.1,
+            "handicap_away": 3.12
+          }
+        },
+        {
+          "match_no": "周五005",
+          "label": "格拉夫 VS 赫拉克勒",
+          "api_fixture_id": 1551928,
+          "pick": [
+            "客胜",
+            "主胜"
+          ],
+          "odds": {
+            "home": 4.18,
+            "draw": 4.2,
+            "away": 1.51,
+            "handicap_home": 2.17,
+            "handicap_draw": 3.7,
+            "handicap_away": 2.45
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T11:06:37+08:00"
+    },
+    {
+      "id": "primary-2026-12-19-周五003",
+      "type": "首推单场",
+      "label": "周五003 纽伦堡 VS 奥斯纳布 主胜/客胜",
+      "legs": [
+        {
+          "match_no": "周五003",
+          "label": "纽伦堡 VS 奥斯纳布",
+          "api_fixture_id": 1576275,
+          "pick": [
+            "主胜",
+            "客胜"
+          ],
+          "odds": {
+            "home": 1.62,
+            "draw": 3.72,
+            "away": 3.95,
+            "handicap_home": 2.9,
+            "handicap_draw": 3.55,
+            "handicap_away": 1.95
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T11:06:37+08:00"
+    },
+    {
+      "id": "primary-2026-12-19-周五002",
+      "type": "首推单场",
+      "label": "周五002 尼斯 VS 图卢兹 主胜/客胜",
+      "legs": [
+        {
+          "match_no": "周五002",
+          "label": "尼斯 VS 图卢兹",
+          "api_fixture_id": 1653662,
+          "pick": [
+            "主胜",
+            "客胜"
+          ],
+          "odds": {
+            "home": 1.95,
+            "draw": 3.45,
+            "away": 2.97,
+            "handicap_home": 3.75,
+            "handicap_draw": 3.85,
+            "handicap_away": 1.63
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T11:06:37+08:00"
+    },
+    {
+      "id": "primary-2026-12-19-周五006",
+      "type": "首推单场",
+      "label": "周五006 拜仁 VS 不来梅 主胜/平",
+      "legs": [
+        {
+          "match_no": "周五006",
+          "label": "拜仁 VS 不来梅",
+          "api_fixture_id": 1575257,
+          "pick": [
+            "主胜",
+            "平"
+          ],
+          "odds": {
+            "home": 1.25,
+            "draw": 5.35,
+            "away": 6.55,
+            "handicap_home": 1.74,
+            "handicap_draw": 4.1,
+            "handicap_away": 3.12
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-18T11:06:37+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-19-周五008-2026-12-19-周五004",
       "type": "2串1",

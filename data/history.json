@@ -63,6 +63,54 @@
       "settled": false,
       "hit": null,
       "score": ""
+    },
+    {
+      "id": "2026-12-19-周五006",
+      "track": "主推",
+      "match_no": "周五006",
+      "home": "拜仁",
+      "away": "不来梅",
+      "kickoff": "2026-12-19 03:30",
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "api_fixture_id": 1575257,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-19-周五002",
+      "track": "主推",
+      "match_no": "周五002",
+      "home": "尼斯",
+      "away": "图卢兹",
+      "kickoff": "2026-12-19 01:00",
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "api_fixture_id": 1653662,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-19-周五003",
+      "track": "主推",
+      "match_no": "周五003",
+      "home": "纽伦堡",
+      "away": "奥斯纳布",
+      "kickoff": "2026-12-19 01:30",
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "api_fixture_id": 1576275,
+      "settled": false,
+      "hit": null,
+      "score": ""
     }
   ],
   "secondary": [
@@ -170,6 +218,26 @@
       "api_fixture_ids": [
         1657004,
         1550241
+      ],
+      "picks": [
+        [
+          "主胜",
+          "平"
+        ],
+        [
+          "客胜",
+          "主胜"
+        ]
+      ],
+      "settled": false,
+      "hit": null
+    },
+    {
+      "id": "parlay2-周五006-周五005",
+      "kind": "2串1",
+      "api_fixture_ids": [
+        1575257,
+        1551928
       ],
       "picks": [
         [

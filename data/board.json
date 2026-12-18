@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T11:03:26+08:00",
-  "beijing_now": "2026-12-18 11:03",
+  "updated_at": "2026-12-18T11:06:37+08:00",
+  "beijing_now": "2026-12-18 11:06",
   "on_sale_count": 8,
   "sources": {
     "lottery": {
@@ -17,83 +17,46 @@
     },
     "weather": {
       "ok": true,
-      "message": "已取 4 场开赛时段天气"
+      "message": "已取 5 场开赛时段天气"
     }
   },
   "primary": [
     {
-      "match_no": "周五008",
-      "league": "美职联",
-      "home": "温哥华",
-      "away": "新英格兰",
-      "kickoff": "2026-12-19 10:00",
+      "match_no": "周五006",
+      "league": "德甲",
+      "home": "拜仁",
+      "away": "不来梅",
+      "kickoff": "2026-12-19 03:30",
       "cutoff": "2026-12-18 21:40",
       "handicap": "-1",
       "points": {
-        "主胜": 53,
-        "平": 27,
-        "客胜": 20
+        "主胜": 62,
+        "平": 20,
+        "客胜": 18
       },
       "pick": [
         "主胜",
         "平"
       ],
-      "confidence": 80,
+      "confidence": 82,
       "odds": {
-        "home": 1.43,
-        "draw": 3.75,
-        "away": 5.75,
-        "handicap_home": 2.38,
-        "handicap_draw": 3.36,
-        "handicap_away": 2.37
-      },
-      "weather": "—",
-      "lineup": "未公布",
-      "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-      "low_price": false,
-      "qualified": true,
-      "reason": "数学模型 主胜53 平27 客胜20。推荐 主胜 或 平，胜率 80%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1657004
-    },
-    {
-      "match_no": "周五004",
-      "league": "意甲",
-      "home": "弗洛西诺",
-      "away": "拉齐奥",
-      "kickoff": "2026-12-19 01:30",
-      "cutoff": "2026-12-18 21:40",
-      "handicap": "+1",
-      "points": {
-        "主胜": 37,
-        "平": 23,
-        "客胜": 40
-      },
-      "pick": [
-        "客胜",
-        "主胜"
-      ],
-      "confidence": 77,
-      "odds": {
-        "home": 2.71,
-        "draw": 3.85,
-        "away": 1.96,
-        "handicap_home": 1.61,
+        "home": 1.25,
+        "draw": 5.35,
+        "away": 6.55,
+        "handicap_home": 1.74,
         "handicap_draw": 4.1,
-        "handicap_away": 3.65
+        "handicap_away": 3.12
       },
-      "weather": "11°C 多云",
+      "weather": "6°C 多云",
       "lineup": "未公布",
-      "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
+      "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "数学模型 主胜37 平23 客胜40。推荐 客胜 或 主胜，胜率 77%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
+      "reason": "Dixon-Coles 主胜62 平20 客胜18。推荐 主胜 或 平，胜率 82%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：6°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
-      "api_fixture_id": 1550241
+      "api_fixture_id": 1575257
     },
     {
       "match_no": "周五005",
@@ -104,15 +67,15 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "+1",
       "points": {
-        "主胜": 24,
-        "平": 23,
-        "客胜": 53
+        "主胜": 31,
+        "平": 24,
+        "客胜": 45
       },
       "pick": [
         "客胜",
         "主胜"
       ],
-      "confidence": 77,
+      "confidence": 76,
       "odds": {
         "home": 4.18,
         "draw": 4.2,
@@ -127,50 +90,11 @@
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "数学模型 主胜24 平23 客胜53。推荐 客胜 或 主胜，胜率 77%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：—。首发：未公布。",
+      "reason": "Dixon-Coles 主胜31 平24 客胜45。推荐 客胜 或 主胜，胜率 76%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：—。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1551928
     },
-    {
-      "match_no": "周五001",
-      "league": "澳超",
-      "home": "悉尼FC",
-      "away": "珀斯光荣",
-      "kickoff": "2026-12-18 16:40",
-      "cutoff": "2026-12-18 16:20",
-      "handicap": "-1",
-      "points": {
-        "主胜": 44,
-        "平": 32,
-        "客胜": 24
-      },
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "confidence": 76,
-      "odds": {
-        "home": 1.58,
-        "draw": 3.65,
-        "away": 4.3,
-        "handicap_home": 2.84,
-        "handicap_draw": 3.4,
-        "handicap_away": 2.03
-      },
-      "weather": "21°C 小雨",
-      "lineup": "未公布",
-      "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-      "low_price": false,
-      "qualified": true,
-      "reason": "数学模型 主胜44 平32 客胜24。推荐 主胜 或 平，胜率 76%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof。天气：21°C 小雨。首发：未公布。",
-      "why_out": "",
-      "single": false,
-      "api_fixture_id": 1593720
-    }
-  ],
-  "secondary": [
     {
       "match_no": "周五002",
       "league": "法国杯",
@@ -180,9 +104,9 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "-1",
       "points": {
-        "主胜": 47,
+        "主胜": 45,
         "平": 25,
-        "客胜": 28
+        "客胜": 30
       },
       "pick": [
         "主胜",
@@ -203,7 +127,7 @@
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "数学模型 主胜47 平25 客胜28。推荐 主胜 或 客胜，胜率 75%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：12°C 小雨。首发：未公布。",
+      "reason": "Dixon-Coles 主胜45 平25 客胜30。推荐 主胜 或 客胜，胜率 75%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：12°C 小雨。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1653662
@@ -217,15 +141,15 @@
       "cutoff": "2026-12-18 21:40",
       "handicap": "-1",
       "points": {
-        "主胜": 44,
-        "平": 30,
-        "客胜": 26
+        "主胜": 45,
+        "平": 25,
+        "客胜": 30
       },
       "pick": [
         "主胜",
-        "平"
+        "客胜"
       ],
-      "confidence": 74,
+      "confidence": 75,
       "odds": {
         "home": 1.62,
         "draw": 3.72,
@@ -240,23 +164,25 @@
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "数学模型 主胜44 平30 客胜26。推荐 主胜 或 平，胜率 74%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：4°C 多云。首发：未公布。",
+      "reason": "Dixon-Coles 主胜45 平25 客胜30。推荐 主胜 或 客胜，胜率 75%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：4°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1576275
-    },
+    }
+  ],
+  "secondary": [
     {
-      "match_no": "周五006",
-      "league": "德甲",
-      "home": "拜仁",
-      "away": "不来梅",
-      "kickoff": "2026-12-19 03:30",
+      "match_no": "周五004",
+      "league": "意甲",
+      "home": "弗洛西诺",
+      "away": "拉齐奥",
+      "kickoff": "2026-12-19 01:30",
       "cutoff": "2026-12-18 21:40",
-      "handicap": "-1",
+      "handicap": "+1",
       "points": {
-        "主胜": 43,
+        "主胜": 37,
         "平": 26,
-        "客胜": 31
+        "客胜": 37
       },
       "pick": [
         "主胜",
@@ -264,185 +190,222 @@
       ],
       "confidence": 74,
       "odds": {
-        "home": 1.25,
-        "draw": 5.35,
-        "away": 6.55,
-        "handicap_home": 1.74,
+        "home": 2.71,
+        "draw": 3.85,
+        "away": 1.96,
+        "handicap_home": 1.61,
         "handicap_draw": 4.1,
-        "handicap_away": 3.12
+        "handicap_away": 3.65
       },
-      "weather": "天气暂不可用",
+      "weather": "11°C 多云",
       "lineup": "未公布",
-      "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
+      "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "数学模型 主胜43 平26 客胜31。推荐 主胜 或 客胜，胜率 74%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：天气暂不可用。首发：未公布。",
+      "reason": "Dixon-Coles 主胜37 平26 客胜37。推荐 主胜 或 客胜，胜率 74%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
-      "api_fixture_id": 1575257
+      "api_fixture_id": 1550241
+    },
+    {
+      "match_no": "周五008",
+      "league": "美职联",
+      "home": "温哥华",
+      "away": "新英格兰",
+      "kickoff": "2026-12-19 10:00",
+      "cutoff": "2026-12-18 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 47,
+        "平": 26,
+        "客胜": 27
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "confidence": 74,
+      "odds": {
+        "home": 1.43,
+        "draw": 3.75,
+        "away": 5.75,
+        "handicap_home": 2.38,
+        "handicap_draw": 3.36,
+        "handicap_away": 2.37
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
+      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "low_price": false,
+      "qualified": true,
+      "reason": "Dixon-Coles 主胜47 平26 客胜27。推荐 主胜 或 客胜，胜率 74%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1657004
+    },
+    {
+      "match_no": "周五001",
+      "league": "澳超",
+      "home": "悉尼FC",
+      "away": "珀斯光荣",
+      "kickoff": "2026-12-18 16:40",
+      "cutoff": "2026-12-18 16:20",
+      "handicap": "-1",
+      "points": {
+        "主胜": 42,
+        "平": 30,
+        "客胜": 28
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "confidence": 72,
+      "odds": {
+        "home": 1.58,
+        "draw": 3.65,
+        "away": 4.3,
+        "handicap_home": 2.84,
+        "handicap_draw": 3.4,
+        "handicap_away": 2.03
+      },
+      "weather": "21°C 小雨",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof",
+      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "low_price": false,
+      "qualified": true,
+      "reason": "Dixon-Coles 主胜42 平30 客胜28。推荐 主胜 或 平，胜率 72%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof。天气：21°C 小雨。首发：未公布。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1593720
     }
   ],
   "combos": {
     "2": {
       "size": 2,
-      "confidence": 78,
-      "odds": 2.8,
+      "confidence": 79,
+      "odds": 1.89,
       "legs": [
         {
-          "match_no": "周五008",
-          "league": "美职联",
-          "home": "温哥华",
-          "away": "新英格兰",
-          "kickoff": "2026-12-19 10:00",
+          "match_no": "周五006",
+          "league": "德甲",
+          "home": "拜仁",
+          "away": "不来梅",
+          "kickoff": "2026-12-19 03:30",
           "cutoff": "2026-12-18 21:40",
           "handicap": "-1",
           "points": {
-            "主胜": 53,
-            "平": 27,
-            "客胜": 20
+            "主胜": 62,
+            "平": 20,
+            "客胜": 18
           },
           "pick": [
             "主胜",
             "平"
           ],
-          "confidence": 80,
+          "confidence": 82,
           "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
+            "home": 1.25,
+            "draw": 5.35,
+            "away": 6.55,
+            "handicap_home": 1.74,
+            "handicap_draw": 4.1,
+            "handicap_away": 3.12
           },
-          "weather": "—",
+          "weather": "6°C 多云",
           "lineup": "未公布",
-          "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
+          "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "数学模型 主胜53 平27 客胜20。推荐 主胜 或 平，胜率 80%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
+          "reason": "Dixon-Coles 主胜62 平20 客胜18。推荐 主胜 或 平，胜率 82%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：6°C 多云。首发：未公布。",
           "why_out": "",
           "single": false,
-          "api_fixture_id": 1657004
+          "api_fixture_id": 1575257
         },
         {
-          "match_no": "周五004",
-          "league": "意甲",
-          "home": "弗洛西诺",
-          "away": "拉齐奥",
-          "kickoff": "2026-12-19 01:30",
+          "match_no": "周五005",
+          "league": "荷乙",
+          "home": "格拉夫",
+          "away": "赫拉克勒",
+          "kickoff": "2026-12-19 03:00",
           "cutoff": "2026-12-18 21:40",
           "handicap": "+1",
           "points": {
-            "主胜": 37,
-            "平": 23,
-            "客胜": 40
+            "主胜": 31,
+            "平": 24,
+            "客胜": 45
           },
           "pick": [
             "客胜",
             "主胜"
           ],
-          "confidence": 77,
+          "confidence": 76,
           "odds": {
-            "home": 2.71,
-            "draw": 3.85,
-            "away": 1.96,
-            "handicap_home": 1.61,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.65
+            "home": 4.18,
+            "draw": 4.2,
+            "away": 1.51,
+            "handicap_home": 2.17,
+            "handicap_draw": 3.7,
+            "handicap_away": 2.45
           },
-          "weather": "11°C 多云",
+          "weather": "—",
           "lineup": "未公布",
-          "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
+          "injury": "无伤停记录",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "数学模型 主胜37 平23 客胜40。推荐 客胜 或 主胜，胜率 77%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
+          "reason": "Dixon-Coles 主胜31 平24 客胜45。推荐 客胜 或 主胜，胜率 76%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：—。首发：未公布。",
           "why_out": "",
           "single": false,
-          "api_fixture_id": 1550241
+          "api_fixture_id": 1551928
         }
       ]
     },
     "3": {
       "size": 3,
       "confidence": 78,
-      "odds": 4.23,
+      "odds": 3.68,
       "legs": [
         {
-          "match_no": "周五008",
-          "league": "美职联",
-          "home": "温哥华",
-          "away": "新英格兰",
-          "kickoff": "2026-12-19 10:00",
+          "match_no": "周五006",
+          "league": "德甲",
+          "home": "拜仁",
+          "away": "不来梅",
+          "kickoff": "2026-12-19 03:30",
           "cutoff": "2026-12-18 21:40",
           "handicap": "-1",
           "points": {
-            "主胜": 53,
-            "平": 27,
-            "客胜": 20
+            "主胜": 62,
+            "平": 20,
+            "客胜": 18
           },
           "pick": [
             "主胜",
             "平"
           ],
-          "confidence": 80,
+          "confidence": 82,
           "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
-          },
-          "weather": "—",
-          "lineup": "未公布",
-          "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "数学模型 主胜53 平27 客胜20。推荐 主胜 或 平，胜率 80%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1657004
-        },
-        {
-          "match_no": "周五004",
-          "league": "意甲",
-          "home": "弗洛西诺",
-          "away": "拉齐奥",
-          "kickoff": "2026-12-19 01:30",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "+1",
-          "points": {
-            "主胜": 37,
-            "平": 23,
-            "客胜": 40
-          },
-          "pick": [
-            "客胜",
-            "主胜"
-          ],
-          "confidence": 77,
-          "odds": {
-            "home": 2.71,
-            "draw": 3.85,
-            "away": 1.96,
-            "handicap_home": 1.61,
+            "home": 1.25,
+            "draw": 5.35,
+            "away": 6.55,
+            "handicap_home": 1.74,
             "handicap_draw": 4.1,
-            "handicap_away": 3.65
+            "handicap_away": 3.12
           },
-          "weather": "11°C 多云",
+          "weather": "6°C 多云",
           "lineup": "未公布",
-          "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
+          "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "数学模型 主胜37 平23 客胜40。推荐 客胜 或 主胜，胜率 77%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
+          "reason": "Dixon-Coles 主胜62 平20 客胜18。推荐 主胜 或 平，胜率 82%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：6°C 多云。首发：未公布。",
           "why_out": "",
           "single": false,
-          "api_fixture_id": 1550241
+          "api_fixture_id": 1575257
         },
         {
           "match_no": "周五005",
@@ -453,15 +416,15 @@
           "cutoff": "2026-12-18 21:40",
           "handicap": "+1",
           "points": {
-            "主胜": 24,
-            "平": 23,
-            "客胜": 53
+            "主胜": 31,
+            "平": 24,
+            "客胜": 45
           },
           "pick": [
             "客胜",
             "主胜"
           ],
-          "confidence": 77,
+          "confidence": 76,
           "odds": {
             "home": 4.18,
             "draw": 4.2,
@@ -476,91 +439,91 @@
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "数学模型 主胜24 平23 客胜53。推荐 客胜 或 主胜，胜率 77%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：—。首发：未公布。",
+          "reason": "Dixon-Coles 主胜31 平24 客胜45。推荐 客胜 或 主胜，胜率 76%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：—。首发：未公布。",
           "why_out": "",
           "single": false,
           "api_fixture_id": 1551928
+        },
+        {
+          "match_no": "周五002",
+          "league": "法国杯",
+          "home": "尼斯",
+          "away": "图卢兹",
+          "kickoff": "2026-12-19 01:00",
+          "cutoff": "2026-12-18 21:40",
+          "handicap": "-1",
+          "points": {
+            "主胜": 45,
+            "平": 25,
+            "客胜": 30
+          },
+          "pick": [
+            "主胜",
+            "客胜"
+          ],
+          "confidence": 75,
+          "odds": {
+            "home": 1.95,
+            "draw": 3.45,
+            "away": 2.97,
+            "handicap_home": 3.75,
+            "handicap_draw": 3.85,
+            "handicap_away": 1.63
+          },
+          "weather": "12°C 小雨",
+          "lineup": "未公布",
+          "injury": "无伤停记录",
+          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+          "low_price": false,
+          "qualified": true,
+          "reason": "Dixon-Coles 主胜45 平25 客胜30。推荐 主胜 或 客胜，胜率 75%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：12°C 小雨。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1653662
         }
       ]
     },
     "4": {
       "size": 4,
-      "confidence": 78,
-      "odds": 6.69,
+      "confidence": 77,
+      "odds": 5.96,
       "legs": [
         {
-          "match_no": "周五008",
-          "league": "美职联",
-          "home": "温哥华",
-          "away": "新英格兰",
-          "kickoff": "2026-12-19 10:00",
+          "match_no": "周五006",
+          "league": "德甲",
+          "home": "拜仁",
+          "away": "不来梅",
+          "kickoff": "2026-12-19 03:30",
           "cutoff": "2026-12-18 21:40",
           "handicap": "-1",
           "points": {
-            "主胜": 53,
-            "平": 27,
-            "客胜": 20
+            "主胜": 62,
+            "平": 20,
+            "客胜": 18
           },
           "pick": [
             "主胜",
             "平"
           ],
-          "confidence": 80,
+          "confidence": 82,
           "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
-          },
-          "weather": "—",
-          "lineup": "未公布",
-          "injury": "缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow",
-          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-          "low_price": false,
-          "qualified": true,
-          "reason": "数学模型 主胜53 平27 客胜20。推荐 主胜 或 平，胜率 80%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 S. Adekugbe、K. G. Cabrera Nakamura、R. Elloumi、B. Halbouni；客队 L. Campana、M. Polster、G. Yow。天气：—。首发：未公布。",
-          "why_out": "",
-          "single": false,
-          "api_fixture_id": 1657004
-        },
-        {
-          "match_no": "周五004",
-          "league": "意甲",
-          "home": "弗洛西诺",
-          "away": "拉齐奥",
-          "kickoff": "2026-12-19 01:30",
-          "cutoff": "2026-12-18 21:40",
-          "handicap": "+1",
-          "points": {
-            "主胜": 37,
-            "平": 23,
-            "客胜": 40
-          },
-          "pick": [
-            "客胜",
-            "主胜"
-          ],
-          "confidence": 77,
-          "odds": {
-            "home": 2.71,
-            "draw": 3.85,
-            "away": 1.96,
-            "handicap_home": 1.61,
+            "home": 1.25,
+            "draw": 5.35,
+            "away": 6.55,
+            "handicap_home": 1.74,
             "handicap_draw": 4.1,
-            "handicap_away": 3.65
+            "handicap_away": 3.12
           },
-          "weather": "11°C 多云",
+          "weather": "6°C 多云",
           "lineup": "未公布",
-          "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
+          "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "数学模型 主胜37 平23 客胜40。推荐 客胜 或 主胜，胜率 77%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
+          "reason": "Dixon-Coles 主胜62 平20 客胜18。推荐 主胜 或 平，胜率 82%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：6°C 多云。首发：未公布。",
           "why_out": "",
           "single": false,
-          "api_fixture_id": 1550241
+          "api_fixture_id": 1575257
         },
         {
           "match_no": "周五005",
@@ -571,15 +534,15 @@
           "cutoff": "2026-12-18 21:40",
           "handicap": "+1",
           "points": {
-            "主胜": 24,
-            "平": 23,
-            "客胜": 53
+            "主胜": 31,
+            "平": 24,
+            "客胜": 45
           },
           "pick": [
             "客胜",
             "主胜"
           ],
-          "confidence": 77,
+          "confidence": 76,
           "odds": {
             "home": 4.18,
             "draw": 4.2,
@@ -594,47 +557,84 @@
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "数学模型 主胜24 平23 客胜53。推荐 客胜 或 主胜，胜率 77%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：—。首发：未公布。",
+          "reason": "Dixon-Coles 主胜31 平24 客胜45。推荐 客胜 或 主胜，胜率 76%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：—。首发：未公布。",
           "why_out": "",
           "single": false,
           "api_fixture_id": 1551928
         },
         {
-          "match_no": "周五001",
-          "league": "澳超",
-          "home": "悉尼FC",
-          "away": "珀斯光荣",
-          "kickoff": "2026-12-18 16:40",
-          "cutoff": "2026-12-18 16:20",
+          "match_no": "周五002",
+          "league": "法国杯",
+          "home": "尼斯",
+          "away": "图卢兹",
+          "kickoff": "2026-12-19 01:00",
+          "cutoff": "2026-12-18 21:40",
           "handicap": "-1",
           "points": {
-            "主胜": 44,
-            "平": 32,
-            "客胜": 24
+            "主胜": 45,
+            "平": 25,
+            "客胜": 30
           },
           "pick": [
             "主胜",
-            "平"
+            "客胜"
           ],
-          "confidence": 76,
+          "confidence": 75,
           "odds": {
-            "home": 1.58,
-            "draw": 3.65,
-            "away": 4.3,
-            "handicap_home": 2.84,
-            "handicap_draw": 3.4,
-            "handicap_away": 2.03
+            "home": 1.95,
+            "draw": 3.45,
+            "away": 2.97,
+            "handicap_home": 3.75,
+            "handicap_draw": 3.85,
+            "handicap_away": 1.63
           },
-          "weather": "21°C 小雨",
+          "weather": "12°C 小雨",
           "lineup": "未公布",
-          "injury": "缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof",
+          "injury": "无伤停记录",
           "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
           "low_price": false,
           "qualified": true,
-          "reason": "数学模型 主胜44 平32 客胜24。推荐 主胜 或 平，胜率 76%。体彩赔率只展示，不参与计算。伤停：缺阵 主队 V. Campuzano、T. Sekine、A. Walatee；客队 M. Dench、B. Kaltack、T. Lawrence、C. Nieuwenhof。天气：21°C 小雨。首发：未公布。",
+          "reason": "Dixon-Coles 主胜45 平25 客胜30。推荐 主胜 或 客胜，胜率 75%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：12°C 小雨。首发：未公布。",
           "why_out": "",
           "single": false,
-          "api_fixture_id": 1593720
+          "api_fixture_id": 1653662
+        },
+        {
+          "match_no": "周五003",
+          "league": "德乙",
+          "home": "纽伦堡",
+          "away": "奥斯纳布",
+          "kickoff": "2026-12-19 01:30",
+          "cutoff": "2026-12-18 21:40",
+          "handicap": "-1",
+          "points": {
+            "主胜": 45,
+            "平": 25,
+            "客胜": 30
+          },
+          "pick": [
+            "主胜",
+            "客胜"
+          ],
+          "confidence": 75,
+          "odds": {
+            "home": 1.62,
+            "draw": 3.72,
+            "away": 3.95,
+            "handicap_home": 2.9,
+            "handicap_draw": 3.55,
+            "handicap_away": 1.95
+          },
+          "weather": "4°C 多云",
+          "lineup": "未公布",
+          "injury": "无伤停记录",
+          "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+          "low_price": false,
+          "qualified": true,
+          "reason": "Dixon-Coles 主胜45 平25 客胜30。推荐 主胜 或 客胜，胜率 75%。体彩赔率只展示，不参与计算。伤停：无伤停记录。天气：4°C 多云。首发：未公布。",
+          "why_out": "",
+          "single": false,
+          "api_fixture_id": 1576275
         }
       ]
     }
@@ -794,6 +794,54 @@
         "score": ""
       },
       {
+        "id": "2026-12-19-周五003",
+        "track": "主推",
+        "match_no": "周五003",
+        "home": "纽伦堡",
+        "away": "奥斯纳布",
+        "kickoff": "2026-12-19 01:30",
+        "pick": [
+          "主胜",
+          "客胜"
+        ],
+        "api_fixture_id": 1576275,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-19-周五002",
+        "track": "主推",
+        "match_no": "周五002",
+        "home": "尼斯",
+        "away": "图卢兹",
+        "kickoff": "2026-12-19 01:00",
+        "pick": [
+          "主胜",
+          "客胜"
+        ],
+        "api_fixture_id": 1653662,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
+        "id": "2026-12-19-周五006",
+        "track": "主推",
+        "match_no": "周五006",
+        "home": "拜仁",
+        "away": "不来梅",
+        "kickoff": "2026-12-19 03:30",
+        "pick": [
+          "主胜",
+          "平"
+        ],
+        "api_fixture_id": 1575257,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
+      {
         "id": "2026-12-18-周五001",
         "track": "主推",
         "match_no": "周五001",
@@ -861,11 +909,144 @@
   },
   "ledger": {
     "initial": 1000,
-    "balance": 750.0,
-    "invested": 250.0,
+    "balance": 550.0,
+    "invested": 450.0,
     "payout": 0,
-    "profit": -250.0,
+    "profit": -450.0,
     "orders": [
+      {
+        "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周五005",
+        "type": "2串1",
+        "label": "周五006 主胜/平 + 周五005 客胜/主胜",
+        "legs": [
+          {
+            "match_no": "周五006",
+            "label": "拜仁 VS 不来梅",
+            "api_fixture_id": 1575257,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.25,
+              "draw": 5.35,
+              "away": 6.55,
+              "handicap_home": 1.74,
+              "handicap_draw": 4.1,
+              "handicap_away": 3.12
+            }
+          },
+          {
+            "match_no": "周五005",
+            "label": "格拉夫 VS 赫拉克勒",
+            "api_fixture_id": 1551928,
+            "pick": [
+              "客胜",
+              "主胜"
+            ],
+            "odds": {
+              "home": 4.18,
+              "draw": 4.2,
+              "away": 1.51,
+              "handicap_home": 2.17,
+              "handicap_draw": 3.7,
+              "handicap_away": 2.45
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T11:06:37+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五003",
+        "type": "首推单场",
+        "label": "周五003 纽伦堡 VS 奥斯纳布 主胜/客胜",
+        "legs": [
+          {
+            "match_no": "周五003",
+            "label": "纽伦堡 VS 奥斯纳布",
+            "api_fixture_id": 1576275,
+            "pick": [
+              "主胜",
+              "客胜"
+            ],
+            "odds": {
+              "home": 1.62,
+              "draw": 3.72,
+              "away": 3.95,
+              "handicap_home": 2.9,
+              "handicap_draw": 3.55,
+              "handicap_away": 1.95
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T11:06:37+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五002",
+        "type": "首推单场",
+        "label": "周五002 尼斯 VS 图卢兹 主胜/客胜",
+        "legs": [
+          {
+            "match_no": "周五002",
+            "label": "尼斯 VS 图卢兹",
+            "api_fixture_id": 1653662,
+            "pick": [
+              "主胜",
+              "客胜"
+            ],
+            "odds": {
+              "home": 1.95,
+              "draw": 3.45,
+              "away": 2.97,
+              "handicap_home": 3.75,
+              "handicap_draw": 3.85,
+              "handicap_away": 1.63
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T11:06:37+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五006",
+        "type": "首推单场",
+        "label": "周五006 拜仁 VS 不来梅 主胜/平",
+        "legs": [
+          {
+            "match_no": "周五006",
+            "label": "拜仁 VS 不来梅",
+            "api_fixture_id": 1575257,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.25,
+              "draw": 5.35,
+              "away": 6.55,
+              "handicap_home": 1.74,
+              "handicap_draw": 4.1,
+              "handicap_away": 3.12
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-18T11:06:37+08:00"
+      },
       {
         "id": "order-parlay2-2026-12-19-周五008-2026-12-19-周五004",
         "type": "2串1",
