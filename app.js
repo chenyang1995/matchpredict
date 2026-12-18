@@ -193,13 +193,13 @@ function renderHistory() {
 }
 
 function renderDirection() {
-  const rows = board.direction || [];
+  const rows = [...(board.direction || [])].sort((a, b) => (b.single_rate || 0) - (a.single_rate || 0) || String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
   const body = document.getElementById("directionBody");
   if (!body) return;
-  body.innerHTML = rows.map((row) => {
+  body.innerHTML = rows.map((row, index) => {
     const { single, cover } = zones(row);
     const ready = row.single_pick && row.single_pick.length;
-    return `<article class="today-card direction-card"><div class="card-top"><b>${kickDate(row)} ${kickTime(row)} ${row.league || ""}</b><span class="score">方向分 ${row.single_rate || 0}</span></div>${teamsHtml(row)}<div class="big">${ready ? `单选 ${single} ${row.single_rate || 0}%` : "暂无方向"}</div><div class="subtext">${ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "这场还没有方向"}</div></article>`;
+    return `<article class="direction-row"><span class="direction-rank">${index + 1}</span><span class="direction-score">${row.single_rate || 0}</span><div class="direction-main"><b class="home-name">${row.home || ""}</b><span class="vs">VS</span><b class="away-name">${row.away || ""}</b><small>${kickDate(row)} ${kickTime(row)} ${row.league || ""}</small></div><div class="direction-pick">${ready ? `单选 ${single}　双选 ${single}或${cover}` : "暂无方向"}</div></article>`;
   }).join("") || `<div class="analysis">今天没有方向分达到 55 的场次。接近五五开的比赛不进命中率。</div>`;
 }
 function renderRate() {
