@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T12:32:41+08:00",
-  "beijing_now": "2026-12-18 12:32",
+  "updated_at": "2026-12-18T12:44:25+08:00",
+  "beijing_now": "2026-12-18 12:44",
   "on_sale_count": 8,
   "sources": {
     "lottery": {
@@ -13,7 +13,7 @@
     "api_football": {
       "ok": true,
       "message": "赛程已读取",
-      "fixtures": 856
+      "fixtures": 1713
     },
     "weather": {
       "ok": true,
@@ -944,70 +944,63 @@
   ],
   "direction": [
     {
-      "match_no": "周五004",
+      "match_no": "",
       "league": "意甲",
       "home": "弗洛西诺",
       "away": "拉齐奥",
       "kickoff": "2026-12-19 01:30",
-      "cutoff": "2026-12-18 21:40",
-      "handicap": "+1",
+      "cutoff": "",
+      "handicap": "",
       "points": {
-        "主胜": 33,
-        "平": 23,
-        "客胜": 44
+        "主胜": 37,
+        "平": 26,
+        "客胜": 37
       },
       "pick": [
-        "客胜",
-        "主胜"
-      ],
-      "single_pick": [
+        "主胜",
         "客胜"
       ],
-      "single_rate": 44,
-      "dual_rate": 77,
-      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.51。",
-      "confidence": 34,
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 37,
+      "dual_rate": 74,
+      "context": "意甲 Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.51。",
+      "confidence": 37,
       "model_points": {
         "主胜": 37,
         "平": 26,
         "客胜": 37
       },
-      "market_points": {
-        "主胜": 32,
-        "平": 23,
-        "客胜": 45
-      },
+      "market_points": null,
       "odds": {
-        "home": 2.71,
-        "draw": 3.85,
-        "away": 1.96,
-        "handicap_home": 1.61,
-        "handicap_draw": 4.1,
-        "handicap_away": 3.65
+        "home": null,
+        "draw": null,
+        "away": null
       },
       "weather": "11°C 多云",
-      "lineup": "未公布",
+      "lineup": "方向不看首发",
       "injury": "缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "move": "不看体彩赔率",
       "low_price": false,
       "qualified": false,
-      "reason": "合成主胜33 平23 客胜44。模型看主胜，市场看客胜。双选 客胜或主胜，胜率 77%。单选 客胜，胜率 44%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第6名27分，已赛15场。客队第1名39分，已赛15场。主队输这场后全胜仍有93分，不低于现在的安全线12分。客队输这场后全胜仍有105分，不低于现在的安全线12分。实力：主队近期进2.33失1.75，客队进2.29失0.98。本场期望进球1.51对1.51。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 D. Birligea、I. Monterisi；客队 A. Furlanetto、A. Pedraza、J. Sutalo、M. Zaccagni。天气：11°C 多云。首发：未公布。",
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1550241
     },
     {
-      "match_no": "周五006",
+      "match_no": "",
       "league": "德甲",
       "home": "拜仁",
       "away": "不来梅",
       "kickoff": "2026-12-19 03:30",
-      "cutoff": "2026-12-18 21:40",
-      "handicap": "-1",
+      "cutoff": "",
+      "handicap": "",
       "points": {
-        "主胜": 69,
-        "平": 17,
-        "客胜": 14
+        "主胜": 62,
+        "平": 20,
+        "客胜": 18
       },
       "pick": [
         "主胜",
@@ -1016,38 +1009,859 @@
       "single_pick": [
         "主胜"
       ],
-      "single_rate": 69,
-      "dual_rate": 86,
-      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。",
-      "confidence": 63,
+      "single_rate": 62,
+      "dual_rate": 82,
+      "context": "德甲 Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。",
+      "confidence": 62,
       "model_points": {
         "主胜": 62,
         "平": 20,
         "客胜": 18
       },
-      "market_points": {
-        "主胜": 71,
-        "平": 16,
-        "客胜": 13
-      },
+      "market_points": null,
       "odds": {
-        "home": 1.25,
-        "draw": 5.35,
-        "away": 6.55,
-        "handicap_home": 1.74,
-        "handicap_draw": 4.1,
-        "handicap_away": 3.12
+        "home": null,
+        "draw": null,
+        "away": null
       },
-      "weather": "4°C 多云",
-      "lineup": "未公布",
+      "weather": "天气暂不可用",
+      "lineup": "方向不看首发",
       "injury": "缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "move": "不看体彩赔率",
       "low_price": false,
-      "qualified": true,
-      "reason": "合成主胜69 平17 客胜14。模型看主胜，市场看主胜。双选 主胜或平，胜率 86%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第4名26分，已赛13场。客队第7名19分，已赛13场。主队输这场后全胜仍有86分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队近期进2.67失1.37，客队进1.86失1.95。本场期望进球2.48对1.29。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 H. Kane、J. Kimmich、K. Laimer、J. Musiala；客队 S. Alvero、O. Deman、M. Friedl、S. Musah。天气：4°C 多云。首发：未公布。",
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1575257
+    },
+    {
+      "match_no": "",
+      "league": "意甲",
+      "home": "莱切",
+      "away": "国米",
+      "kickoff": "2026-12-19 03:45",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 28,
+        "平": 25,
+        "客胜": 47
+      },
+      "pick": [
+        "客胜",
+        "主胜"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 47,
+      "dual_rate": 75,
+      "context": "意甲 Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第15名13分，已赛15场。客队第2名34分，已赛15场。主队输这场后全胜仍有79分，不低于现在的安全线12分。客队输这场后全胜仍有100分，不低于现在的安全线12分。实力：主队近期进1.02失1.76，客队进2.46失1.46。本场期望进球1.33对1.78。",
+      "confidence": 47,
+      "model_points": {
+        "主胜": 28,
+        "平": 25,
+        "客胜": 47
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "12°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "缺阵 主队 M. Berisha、O. Gandelman、I. Ilic、S. Pierotti；客队 C. Augusto、H. Calhanoglu、A. Diouf、P. Zielinski",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1550243
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "JEF United Chiba",
+      "away": "Cerezo Osaka",
+      "kickoff": "2026-12-19 12:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 50,
+        "平": 25,
+        "客胜": 25
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 50,
+      "dual_rate": 75,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第14名22分，已赛19场。客队第17名19分，已赛19场。主队输这场后全胜仍有76分，不低于现在的安全线19分。客队输这场后全胜仍有73分，不低于现在的安全线19分。实力：主队近期进1.50失1.48，客队进1.32失2.05。本场期望进球1.84对1.24。",
+      "confidence": 50,
+      "model_points": {
+        "主胜": 50,
+        "平": 25,
+        "客胜": 25
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "12°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556192
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "Kyoto Sanga",
+      "away": "Fagiano Okayama",
+      "kickoff": "2026-12-19 12:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 44,
+        "平": 27,
+        "客胜": 29
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 44,
+      "dual_rate": 73,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第12名22分，已赛18场。客队第9名26分，已赛19场。主队输这场后全胜仍有79分，不低于现在的安全线19分。客队输这场后全胜仍有80分，不低于现在的安全线19分。实力：主队近期进1.40失1.20，客队进1.16失1.28。本场期望进球1.56对1.22。",
+      "confidence": 44,
+      "model_points": {
+        "主胜": 44,
+        "平": 27,
+        "客胜": 29
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "11°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556196
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "Mito Hollyhock",
+      "away": "FC Tokyo",
+      "kickoff": "2026-12-19 13:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 18,
+        "平": 25,
+        "客胜": 57
+      },
+      "pick": [
+        "客胜",
+        "平"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 57,
+      "dual_rate": 82,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第16名20分，已赛19场。客队第1名44分，已赛19场。主队输这场后全胜仍有74分，不低于现在的安全线19分。客队输这场后全胜仍有98分，不低于现在的安全线19分。实力：主队近期进1.07失1.47，客队进2.46失0.34。本场期望进球0.87对1.73。",
+      "confidence": 57,
+      "model_points": {
+        "主胜": 18,
+        "平": 25,
+        "客胜": 57
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "11°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556197
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "Nagoya Grampus",
+      "away": "Sanfrecce Hiroshima",
+      "kickoff": "2026-12-19 13:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 33,
+        "平": 27,
+        "客胜": 40
+      },
+      "pick": [
+        "客胜",
+        "主胜"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 40,
+      "dual_rate": 73,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第11名23分，已赛19场。客队第4名35分，已赛19场。主队输这场后全胜仍有77分，不低于现在的安全线19分。客队输这场后全胜仍有89分，不低于现在的安全线19分。实力：主队近期进1.11失1.30，客队进2.13失1.14。本场期望进球1.30对1.46。",
+      "confidence": 40,
+      "model_points": {
+        "主胜": 33,
+        "平": 27,
+        "客胜": 40
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "12°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556198
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "Avispa Fukuoka",
+      "away": "Shimizu S-pulse",
+      "kickoff": "2026-12-19 13:30",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 40,
+        "平": 28,
+        "客胜": 32
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 40,
+      "dual_rate": 72,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第20名8分，已赛19场。客队第15名22分，已赛19场。主队输这场后全胜仍有62分，不低于现在的安全线19分。客队输这场后全胜仍有76分，不低于现在的安全线19分。实力：主队近期进0.78失1.76，客队进1.00失1.64。本场期望进球1.43对1.27。",
+      "confidence": 40,
+      "model_points": {
+        "主胜": 40,
+        "平": 28,
+        "客胜": 32
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "12°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556191
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "V-varen Nagasaki",
+      "away": "浦和",
+      "kickoff": "2026-12-19 13:30",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 40,
+        "平": 26,
+        "客胜": 34
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 40,
+      "dual_rate": 74,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第19名15分，已赛19场。客队第10名24分，已赛19场。主队输这场后全胜仍有69分，不低于现在的安全线19分。客队输这场后全胜仍有78分，不低于现在的安全线19分。实力：主队近期进1.04失1.43，客队进1.46失1.46。本场期望进球1.58对1.44。",
+      "confidence": 40,
+      "model_points": {
+        "主胜": 40,
+        "平": 26,
+        "客胜": 34
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "天气暂不可用",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556200
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "鹿岛",
+      "away": "Tokyo Verdy",
+      "kickoff": "2026-12-19 14:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 56,
+        "平": 25,
+        "客胜": 19
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 56,
+      "dual_rate": 81,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第8名28分，已赛19场。客队第18名18分，已赛19场。主队输这场后全胜仍有82分，不低于现在的安全线19分。客队输这场后全胜仍有72分，不低于现在的安全线19分。实力：主队近期进1.82失1.12，客队进0.95失1.43。本场期望进球1.79对0.96。",
+      "confidence": 56,
+      "model_points": {
+        "主胜": 56,
+        "平": 25,
+        "客胜": 19
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "12°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556194
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "神户胜利船",
+      "away": "横滨水手",
+      "kickoff": "2026-12-19 14:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 36,
+        "平": 29,
+        "客胜": 35
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 36,
+      "dual_rate": 71,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第5名33分，已赛18场。客队第6名31分，已赛19场。主队输这场后全胜仍有90分，不低于现在的安全线19分。客队输这场后全胜仍有85分，不低于现在的安全线19分。实力：主队近期进1.55失1.18，客队进1.76失1.15。本场期望进球1.26对1.23。",
+      "confidence": 36,
+      "model_points": {
+        "主胜": 36,
+        "平": 29,
+        "客胜": 35
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "12°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556199
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "Gamba Osaka",
+      "away": "Machida Zelvia",
+      "kickoff": "2026-12-19 15:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 33,
+        "平": 32,
+        "客胜": 35
+      },
+      "pick": [
+        "客胜",
+        "主胜"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 35,
+      "dual_rate": 68,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第13名22分，已赛19场。客队第3名37分，已赛19场。主队输这场后全胜仍有76分，不低于现在的安全线19分。客队输这场后全胜仍有91分，不低于现在的安全线19分。实力：主队近期进1.43失1.05，客队进1.44失0.64。本场期望进球1.06对1.10。",
+      "confidence": 35,
+      "model_points": {
+        "主胜": 33,
+        "平": 32,
+        "客胜": 35
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "11°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556193
+    },
+    {
+      "match_no": "",
+      "league": "日职联",
+      "home": "川崎",
+      "away": "Kashiwa Reysol",
+      "kickoff": "2026-12-19 15:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 30,
+        "平": 29,
+        "客胜": 41
+      },
+      "pick": [
+        "客胜",
+        "主胜"
+      ],
+      "single_pick": [
+        "客胜"
+      ],
+      "single_rate": 41,
+      "dual_rate": 71,
+      "context": "日职联 Regular Season - 20。双循环共38轮，降级区3队，安全线是第17名的19分。主队第7名31分，已赛19场。客队第2名38分，已赛19场。主队输这场后全胜仍有85分，不低于现在的安全线19分。客队输这场后全胜仍有92分，不低于现在的安全线19分。实力：主队近期进1.81失1.54，客队进2.24失0.88。本场期望进球1.13对1.35。",
+      "confidence": 41,
+      "model_points": {
+        "主胜": 30,
+        "平": 29,
+        "客胜": 41
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "12°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "无伤停记录",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1556195
+    },
+    {
+      "match_no": "",
+      "league": "英超",
+      "home": "布伦特福德",
+      "away": "纽卡斯尔",
+      "kickoff": "2026-12-19 20:30",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 47,
+        "平": 28,
+        "客胜": 25
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 47,
+      "dual_rate": 75,
+      "context": "英超 Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第5名25分，已赛15场。客队第10名22分，已赛15场。主队输这场后全胜仍有91分，不低于现在的安全线13分。客队输这场后全胜仍有88分，不低于现在的安全线13分。实力：主队近期进2.32失0.98，客队进1.38失1.41。本场期望进球1.51对1.04。",
+      "confidence": 47,
+      "model_points": {
+        "主胜": 47,
+        "平": 28,
+        "客胜": 25
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "10°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "缺阵 主队 N. Collins、R. Henry、A. Hickey、J. Schuster；客队 E. Jaouen、V. Livramento",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1557519
+    },
+    {
+      "match_no": "",
+      "league": "西甲",
+      "home": "塞维利亚",
+      "away": "Racing Santander",
+      "kickoff": "2026-12-19 21:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 50,
+        "平": 26,
+        "客胜": 24
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 50,
+      "dual_rate": 76,
+      "context": "西甲 Regular Season - 17。双循环共38轮，降级区3队，安全线是第17名的13分。主队第5名26分，已赛16场。客队第10名21分，已赛16场。主队输这场后全胜仍有89分，不低于现在的安全线13分。客队输这场后全胜仍有84分，不低于现在的安全线13分。实力：主队近期进2.21失1.40，客队进1.59失2.08。本场期望进球1.74对1.14。",
+      "confidence": 50,
+      "model_points": {
+        "主胜": 50,
+        "平": 26,
+        "客胜": 24
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "19°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "缺阵 主队 J. Carmona、P. Fernandez、A. Gonzalez、M. Sierra；客队 P. Garcia、M. Gueye、A. Mantilla、A. Martin",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1570501
+    },
+    {
+      "match_no": "",
+      "league": "意甲",
+      "home": "萨索洛",
+      "away": "帕尔马",
+      "kickoff": "2026-12-19 22:00",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 37,
+        "平": 28,
+        "客胜": 35
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 37,
+      "dual_rate": 72,
+      "context": "意甲 Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第17名12分，已赛15场。客队第18名11分，已赛15场。主队输这场后全胜仍有78分，不低于现在的安全线12分。客队输这场后全胜仍有77分，不低于现在的安全线12分。实力：主队近期进1.17失2.10，客队进0.75失1.65。本场期望进球1.33对1.28。",
+      "confidence": 37,
+      "model_points": {
+        "主胜": 37,
+        "平": 28,
+        "客胜": 35
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "10°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "缺阵 主队 V. Adzic、D. Boloca、I. Kone、F. Leysen；客队 Diego Carlos、L. Valenti",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1550244
+    },
+    {
+      "match_no": "",
+      "league": "德甲",
+      "home": "勒沃库森",
+      "away": "法兰克福",
+      "kickoff": "2026-12-19 22:30",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 52,
+        "平": 22,
+        "客胜": 26
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 52,
+      "dual_rate": 78,
+      "context": "德甲 Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第2名28分，已赛13场。客队第6名20分，已赛13场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有80分，不低于现在的安全线13分。实力：主队近期进2.57失1.05，客队进2.50失1.73。本场期望进球2.23对1.57。",
+      "confidence": 52,
+      "model_points": {
+        "主胜": 52,
+        "平": 22,
+        "客胜": 26
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "天气暂不可用",
+      "lineup": "方向不看首发",
+      "injury": "缺阵 主队 R. Andrich、K. Eichhorn、M. Terrier；客队 R. Koch",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575259
+    },
+    {
+      "match_no": "",
+      "league": "德甲",
+      "home": "奥格斯堡",
+      "away": "SC Paderborn 07",
+      "kickoff": "2026-12-19 22:30",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 47,
+        "平": 27,
+        "客胜": 26
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 47,
+      "dual_rate": 74,
+      "context": "德甲 Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第9名18分，已赛13场。客队第15名13分，已赛13场。主队输这场后全胜仍有78分，不低于现在的安全线13分。客队输这场后全胜仍有73分，不低于现在的安全线13分。实力：主队近期进2.78失1.82，客队进1.66失1.48。本场期望进球1.55对1.11。",
+      "confidence": 47,
+      "model_points": {
+        "主胜": 47,
+        "平": 27,
+        "客胜": 26
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "7°C 小雨",
+      "lineup": "方向不看首发",
+      "injury": "缺阵 主队 C. Matsima、S. Mounie；客队 L. Curda、M. Hansen",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575261
+    },
+    {
+      "match_no": "",
+      "league": "德甲",
+      "home": "SV Elversberg",
+      "away": "汉堡",
+      "kickoff": "2026-12-19 22:30",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 57,
+        "平": 22,
+        "客胜": 21
+      },
+      "pick": [
+        "主胜",
+        "平"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 57,
+      "dual_rate": 79,
+      "context": "德甲 Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第8名19分，已赛13场。客队第14名16分，已赛13场。主队输这场后全胜仍有79分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队近期进2.02失1.88，客队进1.22失1.83。本场期望进球2.14对1.26。",
+      "confidence": 57,
+      "model_points": {
+        "主胜": 57,
+        "平": 22,
+        "客胜": 21
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "9°C 多云",
+      "lineup": "方向不看首发",
+      "injury": "缺阵 客队 M. Muheim、B. Nadir、W. Omari、N. Remberg",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575264
+    },
+    {
+      "match_no": "",
+      "league": "德甲",
+      "home": "美因茨",
+      "away": "科隆",
+      "kickoff": "2026-12-19 22:30",
+      "cutoff": "",
+      "handicap": "",
+      "points": {
+        "主胜": 38,
+        "平": 26,
+        "客胜": 36
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 38,
+      "dual_rate": 74,
+      "context": "德甲 Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第12名16分，已赛13场。客队第11名16分，已赛13场。主队输这场后全胜仍有76分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队近期进2.20失1.83，客队进2.09失1.47。本场期望进球1.56对1.50。",
+      "confidence": 38,
+      "model_points": {
+        "主胜": 38,
+        "平": 26,
+        "客胜": 36
+      },
+      "market_points": null,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null
+      },
+      "weather": "8°C 小雨",
+      "lineup": "方向不看首发",
+      "injury": "缺阵 主队 K. Potulski、Silas、K. Sano；客队 A. Castro-Montes、T. Dallinga、T. Hubers、I. Rondic",
+      "move": "不看体彩赔率",
+      "low_price": false,
+      "qualified": false,
+      "reason": "模型单选和双选。不挂体彩在售，不上榜。",
+      "why_out": "",
+      "single": false,
+      "api_fixture_id": 1575265
     }
   ],
   "direction_history": {
@@ -1066,6 +1880,446 @@
       "progress": null
     },
     "recent": [
+      {
+        "id": "dir-1575265",
+        "league": "德甲",
+        "match_no": "",
+        "home": "美因茨",
+        "away": "科隆",
+        "kickoff": "2026-12-19 22:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 38,
+        "dual_rate": 74,
+        "api_fixture_id": 1575265,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1575264",
+        "league": "德甲",
+        "match_no": "",
+        "home": "SV Elversberg",
+        "away": "汉堡",
+        "kickoff": "2026-12-19 22:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 57,
+        "dual_rate": 79,
+        "api_fixture_id": 1575264,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1575261",
+        "league": "德甲",
+        "match_no": "",
+        "home": "奥格斯堡",
+        "away": "SC Paderborn 07",
+        "kickoff": "2026-12-19 22:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 47,
+        "dual_rate": 74,
+        "api_fixture_id": 1575261,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1575259",
+        "league": "德甲",
+        "match_no": "",
+        "home": "勒沃库森",
+        "away": "法兰克福",
+        "kickoff": "2026-12-19 22:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 52,
+        "dual_rate": 78,
+        "api_fixture_id": 1575259,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1550244",
+        "league": "意甲",
+        "match_no": "",
+        "home": "萨索洛",
+        "away": "帕尔马",
+        "kickoff": "2026-12-19 22:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 37,
+        "dual_rate": 72,
+        "api_fixture_id": 1550244,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1570501",
+        "league": "西甲",
+        "match_no": "",
+        "home": "塞维利亚",
+        "away": "Racing Santander",
+        "kickoff": "2026-12-19 21:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 50,
+        "dual_rate": 76,
+        "api_fixture_id": 1570501,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1557519",
+        "league": "英超",
+        "match_no": "",
+        "home": "布伦特福德",
+        "away": "纽卡斯尔",
+        "kickoff": "2026-12-19 20:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 47,
+        "dual_rate": 75,
+        "api_fixture_id": 1557519,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556195",
+        "league": "日职联",
+        "match_no": "",
+        "home": "川崎",
+        "away": "Kashiwa Reysol",
+        "kickoff": "2026-12-19 15:00",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "主胜"
+        ],
+        "single_rate": 41,
+        "dual_rate": 71,
+        "api_fixture_id": 1556195,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556193",
+        "league": "日职联",
+        "match_no": "",
+        "home": "Gamba Osaka",
+        "away": "Machida Zelvia",
+        "kickoff": "2026-12-19 15:00",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "主胜"
+        ],
+        "single_rate": 35,
+        "dual_rate": 68,
+        "api_fixture_id": 1556193,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556199",
+        "league": "日职联",
+        "match_no": "",
+        "home": "神户胜利船",
+        "away": "横滨水手",
+        "kickoff": "2026-12-19 14:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 36,
+        "dual_rate": 71,
+        "api_fixture_id": 1556199,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556194",
+        "league": "日职联",
+        "match_no": "",
+        "home": "鹿岛",
+        "away": "Tokyo Verdy",
+        "kickoff": "2026-12-19 14:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 56,
+        "dual_rate": 81,
+        "api_fixture_id": 1556194,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556200",
+        "league": "日职联",
+        "match_no": "",
+        "home": "V-varen Nagasaki",
+        "away": "浦和",
+        "kickoff": "2026-12-19 13:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 40,
+        "dual_rate": 74,
+        "api_fixture_id": 1556200,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556191",
+        "league": "日职联",
+        "match_no": "",
+        "home": "Avispa Fukuoka",
+        "away": "Shimizu S-pulse",
+        "kickoff": "2026-12-19 13:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 40,
+        "dual_rate": 72,
+        "api_fixture_id": 1556191,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556198",
+        "league": "日职联",
+        "match_no": "",
+        "home": "Nagoya Grampus",
+        "away": "Sanfrecce Hiroshima",
+        "kickoff": "2026-12-19 13:00",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "主胜"
+        ],
+        "single_rate": 40,
+        "dual_rate": 73,
+        "api_fixture_id": 1556198,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556197",
+        "league": "日职联",
+        "match_no": "",
+        "home": "Mito Hollyhock",
+        "away": "FC Tokyo",
+        "kickoff": "2026-12-19 13:00",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "平"
+        ],
+        "single_rate": 57,
+        "dual_rate": 82,
+        "api_fixture_id": 1556197,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556196",
+        "league": "日职联",
+        "match_no": "",
+        "home": "Kyoto Sanga",
+        "away": "Fagiano Okayama",
+        "kickoff": "2026-12-19 12:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 44,
+        "dual_rate": 73,
+        "api_fixture_id": 1556196,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1556192",
+        "league": "日职联",
+        "match_no": "",
+        "home": "JEF United Chiba",
+        "away": "Cerezo Osaka",
+        "kickoff": "2026-12-19 12:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 50,
+        "dual_rate": 75,
+        "api_fixture_id": 1556192,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1550243",
+        "league": "意甲",
+        "match_no": "",
+        "home": "莱切",
+        "away": "国米",
+        "kickoff": "2026-12-19 03:45",
+        "pick": [
+          "客胜"
+        ],
+        "dual": [
+          "客胜",
+          "主胜"
+        ],
+        "single_rate": 47,
+        "dual_rate": 75,
+        "api_fixture_id": 1550243,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1575257",
+        "league": "德甲",
+        "match_no": "",
+        "home": "拜仁",
+        "away": "不来梅",
+        "kickoff": "2026-12-19 03:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "single_rate": 62,
+        "dual_rate": 82,
+        "api_fixture_id": 1575257,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "id": "dir-1550241",
+        "league": "意甲",
+        "match_no": "",
+        "home": "弗洛西诺",
+        "away": "拉齐奥",
+        "kickoff": "2026-12-19 01:30",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "single_rate": 37,
+        "dual_rate": 74,
+        "api_fixture_id": 1550241,
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
       {
         "id": "dir-2026-12-19-周五006",
         "league": "德甲",
