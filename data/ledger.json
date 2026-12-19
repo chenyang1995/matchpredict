@@ -1,9 +1,81 @@
 {
   "initial": 1000,
-  "balance": 702.28,
-  "invested": 1200.0,
+  "balance": 602.28,
+  "invested": 1300.0,
   "payout": 902.28,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-21-周日012-2026-12-20-周日004",
+      "type": "2串1",
+      "label": "周日012 主胜 + 周日004 主胜",
+      "legs": [
+        {
+          "match_no": "周日012",
+          "label": "阿森纳 VS 曼联",
+          "api_fixture_id": 1557517,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.24,
+            "draw": 5.0,
+            "away": 7.5,
+            "handicap_home": 1.8,
+            "handicap_draw": 3.75,
+            "handicap_away": 3.15
+          }
+        },
+        {
+          "match_no": "周日004",
+          "label": "巴列卡诺 VS 马拉加",
+          "api_fixture_id": 1570500,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.4,
+            "draw": 4.15,
+            "away": 5.45,
+            "handicap_home": 2.3,
+            "handicap_draw": 3.48,
+            "handicap_away": 2.4
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-19T22:45:15+08:00"
+    },
+    {
+      "id": "primary-2026-12-20-周日005",
+      "type": "首推单场",
+      "label": "周日005 里昂 VS 南锡 单选主胜 双选主胜/平",
+      "legs": [
+        {
+          "match_no": "周日005",
+          "label": "里昂 VS 南锡",
+          "api_fixture_id": 1653659,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.25,
+            "draw": 4.85,
+            "away": 7.5,
+            "handicap_home": 1.85,
+            "handicap_draw": 3.6,
+            "handicap_away": 3.12
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-19T22:45:15+08:00"
+    },
     {
       "id": "primary-2026-12-20-周日004",
       "type": "首推单场",
