@@ -285,5 +285,14 @@
   "Beveren": {
     "lat": 51.21187,
     "lon": 4.25633
+  },
+  "Auxerre": {
+    "lat": 47.7996,
+    "lon": 3.57033
+  },
+  "Paris - Colombes": null,
+  "Bruges": {
+    "lat": 51.20892,
+    "lon": 3.22424
   }
 }
