@@ -773,7 +773,6 @@ function planMark(hit) {
 }
 let planData;
 let planRequest = 0;
-let archiveOpen = false;
 const drawMonth = document.getElementById("drawMonth");
 const planMonth = document.getElementById("planMonth");
 
@@ -807,16 +806,16 @@ function renderPlanHistory() {
 }
 drawMonth.addEventListener("change", renderDrawArchive);
 planMonth.addEventListener("change", renderPlanHistory);
-function switchPlanPage() {
-  document.getElementById("planContent").hidden = archiveOpen || !planData;
-  document.getElementById("drawArchive").hidden = !archiveOpen || !planData;
-  document.querySelectorAll("#planTabs button").forEach(btn =>
-    btn.classList.toggle("active", btn.dataset.plan === (archiveOpen ? "archive" : "current")));
-}
-document.querySelectorAll("#planTabs button").forEach(btn => btn.addEventListener("click", () => {
-  archiveOpen = btn.dataset.plan === "archive";
-  switchPlanPage();
-}));
+const drawArchive = document.getElementById("drawArchive");
+document.addEventListener("click", event => {
+  if (!drawArchive.contains(event.target)) drawArchive.open = false;
+});
+drawArchive.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    drawArchive.open = false;
+    drawArchive.querySelector("summary").focus();
+  }
+});
 async function renderPlanBook() {
   const request = ++planRequest;
   const status = document.getElementById("planStatus");
@@ -844,7 +843,7 @@ async function renderPlanBook() {
   monthOptions(planMonth, past.map(row => row.date));
   renderDrawArchive();
   renderPlanHistory();
-  switchPlanPage();
+  document.getElementById("planContent").hidden = false;
   const checked = plan.checked_at ? " · 采集检查 " + plan.checked_at.slice(5,16).replace("T"," ") : "";
   status.textContent = source + " · 共 " + draws.length + " 期开奖" + checked;
   document.getElementById("planCurrent").textContent = plan.open.issue;

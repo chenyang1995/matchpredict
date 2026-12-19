@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elyar Putbul · 足球赛事预测</title>
-<link rel="stylesheet" href="styles.css?v=71">
+<link rel="stylesheet" href="styles.css?v=73">
 <link rel="stylesheet" href="styles-light.css?v=27" id="lightTheme" media="not all">
 <script>
 (function () {
@@ -132,22 +132,21 @@
 </section>
 <section id="plan3dPage" class="sim-page">
   <h2 class="section-title"><span class="emoji">🧊</span>3D 计划</h2>
-  <div class="rate-tabs" id="planTabs">
-    <button class="active" data-plan="current">本期计划</button>
-    <button data-plan="archive">历史开奖</button>
-  </div>
   <div id="planStatus" role="status">正在核对开奖和期号…</div>
-  <section id="drawArchive" class="plan-window plan-rate" hidden>
-    <label class="date-select">开奖月份<select id="drawMonth"></select></label>
-    <table class="plan-rate-table"><thead><tr><th>开奖日期</th><th>期号</th><th>开奖号码</th></tr></thead>
-    <tbody id="drawRows"></tbody></table>
-  </section>
   <div id="planContent" hidden>
   <div class="plan-last">
     <div><small>本期待开奖</small><b id="planCurrent"></b></div>
     <div><small>上期期号</small><b id="planLastIssue">—</b></div>
     <div><small>上期结果</small><b id="planLastResult" class="plan-balls">—</b></div>
     <div><small>开奖日期</small><b id="planLastDate">—</b></div>
+    <details id="drawArchive">
+      <summary>开奖历史</summary>
+      <div class="plan-window plan-rate draw-popover">
+    <label class="date-select">开奖月份<select id="drawMonth"></select></label>
+    <table class="plan-rate-table"><thead><tr><th>开奖日期</th><th>期号</th><th>开奖号码</th></tr></thead>
+    <tbody id="drawRows"></tbody></table>
+      </div>
+    </details>
   </div>
   <div class="plan-grid">
     <div class="plan-row plan-row-sm">
@@ -216,6 +215,6 @@
   <div id="rateBody" style="margin-top:18px"></div>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=72"></script>
+<script src="app.js?v=73"></script>
 </body>
 </html>
