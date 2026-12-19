@@ -682,12 +682,49 @@ function renderDirection() {
     return `<article class="direction-row"><span class="direction-rank">${index + 1}</span><span class="direction-score">${row.single_rate || 0}</span><div class="direction-main"><b class="home-name">${row.home || ""}</b><span class="vs">VS</span><b class="away-name">${row.away || ""}</b><small>${kickDate(row)} ${kickTime(row)} ${row.league || ""} ${kickoffStarted(row) ? "已开赛" : ""}</small></div><div class="direction-pick">${ready ? `单选 ${single}　双选 ${single}或${cover}` : "暂无方向"}</div></article>`;
   }).join("") || `<div class="analysis">今天还没有可以按方向分排列的比赛。</div>`;
 }
+const saleScope = document.getElementById("saleScope");
+saleScope.addEventListener("change", renderSaleRates);
+function renderSaleRates() {
+  const records = storedHistory?.sale || [];
+  const finished = records.filter(r => r.result && !r.void)
+    .sort((a,b) => a.settled_at.localeCompare(b.settled_at));
+  const batches = Math.max(1, Math.ceil(finished.length / 100));
+  const selected = saleScope.value;
+  saleScope.replaceChildren(new Option("最新 100 场分组", "latest"));
+  for (let i = batches - 2; i >= 0; i--) {
+    saleScope.add(new Option(`第 ${i+1} 组 · ${i*100+1}–${Math.min((i+1)*100,finished.length)} 场`, String(i)));
+  }
+  const dates = [...new Set(records.map(r => r.date))].sort().reverse();
+  for (const date of dates) saleScope.add(new Option("推荐日 " + date, date));
+  if (selected) saleScope.value = selected;
+  if (!saleScope.value) saleScope.value = "latest";
+  const byDate = dates.includes(saleScope.value);
+  const start = (saleScope.value === "latest" ? batches - 1 : Number(saleScope.value)) * 100;
+  const scoped = byDate ? records.filter(r => r.date === saleScope.value) : finished.slice(start, start+100).reverse();
+  const done = scoped.filter(r => r.result && !r.void);
+  const hit = (r, dual) => dual ? r.dual.includes(r.result) : r.single === r.result;
+  function rate(dual) {
+    const hits = done.filter(r => hit(r,dual)).length;
+    return done.length ? `${hits}/${done.length}（${(hits*100/done.length).toFixed(1)}%）` : "—";
+  }
+  const pending = (byDate ? scoped : records).filter(r => !r.result && !r.void).length;
+  const progress = byDate ? `当日已结算 ${done.length} 场` : `第 ${start/100+1} 组 · 已结算 ${done.length}/100 场`;
+  document.getElementById("saleSummary").innerHTML = `${progress}　${byDate ? "当日" : "全部"}待结算 ${pending} 场<br><b>单选 ${rate(false)}　双选 ${rate(true)}</b>`;
+  const mark = (r,dual) => r.result ? (hit(r,dual) ? "中" : "未中") : "";
+  const rows = scoped.map(r => `<tr><td>${r.date}<br>${r.home} vs ${r.away}</td>
+    <td>${r.single} ${mark(r,false)}</td><td>${r.dual.join("或")} ${mark(r,true)}</td>
+    <td>${r.void ? "作废" : r.result ? (r.score || "") + " " + r.result : "待结算"}</td></tr>`).join("");
+  document.getElementById("saleResults").innerHTML = rows ?
+    `<table class="sim-record"><thead><tr><th>推荐日期 / 对阵</th><th>单选</th><th>双选</th><th>赛果</th></tr></thead><tbody>${rows}</tbody></table>`
+    : "暂无结算记录，可按推荐日期查看待赛场次。";
+}
 function renderRate() {
+  renderSaleRates();
   const history = board.direction_history || {};
   const stats = document.getElementById("rateStats");
   const body = document.getElementById("rateBody");
   if (stats) {
-    stats.innerHTML = `<b style="font-size:18px">推荐命中率</b><div style="font-size:14px;line-height:2.2">${trackLine("单选", history.single || {}, 30)}<br>${trackLine("双选", history.dual || {}, 30)}</div>`;
+    stats.innerHTML = `<b style="font-size:18px">方向推进 · 每 30 场</b><div style="font-size:14px;line-height:2.2">${trackLine("单选", history.single || {}, 30)}<br>${trackLine("双选", history.dual || {}, 30)}</div>`;
   }
   if (!body) return;
   const rows = (history.recent || []).map((row) => {
@@ -1324,7 +1361,7 @@ function fetchLocalJson(name) {
   return fetch(`data/${name}?t=${Date.now()}`, { cache: "no-store" }).then((res) => res.ok ? res.json() : null).catch(() => null);
 }
 function loadBoard() {
-  return Promise.all([fetchGithubJson("board.json").catch(() => fetchLocalJson("board.json")), fetchLocalJson("recovered-parlays.json"), fetchLocalJson("history.json"), fetchLocalJson("match-search.json")]).then(([data, tickets, history, searchRows]) => {
+  return Promise.all([fetchGithubJson("board.json").catch(() => fetchLocalJson("board.json")), fetchLocalJson("recovered-parlays.json"), fetchGithubJson("history.json").catch(() => fetchLocalJson("history.json")), fetchLocalJson("match-search.json")]).then(([data, tickets, history, searchRows]) => {
     board = data;
     recoveredParlays = Array.isArray(tickets) ? tickets : [];
     storedHistory = history && (history.listed || history.primary || history.parlays) ? history : null;
@@ -1359,6 +1396,7 @@ async function waitForFreshBoard(previous) {
     const data = await fetchGithubJson("board.json");
     if (data.beijing_now && data.beijing_now !== previous) {
       board = data;
+      storedHistory = await fetchGithubJson("history.json").catch(() => storedHistory);
       document.getElementById("clock").textContent = clockText(data.beijing_now);
       document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
       renderBoard();

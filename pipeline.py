@@ -1631,12 +1631,37 @@ def result_label(home_goals, away_goals):
     return "客胜"
 
 
+def record_sale(history, rows, day):
+    """Keep the first available pre-match pick once per fixture, across dates."""
+    records = history.setdefault("sale", [])
+    known = {str(r["api_fixture_id"]) for r in records}
+    for row in rows:
+        fid = row.get("api_fixture_id")
+        dual = row.get("dual") or row.get("pick") or []
+        single = row.get("single_pick") or row.get("pick") or []
+        if not fid or str(fid) in known or not single or len(dual) != 2:
+            continue
+        if row.get("started") or not row.get("kickoff"):
+            continue
+        date = row.get("date") or day
+        if date > row["kickoff"][:10]:
+            continue
+        record = {k: row.get(k) for k in ("api_fixture_id", "match_no", "home", "away", "kickoff")}
+        record.update(date=date, single=single[0], dual=dual)
+        if row.get("result") in comparison.LABELS:
+            record.update(result=row["result"], score=row.get("score"), settled_at=row["kickoff"])
+        records.append(record)
+        known.add(str(fid))
+
+
 def settle(history, ledger, key):
     pending_ids = []
     for track in ("primary", "secondary", "direction", "listed"):
         for row in history.get(track) or []:
             if not row.get("settled") and row.get("api_fixture_id"):
                 pending_ids.append(str(row["api_fixture_id"]))
+    sale_pending = [r for r in history.get("sale", []) if not r.get("result") and not r.get("void")]
+    pending_ids.extend(str(r["api_fixture_id"]) for r in sale_pending if match_started(r))
     paired = [p for p in history.get("comparison", []) if not p.get("result") and not p.get("void")]
     pending_ids.extend(str(p["api_fixture_id"]) for p in paired)
     for order in ledger.get("orders") or []:
@@ -1650,6 +1675,7 @@ def settle(history, ledger, key):
     pending_ids = list(dict.fromkeys(pending_ids))
     finished = {}
     regular = {}
+    scores = {}
     if key and pending_ids:
         for offset in range(0, len(pending_ids), 20):
             chunk = "-".join(pending_ids[offset:offset + 20])
@@ -1663,9 +1689,17 @@ def settle(history, ledger, key):
                 if short in ("FT", "AET", "PEN"):
                     ft = goals if short == "FT" else (fixture.get("score") or {}).get("fulltime") or {}
                     if ft.get("home") is not None and ft.get("away") is not None:
+                        scores[fid] = f"{ft['home']}:{ft['away']}"
                         regular[fid] = result_label(ft["home"], ft["away"])
                 if short in ("FT", "AET", "PEN") and goals.get("home") is not None and goals.get("away") is not None:
                     finished[str(fixture["fixture"]["id"])] = (goals["home"], goals["away"])
+    stamp = iso(now_cst())
+    for record in sale_pending:
+        fid = str(record["api_fixture_id"])
+        if regular.get(fid) == "void":
+            record["void"] = True
+        elif fid in scores:
+            record.update(result=regular[fid], score=scores[fid], settled_at=stamp)
     for pair in paired:
         result = regular.get(str(pair["api_fixture_id"]))
         if result == "void":
@@ -2210,6 +2244,7 @@ def main():
         })
     singles = [public(item) for item in scored if item["single"]]
     record_day = now_cst().strftime("%Y-%m-%d")
+    record_sale(history, [r for r in scored if not match_started(r)], record_day)
     for item in primary:
         if item.get("started"):
             continue

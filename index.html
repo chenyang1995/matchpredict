@@ -186,7 +186,7 @@
     </article>
     </div>
     <details class="plan-window plan-rate" id="planRate">
-      <summary><strong>中奖率</strong> · 推荐记录</summary>
+      <summary><strong>中奖率</strong></summary>
       <div class="plan-rate-wrap">
         <table class="plan-rate-table" id="planRateTable">
           <thead><tr><th>窗口</th><th>命中 / 已开奖</th><th>中奖率</th></tr></thead>
@@ -198,7 +198,10 @@
           </tbody>
         </table>
       </div>
-      <label class="date-select">推荐记录<select id="planMonth"></select></label>
+    </details>
+    <details class="plan-window plan-rate" id="planRecords">
+      <summary><strong>推荐记录</strong></summary>
+      <label class="date-select">月份<select id="planMonth"></select></label>
       <ol class="plan-log" id="planLog"></ol>
     </details>
   </div>
@@ -211,10 +214,16 @@
 </section>
 <section id="ratePage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
   <h2 class="section-title"><span class="emoji">📈</span>推荐命中率</h2>
+  <section class="plan-window plan-rate" style="margin-bottom:18px">
+    <h3 style="margin:0 0 10px">今日体彩开场</h3>
+    <label class="date-select">统计范围<select id="saleScope"></select></label>
+    <div id="saleSummary" style="margin:12px 0;line-height:1.9"></div>
+    <div id="saleResults" style="overflow:auto;max-height:54vh"></div>
+  </section>
   <div class="stats" id="rateStats" style="max-width:860px;min-height:140px;padding:20px"></div>
   <div id="rateBody" style="margin-top:18px"></div>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=73"></script>
+<script src="app.js?v=75"></script>
 </body>
 </html>
