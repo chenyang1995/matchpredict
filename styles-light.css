@@ -11,7 +11,11 @@ header{height:46px;display:flex;align-items:center;justify-content:space-between
 .logo{font-weight:800;letter-spacing:-.3px}.logo:before{content:"⚽";margin-right:8px}
 .nav{display:flex;gap:4px;background:#f3f0ea;border:1px solid #e6e0d6;border-radius:20px;padding:3px;min-width:0;overflow-x:auto}.nav button,.header-right button{background:transparent;color:#5e5952;border:0;padding:6px 13px;border-radius:16px;cursor:pointer;white-space:nowrap}.nav button.active{background:#1c1c1c;color:#f7f4ef}.header-right{display:flex;align-items:center;gap:10px;color:#8a847c;font-size:11px}
 main{padding:72px 22px 30px;max-width:1800px;margin:auto}
-.top{display:grid;grid-template-columns: minmax(420px, .72fr) minmax(540px,1fr);gap:12px;align-items:stretch}
+.top{display:flex;flex-direction:column;gap:18px}
+.odds-line{margin-top:6px;color:#5e5952;font-size:12px}
+.why{margin-top:6px;color:#5e5952;font-size:12px}
+.why summary{cursor:pointer;color:#8a6232}
+.sale-all{margin-top:22px}
 .section-title{font-size:18px;font-weight:800;letter-spacing:-.03em;margin:0 0 12px;display:flex;align-items:center;gap:8px;color:#1c1c1c}.section-title .emoji{font-size:18px}
 .gold-panel{border:1px solid #e4d3b4;border-radius:16px;background:#fffcf8;box-shadow:0 10px 30px rgba(60,40,10,.05);padding:16px 16px 12px;min-height:405px;max-height:78vh;overflow:auto;position:relative;margin-top:8px}
 .ribbon{position:static;display:table;margin:0 auto 12px;background:#f3eadc;color:#6b5428;padding:5px 16px;border-radius:999px;font-weight:800;box-shadow:none}

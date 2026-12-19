@@ -1,7 +1,7 @@
 name: Hourly Scan
 on:
   schedule:
-    # 每小时第 15 分。体彩名单在脚本里按 10 小时缓存，避免高频抓网页。
+    # 每小时第 15 分。体彩名单和赔率大约每小时重读一次。
     - cron: "15 * * * *"
   workflow_dispatch:
     inputs:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build MatchPredict board.json.
 
-Lottery sale list: 足彩网, cached about 10 hours.
+Lottery sale list: 足彩网, refreshed about once an hour so 体彩 odds can move.
 Dynamic data: API-Football Pro (API_FOOTBALL_KEY) and Open-Meteo.
 The key is read from the environment and is never written into JSON or the page.
 """
@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 CST = timezone(timedelta(hours=8))
 API = "https://v3.football.api-sports.io"
 LOTTERY_URL = "https://cp.zgzcw.com/lottery/jchtplayvsForJsp.action?lotteryId=47&type=jcmini"
-LOTTERY_TTL = 10 * 3600
+LOTTERY_TTL = 50 * 60
 STAKE = 50.0
 RHO = -0.08
 
@@ -84,9 +84,16 @@ ALIASES = {
     "洛杉矶FC": ["los angeles fc"], "洛杉矶银河": ["la galaxy"],
     "迈阿密国际": ["inter miami"], "纽约城": ["new york city"],
     "西雅图": ["seattle sounders"], "亚特兰大联": ["atlanta united"],
-    "浦和": ["urawa"], "川崎": ["kawasaki"], "横滨水手": ["yokohama f marinos"],
-    "神户胜利船": ["vissel kobe"], "鹿岛": ["kashima"],
+    "浦和": ["urawa"], "浦和红钻": ["urawa"], "川崎": ["kawasaki"], "川崎前锋": ["kawasaki frontale"],
+    "横滨水手": ["yokohama f marinos"], "神户胜利": ["vissel kobe"], "神户胜利船": ["vissel kobe"],
+    "柏太阳神": ["kashiwa reysol"], "水户蜀葵": ["mito hollyhock"], "FC东京": ["fc tokyo"],
+    "长崎航海": ["v-varen nagasaki", "nagasaki"], "鹿岛": ["kashima"],
     "首尔FC": ["fc seoul"], "全北": ["jeonbuk"], "蔚山": ["ulsan"],
+    "布伦特": ["brentford"], "利兹联": ["leeds"], "比利亚雷": ["villarreal"],
+    "桑德竞技": ["racing santander", "santander"], "埃弗斯堡": ["elversberg"],
+    "墨胜利": ["melbourne victory"], "阿德莱德": ["adelaide united"], "纽喷气机": ["newcastle jets"],
+    "SBV精英": ["excelsior"], "奈梅亨": ["nec nijmegen", "nijmegen"], "海牙": ["den haag"],
+    "马拉加": ["malaga"], "南锡": ["nancy"],
     "利雅得胜利": ["al nassr"], "利雅得新月": ["al hilal"], "吉达联合": ["al ahli"],
     "开罗国民": ["al ahly"], "萨尔茨堡": ["salzburg"], "布鲁日": ["club brugge"],
     "加拉塔萨雷": ["galatasaray"], "费内巴切": ["fenerbahce"], "贝西克塔斯": ["besiktas"],
@@ -245,6 +252,53 @@ def api_get(path, key):
     if remaining is not None:
         payload["_remaining"] = remaining
     return payload
+
+
+BOOK_PREF = ("Bet365", "William Hill", "Pinnacle", "Bwin", "Unibet", "1xBet")
+
+
+def fetch_book_odds(fixture_id, key):
+    """Three bookmaker 1X2 prices and their median. Missing books stay absent."""
+    if not fixture_id or not key:
+        return None
+    payload = api_get(f"/odds?fixture={fixture_id}", key)
+    rows = payload.get("response") or []
+    if not rows:
+        return None
+    found = []
+    for book in rows[0].get("bookmakers") or []:
+        prices = None
+        for bet in book.get("bets") or []:
+            if bet.get("name") not in ("Match Winner", "1X2"):
+                continue
+            values = {item.get("value"): num(item.get("odd")) for item in bet.get("values") or []}
+            if values.get("Home") and values.get("Draw") and values.get("Away"):
+                prices = {"name": book.get("name") or "", "home": values["Home"], "draw": values["Draw"], "away": values["Away"]}
+                break
+        if prices:
+            found.append(prices)
+    if not found:
+        return None
+    chosen = []
+    for name in BOOK_PREF:
+        hit = next((item for item in found if item["name"] == name), None)
+        if hit and hit not in chosen:
+            chosen.append(hit)
+        if len(chosen) == 3:
+            break
+    if len(chosen) < 3:
+        for item in found:
+            if item not in chosen:
+                chosen.append(item)
+            if len(chosen) == 3:
+                break
+    def mid(key_name):
+        vals = sorted(item[key_name] for item in chosen)
+        return vals[len(vals) // 2]
+    return {
+        "books": chosen,
+        "median": {"home": mid("home"), "draw": mid("draw"), "away": mid("away")},
+    }
 
 
 def upcoming(matches):
@@ -750,9 +804,14 @@ def to_points(triple):
 
 
 def top_two(points):
-    order = {"平": 0, "主胜": 1, "客胜": 2}
-    ranked = sorted(points.items(), key=lambda item: (-item[1], order[item[0]]))
+    ranked = sorted(points.items(), key=lambda item: -item[1])
     return [ranked[0][0], ranked[1][0]]
+
+
+def rank_triple(triple):
+    names = ("主胜", "平", "客胜")
+    order = sorted(range(3), key=lambda index: -triple[index])
+    return [names[index] for index in order]
 
 
 # Published log-loss blends against a real price put a results model at about
@@ -1448,18 +1507,31 @@ def main():
         previous = previous_state.get("current") or current_odds
         state = {"opening": opening, "previous": previous, "current": current_odds}
         odds_state[odds_key] = state
+        odds_prev = None
+        if previous_state.get("current"):
+            odds_prev = {
+                "home": previous_state["current"].get("home"),
+                "draw": previous_state["current"].get("draw"),
+                "away": previous_state["current"].get("away"),
+            }
+        book_odds = None
+        if key and api_fixture_id:
+            try:
+                book_odds = fetch_book_odds(api_fixture_id, key)
+            except Exception:
+                book_odds = None
         model_points = to_points(model) if model else None
         market_points = to_points(market) if market else None
         blended = blend_triple(model, market) if model and market else None
         shown = to_points(blended) if blended else {"主胜": 0, "平": 0, "客胜": 0}
-        ranked = top_two(shown) if blended else []
+        ranked = rank_triple(blended)[:2] if blended else []
         pick = ranked
         single_pick = ranked[:1]
         single_name = single_pick[0] if single_pick else None
         single_rate = shown[single_name] if single_name else 0
         dual_rate = (shown[ranked[0]] + shown[ranked[1]]) if len(ranked) == 2 else 0
-        model_top = top_two(model_points)[0] if model_points else None
-        market_top = top_two(market_points)[0] if market_points else None
+        model_top = rank_triple(model)[0] if model else None
+        market_top = rank_triple(market)[0] if market else None
         agree = bool(model_top and market_top and model_top == market_top)
         move_text, _danger = move_label(LABEL_ODDS[single_name], state) if single_name else ("没有合成方向", False)
         motive_adj, context = 0, "未取到赛事阶段和积分榜"
@@ -1535,6 +1607,8 @@ def main():
             "injury": injury_note,
             "weather": weather.get("label") or "—",
             "move": move_text,
+            "odds_prev": odds_prev,
+            "book_odds": book_odds,
             "danger": False,
             "low_price": False,
             "agree": agree,
