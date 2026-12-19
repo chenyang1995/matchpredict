@@ -247,6 +247,26 @@
       "settled": false,
       "hit": null,
       "score": ""
+    },
+    {
+      "id": "2026-12-20-周日002",
+      "track": "主推",
+      "match_no": "周日002",
+      "home": "奈梅亨",
+      "away": "海牙",
+      "kickoff": "2026-12-20 19:15",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "confidence": 61,
+      "api_fixture_id": 1552265,
+      "settled": false,
+      "hit": null,
+      "score": ""
     }
   ],
   "secondary": [
@@ -754,6 +774,86 @@
       ],
       "confidence": 50,
       "api_fixture_id": 1570499,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-20-周日010",
+      "track": "副推",
+      "match_no": "周日010",
+      "home": "弗赖堡",
+      "away": "斯图加特",
+      "kickoff": "2026-12-20 22:30",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "客胜"
+      ],
+      "confidence": 52,
+      "api_fixture_id": 1575260,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-20-周日007",
+      "track": "副推",
+      "match_no": "周日007",
+      "home": "诺丁汉",
+      "away": "埃弗顿",
+      "kickoff": "2026-12-20 22:00",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "confidence": 50,
+      "api_fixture_id": 1557525,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-22-周一003",
+      "track": "副推",
+      "match_no": "周一003",
+      "home": "切尔西",
+      "away": "维拉",
+      "kickoff": "2026-12-22 04:00",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "客胜"
+      ],
+      "confidence": 50,
+      "api_fixture_id": 1557521,
+      "settled": false,
+      "hit": null,
+      "score": ""
+    },
+    {
+      "id": "2026-12-22-周一004",
+      "track": "副推",
+      "match_no": "周一004",
+      "home": "毕尔巴鄂",
+      "away": "贝蒂斯",
+      "kickoff": "2026-12-22 04:00",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "客胜"
+      ],
+      "confidence": 50,
+      "api_fixture_id": 1570494,
       "settled": false,
       "hit": null,
       "score": ""
