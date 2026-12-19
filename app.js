@@ -1,15 +1,5 @@
-const crests = ["🔴", "⚽", "⚫", "🔵"];
-const week = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 const money = (n) => "¥" + Number(n).toFixed(2);
 
-function clockText(raw) {
-  const date = raw ? new Date(raw.replace(" ", "T") + "+08:00") : new Date();
-  const valid = Number.isNaN(date.getTime()) ? new Date() : date;
-  const y = valid.getFullYear();
-  const m = String(valid.getMonth() + 1).padStart(2, "0");
-  const d = String(valid.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d} ${week[valid.getDay()]} · 北京时间`;
-}
 function kickTime(row) {
   const text = row.kickoff || "";
   const hit = text.match(/(\d{1,2}:\d{2})/);
@@ -28,6 +18,86 @@ function kickoffStarted(row) {
   const kick = new Date(String(text).replace(" ", "T") + "+08:00");
   if (Number.isNaN(kick.getTime())) return Boolean(row && row.started);
   return kick.getTime() <= Date.now();
+}
+function openListed(row) {
+  return !kickoffStarted(row);
+}
+function whyDrop(row) {
+  const books = ((row.book_odds || {}).books || []).map((book) => `${book.name} ${book.home} / ${book.draw} / ${book.away}`).join("<br>");
+  const text = row.context || "";
+  if (!text && !books) return "";
+  return `<details class="why"><summary>更多数据</summary><div>${books}${books && text ? "<br>" : ""}${text}</div></details>`;
+}
+function zones(row) {
+  const single = row.single_pick?.[0] || row.pick?.[0] || "主胜";
+  const cover = (row.pick || []).find((name) => name !== single) || "平";
+  return { single, cover };
+}
+const compactLayout = matchMedia("(max-width: 960px)");
+let compactView = "scheduleView", recommendationView = "listedView";
+function showMatchView() {
+  const compact = compactLayout.matches;
+  document.getElementById("scheduleView").hidden = compact && compactView !== "scheduleView";
+  document.getElementById("todayPage").hidden = compact && compactView === "scheduleView";
+  for (const id of ["listedView","singlesView","combosView"]) {
+    document.getElementById(id).hidden = id !== recommendationView;
+  }
+  document.querySelectorAll(".switcher button").forEach(item=>{
+    const view = item.closest("#compactTabs") ? compactView : recommendationView;
+    item.setAttribute("aria-pressed", String(item.getAttribute("aria-controls") === view));
+  });
+}
+document.querySelectorAll(".switcher button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    compactView = button.getAttribute("aria-controls");
+    if (compactView !== "scheduleView") recommendationView = compactView;
+    showMatchView();
+  });
+});
+compactLayout.addEventListener("change", showMatchView);
+showMatchView();
+function singleCard(row) {return fixtureLine(row,true,true)}
+let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
+let recoveredParlays = [];
+let storedHistory = null;
+let historyOpenDate = "";
+let simOpenDate = "";
+let matchSearchRows = [];
+function renderBoard() {
+  if (!simOrders.length) loadSim();
+  const qualified = listedPool().sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
+  const core = document.getElementById("primary");
+  const expanded = new Set([...core.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
+  core.innerHTML = fullListing().map(r=>fixtureLine(r,true,false,true)).join("") || "暂无上榜球队";
+  core.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
+  renderCombos();
+  const grid = document.getElementById("singleGrid");
+  const open = new Set([...grid.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
+  grid.innerHTML = qualified.map(singleCard).join("") || `<div class="analysis">今天没有上榜场次。</div>`;
+  grid.querySelectorAll(".fixture").forEach(x=>x.open=open.has(x.dataset.match));
+  renderSaleList();
+  fillSimChoices();
+  updateSimBook(settleSimOrders);
+  renderOrders();
+}
+
+function saleRows() {
+  const rows = [];
+  const seen = new Set();
+  for (const row of [...(board.primary || []), ...(board.secondary || []), ...(board.board || [])]) {
+    const key = row.match_no || head(row);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push(row);
+  }
+  return rows.sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")) || String(a.match_no || "").localeCompare(String(b.match_no || "")));
+}
+function issueDate(row){
+  const day=row.kickoff?.slice(0,10)||row.date;
+  const weekday="日一二三四五六".indexOf(row.match_no?.[1]);
+  if(!day||weekday<0)return day||"";
+  const delta=(new Date(day+"T00:00:00Z").getUTCDay()-weekday+7)%7;
+  return delta===1?shiftDay(day,-1):day;
 }
 function startedTag(row) {
   return kickoffStarted(row) ? `<b class="started-tag">已开赛</b>` : "";
@@ -53,13 +123,6 @@ function listedDayLabel(row) {
   }
   return `${day}号上榜`;
 }
-function listedDayTag(row) {
-  const label = listedDayLabel(row);
-  return label ? `<b class="listed-day">${label}</b>` : "";
-}
-function openListed(row) {
-  return !kickoffStarted(row);
-}
 function oddsMove(row) {
   const now = row.odds || {};
   const prev = row.odds_prev || {};
@@ -74,146 +137,80 @@ function oddsLine(row) {
   const text = `体彩 ${odds.home ?? "—"} / ${odds.draw ?? "—"} / ${odds.away ?? "—"}`;
   return `<div class="odds-line">${text}${oddsMove(row)}</div>`;
 }
-function whyDrop(row) {
-  const books = ((row.book_odds || {}).books || []).map((book) => `${book.name} ${book.home} / ${book.draw} / ${book.away}`).join("<br>");
-  const text = row.context || "";
-  if (!text && !books) return "";
-  return `<details class="why"><summary>理由</summary><div>${books}${books && text ? "<br>" : ""}${text}</div></details>`;
+function listingReason(r,on,pick) {
+  if(!on) return r.why_out || (r.qualified ? "本轮未进入推荐名单" : "暂无明确的未上榜原因");
+  const model = r.model_points?.[pick], market = r.market_points?.[pick];
+  if(model == null || market == null) return r.reason?.split("。")[0] || "缺少赛前概率记录";
+  const stable = r.move?.endsWith("正常") ? "，赔率变动正常" : "";
+  return `模型与市场均看${pick}（${model}% / ${market}%）${stable}`;
 }
-function metaHead(row) {
-  return `${row.league || ""} ${kickTime(row)}`.trim();
+function fixtureLine(r,on,single=false,listed=false) {
+  const pick = r.single_pick?.[0] || r.pick?.[0];
+  const odds = r.odds || {};
+  const featured = (board.primary||[]).includes(r);
+  const other = ["主胜","平","客胜"].find(name=>!(r.pick||[]).includes(name));
+  const stats = listed && pick ? `<span class="core-stats">模型 ${r.model_points?.[pick]??"—"}%　市场 ${r.market_points?.[pick]??"—"}%　${other||""} ${r.points?.[other]??"—"}%</span>` : "";
+  const movement = oddsMove(r).trim();
+  const handicap = odds.handicap_home ? `让球（${r.handicap||""}） ${odds.handicap_home} / ${odds.handicap_draw} / ${odds.handicap_away}` : "";
+  const price = odds.home ? `体彩 ${odds.home} / ${odds.draw} / ${odds.away}` : handicap||"暂无体彩赔率";
+  const choices = pick ? `<b>单选 ${pick} ${r.single_rate??"—"}%</b><b class="dual">双选 ${r.pick.join("或")} ${r.dual_rate??"—"}%</b>` : "资料不足";
+  const label = on ? (listedDayLabel(r)||"上榜") : "未上榜";
+  const reason = listingReason(r,on,pick);
+  const info = r.reason || [r.context,r.injury,r.weather,r.lineup].filter(Boolean).join("。") || "暂无详细资料";
+  const probs = ["主胜","平","客胜"].map(name=>`${name} ${r.points?.[name]??"—"}%`).join("　");
+  return `<details data-match="${r.match_no}" class="fixture ${on?'ranked':''}">
+    <summary>
+      <span class="code">${featured?'<b class="featured">首推</b>':""}${r.match_no||""}<small>${r.league||""}</small></span>
+      <span class="pair"><strong><span class="host">${r.home}</span> <em>vs</em> <span class="visitor">${r.away}</span></strong><small>${r.kickoff||""} ${startedTag(r)}</small></span>
+      <span class="grading">${r.confidence==null?"—":r.confidence+" 分"}<small><span>${label}</span></small></span>
+      <span class="pickline">${choices}<span class="inline-odds">${price}</span>${stats}${movement?`<span class="movement">${movement}</span>`:""}</span>
+      <span class="reason-line"><b>${on?"上榜原因":"未上榜原因"}</b>　${reason}</span>
+      <span class="reason-toggle">完整分析</span>
+    </summary>
+    <div class="explanation">
+      ${oddsLine(r)}${handicap}<br>${r.move||""}
+      <p>${probs}</p><p>${info}</p>
+      ${whyDrop({...r,context:info.includes(r.context)?"":r.context})}
+    </div>
+  </details>`;
 }
-function teamsHtml(row) {
-  return `<div class="teams"><b class="home-name">${row.home || ""}</b><span class="vs">VS</span><b class="away-name">${row.away || ""}</b></div>`;
+const saleDay=document.getElementById("saleDay");
+saleDay.onchange=renderSaleList;
+const onlyListed=document.getElementById("onlyListed");
+onlyListed.onchange=renderSaleList;
+function renderSaleList(){
+  const keys=listedKeys(), rows=saleRows().filter(r=>!onlyListed.checked||keys.has(r.match_no)).sort((a,b)=>String(a.match_no).localeCompare(b.match_no));
+  const days=[...new Set(rows.map(issueDate))].sort();
+  const prev=saleDay.value;
+  saleDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
+  if(days.includes(prev)) saleDay.value=prev;
+  const box=document.getElementById("saleList");
+  const closed=new Set([...box.querySelectorAll("details[data-day]:not([open])")].map(x=>x.dataset.day));
+  const expanded=new Set([...box.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
+  box.innerHTML=days.filter(day=>!saleDay.value||saleDay.value===day).map(day=>{
+    const group=rows.filter(r=>issueDate(r)===day);
+    const count=group.filter(r=>keys.has(r.match_no)).length;
+    return `<details data-day="${day}" ${closed.has(day)?"":"open"}><summary>${day}　${group.length} 场　<span class="day-count">上榜 ${count} 场</span></summary>${group.map(r=>fixtureLine(r,keys.has(r.match_no))).join("")}</details>`;
+  }).join("")||"暂无场次";
+  box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
 }
-function oddsOf(row, key) {
-  const value = row.odds && row.odds[key];
-  return value ? Number(value).toFixed(2) : "—";
-}
-function shortWhy(row) {
-  const text = (row.reason || "").replace(/\s+/g, "");
-  return text.length > 42 ? text.slice(0, 42) + "…" : (text || "等待更多赛前数据。");
-}
-
-function zones(row) {
-  const single = row.single_pick?.[0] || row.pick?.[0] || "主胜";
-  const cover = (row.pick || []).find((name) => name !== single) || "平";
-  return { single, cover };
-}
-function goldMatch(row, index) {
-  const p = row.points || {};
-  const { single, cover } = zones(row);
-  const third = ["主胜", "平", "客胜"].find((name) => name !== single && name !== cover) || "客胜";
-  return `<div class="match">
-    <div class="match-head"><span>${listedDayTag(row)} ${kickDate(row)} ${metaHead(row)} ${startedTag(row)}</span><span class="score">综合分 ${row.confidence}</span></div>
-    ${teamsHtml(row)}
-    <div class="match-main"><span class="crest">${crests[index % crests.length]}</span><span class="prob">单选 ${single} ${row.single_rate || p[single] || 0}%</span><span class="away">双选 ${single}或${cover} ${row.dual_rate || 0}%</span><span class="match-meta">模型 ${(row.model_points || {})[single] ?? "—"}%　市场 ${(row.market_points || {})[single] ?? "—"}%<br>${third} ${p[third] || 0}%</span></div>
-    ${oddsLine(row)}
-    ${whyDrop(row)}
-  </div>`;
-}
-
-function greenCard(row) {
-  const { single, cover } = zones(row);
-  return `<article class="green-card"><div class="card-top"><b>${metaHead(row)} ${startedTag(row)}</b><span class="confidence">综合分 ${row.confidence}</span></div>${teamsHtml(row)}<div class="big">单选 ${single} ${row.single_rate || 0}%</div><p>双选 ${single}或${cover} ${row.dual_rate || 0}%。${row.context || shortWhy(row)}</p></article>`;
-}
-
-function todayCard(row, featured) {
-  const p = row.points || {};
-  const { single, cover } = zones(row);
-  const bar = featured ? `<div class="bar"><span style="width:${p.主胜 || 0}%"></span><span style="width:${p.平 || 0}%"></span><span style="width:${p.客胜 || 0}%"></span></div><div class="bar-labels"><b class="green">主胜 ${p.主胜 || 0}%</b><b style="color:#efbd45">平 ${p.平 || 0}%</b><b style="color:#ee555b">客胜 ${p.客胜 || 0}%</b></div>` : "";
-  return `<article class="today-card"><div class="card-top"><b>${metaHead(row)} ${startedTag(row)}</b><span class="score">综合分 ${row.confidence}</span></div>${teamsHtml(row)}<div class="big">单选 ${single} ${row.single_rate || 0}% <small>双选 ${single}或${cover} ${row.dual_rate || 0}%</small></div>${bar}<div class="subtext">为什么看：${row.context || shortWhy(row)}</div></article>`;
-}
-
-function singleCard(row) {
-  const { single, cover } = zones(row);
-  return `<article class="single-card"><div class="card-top"><b>${listedDayTag(row)} ${kickDate(row)} ${metaHead(row)} ${startedTag(row)}</b><span class="confidence">单选 ${row.single_rate || 0}%</span></div>${teamsHtml(row)}<div class="big">${single}</div><div class="subtext">双选 ${single}或${cover}</div>${oddsLine(row)}${whyDrop(row)}</article>`;
-}
-
-let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
-let recoveredParlays = [];
-let storedHistory = null;
-let historyOpenDate = "";
-let simOpenDate = "";
-let matchSearchRows = [];
-let mode = "2串1";
-let matches = [];
-
-function pool() {
-  const rows = [];
-  const seen = new Set();
-  for (const row of [...(board.primary || []), ...(board.secondary || []), ...(board.board || [])]) {
-    const key = row.match_no || head(row);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    rows.push(row);
+const resultDay=document.getElementById("resultDay");
+resultDay.onchange=renderResults;
+function renderResults(){
+  const h=storedHistory||{}, map=new Map();
+  for(const r of [...matchSearchRows,...(h.listed||[]),...(h.sale||[]),...(h.draws||[])]){
+    if(!r.match_no||!r.kickoff||!kickoffStarted(r))continue;
+    const k=issueDate(r)+r.match_no;
+    if(!map.get(k)?.result||r.result)map.set(k,r);
   }
-  return rows.sort((a, b) => (b.confidence || 0) - (a.confidence || 0));
+  const rows=[...map.values()].sort((a,b)=>a.match_no.localeCompare(b.match_no));
+  const days=[...new Set(rows.map(issueDate))].sort().reverse(), prev=resultDay.value;
+  resultDay.replaceChildren(...days.map(d=>new Option(d,d)));
+  if(days.includes(prev))resultDay.value=prev;
+  document.getElementById("resultsList").innerHTML=rows.filter(r=>issueDate(r)===resultDay.value).map(r=>
+    `<div class="scoreline"><span>${r.match_no}<small>${r.league||""}</small></span><b>${r.home}　${r.score||"vs"}　${r.away}<small>${r.kickoff.slice(5)} ${r.half?" · 半场 "+r.half:""}</small></b><span>${r.void?"作废":r.result||matchPhase(r)}</span></div>`).join("")||"暂无赛果";
 }
-function take(count) {
-  const rows = matches.slice(0, count);
-  while (rows.length < count && matches.length) rows.push(matches[rows.length % matches.length]);
-  return rows;
-}
-
-function renderBoard() {
-  if (!simOrders.length) loadSim();
-  matches = pool();
-  const qualified = listedPool().slice().sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
-  document.getElementById("primary").innerHTML = qualified.map(goldMatch).join("") || `<div class="analysis">今天没有上榜场次。</div>`;
-  renderCombos();
-  document.getElementById("singleGrid").innerHTML = qualified.map(singleCard).join("") || `<div class="analysis">今天没有上榜场次。</div>`;
-  renderSaleList();
-  fillSimChoices();
-  updateSimBook(settleSimOrders);
-  renderOrders();
-}
-
-function saleRows() {
-  const rows = [];
-  const seen = new Set();
-  for (const row of [...(board.primary || []), ...(board.secondary || []), ...(board.board || [])]) {
-    const key = row.match_no || head(row);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    rows.push(row);
-  }
-  return rows.sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")) || String(a.match_no || "").localeCompare(String(b.match_no || "")));
-}
-function renderRecList() {
-  const box = document.getElementById("recList");
-  if (!box) return;
-  const listed = listedKeys();
-  const rows = saleRows().filter((row) => listed.has(row.match_no || head(row))).sort((a, b) => (b.confidence || 0) - (a.confidence || 0));
-  box.innerHTML = rows.map((row) => {
-    const { single, cover } = zones(row);
-    const when = `${kickDate(row)} ${kickTime(row)}`.trim();
-    const ready = Boolean(row.single_rate || (row.pick && row.pick.length));
-    const singleText = ready ? `单选 ${single} ${row.single_rate || 0}%` : "单选 —";
-    const dualText = ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "双选 —";
-    const why = row.context || row.reason || "这场已上榜。";
-    return `<article class="rec-card"><div class="rec-top"><span><span class="sale-time">${when} ${row.league || ""} ${row.match_no || ""} ${startedTag(row)}</span><span class="sale-teams"><b>${row.home || ""}</b><span class="vs">VS</span><b>${row.away || ""}</b></span></span><span class="sale-score">${row.confidence ?? "—"}</span></div><div class="rec-picks"><b>${singleText}</b><b>${dualText}</b></div><p class="rec-why">推荐理由：${why}</p></article>`;
-  }).join("") || `<div class="analysis">今天没有上榜场次。</div>`;
-}
-function renderSaleList() {
-  const box = document.getElementById("saleList");
-  if (!box) return;
-  const rows = saleRows().slice().sort((a, b) => (b.confidence || 0) - (a.confidence || 0) || String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
-  box.innerHTML = rows.map((row) => {
-    const { single, cover } = zones(row);
-    const when = `${kickDate(row)} ${kickTime(row)}`.trim();
-    const onList = listedKeys().has(row.match_no || head(row));
-    const state = onList ? (listedDayLabel(row) || "上榜") : "未上榜";
-    const ready = Boolean(row.single_rate || (row.pick && row.pick.length));
-    const singleText = ready ? `单选 ${single} ${row.single_rate || 0}%` : "单选 —";
-    const dualText = ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "双选 —";
-    const odds = row.odds || {};
-    const pick = ready ? `<b class="sale-dir">单选 ${single}</b> ${row.single_rate || 0}%` : "单选 —";
-    const pass = (row.confidence || 0) >= 50 ? " pass" : "";
-    return `<article class="sale-row${onList ? " on" : ""}${pass}"><span class="sale-time">${kickDate(row)} ${kickTime(row)}${startedTag(row)}</span><span class="sale-teams"><b class="sale-home">${row.home || ""}</b><span class="vs">VS</span><b class="sale-away">${row.away || ""}</b></span><span class="sale-score">${row.confidence ?? "—"}</span><span class="sale-meta">${row.league || ""} · ${row.match_no || ""} · ${pick} · ${dualText} · 体彩 ${odds.home ?? "—"} / ${odds.draw ?? "—"} / ${odds.away ?? "—"} · ${state}${kickoffStarted(row) ? " · 已开赛" : ""}</span></article>`;
-  }).join("") || `<div class="analysis">今天没有体彩在售场次。</div>`;
-}
-function listedPool() {
+function fullListing() {
   const rows = [];
   const seen = new Set();
   for (const row of [...(board.primary || []), ...(board.secondary || [])]) {
@@ -222,10 +219,13 @@ function listedPool() {
     seen.add(key);
     rows.push(row);
   }
-  return rows.sort((a, b) => (b.confidence || 0) - (a.confidence || 0)).slice(0, 10);
+  return rows.sort((a, b) => (b.confidence || 0) - (a.confidence || 0));
+}
+function listedPool() {
+  return fullListing().slice(0, 10);
 }
 function listedKeys() {
-  return new Set(listedPool().map((row) => row.match_no || head(row)));
+  return new Set(fullListing().map((row) => row.match_no || head(row)));
 }
 function bettableListed() {
   return listedPool().filter(openListed);
@@ -261,42 +261,157 @@ function legOdds(row, names) {
   const map = { "主胜": "home", "平": "draw", "客胜": "away" };
   return names.map((name) => Number((row.odds || {})[map[name]]) || 0);
 }
-function comboPrice(group) {
-  const choices = group.map(legChoice);
-  const dup = choices.reduce((prod, choice) => prod * choice.names.length, 1);
-  let odds = [1];
-  group.forEach((row, index) => {
-    const next = [];
-    odds.forEach((base) => legOdds(row, choices[index].names).forEach((odd) => next.push(base * (odd || 0))));
-    odds = next;
+const multiplierInput = document.getElementById("multiple");
+function quoteCombination(group,multiple){
+  const legs = group.map(row=>{
+    const names=legChoice(row).names;
+    return {row,names,prices:legOdds(row,names)};
   });
-  const clean = odds.filter((value) => value > 0).map((value) => value.toFixed(2));
-  return { dup, bets: dup, cost: dup * 2, odds: clean };
+  const count=legs.reduce((n,leg)=>n*leg.names.length,1);
+  const quote={legs,count,cost:count*2*multiple,cases:[]};
+  if(!Number.isSafeInteger(multiple)||multiple<1||!Number.isSafeInteger(quote.cost)||legs.some(leg=>leg.prices.some(sp=>!(sp>1))))return quote;
+  let lowest=Infinity, highest=0, minOdds=Infinity, maxOdds=0;
+  function record(prices,names){
+    const odds=prices.reduce((a,b)=>a*b,1);
+    const payout=officialRound(oneBetPrize(prices)*multiple);
+    minOdds=Math.min(minOdds,odds);
+    maxOdds=Math.max(maxOdds,odds);
+    lowest=Math.min(lowest,payout);
+    highest=Math.max(highest,payout);
+    if(count<=16)quote.cases.push({names,odds,payout});
+  }
+  function visit(i,prices,names){
+    if(i===legs.length)return record(prices,names);
+    // On either side of the existing tax threshold payouts are monotone.
+    if(count>16){
+      const rest=legs.slice(i);
+      const lo=prices.concat(rest.map(leg=>Math.min(...leg.prices)));
+      const hi=prices.concat(rest.map(leg=>Math.max(...leg.prices)));
+      if(officialRound(lo.reduce((p,x)=>p*x,2))>10000 ||
+         officialRound(hi.reduce((p,x)=>p*x,2))<=10000){
+        record(lo,[]);record(hi,[]);return;
+      }
+    }
+    legs[i].prices.forEach((price,j)=>visit(i+1,prices.concat(price),names.concat(legs[i].names[j])));
+  }
+  visit(0,[],[]);
+  return {...quote,lowest,highest,minOdds,maxOdds};
 }
-function comboGroupCard(group, index) {
-  const score = Math.round(group.reduce((sum, row) => sum + (row.confidence || 0), 0) / group.length);
-  const price = comboPrice(group);
-  const detail = group.map((row) => {
-    const choice = legChoice(row);
-    const label = choice.names.join("或");
-    return `${kickDate(row)} ${row.league || ""}　${row.home} VS ${row.away}　${label}${kickoffStarted(row) ? "　已开赛" : ""}`;
-  }).join("<br>");
-  const oddsText = price.odds.length === 1 ? price.odds[0] : price.odds.join(" / ");
-  return `<article class="green-card"><div class="card-top"><b>组合${index + 1}</b><span class="confidence">综合推荐 ${score} 分</span></div><p>${detail}</p><div class="odds-line">总赔率 ${oddsText || "—"}</div></article>`;
+function priceText(n){return String(Number(n.toFixed(5)))}
+function comboGroupCard(group){
+  const multiple=Number(multiplierInput.value);
+  const score=Math.round(group.reduce((n,r)=>n+(r.confidence||0),0)/group.length);
+  const q=quoteCombination(group,multiple);
+  const lines=q.legs.map(({row,names,prices})=>{
+    const options=names.map((name,i)=>name+" "+(prices[i]?prices[i].toFixed(2):"—")).join(" / ");
+    return `<div class="combo-leg"><span><small>${row.match_no} · ${row.league} · ${row.kickoff.slice(5)}</small><b>${row.home} vs ${row.away}</b></span><strong>${options}</strong></div>`;
+  }).join("");
+  const range=(lo,hi,format)=>format(lo)+(lo===hi?"":" 至 "+format(hi));
+  let summary="缺少普通胜平负赔率，暂无法计算。";
+  if(!Number.isSafeInteger(multiple)||multiple<1||!Number.isSafeInteger(q.cost))summary="请输入有效的正整数倍数。";
+  else if(q.lowest!=null){
+    const outcomes=q.cases.length>1?`<details class="outcomes"><summary>逐注返奖 · ${q.count} 注</summary>${q.cases.map(c=>`<p>${c.names.join(" × ")}　${priceText(c.odds)} 倍　${money(c.payout)}</p>`).join("")}</details>`:"";
+    summary=`<div class="calc-line">组合赔率 <b>${range(q.minOdds,q.maxOdds,priceText)}</b></div>
+      <div class="calc-line">${q.count} 注 × 2 元 × ${multiple} 倍 <b>合计 ${money(q.cost)}</b></div>
+      <div class="calc-line payout">命中返奖 <b>${range(q.lowest,q.highest,money)}</b></div>
+      <div class="calc-line">命中净盈亏 <b>${range(q.lowest-q.cost,q.highest-q.cost,signedMoney)}</b></div>${outcomes}`;
+  }
+  return `<article class="slip"><div class="card-top"><b>${group.length}串1 · 组合试算</b><span>均分 ${score}</span></div>${lines}<div class="estimate">${summary}</div></article>`;
+}
+const comboList = document.getElementById("custom");
+const comboResult = document.getElementById("customResult");
+const clearCombo = document.getElementById("clearCombo");
+const calculateCombo = document.getElementById("calculateCombo");
+const comboPresets = document.getElementById("comboPresets");
+let comboPool = [];
+let comboSignature = "";
+function comboKey(row) {
+  return JSON.stringify([row.match_no, row.kickoff, row.home, row.away]);
+}
+function selectedGames() {
+  return [...comboList.querySelectorAll("input:checked")].map(input => comboPool[input.value]);
+}
+function updateComboSelection() {
+  const count = selectedGames().length;
+  document.getElementById("selectedCount").textContent = count >= 2
+    ? `已选 ${count} 场 · ${count}串1` : count === 1 ? "已选 1 场 · 再选 1 场" : "至少选 2 场";
+  clearCombo.disabled = count === 0;
+  calculateCombo.disabled = count < 2 || !multiplierInput.validity.valid ||
+    !Number.isSafeInteger(multiplierInput.valueAsNumber);
+  comboResult.replaceChildren();
+}
+function setComboSelection(keys) {
+  for (const input of comboList.querySelectorAll("input")) {
+    input.checked = keys.has(comboKey(comboPool[input.value]));
+  }
+  updateComboSelection();
 }
 function renderCombos() {
-  const size = mode === "4串一" ? 4 : mode === "3串1" ? 3 : 2;
-  const poolRows = bettableListed();
-  const groups = poolRows.length >= size ? combinations(poolRows, size) : [];
-  const best = groups[0] ? Math.round(groups[0].reduce((sum, row) => sum + (row.confidence || 0), 0) / groups[0].length) : "—";
-  const ticket = groups[0] ? ticketRate(groups[0]) : "—";
-  document.getElementById("comboTitle").textContent = groups.length ? `${mode} ${groups.length} 组` : `${mode} 场次不足`;
-  document.getElementById("comboScore").textContent = `综合推荐 ${best} 分`;
-  document.getElementById("comboPill").textContent = `${groups.length}组`;
-  document.getElementById("comboCards").innerHTML = groups.length
-    ? groups.map(comboGroupCard).join("")
-    : `<article class="green-card"><div class="big">上榜 ${poolRows.length} 场</div><p>要凑成${mode}，上榜池至少要 ${size} 场。不够的场次不硬凑。</p></article>`;
+  const rows = fullListing().filter(openListed);
+  // Keep the checked rows, keyboard focus and scroll position during timer refreshes.
+  const signature = JSON.stringify(rows.map(r => [
+    comboKey(r), r.league, r.confidence, r.single_rate, legChoice(r).names, r.odds
+  ]));
+  if (signature === comboSignature) return;
+  const keys = new Set(selectedGames().map(comboKey));
+  comboSignature = signature;
+  comboPool = rows;
+  comboList.innerHTML = rows.map((r,i) => `<label>
+    <input type="checkbox" value="${i}">
+    <span><small>${r.match_no} · ${r.league} · ${r.kickoff.slice(5)}</small>
+      <strong>${r.home} <em>vs</em> ${r.away}</strong></span>
+    <b>${legChoice(r).names.join("或")}</b>
+  </label>`).join("") || "暂无未开赛的上榜比赛";
+  setComboSelection(keys);
+  if (keys.size !== selectedGames().length) comboResult.textContent = "已移除开赛或下榜的场次，请重新确认。";
+  if (comboPresets.open) renderComboPresets();
 }
+comboList.addEventListener("change", updateComboSelection);
+multiplierInput.addEventListener("input", updateComboSelection);
+clearCombo.addEventListener("click", () => setComboSelection(new Set()));
+document.getElementById("comboForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const group = selectedGames();
+  if (group.some(kickoffStarted)) {
+    renderCombos();
+    return;
+  }
+  if (group.length < 2 || calculateCombo.disabled) return;
+  comboResult.innerHTML = comboGroupCard(group);
+});
+
+function renderComboPresets() {
+  const size = Number(comboPresets.querySelector("button.active").dataset.size);
+  const groups = combinations(bettableListed(), size);
+  const cards = document.getElementById("comboCards");
+  cards.innerHTML = groups.map(group => `<div class="preset-row">
+    <div>${group.map(r => `<div><small>${r.match_no}</small> ${r.home} vs ${r.away}</div>`).join("")}</div>
+    <button type="button">选用</button>
+  </div>`).join("") || `未开赛的精选场次不足 ${size} 场`;
+  cards.querySelectorAll("button").forEach((button, i) => button.onclick = () => {
+    const group = groups[i];
+    if (group.some(kickoffStarted)) {
+      renderCombos();
+      comboResult.textContent = "精选场次已开赛，请重新选择。";
+      return;
+    }
+    setComboSelection(new Set(group.map(comboKey)));
+    comboPresets.open = false;
+    comboList.querySelector(":checked")?.scrollIntoView({block:"nearest"});
+    calculateCombo.focus();
+  });
+}
+comboPresets.addEventListener("toggle", () => {
+  if (comboPresets.open) renderComboPresets();
+});
+const presetButtons = comboPresets.querySelectorAll("[data-size]");
+presetButtons.forEach(button => button.addEventListener("click", () => {
+  for (const item of presetButtons) {
+    item.classList.toggle("active", item === button);
+    item.setAttribute("aria-pressed", String(item === button));
+  }
+  renderComboPresets();
+}));
 
 const RESTORED_LISTED = {
   "2026-12-18-周五001": { pick: ["主胜"], dual: ["主胜", "平"], single_rate: 53, confidence: 54 },
@@ -487,7 +602,7 @@ function groupByDay(rows, dayOf) {
 }
 function rateText(hits, settled) {
   if (!settled) return "还没有完场记录";
-  return `${hits}中${settled - hits}　中奖率 ${(hits / settled * 100).toFixed(1)}%`;
+  return `命中 ${hits}　未中 ${settled - hits}　中奖率 ${(hits / settled * 100).toFixed(1)}%`;
 }
 function findListed(listed, leg, date) {
   const rows = listed.filter((row) => (leg.api_fixture_id && row.api_fixture_id === leg.api_fixture_id) || (row.match_no === leg.match_no && row.home === leg.home));
@@ -520,48 +635,68 @@ function ticketState(ticket) {
 }
 function renderHistory() {
   const mode = ((document.querySelector("#historyRateMode button.active") || {}).dataset || {}).mode || "listed";
-  const listed = capListedByDate(archiveListed());
-  const parlays = archiveParlays().map((row) => settleTicket(row, listed)).filter((row) => parlayInListed(row, listed));
+  const archive = archiveListed();
+  const listed = capListedByDate(archive);
   const parlayMode = mode === "2" || mode === "3" || mode === "4";
   const kind = mode === "2" ? "2串1" : mode === "3" ? "3串1" : mode === "4" ? "4串1" : "";
   const title = parlayMode ? kind : mode === "single" ? "单场" : "上榜";
-  const pool = parlayMode
-    ? parlays.filter((row) => (row.kind || "2串1") === kind || (mode === "2" && !row.kind))
-    : listed;
-  const dates = [...new Set(pool.map(recordKey).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+  // Keep the original daily top ten for rates. Other stored rows are view-only.
+  const records = parlayMode ? archiveParlays().filter(row => (row.kind || "2串1") === kind) : archive;
+  const pool = [], others = [];
+  for (const row of records) {
+    const counted = parlayMode ? parlayInListed(row, listed) : listed.includes(row);
+    const target = counted ? pool : others;
+    target.push(parlayMode ? settleTicket(row, counted ? listed : archive) : row);
+  }
+  const dates = [...new Set(records.map(recordKey).filter(Boolean))].sort((a, b) => b.localeCompare(a));
   if (historyOpenDate && !dates.includes(historyOpenDate)) historyOpenDate = "";
   const recent = parlayMode
     ? pool.filter((row) => inLastDays(row, 15))
     : listedForDate(pool.filter((row) => inLastDays(row, 15)), "all");
   const recentRate = historyRate(mode, recent);
-  document.getElementById("historyStats").innerHTML = `<div style="font-size:14px;line-height:2.2"><b>${title}</b><br>近15日中奖率<br>${historyRateLine(recentRate)}</div>`;
+  document.getElementById("historyStats").innerHTML = `<strong>${title} · 近 15 日中奖率</strong><span>${historyRateLine(recentRate)}</span>`;
   const body = document.getElementById("historyBody");
   if (!body) return;
   if (!historyOpenDate) {
     const buttons = dates.map((day) => {
-      const rows = parlayMode ? pool.filter((row) => recordKey(row) === day) : pool.filter((row) => recordKey(row) === day);
+      const rows = pool.filter((row) => recordKey(row) === day);
       const rate = historyRate(mode, rows);
       return `<button type="button" data-date="${day}"><b>${day}</b><span>${historyRateLine(rate)}</span></button>`;
     }).join("");
     body.innerHTML = `<div class="history-days">${buttons || `<div class="history-empty">还没有按日期记下的记录</div>`}</div>`;
     return;
   }
-  const visible = pool.filter((row) => recordKey(row) === historyOpenDate);
+  const forDay = rows => rows.filter(row => recordKey(row) === historyOpenDate)
+    .sort((a,b) => String(b.kickoff || "").localeCompare(String(a.kickoff || "")));
+  const visible = forDay(pool);
+  const extra = forDay(others);
   const dayRate = historyRate(mode, visible);
   const options = dates.map((day) => `<option value="${day}"${day === historyOpenDate ? " selected" : ""}>${day}</option>`).join("");
-  let table = "";
-  if (parlayMode) {
-    const rows = visible.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map((row) => {
-      const legs = (row.legs || []).map((leg) => `${leg.match_no || ""} ${leg.home} VS ${leg.away}　${(leg.pick || []).join("或")}`.trim()).join("<br>") || (row.api_fixture_ids || []).join(" / ");
-      return `<tr><td class="history-legs">${legs}</td><td class="history-state">${ticketState(row)}</td></tr>`;
+  function historyCard(row, source) {
+    const legs=parlayMode ? row.legs||[] : [row];
+    const state=parlayMode?ticketState(row):resultState(row,mode);
+    const misses=[];
+    const detail=legs.map((leg,i)=>{
+      const game=parlayMode?findListed(source,leg,row.date)||leg:row;
+      const picks=parlayMode?row.picks?.[i]||leg.pick||[]:shownPick(row,mode);
+      const verdict=game.result?(picks.includes(game.result)?"命中":"未中 · 选择未覆盖"+game.result):matchPhase(game);
+      const forecast = matchSearchRows.find(r=>r.date===row.date && r.home===leg.home && r.away===leg.away && r.match_no===leg.match_no);
+      const missed = game.result && !picks.includes(game.result);
+      if (missed && !game.void && picks.length) {
+        const home=picks.includes("主胜"), away=picks.includes("客胜");
+        const name=home!==away ? (home?leg.home:leg.away) : leg.home+" vs "+leg.away;
+        misses.push(`<span class="miss"><b>${name} 未中</b>　预测 ${picks.join("或")} · 实际 ${game.score||""} ${game.result}</span>`);
+      }
+      const review = missed && forecast?.single_rate ? `<br>赛前单选 ${forecast.pick?.[0]||""} ${forecast.single_rate}%${forecast.reason?" · "+forecast.reason:""}`:"";
+      return `<p>${game.kickoff||leg.kickoff||""}　${leg.match_no||""} ${leg.home} vs ${leg.away}　综合分 ${game.confidence??leg.confidence??"—"}　预测 ${picks.join("或")||"—"}　${game.score||""} ${game.result||""}　<b>${verdict}</b>${review}</p>`;
     }).join("");
-    table = `<table class="sim-record history-record"><thead><tr><th>场次</th><th class="history-state">结果</th></tr></thead><tbody>${rows || `<tr><td colspan="2" style="color:#87969c;text-align:center;padding:28px 8px">${historyOpenDate}还没有${kind}记录</td></tr>`}</tbody></table>`;
-  } else {
-    const rows = visible.slice().sort((a, b) => String(b.kickoff || "").localeCompare(String(a.kickoff || ""))).map((row) => {
-      const names = shownPick(row, mode).join("或");
-      return `<tr><td>${row.kickoff || ""} ${row.match_no || ""} ${row.home || ""} VS ${row.away || ""}</td><td>${names || "—"}</td><td>${row.confidence == null ? "—" : row.confidence}</td><td>${row.score || "—"} ${row.result || ""}</td><td class="history-state">${resultState(row, mode)}</td></tr>`;
-    }).join("");
-    table = `<table class="sim-record history-record"><thead><tr><th>上榜记录</th><th>推荐</th><th>综合分</th><th>赛果</th><th class="history-state">结果</th></tr></thead><tbody>${rows || `<tr><td colspan="5" style="color:#87969c;text-align:center;padding:28px 8px">${historyOpenDate}还没有记录</td></tr>`}</tbody></table>`;
+    const names = legs.map(l=>l.home+" vs "+l.away).join(" / ") || (row.api_fixture_ids||[]).join(" / ") || kind;
+    const meta = parlayMode ? "" : `<small class="history-meta">${row.kickoff||""}　${row.match_no||""}　综合分 ${row.confidence??"—"}　预测 ${shownPick(row,mode).join("或")||"—"}　赛果 ${row.score||"—"} ${row.result||""}</small>`;
+    return `<details class="sheet"><summary>${names}　<b>${misses.length && !row.settled && parlayMode?"整票待结算":state}</b>${meta}${misses.join("")}</summary>${detail||"缺少逐场记录"}</details>`;
+  }
+  let table = visible.map(row => historyCard(row, listed)).join("");
+  if (extra.length) {
+    table += `<details class="sheet" id="otherRecords"><summary>其他存档 · ${extra.length} ${parlayMode?"张":"场"} <small>不计入中奖率</small></summary><p>原统计仅计每日综合分前 10 场及由这些场次组成的串关。</p>${extra.map(row => historyCard(row,archive)).join("")}</details>`;
   }
   body.innerHTML = `<div class="history-daybar"><label class="date-select">日期<select id="historyDate" aria-label="日期">${options}</select></label><button type="button" class="history-back" data-back="1">返回日期</button><span>${historyRateLine(dayRate)}</span></div>${table}`;
 }
@@ -668,7 +803,7 @@ function directionArchive() {
 }
 function renderDirection() {
   renderComparison();
-  const pending = directionArchive().filter(row => !row.settled && !row.void && !kickoffStarted(row));
+  const pending = directionArchive().filter(row => !row.settled && !row.void && !kickoffStarted(row)).sort((a,b)=>b.confidence-a.confidence).slice(0,15);
   const days = [...new Set(pending.map(row => row.kickoff.slice(0,10)))].sort();
   directionDay.parentElement.hidden = !days.length;
   const selected = directionDay.value;
@@ -685,25 +820,10 @@ function renderDirection() {
       <div class="direction-main"><b class="home-name">${row.home}</b> vs <b class="away-name">${row.away}</b>
         <small>${kickTime(row)} · ${row.league} · ${row.book_count} 家赔率</small></div>
       <div class="direction-pick">单选 ${single} ${row.single_rate}% · 双选 ${single}或${cover} ${row.dual_rate}%<br>
-        <button class="direction-invest" data-fixture="${row.api_fixture_id}">模拟投入 · ${single} × ${row.price}</button>
+        外部赔率中位数 ${row.price}
       </div></article>`;
   }).join("") || '<div class="analysis">暂无符合评分要求的待赛场次</div>';
 }
-document.getElementById("directionBody").addEventListener("click", event => {
-  const button = event.target.closest("[data-fixture]");
-  if (!button) return;
-  const amount = Number(document.getElementById("directionStake").value);
-  if (!Number.isSafeInteger(amount) || amount < 1) return showToast("请输入正整数金额");
-  updateSimBook(() => {
-    const row = directionArchive().find(r => String(r.api_fixture_id) === button.dataset.fixture);
-    if (!row || row.void || row.settled || kickoffStarted(row)) return showToast("该场次已停止模拟投入");
-    if (amount > simBalance) return showToast("模拟余额不足");
-    const pick = row.pick[0];
-    const leg = {directionId:row.api_fixture_id, kickoff:row.kickoff, names:[pick]};
-    const label = `${row.kickoff} ${row.home} vs ${row.away} · ${pick} × ${row.price}`;
-    addOrder("方向推荐", label, amount, row.price, 1, [leg], 1);
-  }, "方向推荐已记入模拟账本");
-});
 for (const id of ["saleScope", "directionScope"]) {
   document.getElementById(id).addEventListener("change", renderRate);
 }
@@ -785,186 +905,25 @@ if (historyBody) historyBody.addEventListener("change", (event) => {
 document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll(".nav button").forEach((item) => item.classList.toggle("active", item === btn));
   const page = btn.dataset.page;
-  if (page === "plan") renderPlanBook();
+  window.scrollTo(0,0);
   if (page === "direction") renderDirection();
+  if (page === "sim") {loadSim();renderOrders();}
   if (["history","sim","rate","direction"].includes(page)) refreshResults();
-  document.getElementById("homePage").style.display = page === "home" ? "block" : "none";
-  document.getElementById("todayPage").style.display = (page === "today" || page === "home") ? "block" : "none";
+  document.getElementById("homePage").style.display = page === "home" ? "" : "none";
+
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
-  document.getElementById("plan3dPage").style.display = page === "plan" ? "block" : "none";
   document.getElementById("directionPage").style.display = page === "direction" ? "block" : "none";
-  document.getElementById("ratePage").style.display = page === "rate" ? "block" : "none";
+  document.getElementById("ratePage").style.display = page === "direction" ? "block" : "none";
 }));
-document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
-  document.querySelectorAll("[data-mode]").forEach((item) => item.classList.toggle("active", item === btn));
-  mode = btn.dataset.mode;
-  renderCombos();
-  const toast = document.getElementById("toast");
-  toast.textContent = "已切换至 " + mode;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 1300);
-}));
-document.getElementById("toggle").addEventListener("click", (event) => {
-  event.currentTarget.textContent = event.currentTarget.textContent === "●" ? "○" : "●";
-});
-document.querySelectorAll(".plan-copy").forEach((btn) => btn.addEventListener("click", async () => {
-  const node = document.getElementById(btn.dataset.copy);
-  const text = (node?.textContent || "").trim();
-  if (!text) return;
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.left = "-9999px";
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-  }
-  showToast("已复制");
-}));
-
-function planMark(hit) {
-  if (hit == null) return "待开奖";
-  return hit ? `<b class="ok">中</b>` : "未中";
-}
-let planData;
-let planRequest = 0;
-const drawMonth = document.getElementById("drawMonth");
-const planMonth = document.getElementById("planMonth");
-
-function monthOptions(select, dates) {
-  const months = [...new Set(dates.map(date => date.slice(0, 7)))].sort().reverse();
-  const previous = select.value;
-  const followLatest = previous === select.options[0]?.value;
-  select.replaceChildren(...months.map(month => new Option(month.replace("-", "年") + "月", month)));
-  if (!followLatest && months.includes(previous)) select.value = previous;
-}
-function renderDrawArchive() {
-  if (!planData) return;
-  const rows = planData.draws.filter(row => row.date.startsWith(drawMonth.value)).reverse();
-  document.getElementById("drawRows").innerHTML = rows.map(row =>
-    `<tr><td>${row.date}</td><td>${row.issue}</td><td><b>${row.n.join(" ")}</b></td></tr>`
-  ).join("");
-}
-function renderPlanHistory() {
-  if (!planData) return;
-  const rows = planData.past.filter(row => row.date.startsWith(planMonth.value));
-  document.getElementById("planLog").innerHTML = rows.map(row => {
-    const details = [["直选", "straight", "straight"], ["组选", "zu", "zu"],
-      ["100注", "n100", "pick100"], ["500注", "n500", "pick500"], ["百位", "hundreds", "hundreds"]];
-    return `<li><details><summary>${row.date}　${row.issue} 期　开奖 <b>${row.result}</b></summary>
-      ${details.map(([name, key, field]) => {
-        const nums = row[field] || [];
-        const numbers = nums.length > 10 ? `<details><summary>查看号码</summary>${nums.join(" ")}</details>` : nums.join(" ");
-        return `<div>${name} · ${planMark(row.hit?.[key])}　${numbers}</div>`;
-      }).join("")}</details></li>`;
-  }).join("") || "<li>暂无已结算的推荐</li>";
-}
-drawMonth.addEventListener("change", renderDrawArchive);
-planMonth.addEventListener("change", renderPlanHistory);
-const drawArchive = document.getElementById("drawArchive");
-document.addEventListener("click", event => {
-  if (!drawArchive.contains(event.target)) drawArchive.open = false;
-});
-drawArchive.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    drawArchive.open = false;
-    drawArchive.querySelector("summary").focus();
-  }
-});
-async function renderPlanBook() {
-  const request = ++planRequest;
-  const status = document.getElementById("planStatus");
-  const body = document.querySelector("#planRateTable tbody");
-  const files = ["fc3d-plan.json", "fc3d.json"];
-  let [plan, doc] = await Promise.all(files.map(name => fetchGithubJson(name).catch(() => null)));
-  let source = "GitHub";
-  if (!plan || !doc) {
-    [plan, doc] = await Promise.all(files.map(fetchLocalJson));
-    source = "本站副本";
-  }
-  if (request !== planRequest) return;
-  const draws = (doc?.draws || []).filter(row => row.date >= "2026-12-01");
-  const lastDraw = draws.at(-1);
-  if (!plan?.open || !lastDraw || plan.open.issue <= lastDraw.issue ||
-      (plan.last_draw && plan.last_draw.issue !== lastDraw.issue) ||
-      (planData && planData.draws.at(-1).issue > lastDraw.issue)) {
-    status.textContent = planData ? "数据未同步，保留上次核对的记录" : "暂未取得一致的开奖和推荐记录，请稍后刷新";
-    return;
-  }
-  const byIssue = new Map(draws.map(row => [row.issue, row.date]));
-  const past = (plan.history || []).map(row => ({...row, date: row.date || byIssue.get(row.issue)})).filter(row => row.date >= "2026-12-01").reverse();
-  planData = { draws, past };
-  monthOptions(drawMonth, draws.map(row => row.date));
-  monthOptions(planMonth, past.map(row => row.date));
-  renderDrawArchive();
-  renderPlanHistory();
-  document.getElementById("planContent").hidden = false;
-  const checked = plan.checked_at ? " · 采集检查 " + plan.checked_at.slice(5,16).replace("T"," ") : "";
-  status.textContent = source + " · 共 " + draws.length + " 期开奖" + checked;
-  document.getElementById("planCurrent").textContent = plan.open.issue;
-  const lastIssue = document.getElementById("planLastIssue");
-  const lastResult = document.getElementById("planLastResult");
-  const lastDate = document.getElementById("planLastDate");
-  if (lastDraw && lastIssue) lastIssue.textContent = lastDraw.issue || "—";
-  if (lastDraw && lastResult && lastDraw.n) lastResult.innerHTML = lastDraw.n.map((digit) => `<i>${digit}</i>`).join("");
-  if (lastDraw && lastDate) lastDate.textContent = lastDraw.date || "—";
-
-  const hundredsHistory = past.filter(row => typeof row.hit?.hundreds === "boolean");
-  const rates = {...plan.rates, hundreds: {n: hundredsHistory.length, hit: hundredsHistory.filter(row => row.hit.hundreds).length}};
-  body.innerHTML = [
-    ["10注直选", "straight"],
-    ["10注组选", "zu"],
-    ["100注", "n100"],
-    ["500注", "n500"], ["百位五码", "hundreds"]
-  ].map(([label, key]) => {
-    const cell = rates[key] || { hit: 0, n: 0 };
-    const text = cell.n ? `${(100 * cell.hit / cell.n).toFixed(2)}%` : "—";
-    return `<tr><td>${label}</td><td>${cell.hit} / ${cell.n}</td><td><b>${text}</b></td></tr>`;
-  }).join("");
-  const open = plan?.open;
-  if (!open) return;
-  const writePicks = (id, nums) => {
-    const node = document.getElementById(id);
-    if (node && nums?.length) node.textContent = nums.join(" ");
-  };
-  writePicks("plan10Picks", open.straight);
-  writePicks("plan10zuPicks", open.zu);
-  writePicks("plan100Picks", open.pick100);
-  writePicks("plan500Picks", open.pick500);
-  document.querySelectorAll("#plan10 .plan-issue b, #plan10zu .plan-issue b, #plan100 .plan-issue b, #plan500 .plan-issue b").forEach((node) => {
-    node.textContent = open.issue;
-  });
-  const hundreds = plan.hundreds || {};
-  const balls = document.getElementById("planHundredsPicks");
-  if (balls && hundreds.codes?.length) balls.innerHTML = hundreds.codes.map((code) => `<i>${code}</i>`).join("");
-  const why = document.querySelector("#planHundreds .plan-why");
-  if (why && hundreds.why) why.innerHTML = `<details class="why"><summary>百位说明</summary><div>${hundreds.why}</div></details>`;
-  const steps = document.querySelector("#planHundreds .plan-steps");
-  if (steps && hundreds.lines?.length) {
-    steps.innerHTML = hundreds.lines.map((line) => `<li class="${line.open ? "on" : ""}"><span>${line.span}</span><span>${line.text}${line.hit ? ' <b class="ok">中</b>' : ""}</span></li>`).join("");
-  }
-  const windowStart = (hundreds.lines || []).find((line) => line.open);
-  const hundredsIssue = document.querySelector("#planHundreds .plan-issue b");
-  if (hundredsIssue && windowStart?.start) hundredsIssue.textContent = windowStart.start;
-}
-renderPlanBook();
-setInterval(() => {
-  if (!document.hidden && document.getElementById("plan3dPage").offsetWidth) renderPlanBook();
-}, 300000);
-
 let simBalance = 1000, simInvested = 0, simCount = 0, simStrategy = "单场模拟";
 let simOrders = [], dailyAutoInvested = 0;
 const SIM_KEY = "mp-sim-book";
+const SIM_BACKUP_KEY = SIM_KEY+"-backup";
 function readSimBook() {
-  for (const name of ["localStorage", "sessionStorage"]) {
+  for (const [name,key] of [["localStorage",SIM_KEY],["sessionStorage",SIM_KEY],["localStorage",SIM_BACKUP_KEY]]) {
     try {
-      const saved = JSON.parse(window[name].getItem(SIM_KEY) || "null");
+      const saved = JSON.parse(window[name].getItem(key) || "null");
       if (Array.isArray(saved?.simOrders) && saved.simOrders.length) return saved;
     } catch {}
   }
@@ -980,7 +939,13 @@ function applySimBook(saved) {
   dailyAutoInvested = saved.dailyAutoInvested || 0;
 }
 function loadSim() {
-  applySimBook(readSimBook());
+  const saved=readSimBook();
+  if (saved) {
+    applySimBook(saved);
+    try {
+      if (!localStorage.getItem(SIM_BACKUP_KEY)) localStorage.setItem(SIM_BACKUP_KEY,simSnapshot());
+    } catch {}
+  }
 }
 function simSnapshot() {
   return JSON.stringify({ simBalance, simInvested, simCount, simOrders, dailyAutoInvested });
@@ -1005,6 +970,7 @@ function updateSimBook(change, success) {
       return;
     }
     try { sessionStorage.setItem(SIM_KEY, after); } catch {}
+    try { localStorage.setItem(SIM_BACKUP_KEY, after); } catch {}
     if (success) {
       simOpenDate = orderDay(simOrders[0]);
       showToast(success);
@@ -1123,10 +1089,6 @@ function showToast(msg) {
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 1600);
 }
-function renderPicks() {
-  const target = document.getElementById("autoPicks");
-  target.innerHTML = matches.slice(0, 4).map((row, index) => `<div class="pick-row"><div><strong>${index + 1}. ${row.league} · ${row.home} VS ${row.away} · ${(row.pick || []).join("/")}</strong><small>${shortWhy(row)}</small></div><div class="pick-score">${row.confidence}分<br><small>${row.points ? row.points[row.pick?.[0]] : ""}%</small></div></div>`).join("");
-}
 function orderDay(order) {
   if (order && order.date) return order.date;
   const hit = String((order && order.time) || "").match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);
@@ -1138,7 +1100,7 @@ function simDayStats(orders) {
   const won = settled.filter((order) => order.status === "中奖").length;
   const profit = orders.reduce((sum, order) => sum + (Number(order.profit) || 0), 0);
   const stake = orders.reduce((sum, order) => sum + (Number(order.stake) || 0), 0);
-  const rate = settled.length ? `${won}中${settled.length - won}　中奖率 ${(won / settled.length * 100).toFixed(1)}%` : "还没有完场记录";
+  const rate = settled.length ? `命中 ${won}　未中 ${settled.length - won}　中奖率 ${(won / settled.length * 100).toFixed(1)}%` : "还没有完场记录";
   return { settled: settled.length, won, profit, stake, rate, count: orders.length };
 }
 function simRecentOrders() {
@@ -1150,11 +1112,9 @@ function simRecentOrders() {
   });
 }
 function updateSimSummary() {
-  const directions = simOrders.filter(order => order.strategy === "方向推荐");
-  const totals = simDayStats(directions);
-  document.getElementById("directionBalance").textContent =
-    `模拟余额 ${money(simBalance)}　方向投入 ${money(totals.stake)}　已结算盈亏 ${signedMoney(totals.profit)}`;
   document.getElementById("simBalance").textContent = money(simBalance);
+  document.getElementById("saveBook").disabled = !simOrders.length;
+  document.getElementById("bookInfo").textContent = location.host+" · "+(simOrders.length?simOrders.length+" 笔本机记录":"当前地址未读取到个人记录");
   const pending = simOrders.filter(order => order.status === "待结算");
   document.getElementById("simPending").textContent = money(simDayStats(pending).stake);
   document.getElementById("simNet").textContent = signedMoney(simDayStats(simOrders).profit);
@@ -1226,6 +1186,12 @@ document.querySelectorAll(".sim-option").forEach((btn) => btn.addEventListener("
 function fillSimChoices() {
   const select = document.getElementById("simMatch");
   if (!select) return;
+  const previous=select.selectedOptions[0]?.text;
+  function restore() {
+    const option=[...select.options].find(item=>item.text===previous);
+    if(option) select.value=option.value;
+    syncSimAmount();
+  }
   const listed = bettableListed().slice().sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
   if (simStrategy === "2串1" || simStrategy === "3串1" || simStrategy === "4串一") {
     const size = simStrategy === "3串1" ? 3 : simStrategy === "4串一" ? 4 : 2;
@@ -1234,11 +1200,11 @@ function fillSimChoices() {
       const label = group.map((row) => `${kickDate(row)} ${row.home}`).join(" + ");
       return `<option value="${index}">组合${index + 1} ${label}</option>`;
     }).join("");
-    syncSimAmount();
+    restore();
     return;
   }
   select.innerHTML = listed.map((row) => `<option value="${row.match_no || ""}">${kickDate(row)} ${row.league} · ${row.home} VS ${row.away}</option>`).join("");
-  syncSimAmount();
+  restore();
 }
 function signedMoney(value) {
   return (value > 0 ? "+" : "") + money(value);
@@ -1268,7 +1234,7 @@ function showQuote() {
   const { legs, bets, unit } = ticket;
   const amount = Number(document.getElementById("simAmount").value);
   const odds = legs.map(leg => leg.home + " " + leg.names.map(name => name + " " + leg.sp[name].toFixed(2)).join(" / ")).join(" × ");
-  target.textContent = "体彩赔率 · " + odds;
+  target.textContent = "本站采集赔率（非实时） · " + odds;
   const line = document.createElement("div");
   if (amount < unit || amount % unit !== 0 || !Number.isFinite(amount)) {
     line.textContent = "请输入 " + unit + " 元的整数倍";
@@ -1358,38 +1324,35 @@ document.getElementById("ledgerRows").addEventListener("click", (event) => {
 function beijingParts(raw) {
   const date = raw ? new Date(String(raw).replace(" ", "T") + "+08:00") : null;
   if (!date || Number.isNaN(date.getTime())) return null;
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  const hour = String(date.getHours()).padStart(2, "0");
-  const minute = String(date.getMinutes()).padStart(2, "0");
-  return { ms: date.getTime(), text: `${month}-${day} ${hour}:${minute}` };
+  return { ms: date.getTime(), text: String(raw).slice(5,16).replace("T"," ") };
 }
 function nowBeijingText() {
   const text = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
   return text.replace("T", " ").slice(0, 16);
 }
 function renderRefresh(scriptRaw) {
-  const script = beijingParts(scriptRaw);
-  const last = document.getElementById("lastRefresh");
-  const manual = document.getElementById("manualRefresh");
-  const manualTime = document.getElementById("manualRefreshTime");
-  const button = document.getElementById("manualRefreshBtn");
-  if (!last || !button) return;
-  last.textContent = script ? script.text : "—";
-  const late = document.getElementById("refreshLate");
-  const overdue = Boolean(script) && Date.now() - script.ms > 60 * 60 * 1000;
-  if (late) {
-    if (!script) late.textContent = "一个小时没跑了";
-    else if (overdue) late.textContent = "延迟了";
-    else late.textContent = "";
-    late.hidden = !late.textContent;
-    late.className = late.hidden ? "" : "late";
-  }
-  const saved = beijingParts(localStorage.getItem("mp-manual-refresh"));
-  if (manual) manual.hidden = !saved;
-  if (manualTime && saved) manualTime.textContent = saved.text;
+  const h=board.health;
+  const failed=Object.values(board.sources||{}).some(x=>x.ok===false);
+  const dt=beijingParts(h?h.last_success:failed?null:scriptRaw);
+  document.getElementById("lastRefresh").textContent=dt?.text||"—";
+  const status=document.getElementById("sourceStatus");
+  const late=dt && Date.now()-dt.ms>3600000;
+  document.getElementById("oddsNotice").textContent="胜平负为采集时赔率，可能与体彩当前值不同。";
+  const snapshot = beijingParts(scriptRaw);
+  const weekday = snapshot && new Intl.DateTimeFormat("zh-CN", {weekday:"short",timeZone:"Asia/Shanghai"}).format(snapshot.ms);
+  document.getElementById("clock").textContent = snapshot ? `${scriptRaw.slice(0,16)} ${weekday}（北京时间）` : "—";
+  document.getElementById("count").textContent = (board.on_sale_count ?? "—")+" 场";
+  let manual;
+  try { manual = localStorage.getItem("mp-manual-refresh"); } catch {}
+  document.getElementById("manualRefresh").hidden = !beijingParts(manual);
+  document.getElementById("manualRefreshTime").textContent = manual || "";
+  status.textContent=h?.status||(failed?"异常":scriptRaw?"正常":"—");
+  if(late && status.textContent==="正常") status.textContent="更新延迟";
+  status.style.color=status.textContent==="正常"?"var(--green)":"var(--gold)";
+  document.getElementById("updatedCount").textContent=(h?.count??board.on_sale_count??"—")+" 场";
 }
 function fetchGithubJson(name) {
+  if (["localhost","127.0.0.1"].includes(location.hostname)) return fetchLocalJson(name);
   const stamp = Date.now();
   const api = `https://api.github.com/repos/chenyang1995/matchpredict/contents/data/${name}?ref=main&t=${stamp}`;
   const pages = `https://chenyang1995.github.io/matchpredict/data/${name}?t=${stamp}`;
@@ -1410,9 +1373,8 @@ function loadBoard() {
     recoveredParlays = Array.isArray(tickets) ? tickets : [];
     storedHistory = history && (history.listed || history.primary || history.parlays) ? history : null;
     matchSearchRows = history?.search || (Array.isArray(searchRows) ? searchRows : []);
-    document.getElementById("clock").textContent = clockText(data.beijing_now);
-    document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
     renderBoard();
+    renderResults();
     renderHistory();
     renderMatchSearch();
     renderDirection();
@@ -1429,6 +1391,7 @@ async function refreshResults() {
   if (!history?.direction) return;
   storedHistory = history;
   matchSearchRows = history.search || matchSearchRows;
+  renderResults();
   renderHistory();
   renderMatchSearch();
   renderDirection();
@@ -1444,7 +1407,7 @@ document.getElementById("manualRefreshBtn").addEventListener("click", async () =
   button.textContent = "更新中";
   const before = board.beijing_now;
   try {
-    await Promise.all([loadBoard(), renderPlanBook()]);
+    await loadBoard();
     lastResultRead = Date.now();
     try { localStorage.setItem("mp-manual-refresh", nowBeijingText()); } catch {}
     renderRefresh(board.beijing_now);
@@ -1548,5 +1511,9 @@ window.addEventListener("pageshow", () => {
   renderOrders();
 });
 loadBoard().catch(() => {
-  document.getElementById("primary").innerHTML = `<div class="analysis">没有读到数据。</div>`;
+  document.getElementById("saleList").innerHTML = `<div class="analysis">没有读到数据。</div>`;
 });
+if (location.hash === "#combos") {
+  document.querySelector('#todayPage [aria-controls="combosView"]').click();
+  if(compactLayout.matches)document.getElementById("compactTabs").scrollIntoView();
+}

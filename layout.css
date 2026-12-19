@@ -1,0 +1,288 @@
+:root{--page:min(1240px,100% - 64px);--soft:color-mix(in srgb,var(--white) 68%,var(--panel))}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,#refreshBar,#homePage,body>section[id]{width:var(--page);margin-inline:auto;padding-inline:0!important}
+header{height:56px;gap:10px}
+#refreshBar{padding-block:5px 12px;gap:18px;color:var(--soft)}
+#refreshBar .home-search{margin-left:auto}
+#ticketBtn,#ticket button,#resultDay{border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:18px;font-weight:600;padding:7px 14px;cursor:pointer}
+#ticketBtn{white-space:nowrap}
+#homePage{margin-top:18px}
+#todayPage{padding-top:0}
+#directionPage{padding-bottom:0!important}
+#ratePage{padding-top:0!important}
+body h2,body .section-title{font-size:22px;line-height:1.25;letter-spacing:-.5px;margin:30px 0 14px}
+.linehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px}
+.linehead h2,body>section>h2:first-child{margin-top:0}
+.linehead h2{margin-bottom:0}
+.linehead label,#comboPresets small,#historyPage>p{color:var(--soft);font-size:13px;font-weight:500}
+input[type=checkbox]{accent-color:var(--gold);vertical-align:middle}
+.sheet,#ticket{background:var(--panel);border:1px solid var(--line);color:var(--white);border-radius:18px;padding:8px 20px;margin-bottom:14px;overflow-wrap:anywhere}
+summary,label{cursor:pointer}
+.sheet>summary,[data-day]>summary{font-size:15px;font-weight:600;padding:12px 0}
+[data-day]>summary{color:var(--soft);font-size:13px}
+.fixture,.scoreline,[data-day]+[data-day]{border-top:1px solid var(--line)}
+.fixture>summary,.scoreline{display:grid;grid-template-columns:78px minmax(0,1fr) 86px;gap:10px;align-items:center;padding:14px 4px;list-style:none}
+.fixture>summary::-webkit-details-marker{display:none}
+.fixture strong,.scoreline b{font-size:16px;letter-spacing:-.2px}
+.fixture em{margin:0 6px;color:var(--muted);font-size:12px;font-style:normal;font-weight:400}
+.fixture small,.scoreline small{display:block;color:var(--soft);font-size:12px;font-weight:400;margin-top:3px}
+.fixture>summary>.grading,.scoreline span:last-child{text-align:right;font-weight:600}
+.fixture>summary>.code,.scoreline span:first-child{font-size:13px;color:var(--soft)}
+.fixture.ranked>summary>.grading,.ranked>summary>.grading small{color:var(--green);font-weight:700}
+.fixture>div{padding:0 4px 14px;font-size:13px;line-height:1.8;color:var(--soft)}
+#customResult{margin:10px 0;font-size:13px;color:var(--soft)}
+#historyStats,.history-days{max-width:none!important}
+#directionBody .direction-main small{display:block;margin-top:3px;color:var(--soft);font-size:12px}
+.direction-main .home-name,.direction-main .away-name{color:var(--white);background:none;font-size:15px}
+#ticket{width:min(92vw,520px);max-height:88dvh;margin:auto;padding:24px}
+#ticket::backdrop{background:#0007;backdrop-filter:blur(4px)}
+#ticket form{float:right}
+#ticket h2{margin-top:6px}
+#ticket input{max-width:100%}
+#ticket textarea{width:100%;resize:vertical;display:block;margin:12px auto;padding:12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+#ticket #analyze{background:var(--white);color:var(--bg)}
+#report{white-space:pre-wrap;line-height:1.9;margin-top:14px}
+@media(max-width:740px){
+  :root{--page:calc(100% - 24px)}
+  header{height:auto;flex-wrap:wrap;gap:7px;padding-top:8px}
+  .nav{order:3;width:100%;margin:0;justify-content:space-between}
+  .nav button{flex:auto;font-size:13px;padding:7px 4px}
+  #refreshBar{display:grid;grid-template-columns:auto 1fr auto;gap:6px 8px;align-items:center;font-size:11px;padding:8px 0}
+  #refreshBar>span:nth-child(2){text-align:center}
+  #refreshBar>span:nth-child(3){text-align:right}
+  #refreshBar .home-search{grid-column:2/4;width:100%}
+  #homePage{margin-top:12px}
+  body h2,body .section-title{font-size:19px}
+  .sheet{padding:4px 12px;border-radius:14px}
+  .fixture>summary,.scoreline{grid-template-columns:54px minmax(0,1fr) 72px;gap:5px;font-size:13px;padding:12px 0}
+  .fixture strong,.scoreline b{font-size:14px}
+  .fixture em{margin:0 1px}
+  .fixture>summary>.code,.scoreline span:first-child,.fixture small,.scoreline small{font-size:11px}
+  .rate-tabs{gap:5px}
+  .rate-tabs button{font-size:12px;padding:7px}
+  #resultDay{font-size:13px;padding:6px 9px}
+  .sim-page,.sim-grid,.sim-card{min-width:0}
+  .sim-record{overflow-wrap:anywhere}
+  #directionBody .direction-row{grid-template-columns:20px 44px minmax(0,1fr)}
+  #directionBody .direction-pick{grid-column:2/-1;text-align:left;font-size:12px}
+}
+@media(max-width:360px){#refreshBar{font-size:10px;gap:6px 2px}.nav button{font-size:12px}}
+
+#homePage{margin-block:26px 60px;display:grid;grid-template-columns:minmax(0,1.47fr) minmax(0,1fr);gap:clamp(22px,2.2vw,36px)}
+.schedule,#todayPage{min-width:0}
+#todayPage{align-self:start}
+.switcher{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:color-mix(in srgb,var(--white) 6%,var(--bg));border-radius:14px;margin-bottom:14px}
+.switcher button{line-height:1.5;font-family:inherit;font-weight:600;font-size:15px;height:40px;color:var(--soft);background:none;border:0;border-radius:11px;cursor:pointer}
+.switcher [aria-pressed=true]{background:var(--panel);color:var(--white);box-shadow:0 1px 5px #0001}
+.sheet .fixture:first-child{border-top:0}
+#singleGrid .fixture>summary{grid-template-columns:64px minmax(0,1fr) 82px;gap:8px;padding:15px 0}
+#singleGrid .fixture strong{font-size:15px}
+#singleGrid .fixture>summary>span:nth-child(2) small{margin-top:5px}
+#singleGrid .fixture>summary>.grading small{font-weight:500}
+#todayPage .green-card{min-height:0}
+#historyStats{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);color:var(--white);border-radius:15px;flex-wrap:wrap;gap:10px;font-size:15px}
+#historyBody{margin-bottom:22px}
+.schedule-filters{display:flex;gap:18px;align-items:center}
+#saleDay{font:inherit;font-weight:500;color:var(--white);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 12px;cursor:pointer}
+#directionBody .direction-row{margin-bottom:8px;padding:16px}
+#ratePage .sheet{padding:18px 22px}
+#resultsList{max-height:47vh;overflow:auto}
+#resultsList .scoreline:first-child{border-top:none}
+#resultsList .scoreline b{text-align:center}
+#resultsList .scoreline span:last-child{color:var(--gold)}
+#ticketBtn:hover,#ticket button:hover,.fixture>summary:hover strong,summary:hover{color:var(--gold)}
+@media(min-width:961px){
+  header{display:grid;grid-template-columns:1fr auto 1fr;height:66px}
+  .logo{font-size:18px}
+  #ticketBtn{justify-self:end;padding:9px 18px}
+  .nav button{font-size:14px;padding:8px 22px}
+  #refreshBar{gap:24px;padding-block:2px 14px;font-size:13px}
+  #refreshBar .home-search{flex-basis:254px}
+  #refreshBar input,#manualRefreshBtn{height:34px}
+
+  #directionBody .direction-main{display:flex;align-items:center;gap:10px}
+  #directionBody .direction-main small{margin:0 0 0 auto;padding-right:18px}
+  .direction-pick{text-align:right}
+  #historyPage .history-days{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
+  #historyPage .history-days button{padding:17px}
+  #historyPage .linehead,#directionPage .linehead{margin-top:0}
+}
+@media(min-width:961px) and (max-width:1120px){
+  #homePage{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+  .sheet{padding-inline:14px}
+  .fixture strong{font-size:14px}
+}
+@media(max-width:960px){
+  #homePage{display:block;margin-top:16px}
+  #todayPage{margin-top:26px}
+  #singleGrid .fixture>summary{grid-template-columns:56px minmax(0,1fr) 52px}
+}
+@media(max-width:480px){
+  .schedule-filters{gap:8px}
+  #saleDay{font-size:12px;padding:6px}
+}
+
+/* Use the same theme tokens for the ranking and its text in both palettes. */
+#compactTabs{display:none}
+.day-count{font-weight:700;color:var(--gold)}
+#saleList .fixture.ranked{margin:6px -10px;border-radius:12px;background:color-mix(in srgb,var(--gold) 20%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 46%,var(--line));border-left:4px solid var(--gold);padding-inline:7px 9px}
+#saleList .fixture.ranked>summary{background:transparent;padding-inline:4px;margin:0}
+#saleList .ranked+.fixture:not(.ranked){border-top:0}
+.fixture .host{color:color-mix(in srgb,var(--gold) 87%,var(--white))}
+.fixture .visitor,.fixture .dual{color:color-mix(in srgb,var(--green) 90%,var(--white))}
+.fixture .grading,.fixture.ranked>summary>.grading{text-align:right;color:var(--white);font-size:15px}
+.fixture.ranked>summary>.grading small span{display:inline-block;padding:2px 8px;font-size:11px;border-radius:20px;color:var(--bg);background:var(--gold);font-weight:700}
+.fixture>summary,#singleGrid .fixture>summary{row-gap:8px;padding-block:14px}
+.fixture .pickline{grid-row:2;grid-column:1/-1;display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px}
+.fixture .reason-toggle{grid-row:3;grid-column:-2/-1;font-size:12px;text-align:right;color:var(--soft);white-space:nowrap}
+.fixture .reason-toggle:before{content:"▸";padding-right:4px}
+.fixture[open] .reason-toggle:before{content:"▾"}
+.fixture .explanation{border-top:1px dashed var(--line);padding-block:12px;font-size:13px}
+.fixture .explanation p{margin:6px 0}
+#singleGrid .fixture .pickline{padding-left:0}
+#singleGrid .fixture strong{font-size:16px}
+#singleGrid .fixture .pair small{margin-top:2px}
+#singleGrid .fixture .code{line-height:1.4}
+.sim-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sim-form{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.sim-form>div,.sim-grid>div{min-width:0}
+@media(min-width:761px) and (max-width:960px){
+  :root{--page:calc(100% - 32px)}
+  #homePage{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px;margin-top:18px}
+  .sheet{padding:5px 12px}
+  .fixture>summary,#singleGrid .fixture>summary{grid-template-columns:52px minmax(0,1fr) 71px;gap:7px;padding-inline:0}
+  .fixture strong,#singleGrid .fixture strong{font-size:14px}
+  .fixture>summary>.code,.fixture small,.fixture .reason-toggle{font-size:11px}
+  .fixture .pickline{font-size:12px;gap:6px}
+  .nav button{padding-inline:10px}
+  #refreshBar{gap:10px}
+  .schedule-filters{gap:10px}
+  .schedule-filters #saleDay{font-size:12px;padding-inline:6px}
+}
+@media(max-width:1100px){.sim-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){
+  #compactTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #todayPage .switcher,#scheduleView h2{display:none}
+  #scheduleView .linehead{justify-content:flex-end}
+  #todayPage{margin-top:0}
+  #homePage{margin-top:10px}
+  .switcher button{font-size:14px}
+  .sheet{padding-inline:12px}
+  #saleList .fixture.ranked{margin-inline:-7px;padding-inline:4px 6px}
+  #saleList .fixture.ranked>summary{padding-inline:0}
+  .fixture .pickline{gap:5px 9px;font-size:12px}
+  .fixture .reason-toggle{font-size:11px}
+  .fixture .grading,.fixture.ranked>summary>.grading{font-size:13px}
+  #singleGrid .fixture strong{font-size:14px}
+  .fixture>summary,#singleGrid .fixture>summary{grid-template-columns:54px minmax(0,1fr) 75px;padding-block:12px;gap:6px}
+  .fixture strong,.scoreline b{font-size:14px}
+}
+@media(max-width:395px){
+  .fixture .pickline{font-size:12px;gap:3px 6px}
+  .fixture .reason-toggle{font-size:10px}
+}
+
+.fixture .inline-odds{color:var(--soft);font-size:12px;font-weight:500;white-space:nowrap}
+.fixture .pickline{align-items:baseline}
+.fixture .reason-line{grid-column:1/-2;grid-row:3;font-size:12px;line-height:1.6;color:var(--soft)}
+.fixture .reason-line b{color:var(--white);white-space:nowrap}
+.fixture.ranked .reason-line b{color:var(--gold)}
+.fixture .reason-toggle{font-size:12px;color:var(--gold);align-self:end}
+.fixture .pair small{white-space:nowrap}
+.fixture .started-tag{padding:1px 4px;margin-left:2px;font-size:10px}
+.fixture[open] .explanation{color:var(--white)}
+.fixture .explanation .odds-line{font-weight:600}
+@media(min-width:961px){
+  #saleList .fixture .pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  #saleList .fixture .pair small{margin:0}
+  #saleList .fixture .inline-odds{margin-left:auto}
+}
+@media(max-width:1120px){
+  .fixture .pickline{gap:4px 12px}
+  .fixture .pair small{white-space:normal}
+  .fixture .inline-odds{font-size:12px}
+}
+@media(max-width:960px){
+  .fixture .reason-line{font-size:12px}
+  .fixture .reason-toggle{font-size:11px}
+  .fixture .code{white-space:nowrap}
+  .fixture .pickline{font-size:13px}
+  .fixture .pair small{font-size:11px}
+}
+.miss{display:block;color:var(--white);font-size:13px;font-weight:500;line-height:1.7;margin:8px 0 0 16px}
+.miss b{background:#f3ddd6;color:#8a3b2a;display:inline-block;padding:2px 9px;border-radius:6px}
+#backupBox button{font:inherit;color:var(--white);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 14px;cursor:pointer}
+#backupBox button:disabled{opacity:.5;cursor:default}
+#bookInfo,#oddsNotice{color:var(--soft);font-size:12px}
+#bookInfo{text-align:right;max-width:60%}
+
+
+#todayPage .switcher{grid-template-columns:repeat(3,minmax(0,1fr))}
+#compactTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.featured{display:block;width:max-content;background:var(--gold);color:var(--bg);margin-bottom:3px;padding:1px 7px;border-radius:8px;font-size:11px;letter-spacing:1px}
+#primary .fixture>summary{grid-template-columns:66px minmax(0,1fr) 76px}
+#primary .fixture strong{font-size:17px}
+#primary .pickline{font-size:14px}
+.core-stats,.movement{font-weight:500;color:var(--soft);font-size:12px}
+.movement{width:100%}
+#selectedCount{margin-left:8px;color:var(--soft);font-weight:400}
+@media(max-width:960px){
+  #homePage{display:block}
+  #todayPage .switcher{display:none}
+  #compactTabs{display:grid}
+  .schedule .home-poster{max-width:660px;margin:auto}
+  #saleList .fixture .inline-odds{margin-left:auto}
+  #primary .fixture>summary{grid-template-columns:58px minmax(0,1fr) 78px}
+  .sim-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  #saleList .fixture .inline-odds{margin-left:0}
+  #primary .fixture strong{font-size:15px}
+  #compactTabs button{padding:0 1px;font-size:13px}
+  #primary .pickline{font-size:13px}
+  #primary .core-stats{width:100%}
+  .fixture .inline-odds{width:100%}
+  .sim-metrics{flex-wrap:wrap}
+}
+.quote-settings,.slip .card-top,.combo-leg,.calc-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.quote-settings label,.slip .card-top{font-weight:700}
+.quote-settings input{width:76px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;color:inherit;background:var(--panel);font:inherit;text-align:center}
+.quote-settings span,.quote-note,.combo-leg small{font-size:12px;line-height:1.6;color:var(--soft)}
+.quote-note{margin:8px 0 14px}
+#combosView .combo-controls button{font-size:13px;padding:7px 16px;border-radius:20px}
+.slip{padding:14px;background:var(--bg);border-radius:14px;border:1px solid var(--line);color:var(--white);font-size:14px}
+.slip .card-top{margin-bottom:10px}
+.slip .card-top span{color:var(--gold);font-size:12px}
+.combo-leg{padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.combo-leg small{display:block;margin-bottom:3px}
+.combo-leg strong{margin-left:auto;color:var(--gold);font-size:13px}
+.estimate{margin-top:12px;font-size:13px;color:var(--soft)}
+.calc-line{line-height:1.9}
+.calc-line b{color:var(--white)}
+.payout,.payout b{color:var(--green);font-size:16px;font-weight:700}
+.outcomes{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.outcomes p{margin:6px 0}
+@media(max-width:480px){.slip{padding:10px}#combosView .combo-controls button{padding:6px 11px}.combo-leg{padding:8px}.payout,.payout b{font-size:14px}}
+#compactTabs{scroll-margin-top:175px}
+.source-info{display:flex;gap:6px 14px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:0 0 12px;line-height:1.7}
+.source-info details[open]{width:100%}
+.source-info summary{font-weight:600;color:var(--gold)}
+.history-meta{display:block;margin:5px 0 0 16px;color:var(--soft);font-size:13px;font-weight:500;line-height:1.7}
+#otherRecords small,#otherRecords>p{font-size:13px;color:var(--soft);font-weight:400}
+.combo-toolbar,.preset-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.combo-toolbar span,#custom small,#custom em,.preset-row small{font-size:12px;color:var(--soft);font-style:normal}
+#clearCombo,.preset-row button,#calculateCombo{margin-left:auto;border:1px solid var(--line);color:var(--white);background:var(--panel);border-radius:20px;font:inherit;font-size:13px;font-weight:600;padding:7px 15px;cursor:pointer;white-space:nowrap}
+#custom{max-height:min(42vh,380px);overflow:auto;border-block:1px solid var(--line);font-size:14px}
+#custom label{display:grid;align-items:center;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;cursor:pointer;padding:10px 6px;border-radius:9px}
+#custom label+label,.preset-row+.preset-row{border-top:1px solid var(--line)}
+#custom input{width:16px;height:16px;margin:0;accent-color:var(--gold)}
+#custom label:hover{background:var(--bg)}
+#custom label:has(:checked){background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
+#custom small{display:block;margin-bottom:4px}
+#custom b{font-size:13px;color:var(--gold)}
+.preset-row{font-size:13px;line-height:1.9}
+.quote-settings{padding-top:14px;font-size:14px}
+#calculateCombo{padding:9px 32px;font-size:14px;background:var(--white);color:var(--bg)}
+#comboForm button:disabled{opacity:.43;cursor:default}
+#customResult:empty{display:none}
+#report{font-size:14px}

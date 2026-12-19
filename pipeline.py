@@ -378,7 +378,7 @@ LOWER_LEAGUES = (
 )
 JUICE_LIMIT = 0.16
 LIST_CAP = 15
-DIRECTION_CAP = 20
+DIRECTION_CAP = 15
 
 
 def listable_league(name):
@@ -1566,7 +1566,7 @@ def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book
     ranked = top_two(shown) if model_points else []
     single_pick = ranked[:1]
     single_name = single_pick[0] if single_pick else None
-    context = "方向推荐仅作平台模拟。"
+    context = "方向推荐单独统计。"
     if key and single_name:
         try:
             table = league_table(fixture, key, table_cache)
@@ -1718,8 +1718,43 @@ def record_sale(history, rows, day):
         known.add(str(fid))
 
 
+def record_draws(history, rows):
+    """Results have their own archive, including games without a forecast."""
+    draws = history.setdefault("draws", [])
+    by_key = {(r["kickoff"], r["match_no"]): r for r in draws}
+    for row in rows:
+        key = row["kickoff"], row["match_no"]
+        if key not in by_key:
+            by_key[key] = {k: row.get(k) for k in ("kickoff", "match_no", "league", "home", "away", "api_fixture_id")}
+            draws.append(by_key[key])
+        elif row.get("api_fixture_id") and not by_key[key].get("result"):
+            by_key[key]["api_fixture_id"] = row["api_fixture_id"]
+
+
+def update_health(board, old, count, sources):
+    failures = [str(v.get("message", "")) for v in sources.values() if not v.get("ok")]
+    message = " ".join(failures).lower()
+    status = "正常"
+    if failures:
+        status = "异常"
+        if any(x in message for x in ("429", "limit", "requests", "quota", "限流")):
+            status = "限流"
+        elif any(x in message for x in ("timeout", "timed out", "超时", "504", "408")):
+            status = "超时"
+    last = old.get("health", {}).get("last_success")
+    if not old.get("health") and old.get("sources") and all(v.get("ok") for v in old["sources"].values()):
+        last = old.get("beijing_now")
+    board["health"] = {"status": status, "count": count,
+                       "last_success": last if failures else board["beijing_now"]}
+
+
 def settle(history, ledger, key):
-    pending_ids = []
+    if "draws" not in history:
+        record_draws(history, [r for r in history.get("search", []) if r.get("kickoff") and r.get("match_no")])
+    draw_pending = [r for r in history.get("draws", []) if r.get("api_fixture_id")
+                    and not r.get("result") and not r.get("void") and match_started(r)]
+    pending_ids = [str(r["api_fixture_id"]) for r in draw_pending]
+    halves = {}
     for track in ("primary", "secondary", "listed"):
         for row in history.get(track) or []:
             if not row.get("settled") and row.get("api_fixture_id"):
@@ -1746,6 +1781,8 @@ def settle(history, ledger, key):
         for offset in range(0, len(pending_ids), 20):
             chunk = "-".join(pending_ids[offset:offset + 20])
             payload = api_get(f"/fixtures?ids={chunk}", key)
+            if payload.get("_status", 200) != 200 or payload.get("errors"):
+                raise ValueError(f"HTTP {payload.get('_status')} {payload.get('errors')}")
             for fixture in payload.get("response") or []:
                 short = ((fixture.get("fixture") or {}).get("status") or {}).get("short")
                 goals = fixture.get("goals") or {}
@@ -1755,11 +1792,20 @@ def settle(history, ledger, key):
                 if short in ("FT", "AET", "PEN"):
                     ft = goals if short == "FT" else (fixture.get("score") or {}).get("fulltime") or {}
                     if ft.get("home") is not None and ft.get("away") is not None:
+                        half = (fixture.get("score") or {}).get("halftime") or {}
+                        if half.get("home") is not None and half.get("away") is not None:
+                            halves[fid] = f"{half['home']}:{half['away']}"
                         scores[fid] = f"{ft['home']}:{ft['away']}"
                         regular[fid] = result_label(ft["home"], ft["away"])
                 if short in ("FT", "AET", "PEN") and goals.get("home") is not None and goals.get("away") is not None:
                     finished[str(fixture["fixture"]["id"])] = (goals["home"], goals["away"])
     stamp = iso(now_cst())
+    for record in draw_pending:
+        fid = str(record["api_fixture_id"])
+        if regular.get(fid) == "void":
+            record["void"] = True
+        elif fid in scores:
+            record.update(result=regular[fid], score=scores[fid], half=halves.get(fid), settled_at=stamp)
     for record in sale_pending + direction_pending:
         fid = str(record["api_fixture_id"])
         if regular.get(fid) == "void":
@@ -1816,6 +1862,7 @@ def settle(history, ledger, key):
                 if ids and all(item in finished for item in ids):
                     row["settled"] = True
                     row["hit"] = all(result_label(*finished[item]) in pick for item, pick in zip(ids, row.get("picks") or []))
+    return len(regular)
 
 
 def place_order(ledger, order):
@@ -1903,12 +1950,19 @@ def settle_only():
     board_doc = load("board.json", {})
     if not key:
         raise SystemExit("未配置 API_FOOTBALL_KEY，不能结算完场")
-    settle(history, ledger, key)
+    previous = dict(board_doc)
+    try:
+        count = settle(history, ledger, key)
+        source = {"ok": True}
+    except (ValueError, OSError) as exc:
+        count = 0
+        source = {"ok": False, "message": str(exc)}
     published = history_public(history, ledger)
     board_doc.update(published)
     board_doc["comparison"] = comparison.publish(history)
     board_doc["updated_at"] = iso(now_cst())
     board_doc["beijing_now"] = now_cst().strftime("%Y-%m-%d %H:%M")
+    update_health(board_doc, previous, count, {**board_doc.get("sources", {}), "results": source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
     save("board.json", board_doc)
@@ -2261,28 +2315,20 @@ def main():
             "legs": [public(leg) for leg in legs],
         }
 
-    fixtures_by_id = {f["fixture"]["id"]: f for f in fixtures}
-    used_ids = set()
     candidates = []
-    for item in scored:
-        fid = item.get("api_fixture_id")
-        fixture = fixtures_by_id.get(fid)
-        if not fixture or fixture["fixture"]["status"]["short"] != "NS":
-            continue
-        used_ids.add(fid)
-        candidate = independent_direction(item, fixture["league"]["id"])
-        if candidate:
-            candidates.append(candidate)
     if key and fixtures:
         known = {r["api_fixture_id"] for r in history.get("direction", [])}
-        attempts = 0
-        for fixture in direction_candidates(fixtures):
+        # Use only the independent fixture feed. Rotate through the pool within
+        # the existing eight detailed evaluations per full scan.
+        available = [f for f in direction_candidates(fixtures) if f["fixture"]["id"] not in known]
+        checked = history.get("direction_checked", {})
+        available.sort(key=lambda f: checked.get(str(f["fixture"]["id"]), ""))
+        history["direction_checked"] = {
+            str(f["fixture"]["id"]): checked.get(str(f["fixture"]["id"]), "") for f in available
+        }
+        for fixture in available[:8]:
             fid = fixture["fixture"]["id"]
-            if fid in used_ids or fid in known:
-                continue
-            if attempts >= 8:
-                break
-            attempts += 1
+            history["direction_checked"][str(fid)] = iso(now_cst())
             try:
                 row = score_direction(fixture, key, geo_cache, table_cache, squad_cache, book, recent_cache)
                 if row.get("single_rate", 0) < 48:
@@ -2299,6 +2345,9 @@ def main():
     direction_rows = [r for r in history.get("direction", []) if not r.get("settled") and not r.get("void")]
     singles = [public(item) for item in scored if item["single"]]
     record_day = now_cst().strftime("%Y-%m-%d")
+    if "draws" not in history:
+        record_draws(history, [r for r in history.get("search", []) if r.get("kickoff") and r.get("match_no")])
+    record_draws(history, scored)
     record_sale(history, [r for r in scored if not match_started(r)], record_day)
     for item in primary:
         if item.get("started"):
@@ -2400,11 +2449,13 @@ def main():
             "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(placed['pick'])}",
             "legs": [leg_from(placed)],
         })
+    result_source = {"ok": True}
     if key:
         try:
             settle(history, ledger, key)
         except Exception as exc:
-            sources["api_football"]["message"] = (sources["api_football"].get("message") or "") + f"；结算未完成：{exc}"[:180]
+            result_source = {"ok": False, "message": str(exc)}
+            print("settlement incomplete", type(exc).__name__)
 
     published = history_public(history, ledger)
     board_doc = {
@@ -2425,6 +2476,7 @@ def main():
         **published,
         "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
     }
+    update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
     save("board.json", board_doc)

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elyar Putbul · 足球赛事预测</title>
-<link rel="stylesheet" href="styles.css?v=77">
-<link rel="stylesheet" href="styles-light.css?v=27" id="lightTheme" media="not all">
+<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles-light.css?v=86" id="lightTheme" media="not all">
 <script>
 (function () {
   var text = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
@@ -14,20 +14,17 @@
   if (light) light.media = day % 2 ? "all" : "not all";
 })();
 </script>
-</head>
+<link rel="stylesheet" href="layout.css?v=86"></head>
 <body>
 <div class="topbar">
 <header>
   <div class="logo">Elyar Putbul</div>
-  <nav class="nav" aria-label="赛事导航"><button class="active" data-page="home">主页</button><button data-page="today">今日主推</button><button data-page="history">历史战绩</button><button data-page="sim">模拟投入</button><button data-page="plan">3D 计划</button><button data-page="direction">方向推荐</button><button data-page="rate">推荐命中率</button></nav>
-  <div class="header-right"><span id="clock">— · 北京时间</span><span id="count">今日单场：—</span><button id="toggle">●</button></div>
-</header>
+  <nav class="nav" aria-label="赛事导航"><button class="active" data-page="home">主页</button><button data-page="history">赛程与战绩</button><button data-page="sim">模拟投入</button><button data-page="direction">方向推荐</button></nav>
+<button id="ticketBtn">票面分析</button></header>
 <div class="refresh-bar" id="refreshBar">
-  <span>后台更新 <b id="lastRefresh">—</b></span>
-  <button type="button" id="manualRefreshBtn">手动刷新</button>
-  <span id="manualRefresh" hidden><b id="manualRefreshTime">—</b></span>
-  <span id="refreshLate" hidden>一个小时没跑了</span>
-  <div class="match-search home-search">
+  <span>最后成功 <b id="lastRefresh">—</b></span><span>数据源 <b id="sourceStatus">—</b></span><span>本次更新 <b id="updatedCount">—</b></span>
+<button id="manualRefreshBtn">手动刷新</button>
+<div class="match-search home-search">
     <label for="matchSearch">搜索</label>
     <input id="matchSearch" type="search" placeholder="队名、场次或日期" autocomplete="off">
     <div id="matchSearchBody"></div>
@@ -35,42 +32,67 @@
 </div>
 </div>
 <main id="homePage">
+<section class="schedule">
   <div class="home-poster" role="region" aria-label="足球海报" tabindex="0">
     <div class="poster-slide"><img draggable="false" src="football-home-clean.png" width="2048" height="961" alt="AI足球预测平台，用数据模型洞察赛事趋势，让赛前判断更有依据"></div>
   </div>
   <div class="poster-dots" role="group" aria-label="切换海报"></div>
-</main>
-<main id="todayPage">
-  <section class="top">
-    <div>
-      <h2 class="section-title">上榜球队</h2>
-      <div class="gold-panel">
-        <div class="ribbon">♙ 首推 · 核心推荐</div>
-        <div id="primary"></div>
-      </div>
-    </div>
-    <div>
-      <h2 class="section-title">组合推荐 <span class="pill" id="comboPill">0组</span></h2>
-      <div class="combo-panel">
-        <div class="combo-head"><strong id="comboTitle">稳健2串1单关组合</strong><span class="pill" id="comboScore">组合合分：—</span></div>
-        <div class="combo-controls" role="group" aria-label="选择串关"><button class="active" data-mode="2串1">2串1</button><button data-mode="3串1">3串1</button><button data-mode="4串一">4串一</button></div>
-        <div class="combo-cards" id="comboCards"></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="single">
-    <h2 class="section-title">单场推荐</h2>
-    <div class="single-grid" id="singleGrid"></div>
-  </section>
-
-  <section class="sale-all">
-    <h2 class="section-title">今日体彩开场</h2>
-    <div class="sale-list" id="saleList"></div>
-  </section>
-</main>
-<section id="historyPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
-  <h2 class="section-title"><span class="emoji">📊</span>历史战绩</h2>
+<div id="compactTabs" class="switcher" role="group" aria-label="比赛视图">
+  <button aria-pressed="true" aria-controls="scheduleView">体彩场次</button>
+  <button aria-pressed="false" aria-controls="listedView">上榜球队</button>
+  <button aria-pressed="false" aria-controls="singlesView">单场推荐</button>
+  <button aria-pressed="false" aria-controls="combosView">组合推荐</button>
+</div>
+<div id="scheduleView">
+<div class="linehead"><h2>体彩场次</h2><div class="schedule-filters"><label><input type="checkbox" id="onlyListed"> 只看上榜</label><select id="saleDay" aria-label="体彩场次日期"></select></div></div>
+<div class="source-info">
+  <span id="oddsNotice"></span>
+  <details><summary>更新详情</summary>
+    <div>数据时间 <span id="clock">—</span> · 在售 <span id="count">—</span></div>
+    <div id="manualRefresh" hidden>上次手动刷新 <span id="manualRefreshTime"></span></div>
+  </details>
+</div>
+<div class="sheet" id="saleList"></div></div>
+</section>
+<aside id="todayPage">
+<div class="switcher" role="group" aria-label="推荐类型">
+<button aria-pressed="true" aria-controls="listedView">上榜球队</button>
+<button aria-pressed="false" aria-controls="singlesView">单场推荐</button>
+<button aria-pressed="false" aria-controls="combosView">组合推荐</button>
+</div>
+<section id="listedView">
+  <div id="primary" class="sheet"></div>
+</section>
+<section id="singlesView" hidden><div id="singleGrid" class="sheet"></div></section>
+<section id="combosView" hidden>
+  <form id="comboForm" class="sheet">
+    <div class="combo-toolbar">
+      <strong id="comboLabel">选择球队</strong>
+      <span id="selectedCount" aria-live="polite">至少选 2 场</span>
+      <button type="button" id="clearCombo" disabled>清空</button>
+    </div>
+    <div id="custom" role="group" aria-labelledby="comboLabel"></div>
+    <div class="quote-settings">
+      <label>倍数 <input id="multiple" type="number" min="1" step="1" value="50" required inputmode="numeric"> 倍</label>
+      <button type="submit" id="calculateCombo" disabled>计算</button>
+    </div>
+    <div id="customResult" aria-live="polite"></div>
+    <p class="quote-note">每注 2 元，双选按多注计算。使用采集时的赔率，仅供试算，不扣余额。</p>
+  </form>
+  <details class="sheet" id="comboPresets">
+    <summary>精选组合 <small>选用后可调整场次</small></summary>
+    <div class="combo-controls" role="group" aria-label="选择串关">
+      <button class="active" data-size="2" aria-pressed="true">2串1</button>
+      <button data-size="3" aria-pressed="false">3串1</button>
+      <button data-size="4" aria-pressed="false">4串1</button>
+    </div>
+    <div id="comboCards"></div>
+  </details>
+</section></aside></main>
+<section id="historyPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px"><div class="linehead"><h2>体彩赛果</h2><select aria-label="场次日期" id="resultDay"></select></div>
+<div class="sheet" id="resultsList"></div><p>按场次编号日期查询 · 常规时间比分，最终以体彩公告为准</p>
+  <h2 class="section-title">历史战绩</h2>
   <div class="rate-tabs" id="historyRateMode" role="group" aria-label="中奖率">
     <button type="button" class="active" data-mode="listed">上榜中奖率</button>
     <button type="button" data-mode="single">单场中奖率</button>
@@ -82,10 +104,23 @@
     <b style="font-size:18px">中长期统计</b>
     <div style="font-size:14px;line-height:2.2">近30场：—　<em>命中率未满10场</em><br>上榜记录在完场后比对</div>
   </div>
-  <div id="historyBody" style="margin-top:18px"></div>
+  <div id="historyBody" style="margin-top:18px"></div><details class="sheet"><summary>体彩场次命中率</summary><section class="sheet" style="margin-bottom:18px">
+
+    <label class="date-select">统计范围<select id="saleScope"></select></label>
+    <div id="saleSummary" style="margin:12px 0;line-height:1.9"></div>
+    <div id="saleResults" style="overflow:auto;max-height:54vh"></div>
+  </section></details>
+  <details style="margin-top:16px"><summary>七维模型对照</summary><div id="comparePanel"></div></details>
 </section>
 <section id="simulationPage" class="sim-page">
-  <h2 class="section-title"><span class="emoji">🧮</span>模拟投入</h2>
+  <div class="linehead"><h2>模拟投入</h2><span id="bookInfo"></span></div>
+  <details class="sheet" id="backupBox">
+    <summary>账本备份与恢复</summary>
+    <p>记录保存在当前浏览器和网址。换地址前，请先下载备份，再到新地址导入。导入只补充缺少的订单，不覆盖原记录。</p>
+    <button id="saveBook">下载账本</button>
+    <button id="chooseBook">导入备份</button><input hidden type="file" id="loadBook" accept=".json,application/json">
+    <p id="bookMsg" role="status"></p>
+  </details>
   <div class="sim-shell">
     <div class="sim-balance">
       <div><small>模拟账户余额（虚拟资金）</small><strong id="simBalance">¥1,000.00</strong><small>初始模拟资金 ¥1,000.00 · 仅用于策略演练，不涉及真实交易</small></div>
@@ -130,112 +165,29 @@
     </div>
   </div>
 </section>
-<section id="plan3dPage" class="sim-page">
-  <h2 class="section-title"><span class="emoji">🧊</span>3D 计划</h2>
-  <div id="planStatus" role="status">正在核对开奖和期号…</div>
-  <div id="planContent" hidden>
-  <div class="plan-last">
-    <div><small>本期待开奖</small><b id="planCurrent"></b></div>
-    <div><small>上期期号</small><b id="planLastIssue">—</b></div>
-    <div><small>上期结果</small><b id="planLastResult" class="plan-balls">—</b></div>
-    <div><small>开奖日期</small><b id="planLastDate">—</b></div>
-    <details id="drawArchive">
-      <summary>开奖历史</summary>
-      <div class="plan-window plan-rate draw-popover">
-    <label class="date-select">开奖月份<select id="drawMonth"></select></label>
-    <table class="plan-rate-table"><thead><tr><th>开奖日期</th><th>期号</th><th>开奖号码</th></tr></thead>
-    <tbody id="drawRows"></tbody></table>
-      </div>
-    </details>
-  </div>
-  <div class="plan-grid">
-    <div class="plan-row plan-row-sm">
-    <article class="plan-window plan-window-sm" id="plan10">
-      <div class="plan-head"><h3>10注推荐</h3><span class="pill">直选 · 10 注</span></div>
-      <div class="plan-issue">期号 <b>—</b></div>
-      <div class="plan-picks plan-nums" id="plan10Picks"></div>
-      <button class="plan-copy" type="button" data-copy="plan10Picks">复制</button>
-    </article>
-    <article class="plan-window plan-window-sm" id="plan10zu">
-      <div class="plan-head"><h3>10注组选</h3><span class="pill">组选 · 10 注</span></div>
-      <div class="plan-issue">期号 <b>—</b></div>
-      <div class="plan-picks plan-nums" id="plan10zuPicks"></div>
-      <button class="plan-copy" type="button" data-copy="plan10zuPicks">复制</button>
-    </article>
-    <article class="plan-window plan-window-sm" id="plan100">
-      <div class="plan-head"><h3>100注推荐</h3><span class="pill">单选 · 100 注</span></div>
-      <div class="plan-issue">期号 <b>—</b></div>
-      <details><summary>展开 100 注</summary>      <div class="plan-picks plan-nums" id="plan100Picks"></div></details>
-      <button class="plan-copy" type="button" data-copy="plan100Picks">复制</button>
-    </article>
-    </div>
-    <div class="plan-row">
-    <article class="plan-window" id="plan500">
-      <div class="plan-head"><h3>500注推荐</h3><span class="pill">单选 · 500 注</span></div>
-      <div class="plan-issue">期号 <b>—</b></div>
-      <details><summary>展开 500 注</summary>      <div class="plan-picks plan-nums" id="plan500Picks"></div></details>
-      <button class="plan-copy" type="button" data-copy="plan500Picks">复制</button>
-    </article>
-    <article class="plan-window" id="planHundreds">
-      <div class="plan-head"><h3>百位推荐</h3><span class="pill">百位 · 5码</span></div>
-      <div class="plan-issue">三期一组，从 <b>—</b> 起</div>
-      <div class="plan-picks plan-codes" id="planHundredsPicks"></div>
-      <p class="plan-why"></p>
-      <ol class="plan-steps"></ol>
-      <button class="plan-copy" type="button" data-copy="planHundredsPicks">复制</button>
-    </article>
-    </div>
-    <details class="plan-window plan-rate" id="planRate">
-      <summary><strong>中奖率</strong></summary>
-      <div class="plan-rate-wrap">
-        <table class="plan-rate-table" id="planRateTable">
-          <thead><tr><th>窗口</th><th>命中 / 已开奖</th><th>中奖率</th></tr></thead>
-          <tbody>
-            <tr><td>10注直选</td><td><b>—</b></td></tr>
-            <tr><td>10注组选</td><td><b>—</b></td></tr>
-            <tr><td>100注</td><td><b>—</b></td></tr>
-            <tr><td>500注</td><td><b>—</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
-    <details class="plan-window plan-rate" id="planRecords">
-      <summary><strong>推荐记录</strong></summary>
-      <label class="date-select">月份<select id="planMonth"></select></label>
-      <ol class="plan-log" id="planLog"></ol>
-    </details>
-  </div>
-  </div>
-</section>
 <section id="directionPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
-  <h2 class="section-title"><span class="emoji">🧭</span>方向推荐</h2>
-  <div class="direction-controls">
-    <label class="date-select">模拟金额 ¥ <input type="number" id="directionStake" min="1" step="1" value="10"></label>
-    <span id="directionBalance"></span>
-  </div>
-  <label class="date-select">比赛日期<select id="directionDay"></select></label>
+  <div class="linehead"><h2>方向推荐</h2>
+  <label class="date-select">比赛日期<select id="directionDay"></select></label></div>
   <div id="directionBody"></div>
   <details class="direction-help"><summary>方向评分说明</summary>
-    顶级联赛和正式杯赛，最多 20 场。评分按模型首选概率、前两项差距、公司间一致性加权，55 分起。模拟投入按单选和发布时外部公司赔率中位数记账，按常规时间赛果结算。
-  </details>
+    顶级联赛和正式杯赛，最多 15 场。独立赛程按模型首选概率、前两项差距、公司间一致性评分，55 分起。按常规时间赛果统计。</details>
 </section>
 <section id="ratePage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
-  <h2 class="section-title"><span class="emoji">📈</span>推荐命中率</h2>
-  <section class="plan-window plan-rate" style="margin-bottom:18px">
-    <h3 style="margin:0 0 10px">今日体彩开场</h3>
-    <label class="date-select">统计范围<select id="saleScope"></select></label>
-    <div id="saleSummary" style="margin:12px 0;line-height:1.9"></div>
-    <div id="saleResults" style="overflow:auto;max-height:54vh"></div>
-  </section>
-  <section class="plan-window plan-rate">
-    <h3 style="margin:0 0 10px">方向推荐</h3>
+  <h2 class="section-title">推荐命中率</h2>
+
+  <section class="sheet">
+
     <label class="date-select">统计范围<select id="directionScope"></select></label>
     <div id="directionSummary" style="margin:12px 0;line-height:1.9"></div>
     <div id="directionResults" style="overflow:auto;max-height:54vh"></div>
   </section>
-  <details style="margin-top:16px"><summary>七维模型对照</summary><div id="comparePanel"></div></details>
+
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=78"></script>
+<dialog id="ticket"><form method="dialog"><button>关闭</button></form><h2>票面分析</h2>
+<p>支持一张票多场普通胜平负。按场次编号自动拆分，只写队名时请每场一行。照片在本机识别，请核对文字。</p><input type="file" accept="image/*" id="photo"><p id="scanState" role="status"></p>
+<textarea id="ticketText" rows="5" aria-label="票面信息" placeholder="周六002 主胜　周六003 平&#10;周六004 客胜"></textarea>
+<button id="analyze">逐场分析</button><div id="report" aria-live="polite"></div></dialog>
+<script src="app.js?v=86"></script><script src="ticket.js?v=86"></script><script src="book.js?v=86"></script>
 </body>
 </html>

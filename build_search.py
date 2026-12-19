@@ -107,7 +107,7 @@ def absorb_board(index, board, day=None):
 
 
 def absorb_history(index, history):
-    rows = list(history.get("listed") or []) + list(history.get("primary") or []) + list(history.get("secondary") or [])
+    rows = list(history.get("draws") or []) + list(history.get("listed") or []) + list(history.get("primary") or []) + list(history.get("secondary") or [])
     for item in rows:
         if not item.get("result"):
             continue
