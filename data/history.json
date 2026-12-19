@@ -170,9 +170,11 @@
       ],
       "confidence": 65,
       "api_fixture_id": 1557524,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:1",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-21-周日012",
@@ -766,9 +768,11 @@
       ],
       "confidence": 55,
       "api_fixture_id": 1552262,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:3",
+      "result": "客胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周六002",
@@ -830,9 +834,11 @@
       ],
       "confidence": 53,
       "api_fixture_id": 1557522,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "3:0",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周六003",
@@ -1051,8 +1057,8 @@
           "主胜"
         ]
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "parlay2-周六013-周日012",
@@ -1087,8 +1093,8 @@
           "客胜"
         ]
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-2串1-周五001-周五003",
@@ -1825,8 +1831,8 @@
         1575257,
         1557524
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-18-2串1-周五006-周日012",
@@ -1948,8 +1954,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-2串1-周六013-周日012",
@@ -3144,8 +3150,8 @@
         1575257,
         1557524
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-18-3串1-周五006-周五008-周六013",
@@ -3199,8 +3205,8 @@
         1657004,
         1557524
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-18-3串1-周五006-周六011-周日012",
@@ -3309,8 +3315,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-3串1-周五006-周六013-周日012",
@@ -4799,8 +4805,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-4串1-周五005-周五006-周六013-周日012",
@@ -4937,8 +4943,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-4串1-周五006-周五008-周六013-周日012",
@@ -5157,8 +5163,8 @@
         1551928,
         1557524
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-2串1-周五006-周六011",
@@ -5239,8 +5245,8 @@
         1575257,
         1557524
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-2串1-周五006-周日012",
@@ -5362,8 +5368,8 @@
         1556197,
         1557524
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周六001-周日012",
@@ -5485,8 +5491,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周六013-周六016",
@@ -5710,8 +5716,8 @@
         1575257,
         1557524
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周五005-周五006-周日012",
@@ -5875,8 +5881,8 @@
         1657004,
         1557524
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周五006-周六011-周日012",
@@ -5985,8 +5991,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周五006-周六013-周日012",
@@ -6150,8 +6156,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六001-周六013-周日005",
@@ -6793,8 +6799,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周五005-周五006-周六013-周日012",
@@ -7000,8 +7006,8 @@
         1557524,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周五006-周五008-周六013-周日012",
@@ -8017,8 +8023,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-2串1-周六008-周六011",
@@ -8147,8 +8153,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六008-周六013-周日012",
@@ -11235,9 +11241,11 @@
       "confidence": 65,
       "single_rate": 73,
       "api_fixture_id": 1557524,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:1",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-18-周六016",
@@ -11701,9 +11709,11 @@
       "confidence": 55,
       "single_rate": 54,
       "api_fixture_id": 1557522,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "3:0",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周六013",
@@ -11723,9 +11733,11 @@
       "confidence": 68,
       "single_rate": 73,
       "api_fixture_id": 1557524,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "2:1",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周六014",
@@ -11745,9 +11757,11 @@
       "confidence": 55,
       "single_rate": 55,
       "api_fixture_id": 1552262,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:3",
+      "result": "客胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周六016",
@@ -12597,8 +12611,8 @@
       "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
       "why_out": "未匹配到 API-Football 场次",
       "api_fixture_id": null,
-      "result": "",
-      "score": ""
+      "result": "主胜",
+      "score": "3:0"
     },
     {
       "id": "2026-12-18-周六013-曼城",
@@ -12620,8 +12634,8 @@
       "reason": "合成主胜73 平16 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 73%。综合分 65，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.47对0.86。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）。天气：8°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1557524,
-      "result": "",
-      "score": ""
+      "result": "主胜",
+      "score": "2:1"
     },
     {
       "id": "2026-12-18-周六014-SBV精英",
@@ -12638,8 +12652,8 @@
       "reason": "数学模型未算出，不用赔率单独定方向。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
       "why_out": "未匹配到 API-Football 场次",
       "api_fixture_id": null,
-      "result": "",
-      "score": ""
+      "result": "客胜",
+      "score": "1:3"
     },
     {
       "id": "2026-12-18-周六015-AC米兰",
@@ -13431,8 +13445,8 @@
       "reason": "合成主胜54 平27 客胜19。模型看主胜，市场看主胜。双选 主胜或平，胜率 81%。单选 主胜，胜率 54%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第7名24分，已赛15场。客队第16名13分，已赛15场。主队输这场后全胜仍有90分，不低于现在的安全线13分。客队输这场后全胜仍有79分，不低于现在的安全线13分。实力：主队进攻-0.04、防守+0.17，客队进攻-0.18、防守+0.07。主场优势0.21。本场期望进球1.23对0.75。球队实力：主队第7名24分，客队第16名13分。进攻防守：主队-0.04/+0.17，客队-0.18/+0.07。ELO 1532 对 1471。休息：主队休息7天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场11分，进7失2；客队客场近5场7分，进6失5。直接交锋近2场，主队1胜0平1负，只作说明和微调。球队实力 ELO：主队1532，客队1471，主场修正后主队预期得分0.67。ELO 与 Dixon-Coles 同看主胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Aaronson（中场）、N. Okafor（前锋）；客队 O. Bobb（中场）、J. King（中场）、H. Larsson（中场）、B. Lecomte（门将）、R. Sessegnon（中场）、E. Smith Rowe（中场）。天气：8°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1557522,
-      "result": "",
-      "score": ""
+      "result": "主胜",
+      "score": "3:0"
     },
     {
       "id": "2026-12-19-周六013-曼城",
@@ -13454,8 +13468,8 @@
       "reason": "合成主胜73 平16 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 73%。综合分 68，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第2名28分，已赛15场。客队第6名24分，已赛15场。主队输这场后全胜仍有94分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.38、防守+0.23，客队进攻+0.02、防守+0.35。主场优势0.21。本场期望进球1.50对0.86。球队实力：主队第2名28分，客队第6名24分。进攻防守：主队+0.38/+0.23，客队+0.02/+0.35。ELO 1614 对 1530。休息：主队休息3天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场近5场8分，进9失7；客队客场近5场6分，进6失6。直接交锋近5场，主队4胜1平0负，只作说明和微调。球队实力 ELO：主队1614，客队1530，主场修正后主队预期得分0.70。ELO 与 Dixon-Coles 同看主胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Kovacic（中场）；客队 R. Giles（后卫）、T. Iroegbunam（中场）、O. McBurnie（前锋）、H. Morita（中场）、E. Stroud（中场）。天气：8°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1557524,
-      "result": "",
-      "score": ""
+      "result": "主胜",
+      "score": "2:1"
     },
     {
       "id": "2026-12-19-周六014-SBV精英",
@@ -13477,8 +13491,8 @@
       "reason": "合成主胜22 平23 客胜55。模型看客胜，市场看客胜。双选 客胜或平，胜率 78%。单选 客胜，胜率 55%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Eredivisie Regular Season - 17。双循环共34轮，降级区3队，安全线是第15名的14分。主队第8名20分，已赛15场。客队第5名27分，已赛16场。主队输这场后全胜仍有74分，不低于现在的安全线14分。客队输这场后全胜仍有78分，不低于现在的安全线14分。实力：主队进攻-0.12、防守-0.04，客队进攻+0.12、防守+0.19。主场优势0.12。本场期望进球1.22对1.57。。命中率等完场后每满 10 场再算。伤停：缺阵 客队 J. Hornkamp（前锋）、A. Oufkir（前锋）、L. Schouten（后卫）、K. Smit（中场）、Weslley Patati（前锋）。天气：10°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1552262,
-      "result": "",
-      "score": ""
+      "result": "客胜",
+      "score": "1:3"
     },
     {
       "id": "2026-12-19-周六015-AC米兰",
@@ -14648,7 +14662,13 @@
       "dual": [
         "主胜",
         "平"
-      ]
+      ],
+      "result": "主胜",
+      "score": "2:1",
+      "settled_at": "2026-12-20T01:30:00+08:00",
+      "settled": true,
+      "hit": true,
+      "hit_dual": true
     },
     {
       "api_fixture_id": 1550237,
@@ -14969,7 +14989,13 @@
       "dual": [
         "主胜",
         "平"
-      ]
+      ],
+      "result": "主胜",
+      "score": "3:0",
+      "settled_at": "2026-12-20T01:30:00+08:00",
+      "settled": true,
+      "hit": true,
+      "hit_dual": true
     },
     {
       "api_fixture_id": 1552262,
@@ -14982,7 +15008,13 @@
       "dual": [
         "客胜",
         "平"
-      ]
+      ],
+      "result": "客胜",
+      "score": "1:3",
+      "settled_at": "2026-12-20T01:30:00+08:00",
+      "settled": true,
+      "hit": true,
+      "hit_dual": true
     },
     {
       "api_fixture_id": 1570499,
@@ -15133,11 +15165,13 @@
       "single_rate": 73,
       "dual_rate": 89,
       "api_fixture_id": 1557524,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": "",
-      "date": "2026-12-19"
+      "settled": true,
+      "hit": true,
+      "hit_dual": true,
+      "score": "2:1",
+      "date": "2026-12-19",
+      "result": "主胜",
+      "settled_at": "2026-12-20T01:30:00+08:00"
     },
     {
       "id": "dir-1557517",
@@ -15323,11 +15357,13 @@
       "single_rate": 55,
       "dual_rate": 78,
       "api_fixture_id": 1552262,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": "",
-      "date": "2026-12-19"
+      "settled": true,
+      "hit": true,
+      "hit_dual": true,
+      "score": "1:3",
+      "date": "2026-12-19",
+      "result": "客胜",
+      "settled_at": "2026-12-20T01:30:00+08:00"
     },
     {
       "id": "dir-1557523",
@@ -15466,10 +15502,12 @@
         "主胜",
         "平"
       ],
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "hit_dual": true,
+      "score": "3:0",
+      "result": "主胜",
+      "settled_at": "2026-12-20T01:30:00+08:00"
     },
     {
       "api_fixture_id": 1575265,
@@ -17036,7 +17074,8 @@
         "市场热门主胜，较实力模型高+10.3个百分点",
         "首次记录至当前 53.2% → 56.3%",
         "3家公司概率极差 0.9%"
-      ]
+      ],
+      "result": "主胜"
     },
     {
       "api_fixture_id": 1557524,
@@ -17103,7 +17142,8 @@
         "市场热门主胜，较实力模型高+27.4个百分点",
         "首次记录至当前 78.4% → 78.4%",
         "3家公司概率极差 2.5%"
-      ]
+      ],
+      "result": "主胜"
     }
   ],
   "direction_checked": {
@@ -17379,7 +17419,11 @@
       "league": null,
       "home": "利兹联",
       "away": "富勒姆",
-      "api_fixture_id": 1557522
+      "api_fixture_id": 1557522,
+      "result": "主胜",
+      "score": "3:0",
+      "half": "0:0",
+      "settled_at": "2026-12-20T01:30:00+08:00"
     },
     {
       "kickoff": "2026-12-19 23:00",
@@ -17387,7 +17431,11 @@
       "league": null,
       "home": "曼城",
       "away": "赫尔城",
-      "api_fixture_id": 1557524
+      "api_fixture_id": 1557524,
+      "result": "主胜",
+      "score": "2:1",
+      "half": "1:0",
+      "settled_at": "2026-12-20T01:30:00+08:00"
     },
     {
       "kickoff": "2026-12-19 23:30",
@@ -17395,7 +17443,11 @@
       "league": null,
       "home": "SBV精英",
       "away": "阿尔克马",
-      "api_fixture_id": 1552262
+      "api_fixture_id": 1552262,
+      "result": "客胜",
+      "score": "1:3",
+      "half": "1:1",
+      "settled_at": "2026-12-20T01:30:00+08:00"
     },
     {
       "kickoff": "2026-12-20 01:00",
