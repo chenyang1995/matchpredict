@@ -1,9 +1,81 @@
 {
   "initial": 1000,
-  "balance": 701.26,
-  "invested": 900.0,
+  "balance": 601.26,
+  "invested": 1000.0,
   "payout": 601.26,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-19-周六013-2026-12-19-周六001",
+      "type": "2串1",
+      "label": "周六013 主胜 + 周六001 客胜",
+      "legs": [
+        {
+          "match_no": "周六013",
+          "label": "曼城 VS 赫尔城",
+          "api_fixture_id": 1557524,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.12,
+            "draw": 6.75,
+            "away": 10.2,
+            "handicap_home": 2.46,
+            "handicap_draw": 3.9,
+            "handicap_away": 2.1
+          }
+        },
+        {
+          "match_no": "周六001",
+          "label": "水户蜀葵 VS FC东京",
+          "api_fixture_id": 1556197,
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 8.0,
+            "draw": 4.4,
+            "away": 1.27,
+            "handicap_home": 2.93,
+            "handicap_draw": 3.15,
+            "handicap_away": 2.08
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-19T09:23:26+08:00"
+    },
+    {
+      "id": "primary-2026-12-19-周六001",
+      "type": "首推单场",
+      "label": "周六001 水户蜀葵 VS FC东京 单选客胜 双选客胜/平",
+      "legs": [
+        {
+          "match_no": "周六001",
+          "label": "水户蜀葵 VS FC东京",
+          "api_fixture_id": 1556197,
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 8.0,
+            "draw": 4.4,
+            "away": 1.27,
+            "handicap_home": 2.93,
+            "handicap_draw": 3.15,
+            "handicap_away": 2.08
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-19T09:23:26+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-19-周六013-2026-12-21-周日012",
       "type": "2串1",
