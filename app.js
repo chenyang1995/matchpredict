@@ -35,12 +35,10 @@ function oddsLine(row) {
   const odds = row.odds || {};
   const text = `体彩 ${odds.home ?? "—"} / ${odds.draw ?? "—"} / ${odds.away ?? "—"}`;
   const books = row.book_odds && row.book_odds.books;
-  const median = row.book_odds && row.book_odds.median;
-  const mid = median ? `　三家中间 ${median.home} / ${median.draw} / ${median.away}` : "";
   const detail = books && books.length
-    ? `<details class="why"><summary>三大公司赔率</summary>${books.map((book) => `${book.name} ${book.home} / ${book.draw} / ${book.away}`).join("<br>")}</details>`
+    ? `<div class="odds-line book-line">${books.map((book) => `${book.name} ${book.home} / ${book.draw} / ${book.away}`).join("<br>")}</div>`
     : "";
-  return `<div class="odds-line">${text}${mid}${oddsMove(row)}</div>${detail}`;
+  return `<div class="odds-line">${text}${oddsMove(row)}</div>${detail}`;
 }
 function whyDrop(row) {
   const text = row.context || "";
@@ -167,7 +165,8 @@ function renderSaleList() {
     const singleText = ready ? `单选 ${single} ${row.single_rate || 0}%` : "单选 —";
     const dualText = ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "双选 —";
     const odds = row.odds || {};
-    return `<article class="sale-row${row.qualified ? " on" : ""}"><span class="sale-time">${kickDate(row)} ${kickTime(row)}</span><span class="sale-teams"><b>${row.home || ""}</b><span class="vs">VS</span><b>${row.away || ""}</b></span><span class="sale-score">${row.confidence ?? "—"}</span><span class="sale-meta">${row.league || ""} · ${row.match_no || ""} · ${singleText} · ${dualText} · 体彩 ${odds.home ?? "—"} / ${odds.draw ?? "—"} / ${odds.away ?? "—"} · ${state}</span></article>`;
+    const books = ((row.book_odds || {}).books || []).map((book) => `${book.name} ${book.home}/${book.draw}/${book.away}`).join(" · ");
+    return `<article class="sale-row${row.qualified ? " on" : ""}"><span class="sale-time">${kickDate(row)} ${kickTime(row)}</span><span class="sale-teams"><b>${row.home || ""}</b><span class="vs">VS</span><b>${row.away || ""}</b></span><span class="sale-score">${row.confidence ?? "—"}</span><span class="sale-meta">${row.league || ""} · ${row.match_no || ""} · ${singleText} · ${dualText} · 体彩 ${odds.home ?? "—"} / ${odds.draw ?? "—"} / ${odds.away ?? "—"} · ${state}${books ? `<br>${books}` : ""}</span></article>`;
   }).join("") || `<div class="analysis">今天没有体彩在售场次。</div>`;
 }
 function listedPool() {
