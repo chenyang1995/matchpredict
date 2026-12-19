@@ -229,7 +229,7 @@ function comboGroupCard(group, index) {
     return `${kickDate(row)} ${kickTime(row)} ${row.league || ""}　${row.home} VS ${row.away}　${label}`;
   }).join("<br>");
   const oddsText = price.odds.length === 1 ? price.odds[0] : price.odds.join(" / ");
-  return `<article class="green-card"><div class="card-top"><b>组合${index + 1}</b><span class="confidence">综合推荐 ${score} 分</span></div><p>${detail}</p><div class="odds-line">总赔率 ${oddsText || "—"}　${price.bets} 注　${price.cost} 元</div></article>`;
+  return `<article class="green-card"><div class="card-top"><b>组合${index + 1}</b><span class="confidence">综合推荐 ${score} 分</span></div><p>${detail}</p><div class="odds-line">总赔率 ${oddsText || "—"}</div></article>`;
 }
 function renderCombos() {
   const size = mode === "4串一" ? 4 : mode === "3串1" ? 3 : 2;
