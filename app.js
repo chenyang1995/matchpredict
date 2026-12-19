@@ -298,15 +298,6 @@ function renderCombos() {
     : `<article class="green-card"><div class="big">上榜 ${poolRows.length} 场</div><p>要凑成${mode}，上榜池至少要 ${size} 场。不够的场次不硬凑。</p></article>`;
 }
 
-function trackLine(title, stats, size) {
-  const group = size || (stats.progress && stats.progress.size) || (stats.batches && stats.batches[0] && stats.batches[0].size) || 10;
-  const done = (stats.batches || []).map((batch) => `第${batch.batch_no}个${group}场：${batch.hits}中${group - batch.hits}　命中率 ${batch.rate}%`).join("<br>");
-  const progress = stats.progress
-    ? `当前第${stats.progress.batch_no}个${group}场已完赛 ${stats.progress.completed}/${group}，未满 ${group} 场不算命中率`
-    : `还没有满 ${group} 场的结算`;
-  const rate = stats.rate == null ? `未满${group}场` : `${stats.rate}%`;
-  return `<b>${title}</b>　已结算 ${stats.settled || 0} 场　命中率 ${rate}<br>${done}${done ? "<br>" : ""}${progress}`;
-}
 const RESTORED_LISTED = {
   "2026-12-18-周五001": { pick: ["主胜"], dual: ["主胜", "平"], single_rate: 53, confidence: 54 },
   "2026-12-19-周五002": { pick: ["主胜"], dual: ["主胜", "客胜"], single_rate: 45, confidence: 50 },
@@ -671,9 +662,21 @@ function renderComparison() {
     <details><summary>统计口径</summary>平局和冷门按实际发生场次计算单选识别率。冷门指赛前去水概率低于 25% 的结果。Brier 越低越好。两组各按单选每场模拟 ¥10，用锁定的体彩赔率结算，缺赔率跳过。缺项沿用基础概率。累计 300 场后人工评估。</details>`;
 }
 
+const directionDay = document.getElementById("directionDay");
+directionDay.addEventListener("change", renderDirection);
+function directionArchive() {
+  return storedHistory?.direction || board.direction_history?.recent || [];
+}
 function renderDirection() {
   renderComparison();
-  const rows = [...(board.direction || [])].sort((a, b) => (b.single_rate || 0) - (a.single_rate || 0) || String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
+  const pending = directionArchive().filter(row => !row.settled && !row.void);
+  const days = [...new Set(pending.map(row => row.kickoff.slice(0,10)))].sort();
+  const selected = directionDay.value;
+  directionDay.replaceChildren(...days.map(day => new Option(day, day)));
+  if (days.includes(selected)) directionDay.value = selected;
+  const rows = pending.filter(row => row.kickoff.startsWith(directionDay.value))
+    .map(row => ({...row, single_pick:row.pick, pick:row.dual}))
+    .sort((a,b) => b.single_rate - a.single_rate || a.kickoff.localeCompare(b.kickoff));
   const body = document.getElementById("directionBody");
   if (!body) return;
   body.innerHTML = rows.map((row, index) => {
@@ -682,25 +685,26 @@ function renderDirection() {
     return `<article class="direction-row"><span class="direction-rank">${index + 1}</span><span class="direction-score">${row.single_rate || 0}</span><div class="direction-main"><b class="home-name">${row.home || ""}</b><span class="vs">VS</span><b class="away-name">${row.away || ""}</b><small>${kickDate(row)} ${kickTime(row)} ${row.league || ""} ${kickoffStarted(row) ? "已开赛" : ""}</small></div><div class="direction-pick">${ready ? `单选 ${single}　双选 ${single}或${cover}` : "暂无方向"}</div></article>`;
   }).join("") || `<div class="analysis">今天还没有可以按方向分排列的比赛。</div>`;
 }
-const saleScope = document.getElementById("saleScope");
-saleScope.addEventListener("change", renderSaleRates);
-function renderSaleRates() {
-  const records = storedHistory?.sale || [];
+for (const id of ["saleScope", "directionScope"]) {
+  document.getElementById(id).addEventListener("change", renderRate);
+}
+function renderTrackRates(prefix, records) {
+  const scope = document.getElementById(prefix + "Scope");
   const finished = records.filter(r => r.result && !r.void)
-    .sort((a,b) => a.settled_at.localeCompare(b.settled_at));
+    .sort((a,b) => (a.settled_at || a.kickoff).localeCompare(b.settled_at || b.kickoff));
   const batches = Math.max(1, Math.ceil(finished.length / 100));
-  const selected = saleScope.value;
-  saleScope.replaceChildren(new Option("最新 100 场分组", "latest"));
+  const selected = scope.value;
+  scope.replaceChildren(new Option("最新 100 场分组", "latest"));
   for (let i = batches - 2; i >= 0; i--) {
-    saleScope.add(new Option(`第 ${i+1} 组 · ${i*100+1}–${Math.min((i+1)*100,finished.length)} 场`, String(i)));
+    scope.add(new Option(`第 ${i+1} 组 · ${i*100+1}–${Math.min((i+1)*100,finished.length)} 场`, String(i)));
   }
   const dates = [...new Set(records.map(r => r.date))].sort().reverse();
-  for (const date of dates) saleScope.add(new Option("推荐日 " + date, date));
-  if (selected) saleScope.value = selected;
-  if (!saleScope.value) saleScope.value = "latest";
-  const byDate = dates.includes(saleScope.value);
-  const start = (saleScope.value === "latest" ? batches - 1 : Number(saleScope.value)) * 100;
-  const scoped = byDate ? records.filter(r => r.date === saleScope.value) : finished.slice(start, start+100).reverse();
+  for (const date of dates) scope.add(new Option("推荐日 " + date, date));
+  if (selected) scope.value = selected;
+  if (!scope.value) scope.value = "latest";
+  const byDate = dates.includes(scope.value);
+  const start = (scope.value === "latest" ? batches - 1 : Number(scope.value)) * 100;
+  const scoped = byDate ? records.filter(r => r.date === scope.value) : finished.slice(start, start+100).reverse();
   const done = scoped.filter(r => r.result && !r.void);
   const hit = (r, dual) => dual ? r.dual.includes(r.result) : r.single === r.result;
   function rate(dual) {
@@ -709,29 +713,21 @@ function renderSaleRates() {
   }
   const pending = (byDate ? scoped : records).filter(r => !r.result && !r.void).length;
   const progress = byDate ? `当日已结算 ${done.length} 场` : `第 ${start/100+1} 组 · 已结算 ${done.length}/100 场`;
-  document.getElementById("saleSummary").innerHTML = `${progress}　${byDate ? "当日" : "全部"}待结算 ${pending} 场<br><b>单选 ${rate(false)}　双选 ${rate(true)}</b>`;
+  document.getElementById(prefix + "Summary").innerHTML = `${progress}　${byDate ? "当日" : "全部"}待结算 ${pending} 场<br><b>单选 ${rate(false)}　双选 ${rate(true)}</b>`;
   const mark = (r,dual) => r.result ? (hit(r,dual) ? "中" : "未中") : "";
   const rows = scoped.map(r => `<tr><td>${r.date}<br>${r.home} vs ${r.away}</td>
     <td>${r.single} ${mark(r,false)}</td><td>${r.dual.join("或")} ${mark(r,true)}</td>
     <td>${r.void ? "作废" : r.result ? (r.score || "") + " " + r.result : "待结算"}</td></tr>`).join("");
-  document.getElementById("saleResults").innerHTML = rows ?
+  document.getElementById(prefix + "Results").innerHTML = rows ?
     `<table class="sim-record"><thead><tr><th>推荐日期 / 对阵</th><th>单选</th><th>双选</th><th>赛果</th></tr></thead><tbody>${rows}</tbody></table>`
     : "暂无结算记录，可按推荐日期查看待赛场次。";
 }
 function renderRate() {
-  renderSaleRates();
-  const history = board.direction_history || {};
-  const stats = document.getElementById("rateStats");
-  const body = document.getElementById("rateBody");
-  if (stats) {
-    stats.innerHTML = `<b style="font-size:18px">方向推进 · 每 30 场</b><div style="font-size:14px;line-height:2.2">${trackLine("单选", history.single || {}, 30)}<br>${trackLine("双选", history.dual || {}, 30)}</div>`;
-  }
-  if (!body) return;
-  const rows = (history.recent || []).map((row) => {
-    const state = row.settled ? (row.hit ? "中" : "未中") : "待完赛";
-    return `<tr><td>${row.kickoff || ""} ${row.league || ""} ${row.home || ""} VS ${row.away || ""}</td><td>单选 ${(row.pick || []).join("/")}</td><td>${row.score || "—"} ${row.result || ""}</td><td>${state}</td></tr>`;
-  }).join("");
-  body.innerHTML = `<table class="sim-record"><thead><tr><th>场次</th><th>推荐</th><th>赛果</th><th>比对</th></tr></thead><tbody>${rows || `<tr><td colspan="4" style="color:#87969c;text-align:center;padding:28px 8px">方向推进里的比赛会记在这里，完场后每 30 场算一次命中率</td></tr>`}</tbody></table>`;
+  renderTrackRates("sale", storedHistory?.sale || []);
+  const records = directionArchive().map(row => ({
+    ...row, date:row.date || row.kickoff.slice(0,10), single:row.pick[0]
+  }));
+  renderTrackRates("direction", records);
 }
 const matchSearch = document.getElementById("matchSearch");
 if (matchSearch) matchSearch.addEventListener("input", renderMatchSearch);

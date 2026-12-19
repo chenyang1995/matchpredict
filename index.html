@@ -19,7 +19,7 @@
 <div class="topbar">
 <header>
   <div class="logo">Elyar Putbul</div>
-  <nav class="nav" aria-label="赛事导航"><button class="active" data-page="home">主页</button><button data-page="today">今日主推</button><button data-page="history">历史战绩</button><button data-page="sim">模拟投入</button><button data-page="plan">3D 计划</button><button data-page="direction">方向推进</button><button data-page="rate">推荐命中率</button></nav>
+  <nav class="nav" aria-label="赛事导航"><button class="active" data-page="home">主页</button><button data-page="today">今日主推</button><button data-page="history">历史战绩</button><button data-page="sim">模拟投入</button><button data-page="plan">3D 计划</button><button data-page="direction">方向推荐</button><button data-page="rate">推荐命中率</button></nav>
   <div class="header-right"><span id="clock">— · 北京时间</span><span id="count">今日单场：—</span><button id="toggle">●</button></div>
 </header>
 <div class="refresh-bar" id="refreshBar">
@@ -208,8 +208,9 @@
   </div>
 </section>
 <section id="directionPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
-  <h2 class="section-title"><span class="emoji">🧭</span>方向推进</h2>
+  <h2 class="section-title"><span class="emoji">🧭</span>方向推荐</h2>
   <div id="comparePanel"></div>
+  <label class="date-select">比赛日期<select id="directionDay"></select></label>
   <div id="directionBody"></div>
 </section>
 <section id="ratePage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
@@ -220,10 +221,14 @@
     <div id="saleSummary" style="margin:12px 0;line-height:1.9"></div>
     <div id="saleResults" style="overflow:auto;max-height:54vh"></div>
   </section>
-  <div class="stats" id="rateStats" style="max-width:860px;min-height:140px;padding:20px"></div>
-  <div id="rateBody" style="margin-top:18px"></div>
+  <section class="plan-window plan-rate">
+    <h3 style="margin:0 0 10px">方向推荐</h3>
+    <label class="date-select">统计范围<select id="directionScope"></select></label>
+    <div id="directionSummary" style="margin:12px 0;line-height:1.9"></div>
+    <div id="directionResults" style="overflow:auto;max-height:54vh"></div>
+  </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=75"></script>
+<script src="app.js?v=76"></script>
 </body>
 </html>
