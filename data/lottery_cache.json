@@ -1,63 +1,6 @@
 {
-  "fetched_at": "2026-12-19T19:42:26+08:00",
+  "fetched_at": "2026-12-19T20:56:00+08:00",
   "matches": [
-    {
-      "match_no": "周六006",
-      "league": "英超",
-      "home": "布伦特",
-      "away": "纽卡斯尔",
-      "handicap": "-1",
-      "cutoff": "2026-12-19 20:10",
-      "kickoff": "2026-12-19 20:30",
-      "single": false,
-      "odds": {
-        "home": 1.74,
-        "draw": 3.6,
-        "away": 3.48,
-        "handicap_home": 3.26,
-        "handicap_draw": 3.65,
-        "handicap_away": 1.79
-      },
-      "fixture_id": "2043566"
-    },
-    {
-      "match_no": "周六007",
-      "league": "英冠",
-      "home": "伯明翰",
-      "away": "西汉姆联",
-      "handicap": "+1",
-      "cutoff": "2026-12-19 20:10",
-      "kickoff": "2026-12-19 20:30",
-      "single": false,
-      "odds": {
-        "home": 2.7,
-        "draw": 3.1,
-        "away": 2.24,
-        "handicap_home": 1.48,
-        "handicap_draw": 4.0,
-        "handicap_away": 4.7
-      },
-      "fixture_id": "2043567"
-    },
-    {
-      "match_no": "周六008",
-      "league": "西甲",
-      "home": "塞维利亚",
-      "away": "桑德竞技",
-      "handicap": "-1",
-      "cutoff": "2026-12-19 20:40",
-      "kickoff": "2026-12-19 21:00",
-      "single": false,
-      "odds": {
-        "home": 1.27,
-        "draw": 4.9,
-        "away": 6.75,
-        "handicap_home": 2.06,
-        "handicap_draw": 3.25,
-        "handicap_away": 2.9
-      },
-      "fixture_id": "2043568"
-    },
     {
       "match_no": "周六009",
       "league": "德甲",
