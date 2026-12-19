@@ -1,8 +1,8 @@
 {
   "initial": 1000,
-  "balance": 551.26,
+  "balance": 852.28,
   "invested": 1050.0,
-  "payout": 601.26,
+  "payout": 902.28,
   "orders": [
     {
       "id": "primary-2026-12-20-周日002",
@@ -400,7 +400,9 @@
             "handicap_home": 1.74,
             "handicap_draw": 4.1,
             "handicap_away": 3.12
-          }
+          },
+          "result": "主胜",
+          "score": "2:0"
         },
         {
           "match_no": "周五008",
@@ -417,13 +419,15 @@
             "handicap_home": 2.38,
             "handicap_draw": 3.36,
             "handicap_away": 2.37
-          }
+          },
+          "result": "主胜",
+          "score": "1:0"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 89.38,
+      "profit": 39.38,
       "time": "2026-12-18T11:16:22+08:00"
     },
     {
@@ -589,7 +593,9 @@
             "handicap_home": 2.38,
             "handicap_draw": 3.36,
             "handicap_away": 2.37
-          }
+          },
+          "result": "主胜",
+          "score": "1:0"
         },
         {
           "match_no": "周五004",
@@ -606,13 +612,15 @@
             "handicap_home": 1.61,
             "handicap_draw": 4.1,
             "handicap_away": 3.65
-          }
+          },
+          "result": "客胜",
+          "score": "2:6"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 140.14,
+      "profit": 90.14,
       "time": "2026-12-18T11:03:26+08:00"
     },
     {
@@ -728,13 +736,15 @@
             "handicap_home": 2.38,
             "handicap_draw": 3.36,
             "handicap_away": 2.37
-          }
+          },
+          "result": "主胜",
+          "score": "1:0"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 71.5,
+      "profit": 21.5,
       "time": "2026-12-18T11:03:26+08:00"
     }
   ]

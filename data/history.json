@@ -12,9 +12,15 @@
         "平"
       ],
       "api_fixture_id": 1657004,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:0",
+      "result": "主胜",
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "平"
+      ]
     },
     {
       "id": "2026-12-19-周五004",
@@ -282,9 +288,15 @@
         "平"
       ],
       "api_fixture_id": 1657004,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:0",
+      "result": "主胜",
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "平"
+      ]
     },
     {
       "id": "2026-12-18-周五001",
@@ -877,8 +889,8 @@
           "主胜"
         ]
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "parlay2-周五006-周五005",
@@ -917,8 +929,8 @@
           "平"
         ]
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "parlay2-周五005-周五006",
@@ -1061,28 +1073,6 @@
       "score": ""
     },
     {
-      "id": "dir-1556197",
-      "league": "日职联",
-      "match_no": "周六001",
-      "home": "水户蜀葵",
-      "away": "FC东京",
-      "kickoff": "2026-12-19 13:00",
-      "pick": [
-        "客胜"
-      ],
-      "dual": [
-        "客胜",
-        "平"
-      ],
-      "single_rate": 71,
-      "dual_rate": 90,
-      "api_fixture_id": 1556197,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
-    },
-    {
       "id": "dir-1653659",
       "league": "法国杯",
       "match_no": "周日005",
@@ -1209,6 +1199,28 @@
       "single_rate": 55,
       "dual_rate": 78,
       "api_fixture_id": 1552262,
+      "settled": false,
+      "hit": null,
+      "hit_dual": null,
+      "score": ""
+    },
+    {
+      "id": "dir-1557523",
+      "league": "英超",
+      "match_no": "周六016",
+      "home": "利物浦",
+      "away": "热刺",
+      "kickoff": "2026-12-20 01:30",
+      "pick": [
+        "主胜"
+      ],
+      "dual": [
+        "主胜",
+        "平"
+      ],
+      "single_rate": 53,
+      "dual_rate": 78,
+      "api_fixture_id": 1557523,
       "settled": false,
       "hit": null,
       "hit_dual": null,
