@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elyar Putbul · 足球赛事预测</title>
-<link rel="stylesheet" href="styles.css?v=73">
+<link rel="stylesheet" href="styles.css?v=77">
 <link rel="stylesheet" href="styles-light.css?v=27" id="lightTheme" media="not all">
 <script>
 (function () {
@@ -209,9 +209,15 @@
 </section>
 <section id="directionPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
   <h2 class="section-title"><span class="emoji">🧭</span>方向推荐</h2>
-  <div id="comparePanel"></div>
+  <div class="direction-controls">
+    <label class="date-select">模拟金额 ¥ <input type="number" id="directionStake" min="1" step="1" value="10"></label>
+    <span id="directionBalance"></span>
+  </div>
   <label class="date-select">比赛日期<select id="directionDay"></select></label>
   <div id="directionBody"></div>
+  <details class="direction-help"><summary>方向评分说明</summary>
+    顶级联赛和正式杯赛，最多 20 场。评分按模型首选概率、前两项差距、公司间一致性加权，55 分起。模拟投入按单选和发布时外部公司赔率中位数记账，按常规时间赛果结算。
+  </details>
 </section>
 <section id="ratePage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
   <h2 class="section-title"><span class="emoji">📈</span>推荐命中率</h2>
@@ -227,8 +233,9 @@
     <div id="directionSummary" style="margin:12px 0;line-height:1.9"></div>
     <div id="directionResults" style="overflow:auto;max-height:54vh"></div>
   </section>
+  <details style="margin-top:16px"><summary>七维模型对照</summary><div id="comparePanel"></div></details>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=76"></script>
+<script src="app.js?v=77"></script>
 </body>
 </html>

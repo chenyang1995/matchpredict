@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import comparison
+from statistics import mean, median
 import math
 import os
 import re
@@ -377,7 +378,7 @@ LOWER_LEAGUES = (
 )
 JUICE_LIMIT = 0.16
 LIST_CAP = 15
-DIRECTION_CAP = 30
+DIRECTION_CAP = 20
 
 
 def listable_league(name):
@@ -1440,6 +1441,7 @@ FOCUS_LEAGUE_IDS = {
     45: "足总杯", 48: "英联赛杯", 66: "法国杯", 81: "德国杯",
     137: "意大利杯", 143: "国王杯",
 }
+DIRECTION_LEAGUES = {39, 140, 135, 78, 61, 88, 94, 144, 179, 203, 98, 292, 253, 188} | CUP_IDS
 DIRECTION_LIMIT = 120
 FINISHED_STATUS = {"FT", "AET", "PEN", "AWD", "WO", "CANC", "ABD"}
 
@@ -1465,7 +1467,7 @@ def chinese_team(english):
 
 
 def direction_candidates(fixtures, limit=DIRECTION_LIMIT):
-    """乙级及以上的未完赛场次，今天和明天，先按开赛时间收集。"""
+    """顶级联赛及正式杯赛的未开赛场次，今天和明天，先按开赛时间收集。"""
     now = now_cst()
     start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     horizon = start + timedelta(days=2)
@@ -1474,7 +1476,7 @@ def direction_candidates(fixtures, limit=DIRECTION_LIMIT):
     for fixture in fixtures:
         info = fixture.get("fixture") or {}
         league = fixture.get("league") or {}
-        if league.get("id") not in FOCUS_LEAGUE_IDS:
+        if league.get("id") not in DIRECTION_LEAGUES:
             continue
         status = ((info.get("status") or {}).get("short")) or ""
         if status != "NS":
@@ -1564,7 +1566,7 @@ def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book
     ranked = top_two(shown) if model_points else []
     single_pick = ranked[:1]
     single_name = single_pick[0] if single_pick else None
-    context = "方向推荐只记命中率，不打票、不投入。"
+    context = "方向推荐仅作平台模拟。"
     if key and single_name:
         try:
             table = league_table(fixture, key, table_cache)
@@ -1615,7 +1617,7 @@ def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book
         "agree": False,
         "model_points": model_points,
         "market_points": None,
-        "reason": "方向推荐按模型打分。不打票，命中率单独算。",
+        "reason": "方向推荐按模型打分，命中率单独算。",
         "why_out": "",
         "qualified": False,
         "primary_ok": False,
@@ -1631,11 +1633,49 @@ def result_label(home_goals, away_goals):
     return "客胜"
 
 
-def archive_directions(history, candidates, now):
+def independent_direction(item, league_id):
+    """Use only the team model and external 1X2 feeds, never lottery prices."""
+    if league_id not in DIRECTION_LEAGUES or not item.get("api_fixture_id"):
+        return None
+    points = item.get("model_points")
+    if not points or sum(points.values()) != 100:
+        return None
+    first, second = top_two(points)
+    strength = points[first]
+    gap = strength - points[second]
+    if strength < 48 or gap < 12:
+        return None
+    price_key = LABEL_ODDS[first]
+    books = (item.get("book_odds") or {}).get("books") or []
+    usable = {b["name"]: b for b in books if b.get("name") and comparison.market(b)
+              and 0 <= overround(b) <= .10}
+    if len(usable) < 2:
+        return None
+    probabilities = [comparison.market(b)[comparison.LABELS.index(first)] for b in usable.values()]
+    spread = max(probabilities) - min(probabilities)
+    if spread > .08 or abs(mean(probabilities) - strength/100) > .20:
+        return None
+    score = round(.65 * strength + .20 * min(100, gap*2) + .15 * (100 - 500*spread))
+    if score < 55:
+        return None
+    price = round(median(b[price_key] for b in usable.values()), 3)
+    return {**item, "league": FOCUS_LEAGUE_IDS[league_id], "league_id": league_id,
+            "points": points, "single_pick": [first], "pick": [first, second],
+            "single_rate": strength, "dual_rate": strength + points[second], "confidence": score,
+            "price": price, "book_count": len(usable), "spread": round(spread*100, 1),
+            "gap": gap, "odds": {}, "market_points": None, "match_no": "",
+            "reason": "独立模型方向，外部公司胜平负赔率中位数", "move": "", "context": "",
+            "qualified": False, "single": False, "handicap": "", "cutoff": "", "odds_prev": None}
+
+
+def select_directions(history, candidates, now):
     records = history.setdefault("direction", [])
+    active = sum(not r.get("settled") and not r.get("void") and not match_started(r, now) for r in records)
     indexed = {r["api_fixture_id"]: r for r in records}
     accepted = []
-    for item in candidates:
+    for item in sorted(candidates, key=lambda r: (-r["confidence"], r["kickoff"])):
+        if active >= DIRECTION_CAP:
+            break
         fid = item.get("api_fixture_id")
         if not fid or not item.get("single_pick") or item.get("started") or match_started(item, now):
             continue
@@ -1644,12 +1684,13 @@ def archive_directions(history, candidates, now):
             if sum(r["kickoff"][:10] == day for r in records) >= DIRECTION_CAP:
                 continue
             record = {k: item.get(k) for k in ("api_fixture_id", "league", "match_no", "home", "away",
-                                              "kickoff", "single_rate", "dual_rate")}
+                                              "kickoff", "single_rate", "dual_rate", "confidence", "league_id",
+                                              "price", "book_count", "spread", "gap")}
             record.update(id=f"dir-{fid}", date=now.date().isoformat(), pick=item["single_pick"],
                           dual=item["pick"], settled=False, hit=None, hit_dual=None, score="")
             records.append(record)
             indexed[fid] = record
-        if not indexed[fid].get("settled") and not indexed[fid].get("void"):
+            active += 1
             accepted.append(item)
     return accepted
 
@@ -1684,7 +1725,7 @@ def settle(history, ledger, key):
             if not row.get("settled") and row.get("api_fixture_id"):
                 pending_ids.append(str(row["api_fixture_id"]))
     sale_pending = [r for r in history.get("sale", []) if not r.get("result") and not r.get("void")]
-    direction_pending = [r for r in history.get("direction", []) if r.get("api_fixture_id")
+    direction_pending = [r for r in history.get("direction", []) + history.get("direction_legacy", []) if r.get("api_fixture_id")
                          and not r.get("settled") and not r.get("void")]
     pending_ids.extend(str(r["api_fixture_id"]) for r in sale_pending + direction_pending if match_started(r))
     paired = [p for p in history.get("comparison", []) if not p.get("result") and not p.get("void")]
@@ -2220,23 +2261,18 @@ def main():
             "legs": [public(leg) for leg in legs],
         }
 
-    blended_rows = []
-    model_rows = []
+    fixtures_by_id = {f["fixture"]["id"]: f for f in fixtures}
     used_ids = set()
+    candidates = []
     for item in scored:
-        if not listable_league(item.get("league")) or not item.get("single_pick"):
+        fid = item.get("api_fixture_id")
+        fixture = fixtures_by_id.get(fid)
+        if not fixture or fixture["fixture"]["status"]["short"] != "NS":
             continue
-        margin = overround(item.get("odds") or {})
-        if margin is not None and margin > JUICE_LIMIT:
-            continue
-        if item.get("api_fixture_id"):
-            used_ids.add(item["api_fixture_id"])
-        if item.get("market_points"):
-            blended_rows.append(item)
-        else:
-            model_rows.append(item)
-    candidates = sorted(blended_rows + model_rows, key=lambda r: -r["single_rate"])
-    direction_rows = archive_directions(history, candidates, now_cst())
+        used_ids.add(fid)
+        candidate = independent_direction(item, fixture["league"]["id"])
+        if candidate:
+            candidates.append(candidate)
     if key and fixtures:
         known = {r["api_fixture_id"] for r in history.get("direction", [])}
         attempts = 0
@@ -2244,19 +2280,23 @@ def main():
             fid = fixture["fixture"]["id"]
             if fid in used_ids or fid in known:
                 continue
-            kickoff = datetime.fromisoformat(fixture["fixture"]["date"]).astimezone(CST)
-            day = kickoff.date().isoformat()
-            if sum(r["kickoff"][:10] == day for r in history["direction"]) >= DIRECTION_CAP:
-                continue
             if attempts >= 8:
                 break
             attempts += 1
             try:
                 row = score_direction(fixture, key, geo_cache, table_cache, squad_cache, book, recent_cache)
-                direction_rows.extend(archive_directions(history, [row], now_cst()))
+                if row.get("single_rate", 0) < 48:
+                    continue
+                row["book_odds"] = fetch_book_odds(fid, key)
+                candidate = independent_direction(row, fixture["league"]["id"])
+                if candidate:
+                    candidates.append(candidate)
             except (ValueError, KeyError, TypeError, OSError) as exc:
                 print("direction skipped", fid, type(exc).__name__)
-        comparison.capture(direction_rows, history, fixtures, now_cst(), lambda path: api_get(path, key), now_cst)
+        comparison.capture([r for r in scored if r.get("single_pick")], history, fixtures,
+                           now_cst(), lambda path: api_get(path, key), now_cst)
+    select_directions(history, candidates, now_cst())
+    direction_rows = [r for r in history.get("direction", []) if not r.get("settled") and not r.get("void")]
     singles = [public(item) for item in scored if item["single"]]
     record_day = now_cst().strftime("%Y-%m-%d")
     record_sale(history, [r for r in scored if not match_started(r)], record_day)
@@ -2381,7 +2421,7 @@ def main():
         "singles": singles,
         "board": [public(item) for item in board] + carried["board"],
         "comparison": comparison.publish(history),
-        "direction": [public(item) for item in direction_rows],
+        "direction": [{**r, "single_pick": r["pick"], "pick": r["dual"]} for r in direction_rows],
         **published,
         "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
     }

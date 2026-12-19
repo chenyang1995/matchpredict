@@ -255,3 +255,13 @@ button:focus-visible{outline:2px solid #f0c24e;outline-offset:2px}
   #drawArchive { margin:0; grid-column:1/-1; text-align:center; }
   #drawArchive table { text-align:left; }
 }
+
+.direction-controls {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:13px}
+#directionStake {width:76px;padding:6px;border:1px solid #998c7666;color:inherit;background:transparent;border-radius:8px}
+#directionBody {margin-top:14px}
+#directionBody .direction-pick {font-size:13px;line-height:1.8}
+.direction-invest {cursor:pointer;border:none;border-radius:18px;background:#087660;color:white;padding:6px 12px;font-weight:600}
+.direction-help {margin:16px 0;line-height:1.8;font-size:13px}
+.direction-help summary {cursor:pointer}
+
+#directionPage .date-select[hidden] { display:none; }

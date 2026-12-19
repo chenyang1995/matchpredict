@@ -665,26 +665,46 @@ function renderComparison() {
 const directionDay = document.getElementById("directionDay");
 directionDay.addEventListener("change", renderDirection);
 function directionArchive() {
-  return storedHistory?.direction || board.direction_history?.recent || [];
+  return (storedHistory?.direction || board.direction_history?.recent || []).filter(row => row.price > 1);
 }
 function renderDirection() {
   renderComparison();
-  const pending = directionArchive().filter(row => !row.settled && !row.void);
+  const pending = directionArchive().filter(row => !row.settled && !row.void && !kickoffStarted(row));
   const days = [...new Set(pending.map(row => row.kickoff.slice(0,10)))].sort();
+  directionDay.parentElement.hidden = !days.length;
   const selected = directionDay.value;
   directionDay.replaceChildren(...days.map(day => new Option(day, day)));
   if (days.includes(selected)) directionDay.value = selected;
   const rows = pending.filter(row => row.kickoff.startsWith(directionDay.value))
     .map(row => ({...row, single_pick:row.pick, pick:row.dual}))
-    .sort((a,b) => b.single_rate - a.single_rate || a.kickoff.localeCompare(b.kickoff));
+    .sort((a,b) => b.confidence - a.confidence || a.kickoff.localeCompare(b.kickoff));
   const body = document.getElementById("directionBody");
-  if (!body) return;
   body.innerHTML = rows.map((row, index) => {
     const { single, cover } = zones(row);
-    const ready = row.single_pick && row.single_pick.length;
-    return `<article class="direction-row"><span class="direction-rank">${index + 1}</span><span class="direction-score">${row.single_rate || 0}</span><div class="direction-main"><b class="home-name">${row.home || ""}</b><span class="vs">VS</span><b class="away-name">${row.away || ""}</b><small>${kickDate(row)} ${kickTime(row)} ${row.league || ""} ${kickoffStarted(row) ? "已开赛" : ""}</small></div><div class="direction-pick">${ready ? `单选 ${single}　双选 ${single}或${cover}` : "暂无方向"}</div></article>`;
-  }).join("") || `<div class="analysis">今天还没有可以按方向分排列的比赛。</div>`;
+    return `<article class="direction-row">
+      <span class="direction-rank">${index + 1}</span><span class="direction-score">${row.confidence}分</span>
+      <div class="direction-main"><b class="home-name">${row.home}</b> vs <b class="away-name">${row.away}</b>
+        <small>${kickTime(row)} · ${row.league} · ${row.book_count} 家赔率</small></div>
+      <div class="direction-pick">单选 ${single} ${row.single_rate}% · 双选 ${single}或${cover} ${row.dual_rate}%<br>
+        <button class="direction-invest" data-fixture="${row.api_fixture_id}">模拟投入 · ${single} × ${row.price}</button>
+      </div></article>`;
+  }).join("") || '<div class="analysis">暂无符合评分要求的待赛场次</div>';
 }
+document.getElementById("directionBody").addEventListener("click", event => {
+  const button = event.target.closest("[data-fixture]");
+  if (!button) return;
+  const amount = Number(document.getElementById("directionStake").value);
+  if (!Number.isSafeInteger(amount) || amount < 1) return showToast("请输入正整数金额");
+  updateSimBook(() => {
+    const row = directionArchive().find(r => String(r.api_fixture_id) === button.dataset.fixture);
+    if (!row || row.void || row.settled || kickoffStarted(row)) return showToast("该场次已停止模拟投入");
+    if (amount > simBalance) return showToast("模拟余额不足");
+    const pick = row.pick[0];
+    const leg = {directionId:row.api_fixture_id, kickoff:row.kickoff, names:[pick]};
+    const label = `${row.kickoff} ${row.home} vs ${row.away} · ${pick} × ${row.price}`;
+    addOrder("方向推荐", label, amount, row.price, 1, [leg], 1);
+  }, "方向推荐已记入模拟账本");
+});
 for (const id of ["saleScope", "directionScope"]) {
   document.getElementById(id).addEventListener("change", renderRate);
 }
@@ -699,12 +719,19 @@ function renderTrackRates(prefix, records) {
     scope.add(new Option(`第 ${i+1} 组 · ${i*100+1}–${Math.min((i+1)*100,finished.length)} 场`, String(i)));
   }
   const dates = [...new Set(records.map(r => r.date))].sort().reverse();
-  for (const date of dates) scope.add(new Option("推荐日 " + date, date));
+  const dayLabel = prefix === "sale" ? "推荐日" : "比赛日";
+  for (const date of dates) scope.add(new Option(dayLabel + " " + date, date));
+  const legacy = prefix === "direction" ? (storedHistory?.direction_legacy || []).map(r =>
+    ({...r, date:r.kickoff.slice(0,10), single:r.pick[0]})) : [];
+  const legacyDays = [...new Set(legacy.map(r => r.date))].sort().reverse();
+  for (const date of legacyDays) scope.add(new Option("旧版比赛日 " + date, "old-" + date));
   if (selected) scope.value = selected;
   if (!scope.value) scope.value = "latest";
-  const byDate = dates.includes(scope.value);
+  const previous = scope.value.startsWith("old-");
+  const byDate = previous || dates.includes(scope.value);
+  const pool = previous ? legacy : records;
   const start = (scope.value === "latest" ? batches - 1 : Number(scope.value)) * 100;
-  const scoped = byDate ? records.filter(r => r.date === scope.value) : finished.slice(start, start+100).reverse();
+  const scoped = byDate ? pool.filter(r => r.date === scope.value.replace("old-", "")) : finished.slice(start, start+100).reverse();
   const done = scoped.filter(r => r.result && !r.void);
   const hit = (r, dual) => dual ? r.dual.includes(r.result) : r.single === r.result;
   function rate(dual) {
@@ -719,13 +746,13 @@ function renderTrackRates(prefix, records) {
     <td>${r.single} ${mark(r,false)}</td><td>${r.dual.join("或")} ${mark(r,true)}</td>
     <td>${r.void ? "作废" : r.result ? (r.score || "") + " " + r.result : "待结算"}</td></tr>`).join("");
   document.getElementById(prefix + "Results").innerHTML = rows ?
-    `<table class="sim-record"><thead><tr><th>推荐日期 / 对阵</th><th>单选</th><th>双选</th><th>赛果</th></tr></thead><tbody>${rows}</tbody></table>`
-    : "暂无结算记录，可按推荐日期查看待赛场次。";
+    `<table class="sim-record"><thead><tr><th>${dayLabel} / 对阵</th><th>单选</th><th>双选</th><th>赛果</th></tr></thead><tbody>${rows}</tbody></table>`
+    : "暂无结算记录，可按日期查看场次。";
 }
 function renderRate() {
   renderTrackRates("sale", storedHistory?.sale || []);
   const records = directionArchive().map(row => ({
-    ...row, date:row.date || row.kickoff.slice(0,10), single:row.pick[0]
+    ...row, date:row.kickoff.slice(0,10), single:row.pick[0]
   }));
   renderTrackRates("direction", records);
 }
@@ -760,6 +787,8 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   document.querySelectorAll(".nav button").forEach((item) => item.classList.toggle("active", item === btn));
   const page = btn.dataset.page;
   if (page === "plan") renderPlanBook();
+  if (page === "direction") renderDirection();
+  if (page === "rate" || page === "direction") refreshResults();
   document.getElementById("homePage").style.display = page === "home" ? "block" : "none";
   document.getElementById("todayPage").style.display = (page === "today" || page === "home") ? "block" : "none";
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
@@ -993,6 +1022,10 @@ window.addEventListener("storage", (event) => {
 });
 loadSim();
 function settledOf(leg) {
+  if (leg.directionId) {
+    const row = directionArchive().find(r => r.api_fixture_id === leg.directionId);
+    return row?.void ? {voided:true} : row;
+  }
   const recent = (board.history || {}).recent || [];
   return recent.find((item) => item.settled && item.kickoff === leg.kickoff && item.home === leg.home && item.away === leg.away)
     || recent.find((item) => item.settled && item.match_no && item.match_no === leg.match_no && item.kickoff === leg.kickoff)
@@ -1056,6 +1089,13 @@ function settleSimOrders() {
       simBalance = Math.round((simBalance + order.payout) * 100) / 100;
       return;
     }
+    if (order.legs[0].directionId) {
+      order.payout = order.hitPicks ? officialRound(order.stake * order.odds) : 0;
+      order.status = order.hitPicks ? "中奖" : "未中";
+      order.profit = officialRound(order.payout - order.stake);
+      simBalance = officialRound(simBalance + order.payout);
+      return;
+    }
     let payout = 0;
     ticketCombos(order.legs).forEach((choice) => {
       const sps = [];
@@ -1108,6 +1148,10 @@ function simRecentOrders() {
   });
 }
 function updateSimSummary() {
+  const directions = simOrders.filter(order => order.strategy === "方向推荐");
+  const totals = simDayStats(directions);
+  document.getElementById("directionBalance").textContent =
+    `模拟余额 ${money(simBalance)}　方向投入 ${money(totals.stake)}　已结算盈亏 ${signedMoney(totals.profit)}`;
   document.getElementById("simBalance").textContent = money(simBalance);
   const pending = simOrders.filter(order => order.status === "待结算");
   document.getElementById("simPending").textContent = money(simDayStats(pending).stake);
@@ -1376,6 +1420,18 @@ function loadBoard() {
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
+async function refreshResults() {
+  const history = await fetchGithubJson("history.json").catch(() => null);
+  if (!history?.direction) return;
+  storedHistory = history;
+  renderDirection();
+  renderRate();
+  updateSimBook(settleSimOrders);
+}
+setInterval(() => {
+  if (!document.hidden && (document.getElementById("ratePage").offsetWidth ||
+      document.getElementById("directionPage").offsetWidth)) refreshResults();
+}, 300000);
 async function latestWorkflow(name) {
   const url = `https://api.github.com/repos/chenyang1995/matchpredict/actions/workflows/${name}/runs?per_page=1&t=${Date.now()}`;
   const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
