@@ -1650,6 +1650,7 @@ def main():
             "model_points": item.get("model_points"), "market_points": item.get("market_points"),
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
+            "odds_prev": item.get("odds_prev"), "book_odds": item.get("book_odds"),
             "qualified": bool(item.get("qualified")),
             "reason": item["reason"], "why_out": extra or item.get("why_out") or "",
             "single": item["single"], "api_fixture_id": item.get("api_fixture_id"),
