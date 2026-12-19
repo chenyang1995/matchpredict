@@ -443,13 +443,15 @@
             "handicap_home": 1.87,
             "handicap_draw": 3.65,
             "handicap_away": 3.02
-          }
+          },
+          "result": "平",
+          "score": "1:1"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
+      "status": "未中",
       "payout": 0,
-      "profit": 0,
+      "profit": -50.0,
       "time": "2026-12-18T17:33:34+08:00"
     },
     {

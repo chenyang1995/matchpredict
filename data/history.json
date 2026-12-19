@@ -210,9 +210,11 @@
       ],
       "confidence": 63,
       "api_fixture_id": 1557518,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": false,
+      "score": "1:1",
+      "result": "平",
+      "hit_dual": true
     },
     {
       "id": "2026-12-20-周六016",
@@ -638,9 +640,11 @@
       ],
       "confidence": 63,
       "api_fixture_id": 1557518,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": false,
+      "score": "1:1",
+      "result": "平",
+      "hit_dual": true
     },
     {
       "id": "2026-12-20-周日002",
@@ -1780,8 +1784,8 @@
         1575257,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-2串1-周五006-周六013",
@@ -5194,8 +5198,8 @@
         1575257,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周五006-周六013",
@@ -5317,8 +5321,8 @@
         1556197,
         1557518
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周六001-周六013",
@@ -8052,8 +8056,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周六008-周日012",
@@ -11207,9 +11211,11 @@
       "confidence": 63,
       "single_rate": 69,
       "api_fixture_id": 1557518,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": false,
+      "score": "1:1",
+      "result": "平",
+      "hit_dual": true
     },
     {
       "id": "2026-12-18-周六013",
@@ -11671,9 +11677,11 @@
       "confidence": 67,
       "single_rate": 71,
       "api_fixture_id": 1557518,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": false,
+      "score": "1:1",
+      "result": "平",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周六012",
@@ -12571,8 +12579,8 @@
       "reason": "合成主胜69 平19 客胜12。模型看主胜，市场看主胜。双选 主胜或平，胜率 88%。单选 主胜，胜率 69%。综合分 63，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第11名22分，已赛15场。客队第15名15分，已赛15场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有81分，不低于现在的安全线13分。实力：主队进攻+0.14、防守+0.00，客队进攻-0.19、防守-0.46。主场优势0.21。本场期望进球2.46对0.92。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Araujo（后卫）、J. Sanchez（后卫）、A. Toth（中场）；客队 T. Awoniyi（前锋）、J. Eccles（中场）。天气：10°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1557518,
-      "result": "",
-      "score": ""
+      "result": "平",
+      "score": "1:1"
     },
     {
       "id": "2026-12-18-周六012-利兹联",
@@ -13400,8 +13408,8 @@
       "reason": "合成主胜71 平18 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 71%。综合分 67，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第11名22分，已赛15场。客队第15名15分，已赛15场。主队输这场后全胜仍有88分，不低于现在的安全线13分。客队输这场后全胜仍有81分，不低于现在的安全线13分。实力：主队进攻+0.14、防守+0.00，客队进攻-0.19、防守-0.46。主场优势0.21。本场期望进球2.50对0.90。球队实力：主队第11名22分，客队第15名15分。进攻防守：主队+0.14/+0.00，客队-0.19/-0.46。ELO 1550 对 1459。休息：主队休息2天（近期赛程），客队休息5天（近期赛程）。主客场：主队主场近5场10分，进6失2；客队客场近5场3分，进4失12。直接交锋近5场，主队3胜1平1负，只作说明和微调。球队实力 ELO：主队1550，客队1459，主场修正后主队预期得分0.70。ELO 与 Dixon-Coles 同看主胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Araujo（后卫）、J. Sanchez（后卫）、A. Toth（中场）；客队 T. Awoniyi（前锋）、J. Eccles（中场）。天气：10°C 小雨。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1557518,
-      "result": "",
-      "score": ""
+      "result": "平",
+      "score": "1:1"
     },
     {
       "id": "2026-12-19-周六012-利兹联",
@@ -14621,7 +14629,13 @@
       "dual": [
         "主胜",
         "平"
-      ]
+      ],
+      "result": "平",
+      "score": "1:1",
+      "settled_at": "2026-12-20T00:57:47+08:00",
+      "settled": true,
+      "hit": false,
+      "hit_dual": true
     },
     {
       "api_fixture_id": 1557524,
@@ -15165,11 +15179,13 @@
       "single_rate": 69,
       "dual_rate": 88,
       "api_fixture_id": 1557518,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": "",
-      "date": "2026-12-19"
+      "settled": true,
+      "hit": false,
+      "hit_dual": true,
+      "score": "1:1",
+      "date": "2026-12-19",
+      "result": "平",
+      "settled_at": "2026-12-20T00:57:47+08:00"
     },
     {
       "id": "dir-1653659",
@@ -15926,10 +15942,12 @@
         "主胜",
         "平"
       ],
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
+      "settled": true,
+      "hit": false,
+      "hit_dual": true,
+      "score": "1:1",
+      "result": "平",
+      "settled_at": "2026-12-20T00:57:47+08:00"
     },
     {
       "api_fixture_id": 1557517,
@@ -16951,7 +16969,8 @@
         "市场热门主胜，较实力模型高-0.2个百分点",
         "首次记录至当前 69.7% → 70.8%",
         "3家公司概率极差 1.9%"
-      ]
+      ],
+      "result": "平"
     },
     {
       "api_fixture_id": 1557522,
@@ -17348,7 +17367,11 @@
       "league": null,
       "home": "伯恩茅斯",
       "away": "考文垂",
-      "api_fixture_id": 1557518
+      "api_fixture_id": 1557518,
+      "result": "平",
+      "score": "1:1",
+      "half": "1:0",
+      "settled_at": "2026-12-20T00:57:47+08:00"
     },
     {
       "kickoff": "2026-12-19 23:00",
