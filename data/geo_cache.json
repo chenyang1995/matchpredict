@@ -260,5 +260,14 @@
   "Chambly": {
     "lat": 49.16667,
     "lon": 2.25
+  },
+  "Montpellier": {
+    "lat": 43.61093,
+    "lon": 3.87635
+  },
+  "Capavenir Vosges": null,
+  "Dundee": {
+    "lat": 56.46913,
+    "lon": -2.97489
   }
 }
