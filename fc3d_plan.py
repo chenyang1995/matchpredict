@@ -33,10 +33,11 @@ def fetch_page(page_no):
     )
     raw = subprocess.check_output(
         [
-            "curl", "-fsS", "--max-time", "40",
-            "-H", "User-Agent: Mozilla/5.0",
+            "curl", "-fsS", "--max-time", "40", "--compressed",
+            "-H", "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
             "-H", "Referer: https://www.cwl.gov.cn/ygkj/kjgg/",
-            "-H", "Accept: application/json",
+            "-H", "Accept: application/json,text/javascript,*/*;q=0.8",
+            "-H", "Accept-Language: zh-CN,zh;q=0.9",
             url,
         ]
     )

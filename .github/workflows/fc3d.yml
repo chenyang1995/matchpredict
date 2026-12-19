@@ -2,10 +2,16 @@ name: 3D Plan
 on:
   schedule:
     # 北京时间 21:30。开奖 21:20 已结束。春节、国庆停售，其余每晚都有开奖。
+    # 22:00、22:30 再试一次，避免第一次没取到开奖。
     - cron: "30 13 * * *"
+    - cron: "0 14 * * *"
+    - cron: "30 14 * * *"
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: fc3d-plan
+  cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -23,4 +29,8 @@ jobs:
           git add data/fc3d.json data/fc3d-plan.json
           git diff --cached --quiet && exit 0
           git commit -m "Update the 3D plan after the draw"
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 4
+          done
+          exit 1

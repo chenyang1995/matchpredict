@@ -1,16 +1,24 @@
 name: Hourly Scan
 on:
   schedule:
-    # 每小时第 15 分。体彩名单和赔率大约每小时重读一次。
+    # 每小时第 15 分做完整扫描。其余整点后 5 分只结算已完场，避免比赛结束了还挂着未完赛。
     - cron: "15 * * * *"
+    - cron: "5,25,45 * * * *"
   workflow_dispatch:
     inputs:
       refresh_lottery:
         description: "重新读取体彩开售名单"
         type: boolean
         default: false
+      settle_only:
+        description: "只结算已完场，不重扫全部赔率"
+        type: boolean
+        default: false
 permissions:
   contents: write
+concurrency:
+  group: match-data
+  cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -23,6 +31,7 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           REFRESH_LOTTERY: ${{ github.event.inputs.refresh_lottery }}
+          SETTLE_ONLY: ${{ github.event.inputs.settle_only || (github.event.schedule == '5,25,45 * * * *' && 'true') || '' }}
         run: python pipeline.py
       - name: Commit data
         run: |
@@ -33,4 +42,8 @@ jobs:
           if [ -f data/team_league.json ]; then git add data/team_league.json; fi
           git diff --cached --quiet && exit 0
           git commit -m "update match board"
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 4
+          done
+          exit 1

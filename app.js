@@ -261,14 +261,19 @@ function renderHistory() {
   const profit = Number(ledger.profit || 0);
   const recent = history.recent || [];
   const rows = recent.map((row) => {
-    const state = row.settled ? (row.hit ? "中" : "未中") : "待完赛";
+    const state = row.settled ? `单${row.hit ? "中" : "未中"} / 双${row.hit_dual ? "中" : "未中"}` : "待完赛";
     const dual = (row.dual || []).join("或");
-    return `<tr><td>${row.match_no || ""} ${row.home || ""} VS ${row.away || ""}</td><td>单选 ${(row.pick || []).join("/")}　双选 ${dual || "—"}</td><td>${row.confidence == null ? "—" : row.confidence}</td><td>${row.score || "—"} ${row.result || ""}</td><td>${state}</td></tr>`;
+    return `<tr><td>${row.kickoff || ""} ${row.match_no || ""} ${row.home || ""} VS ${row.away || ""}</td><td>单选 ${(row.pick || []).join("/")}　双选 ${dual || "—"}</td><td>${row.confidence == null ? "—" : row.confidence}</td><td>${row.score || "—"} ${row.result || ""}</td><td>${state}</td></tr>`;
   }).join("");
+  const parlay = history.parlay || {};
+  const orderRate = parlay.rate == null ? "未满结算" : `${parlay.rate}%`;
   document.getElementById("historyStats").innerHTML = `<b style="font-size:18px">历史战绩</b>
     <div style="font-size:14px;line-height:2.2">
-      ${trackLine("主推", history.primary || {})}<br>
-      ${trackLine("副推", history.secondary || {})}<br>
+      ${trackLine("选项命中率 · 主推单选", history.primary || {})}<br>
+      ${trackLine("选项命中率 · 主推双选", history.primary_dual || {})}<br>
+      ${trackLine("选项命中率 · 副推单选", history.secondary || {})}<br>
+      ${trackLine("选项命中率 · 副推双选", history.secondary_dual || {})}<br>
+      <b>订单命中率 · 串关</b>　已结算 ${parlay.settled || 0} 张　命中率 ${orderRate}<br>
       模拟盈亏：<em>${profit >= 0 ? "+" : ""}${profit.toFixed(1)}</em>
     </div>`;
   const body = document.getElementById("historyBody");
@@ -724,12 +729,49 @@ function loadBoard() {
     renderRefresh(data.beijing_now);
   });
 }
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+async function latestWorkflow(name) {
+  const url = `https://api.github.com/repos/chenyang1995/matchpredict/actions/workflows/${name}/runs?per_page=1&t=${Date.now()}`;
+  const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
+  if (!res.ok) return null;
+  const data = await res.json();
+  return (data.workflow_runs || [])[0] || null;
+}
+async function waitForFreshBoard(previous) {
+  for (let i = 0; i < 18; i += 1) {
+    await sleep(5000);
+    const scan = await latestWorkflow("scan.yml").catch(() => null);
+    const plan = await latestWorkflow("fc3d.yml").catch(() => null);
+    const busy = [scan, plan].some((run) => run && (run.status === "queued" || run.status === "in_progress"));
+    const data = await fetchGithubJson("board.json");
+    if (data.beijing_now && data.beijing_now !== previous) {
+      board = data;
+      document.getElementById("clock").textContent = clockText(data.beijing_now);
+      document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
+      renderBoard();
+      renderHistory();
+      renderDirection();
+      renderRate();
+      renderOrders();
+      renderRefresh(data.beijing_now);
+      await renderPlanBook();
+      return true;
+    }
+    if (!busy && i >= 2) return false;
+  }
+  return false;
+}
 document.getElementById("manualRefreshBtn").addEventListener("click", () => {
   const button = document.getElementById("manualRefreshBtn");
   button.disabled = true;
-  button.textContent = "连接中";
+  button.textContent = "更新中";
   localStorage.setItem("mp-manual-refresh", nowBeijingText());
-  loadBoard().then(() => renderPlanBook()).catch(() => {
+  const before = board && board.beijing_now;
+  loadBoard().then(() => renderPlanBook()).then(() => waitForFreshBoard(before)).then((fresh) => {
+    if (!fresh) showToast("已重读最新数据。完场结算大约每 20 分钟跑一次。");
+  }).catch(() => {
     document.getElementById("primary").innerHTML = `<div class="analysis">没有连上 GitHub。</div>`;
   }).finally(() => {
     button.disabled = false;

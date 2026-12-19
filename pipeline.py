@@ -1331,7 +1331,7 @@ def settle(history, ledger, key):
             row["score"] = f"{score[0]}:{score[1]}"
             row["result"] = label
             row["hit"] = label in (row.get("pick") or [])
-            row["hit_dual"] = label in (row.get("dual") or [])
+            row["hit_dual"] = label in (row.get("dual") or row.get("pick") or [])
     for order in ledger.get("orders") or []:
         if order.get("status") != "待结算":
             continue
@@ -1389,8 +1389,75 @@ def leg_from(match):
     }
 
 
+def backfill_dual_hits(history):
+    for track in ("primary", "secondary", "direction"):
+        for row in history.get(track) or []:
+            if not row.get("settled") or row.get("hit_dual") is not None:
+                continue
+            result = row.get("result")
+            if result:
+                row["hit_dual"] = result in (row.get("dual") or row.get("pick") or [])
+
+
+def history_public(history, ledger):
+    backfill_dual_hits(history)
+    parlay_rows = history.get("parlays") or []
+    parlay_settled = [row for row in parlay_rows if row.get("settled")]
+    return {
+        "direction_history": {
+            "single": batch_stats(history.get("direction") or [], 30, "hit"),
+            "dual": batch_stats(history.get("direction") or [], 30, "hit_dual"),
+            "recent": list(reversed(history.get("direction") or []))[:60],
+        },
+        "history": {
+            "primary": batch_stats(history.get("primary") or []),
+            "primary_dual": batch_stats(history.get("primary") or [], 10, "hit_dual"),
+            "secondary": batch_stats(history.get("secondary") or []),
+            "secondary_dual": batch_stats(history.get("secondary") or [], 10, "hit_dual"),
+            "parlay": {
+                "settled": len(parlay_settled),
+                "hits": sum(1 for row in parlay_settled if row.get("hit")),
+                "rate": round(sum(1 for row in parlay_settled if row.get("hit")) / len(parlay_settled) * 100, 1) if parlay_settled else None,
+            },
+            "recent": list(reversed((history.get("primary") or []) + (history.get("secondary") or [])))[:30],
+        },
+        "ledger": {
+            "initial": ledger.get("initial", 1000),
+            "balance": round(ledger.get("balance", 1000), 2),
+            "invested": round(ledger.get("invested", 0), 2),
+            "payout": round(ledger.get("payout", 0), 2),
+            "profit": round(ledger.get("payout", 0) - ledger.get("invested", 0), 2),
+            "orders": ledger.get("orders") or [],
+        },
+    }
+
+
+def settle_only():
+    DATA.mkdir(exist_ok=True)
+    key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
+    history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
+    ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
+    board_doc = load("board.json", {})
+    if not key:
+        raise SystemExit("未配置 API_FOOTBALL_KEY，不能结算完场")
+    settle(history, ledger, key)
+    published = history_public(history, ledger)
+    board_doc.update(published)
+    board_doc["updated_at"] = iso(now_cst())
+    board_doc["beijing_now"] = now_cst().strftime("%Y-%m-%d %H:%M")
+    save("board.json", board_doc)
+    save("history.json", history)
+    save("ledger.json", ledger)
+    recent = published["history"]["recent"]
+    pending = sum(1 for row in recent if not row.get("settled"))
+    print(f"settle-only pending_recent={pending} beijing={board_doc['beijing_now']}")
+
+
 def main():
     DATA.mkdir(exist_ok=True)
+    if os.environ.get("SETTLE_ONLY", "").lower() in ("1", "true", "yes"):
+        settle_only()
+        return
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
     force_lottery = os.environ.get("REFRESH_LOTTERY", "").lower() in ("1", "true", "yes")
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
@@ -1784,8 +1851,7 @@ def main():
         except Exception as exc:
             sources["api_football"]["message"] = (sources["api_football"].get("message") or "") + f"；结算未完成：{exc}"[:180]
 
-    parlay_rows = history.get("parlays") or []
-    parlay_settled = [row for row in parlay_rows if row.get("settled")]
+    published = history_public(history, ledger)
     board_doc = {
         "ok": True,
         "updated_at": iso(now_cst()),
@@ -1800,29 +1866,7 @@ def main():
         "singles": singles,
         "board": [public(item) for item in board],
         "direction": [public(item) for item in direction_rows],
-        "direction_history": {
-            "single": batch_stats(history.get("direction") or [], 30, "hit"),
-            "dual": batch_stats(history.get("direction") or [], 30, "hit_dual"),
-            "recent": list(reversed(history.get("direction") or []))[:60],
-        },
-        "history": {
-            "primary": batch_stats(history.get("primary") or []),
-            "secondary": batch_stats(history.get("secondary") or []),
-            "parlay": {
-                "settled": len(parlay_settled),
-                "hits": sum(1 for row in parlay_settled if row.get("hit")),
-                "rate": round(sum(1 for row in parlay_settled if row.get("hit")) / len(parlay_settled) * 100, 1) if parlay_settled else None,
-            },
-            "recent": list(reversed((history.get("primary") or []) + (history.get("secondary") or [])))[:30],
-        },
-        "ledger": {
-            "initial": ledger.get("initial", 1000),
-            "balance": round(ledger.get("balance", 1000), 2),
-            "invested": round(ledger.get("invested", 0), 2),
-            "payout": round(ledger.get("payout", 0), 2),
-            "profit": round(ledger.get("payout", 0) - ledger.get("invested", 0), 2),
-            "orders": ledger.get("orders") or [],
-        },
+        **published,
         "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
     }
     save("board.json", board_doc)
