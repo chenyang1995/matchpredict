@@ -387,5 +387,22 @@
   "Genoa": {
     "lat": 44.40478,
     "lon": 8.94439
+  },
+  "Saint Gil": {
+    "lat": 50.82763,
+    "lon": 4.34389
+  },
+  "Victoria-Gasteiz": null,
+  "Getafe": {
+    "lat": 40.30571,
+    "lon": -3.73295
+  },
+  "Amadora": {
+    "lat": 38.75382,
+    "lon": -9.23083
+  },
+  "Westeros": {
+    "lat": 52.96682,
+    "lon": -113.98534
   }
 }
