@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T09:56:14+08:00",
-  "beijing_now": "2026-12-19 09:56",
+  "updated_at": "2026-12-19T09:58:31+08:00",
+  "beijing_now": "2026-12-19 09:58",
   "on_sale_count": 30,
   "listed_count": 4,
   "sale_dates": [
@@ -4509,14 +4509,14 @@
     },
     "primary_dual": {
       "settled": 6,
-      "hits": 0,
+      "hits": 5,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
         "completed": 6,
         "size": 10,
-        "hits": 0
+        "hits": 5
       }
     },
     "secondary": {
@@ -4533,14 +4533,14 @@
     },
     "secondary_dual": {
       "settled": 6,
-      "hits": 1,
+      "hits": 6,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
         "completed": 6,
         "size": 10,
-        "hits": 1
+        "hits": 6
       }
     },
     "parlay": {
@@ -4947,7 +4947,11 @@
         "hit": true,
         "score": "2:0",
         "result": "主胜",
-        "hit_dual": false
+        "hit_dual": true,
+        "dual": [
+          "主胜",
+          "客胜"
+        ]
       },
       {
         "id": "2026-12-19-周五002",
@@ -4965,7 +4969,11 @@
         "hit": true,
         "score": "3:1",
         "result": "主胜",
-        "hit_dual": false
+        "hit_dual": true,
+        "dual": [
+          "主胜",
+          "客胜"
+        ]
       },
       {
         "id": "2026-12-19-周五003",
@@ -4983,7 +4991,11 @@
         "hit": true,
         "score": "2:2",
         "result": "平",
-        "hit_dual": false
+        "hit_dual": true,
+        "dual": [
+          "主胜",
+          "平"
+        ]
       },
       {
         "id": "2026-12-19-周五004",
@@ -5001,7 +5013,11 @@
         "hit": true,
         "score": "2:6",
         "result": "客胜",
-        "hit_dual": false
+        "hit_dual": true,
+        "dual": [
+          "客胜",
+          "主胜"
+        ]
       },
       {
         "id": "2026-12-18-周五001",
@@ -5019,7 +5035,11 @@
         "hit": true,
         "score": "2:1",
         "result": "主胜",
-        "hit_dual": false
+        "hit_dual": true,
+        "dual": [
+          "主胜",
+          "平"
+        ]
       },
       {
         "id": "2026-12-19-周五008",

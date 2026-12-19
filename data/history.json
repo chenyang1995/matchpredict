@@ -32,7 +32,11 @@
       "hit": true,
       "score": "2:6",
       "result": "客胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "客胜",
+        "主胜"
+      ]
     },
     {
       "id": "2026-12-19-周五005",
@@ -50,7 +54,11 @@
       "hit": true,
       "score": "0:3",
       "result": "客胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "客胜",
+        "主胜"
+      ]
     },
     {
       "id": "2026-12-18-周五001",
@@ -68,7 +76,11 @@
       "hit": true,
       "score": "2:1",
       "result": "主胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "平"
+      ]
     },
     {
       "id": "2026-12-19-周五006",
@@ -86,7 +98,11 @@
       "hit": true,
       "score": "2:0",
       "result": "主胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "平"
+      ]
     },
     {
       "id": "2026-12-19-周五002",
@@ -104,7 +120,11 @@
       "hit": true,
       "score": "3:1",
       "result": "主胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "客胜"
+      ]
     },
     {
       "id": "2026-12-19-周五003",
@@ -122,7 +142,11 @@
       "hit": false,
       "score": "2:2",
       "result": "平",
-      "hit_dual": false
+      "hit_dual": false,
+      "dual": [
+        "主胜",
+        "客胜"
+      ]
     },
     {
       "id": "2026-12-19-周六013",
@@ -258,7 +282,11 @@
       "hit": true,
       "score": "2:1",
       "result": "主胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "平"
+      ]
     },
     {
       "id": "2026-12-19-周五004",
@@ -276,7 +304,11 @@
       "hit": true,
       "score": "2:6",
       "result": "客胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "客胜",
+        "主胜"
+      ]
     },
     {
       "id": "2026-12-19-周五003",
@@ -294,7 +326,11 @@
       "hit": true,
       "score": "2:2",
       "result": "平",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "平"
+      ]
     },
     {
       "id": "2026-12-19-周五002",
@@ -312,7 +348,11 @@
       "hit": true,
       "score": "3:1",
       "result": "主胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "客胜"
+      ]
     },
     {
       "id": "2026-12-19-周五006",
@@ -330,7 +370,11 @@
       "hit": true,
       "score": "2:0",
       "result": "主胜",
-      "hit_dual": false
+      "hit_dual": true,
+      "dual": [
+        "主胜",
+        "客胜"
+      ]
     },
     {
       "id": "2026-12-19-周五005",
