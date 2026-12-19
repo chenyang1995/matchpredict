@@ -1392,11 +1392,18 @@ def leg_from(match):
 def backfill_dual_hits(history):
     for track in ("primary", "secondary", "direction"):
         for row in history.get(track) or []:
-            if not row.get("settled") or row.get("hit_dual") is not None:
+            if not row.get("settled"):
                 continue
             result = row.get("result")
-            if result:
-                row["hit_dual"] = result in (row.get("dual") or row.get("pick") or [])
+            if not result:
+                continue
+            pick = row.get("pick") or []
+            dual = row.get("dual") or (pick if len(pick) > 1 else pick)
+            if not row.get("dual") and len(pick) > 1:
+                row["dual"] = list(pick)
+            row["hit_dual"] = result in dual
+            if len(pick) == 1:
+                row["hit"] = result in pick
 
 
 def history_public(history, ledger):
