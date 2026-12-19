@@ -381,11 +381,24 @@ async function renderPlanBook() {
   const log = document.getElementById("planLog");
   if (!body || !log) return;
   let plan = null;
+  let draws = null;
   try {
     plan = await fetchGithubJson("fc3d-plan.json");
   } catch {
     plan = null;
   }
+  try {
+    draws = await fetchGithubJson("fc3d.json");
+  } catch {
+    draws = null;
+  }
+  const lastDraw = draws && (draws.draws || []).slice(-1)[0];
+  const lastIssue = document.getElementById("planLastIssue");
+  const lastResult = document.getElementById("planLastResult");
+  const lastDate = document.getElementById("planLastDate");
+  if (lastDraw && lastIssue) lastIssue.textContent = lastDraw.issue || "—";
+  if (lastDraw && lastResult && lastDraw.n) lastResult.innerHTML = lastDraw.n.map((digit) => `<i>${digit}</i>`).join("");
+  if (lastDraw && lastDate) lastDate.textContent = lastDraw.date || "—";
   renderStake(plan);
   const rates = plan?.rates || {};
   body.innerHTML = [
