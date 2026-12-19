@@ -1,9 +1,81 @@
 {
   "initial": 1000,
-  "balance": 852.28,
-  "invested": 1050.0,
+  "balance": 752.28,
+  "invested": 1150.0,
   "payout": 902.28,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-19-周六013-2026-12-19-周六011",
+      "type": "2串1",
+      "label": "周六013 主胜 + 周六011 主胜",
+      "legs": [
+        {
+          "match_no": "周六013",
+          "label": "曼城 VS 赫尔城",
+          "api_fixture_id": 1557524,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.12,
+            "draw": 6.75,
+            "away": 10.2,
+            "handicap_home": 2.5,
+            "handicap_draw": 3.65,
+            "handicap_away": 2.15
+          }
+        },
+        {
+          "match_no": "周六011",
+          "label": "伯恩茅斯 VS 考文垂",
+          "api_fixture_id": 1557518,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.24,
+            "draw": 4.95,
+            "away": 7.65,
+            "handicap_home": 1.84,
+            "handicap_draw": 3.71,
+            "handicap_away": 3.06
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-19T17:49:20+08:00"
+    },
+    {
+      "id": "primary-2026-12-19-周六008",
+      "type": "首推单场",
+      "label": "周六008 塞维利亚 VS 桑德竞技 单选主胜 双选主胜/平",
+      "legs": [
+        {
+          "match_no": "周六008",
+          "label": "塞维利亚 VS 桑德竞技",
+          "api_fixture_id": 1570501,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.27,
+            "draw": 4.9,
+            "away": 6.75,
+            "handicap_home": 2.06,
+            "handicap_draw": 3.25,
+            "handicap_away": 2.9
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-19T17:49:20+08:00"
+    },
     {
       "id": "primary-2026-12-20-周日002",
       "type": "首推单场",
@@ -95,13 +167,15 @@
             "handicap_home": 2.93,
             "handicap_draw": 3.15,
             "handicap_away": 2.08
-          }
+          },
+          "result": "平",
+          "score": "0:0"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
+      "status": "未中",
       "payout": 0,
-      "profit": 0,
+      "profit": -50.0,
       "time": "2026-12-19T09:23:26+08:00"
     },
     {
