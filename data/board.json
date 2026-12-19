@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T12:59:53+08:00",
-  "beijing_now": "2026-12-19 12:59",
+  "updated_at": "2026-12-19T13:37:20+08:00",
+  "beijing_now": "2026-12-19 13:37",
   "on_sale_count": 38,
   "listed_count": 4,
   "sale_dates": [
@@ -4894,12 +4894,51 @@
     },
     "recent": [
       {
-        "id": "dir-1557523",
+        "api_fixture_id": 1550238,
+        "league": "意甲",
+        "match_no": "",
+        "home": "罗马",
+        "away": "尤文图斯",
+        "kickoff": "2026-12-20 03:45",
+        "single_rate": 52,
+        "dual_rate": 77,
+        "confidence": 58,
+        "league_id": 135,
+        "price": 1.95,
+        "book_count": 3,
+        "spread": 1.9,
+        "gap": 27,
+        "id": "dir-1550238",
+        "date": "2026-12-19",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "api_fixture_id": 1557523,
         "league": "英超",
-        "match_no": "周六016",
+        "match_no": "",
         "home": "利物浦",
         "away": "热刺",
         "kickoff": "2026-12-20 01:30",
+        "single_rate": 54,
+        "dual_rate": 82,
+        "confidence": 60,
+        "league_id": 39,
+        "price": 1.85,
+        "book_count": 3,
+        "spread": 0.6,
+        "gap": 26,
+        "id": "dir-1557523",
+        "date": "2026-12-19",
         "pick": [
           "主胜"
         ],
@@ -4907,43 +4946,28 @@
           "主胜",
           "平"
         ],
-        "single_rate": 53,
-        "dual_rate": 78,
-        "api_fixture_id": 1557523,
         "settled": false,
         "hit": null,
         "hit_dual": null,
         "score": ""
       },
       {
-        "id": "dir-1552262",
-        "league": "荷甲",
-        "match_no": "周六014",
-        "home": "SBV精英",
-        "away": "阿尔克马",
-        "kickoff": "2026-12-19 23:30",
-        "pick": [
-          "客胜"
-        ],
-        "dual": [
-          "客胜",
-          "平"
-        ],
-        "single_rate": 55,
-        "dual_rate": 78,
-        "api_fixture_id": 1552262,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1575264",
-        "league": "德甲",
-        "match_no": "周六010",
-        "home": "埃弗斯堡",
-        "away": "汉堡",
-        "kickoff": "2026-12-19 22:30",
+        "api_fixture_id": 1557519,
+        "league": "英超",
+        "match_no": "",
+        "home": "布伦特",
+        "away": "纽卡斯尔",
+        "kickoff": "2026-12-19 20:30",
+        "single_rate": 54,
+        "dual_rate": 81,
+        "confidence": 61,
+        "league_id": 39,
+        "price": 1.95,
+        "book_count": 3,
+        "spread": 0.4,
+        "gap": 27,
+        "id": "dir-1557519",
+        "date": "2026-12-19",
         "pick": [
           "主胜"
         ],
@@ -4951,21 +4975,28 @@
           "主胜",
           "平"
         ],
-        "single_rate": 56,
-        "dual_rate": 78,
-        "api_fixture_id": 1575264,
         "settled": false,
         "hit": null,
         "hit_dual": null,
         "score": ""
       },
       {
-        "id": "dir-1570501",
+        "api_fixture_id": 1570501,
         "league": "西甲",
-        "match_no": "周六008",
+        "match_no": "",
         "home": "塞维利亚",
         "away": "桑德竞技",
         "kickoff": "2026-12-19 21:00",
+        "single_rate": 60,
+        "dual_rate": 81,
+        "confidence": 68,
+        "league_id": 140,
+        "price": 1.5,
+        "book_count": 3,
+        "spread": 2.4,
+        "gap": 39,
+        "id": "dir-1570501",
+        "date": "2026-12-19",
         "pick": [
           "主胜"
         ],
@@ -4973,65 +5004,28 @@
           "主胜",
           "平"
         ],
-        "single_rate": 63,
-        "dual_rate": 83,
-        "api_fixture_id": 1570501,
         "settled": false,
         "hit": null,
         "hit_dual": null,
         "score": ""
       },
       {
-        "id": "dir-1570500",
-        "league": "西甲",
-        "match_no": "周日004",
-        "home": "巴列卡诺",
-        "away": "马拉加",
-        "kickoff": "2026-12-20 21:00",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 64,
-        "dual_rate": 85,
-        "api_fixture_id": 1570500,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1552265",
+        "api_fixture_id": 1552265,
         "league": "荷甲",
-        "match_no": "周日002",
+        "match_no": "",
         "home": "奈梅亨",
         "away": "海牙",
         "kickoff": "2026-12-20 19:15",
-        "pick": [
-          "主胜"
-        ],
-        "dual": [
-          "主胜",
-          "平"
-        ],
-        "single_rate": 65,
+        "single_rate": 63,
         "dual_rate": 84,
-        "api_fixture_id": 1552265,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1653659",
-        "league": "法国杯",
-        "match_no": "周日005",
-        "home": "里昂",
-        "away": "南锡",
-        "kickoff": "2026-12-20 21:45",
+        "confidence": 71,
+        "league_id": 88,
+        "price": 1.45,
+        "book_count": 3,
+        "spread": 2.1,
+        "gap": 42,
+        "id": "dir-1552265",
+        "date": "2026-12-19",
         "pick": [
           "主胜"
         ],
@@ -5039,21 +5033,28 @@
           "主胜",
           "平"
         ],
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "api_fixture_id": 1570500,
+        "league": "西甲",
+        "match_no": "",
+        "home": "巴列卡诺",
+        "away": "马拉加",
+        "kickoff": "2026-12-20 21:00",
         "single_rate": 66,
-        "dual_rate": 86,
-        "api_fixture_id": 1653659,
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
-      },
-      {
-        "id": "dir-1557518",
-        "league": "英超",
-        "match_no": "周六011",
-        "home": "伯恩茅斯",
-        "away": "考文垂",
-        "kickoff": "2026-12-19 23:00",
+        "dual_rate": 89,
+        "confidence": 73,
+        "league_id": 140,
+        "price": 1.6,
+        "book_count": 3,
+        "spread": 2.4,
+        "gap": 43,
+        "id": "dir-1570500",
+        "date": "2026-12-19",
         "pick": [
           "主胜"
         ],
@@ -5061,21 +5062,57 @@
           "主胜",
           "平"
         ],
-        "single_rate": 69,
-        "dual_rate": 88,
-        "api_fixture_id": 1557518,
         "settled": false,
         "hit": null,
         "hit_dual": null,
         "score": ""
       },
       {
-        "id": "dir-1557517",
+        "api_fixture_id": 1575264,
+        "league": "德甲",
+        "match_no": "",
+        "home": "埃弗斯堡",
+        "away": "汉堡",
+        "kickoff": "2026-12-19 22:30",
+        "single_rate": 67,
+        "dual_rate": 85,
+        "confidence": 77,
+        "league_id": 78,
+        "price": 1.73,
+        "book_count": 3,
+        "spread": 2.1,
+        "gap": 49,
+        "id": "dir-1575264",
+        "date": "2026-12-19",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "平"
+        ],
+        "settled": false,
+        "hit": null,
+        "hit_dual": null,
+        "score": ""
+      },
+      {
+        "api_fixture_id": 1557517,
         "league": "英超",
-        "match_no": "周日012",
+        "match_no": "",
         "home": "阿森纳",
         "away": "曼联",
         "kickoff": "2026-12-21 00:30",
+        "single_rate": 69,
+        "dual_rate": 90,
+        "confidence": 78,
+        "league_id": 39,
+        "price": 1.38,
+        "book_count": 3,
+        "spread": 1.6,
+        "gap": 48,
+        "id": "dir-1557517",
+        "date": "2026-12-19",
         "pick": [
           "主胜"
         ],
@@ -5083,21 +5120,28 @@
           "主胜",
           "平"
         ],
-        "single_rate": 71,
-        "dual_rate": 89,
-        "api_fixture_id": 1557517,
         "settled": false,
         "hit": null,
         "hit_dual": null,
         "score": ""
       },
       {
-        "id": "dir-1557524",
+        "api_fixture_id": 1557518,
         "league": "英超",
-        "match_no": "周六013",
-        "home": "曼城",
-        "away": "赫尔城",
+        "match_no": "",
+        "home": "伯恩茅斯",
+        "away": "考文垂",
         "kickoff": "2026-12-19 23:00",
+        "single_rate": 70,
+        "dual_rate": 89,
+        "confidence": 80,
+        "league_id": 39,
+        "price": 1.38,
+        "book_count": 3,
+        "spread": 0.2,
+        "gap": 51,
+        "id": "dir-1557518",
+        "date": "2026-12-19",
         "pick": [
           "主胜"
         ],
@@ -5105,9 +5149,6 @@
           "主胜",
           "平"
         ],
-        "single_rate": 73,
-        "dual_rate": 89,
-        "api_fixture_id": 1557524,
         "settled": false,
         "hit": null,
         "hit_dual": null,
