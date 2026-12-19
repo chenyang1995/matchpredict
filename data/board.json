@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T22:45:16+08:00",
-  "beijing_now": "2026-12-19 22:45",
+  "updated_at": "2026-12-19T22:54:30+08:00",
+  "beijing_now": "2026-12-19 22:54",
   "on_sale_count": 20,
   "listed_count": 4,
   "sale_dates": [
@@ -3996,27 +3996,27 @@
   ],
   "direction_history": {
     "single": {
-      "settled": 2,
+      "settled": 3,
       "hits": 1,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 2,
+        "completed": 3,
         "size": 100,
         "hits": 1
       }
     },
     "dual": {
-      "settled": 2,
-      "hits": 1,
+      "settled": 3,
+      "hits": 2,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 2,
+        "completed": 3,
         "size": 100,
-        "hits": 1
+        "hits": 2
       }
     },
     "recent": [
@@ -4365,10 +4365,12 @@
           "主胜",
           "平"
         ],
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "hit_dual": true,
+        "score": "1:1",
+        "result": "平",
+        "settled_at": "2026-12-19T22:54:30+08:00"
       },
       {
         "api_fixture_id": 1550238,
@@ -16342,7 +16344,7 @@
   "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "health": {
     "status": "正常",
-    "count": 20,
-    "last_success": "2026-12-19 22:45"
+    "count": 5,
+    "last_success": "2026-12-19 22:54"
   }
 }
