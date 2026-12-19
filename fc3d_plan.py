@@ -9,7 +9,7 @@
 import json
 import subprocess
 import sys
-from datetime import date
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -33,7 +33,7 @@ def fetch_page(page_no):
     )
     raw = subprocess.check_output(
         [
-            "curl", "-fsS", "--max-time", "40", "--compressed",
+            "curl", "-fsS", "--retry", "2", "--retry-delay", "5", "--max-time", "40", "--compressed",
             "-H", "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
             "-H", "Referer: https://www.cwl.gov.cn/ygkj/kjgg/",
             "-H", "Accept: application/json,text/javascript,*/*;q=0.8",
@@ -46,10 +46,13 @@ def fetch_page(page_no):
     for item in body.get("result") or []:
         red = str(item.get("red") or "")
         parts = [int(x) for x in red.split(",") if x != ""]
-        if len(parts) != 3:
+        if len(parts) != 3 or any(n < 0 or n > 9 for n in parts):
+            continue
+        issue = str(item.get("code") or "")
+        if len(issue) != 7 or not issue.isdigit():
             continue
         rows.append({
-            "issue": str(item.get("code") or ""),
+            "issue": issue,
             "date": str(item.get("date") or "").split("(")[0],
             "n": parts,
         })
@@ -61,12 +64,15 @@ def fetch_new(known):
     for page in range(1, 6):
         rows = fetch_page(page)
         if not rows:
+            if page == 1:
+                raise ValueError("福彩接口未返回可用开奖")
             break
         fresh = [row for row in rows if row["issue"] not in known]
         found.extend(fresh)
+        known.update(row["issue"] for row in fresh)
         if len(fresh) != len(rows):
             break
-    return found
+    return list({r["issue"]: r for r in found}.values())
 
 
 def next_issue(issue, draw_date):
@@ -351,6 +357,8 @@ def settle(plan, draws):
     plan["history"].append({
         "issue": ticket["issue"],
         "result": "".join(str(part) for part in found["n"]),
+        "pick100": ticket["pick100"], "pick500": ticket["pick500"],
+        "hundreds": ticket["hundreds"], "date": found["date"],
         "straight": ticket["straight"],
         "zu": ticket["zu"],
         "hit": hit,
@@ -433,7 +441,7 @@ def main():
             draws.sort(key=lambda row: row["issue"])
             doc["draws"] = draws
             doc["count"] = len(draws)
-            doc["fetched_at"] = date.today().isoformat()
+            doc["fetched_at"] = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
             save_json(DRAWS_PATH, doc)
     if PLAN_PATH.exists():
         plan = load_json(PLAN_PATH)
@@ -455,7 +463,10 @@ def main():
             break
         if open_issue == open_before and not did_settle:
             break
-    if settled or published or added or added_stake or not PLAN_PATH.exists():
+    if not offline:
+        plan["checked_at"] = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="minutes")
+        plan["last_draw"] = draws[-1]
+    if not offline or settled or published or added or added_stake or not PLAN_PATH.exists():
         save_json(PLAN_PATH, plan)
     open_issue = (plan.get("open") or {}).get("issue")
     print(f"draws {len(draws)} added {len(added)} open {open_issue} settled {settled} published {published}")

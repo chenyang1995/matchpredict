@@ -1,0 +1,25 @@
+{
+  "count": 911,
+  "old": {
+    "single": 450,
+    "dual": 697,
+    "draws": 225,
+    "draw_hits": 3,
+    "surprises": 0,
+    "caught": 0,
+    "stakes": 0,
+    "profit": 0,
+    "brier": 0.6109
+  },
+  "new": {
+    "single": 449,
+    "dual": 699,
+    "draws": 225,
+    "draw_hits": 3,
+    "surprises": 0,
+    "caught": 0,
+    "stakes": 0,
+    "profit": 0,
+    "brier": 0.6113
+  }
+}

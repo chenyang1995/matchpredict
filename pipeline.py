@@ -8,6 +8,7 @@ The key is read from the environment and is never written into JSON or the page.
 from __future__ import annotations
 
 import json
+import comparison
 import math
 import os
 import re
@@ -301,19 +302,58 @@ def fetch_book_odds(fixture_id, key):
     }
 
 
+def kickoff_at(match):
+    try:
+        return datetime.strptime(match.get("kickoff") or "", "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+    except ValueError:
+        return None
+
+
+def match_started(match, now=None):
+    kick = kickoff_at(match)
+    if not kick:
+        return False
+    return kick <= (now or now_cst())
+
+
+def still_on_board(match, now=None):
+    """Keep a match through kickoff so the page can mark 已开赛. Drop it after full time."""
+    kick = kickoff_at(match)
+    if not kick:
+        return True
+    current = now or now_cst()
+    return kick > current - timedelta(hours=3, minutes=30)
+
+
 def upcoming(matches):
     kept = []
     current = now_cst()
     for match in matches:
-        try:
-            kick = datetime.strptime(match["kickoff"], "%Y-%m-%d %H:%M").replace(tzinfo=CST)
-        except ValueError:
+        kick = kickoff_at(match)
+        if kick is None:
             kept.append(match)
             continue
-        if kick > current - timedelta(minutes=5):
+        if still_on_board(match, current):
             match["kickoff_dt"] = kick.isoformat()
+            match["started"] = kick <= current
             kept.append(match)
     return kept
+
+
+def carry_started(previous, seen, now=None):
+    """Lottery pages drop a match after kickoff. Keep the last scored row until full time."""
+    current = now or now_cst()
+    carried = {"primary": [], "secondary": [], "board": []}
+    for section in carried:
+        for row in previous.get(section) or []:
+            key = row.get("match_no") or ""
+            if not key or key in seen or not match_started(row, current) or not still_on_board(row, current):
+                continue
+            item = dict(row)
+            item["started"] = True
+            carried[section].append(item)
+            seen.add(key)
+    return carried
 
 
 def sale_window():
@@ -752,6 +792,273 @@ def cut_roles(lam, missing, roles):
     return lam * max(0.90, 1 - cut), notes
 
 
+def _as_cst(when):
+    if when is None:
+        return None
+    if getattr(when, "tzinfo", None) is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return when.astimezone(CST)
+
+
+def league_history(book, fixture, now):
+    """Finished league rows already cached for Dixon-Coles. Empty if the fit has no sample."""
+    if not book or not fixture:
+        return []
+    league = fixture.get("league") or {}
+    teams = fixture.get("teams") or {}
+    league_id, season = league.get("id"), league.get("season")
+    home_id = (teams.get("home") or {}).get("id")
+    away_id = (teams.get("away") or {}).get("id")
+    cup = (league.get("type") or "").lower() == "cup" or league_id in CUP_IDS
+    if not cup and league_id and season is not None:
+        return book._rows(league_id, season - 1, now) + book._rows(league_id, season, now)
+    rows = []
+    for team_id in (home_id, away_id):
+        domestic = book.domestic(team_id, season) if team_id else None
+        if domestic and season is not None:
+            rows.extend(book._rows(domestic, season - 1, now) + book._rows(domestic, season, now))
+    return rows
+
+
+def build_elo(rows):
+    elo = {}
+    ordered = sorted((row for row in rows if row[4] is not None), key=lambda row: row[4])
+    for home_id, away_id, gh, ga, _when in ordered:
+        if home_id is None or away_id is None or gh is None or ga is None:
+            continue
+        elo.setdefault(home_id, 1500.0)
+        elo.setdefault(away_id, 1500.0)
+        expect = 1 / (1 + 10 ** ((elo[away_id] - (elo[home_id] + 60)) / 400))
+        score = 1.0 if gh > ga else 0.5 if gh == ga else 0.0
+        elo[home_id] += 20 * (score - expect)
+        elo[away_id] += 20 * ((1 - score) - (1 - expect))
+    return elo
+
+
+def side_form(rows, team_id, before, home_only=None, limit=5):
+    picked = []
+    for home_id, away_id, gh, ga, when in rows:
+        when = _as_cst(when)
+        if not when or when >= before or team_id not in (home_id, away_id):
+            continue
+        is_home = home_id == team_id
+        if home_only is True and not is_home:
+            continue
+        if home_only is False and is_home:
+            continue
+        gf, ga_ = (gh, ga) if is_home else (ga, gh)
+        points = 3 if gf > ga_ else 1 if gf == ga_ else 0
+        picked.append((when, points, gf, ga_))
+    picked.sort(key=lambda item: item[0])
+    return picked[-limit:]
+
+
+def form_text(label, games):
+    if not games:
+        return f"{label}暂无"
+    points = sum(item[1] for item in games)
+    gf = sum(item[2] for item in games)
+    ga = sum(item[3] for item in games)
+    return f"{label}近{len(games)}场{points}分，进{gf}失{ga}"
+
+
+def team_recent_kicks(team_id, key, cache):
+    if not team_id or not key:
+        return []
+    if team_id in cache:
+        return cache[team_id]
+    kicks = []
+    try:
+        payload = api_get(f"/fixtures?team={team_id}&last=8", key)
+        for fixture in payload.get("response") or []:
+            status = (((fixture.get("fixture") or {}).get("status") or {}).get("short")) or ""
+            if status not in {"FT", "AET", "PEN"}:
+                continue
+            raw = ((fixture.get("fixture") or {}).get("date")) or ""
+            try:
+                kicks.append(datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(CST))
+            except ValueError:
+                continue
+    except Exception:
+        kicks = []
+    cache[team_id] = kicks
+    return kicks
+
+
+def rest_days(team_id, kickoff, key, cache, rows):
+    before = kickoff
+    kicks = [when for when in team_recent_kicks(team_id, key, cache) if when < before]
+    source = "近期赛程"
+    if not kicks:
+        source = "联赛完场"
+        for home_id, away_id, _gh, _ga, when in rows:
+            when = _as_cst(when)
+            if when and when < before and team_id in (home_id, away_id):
+                kicks.append(when)
+    if not kicks:
+        return None, "休息天数暂无"
+    last = max(kicks)
+    days = (before.date() - last.date()).days
+    return days, f"休息{days}天（{source}）"
+
+
+def h2h_games(book, home_id, away_id, before, key):
+    found = []
+    if book:
+        for block in book.raw.values():
+            for item in block.get("rows") or []:
+                if {item.get("h"), item.get("a")} != {home_id, away_id}:
+                    continue
+                try:
+                    when = datetime.fromisoformat(item["t"]).astimezone(CST)
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if when < before:
+                    found.append((when, item.get("h"), item.get("gh"), item.get("ga")))
+    if len(found) < 1 and key and home_id and away_id:
+        try:
+            payload = api_get(f"/fixtures/headtohead?h2h={home_id}-{away_id}&last=5", key)
+            for fixture in payload.get("response") or []:
+                status = (((fixture.get("fixture") or {}).get("status") or {}).get("short")) or ""
+                if status not in {"FT", "AET", "PEN"}:
+                    continue
+                raw = ((fixture.get("fixture") or {}).get("date")) or ""
+                goals = fixture.get("goals") or {}
+                teams = fixture.get("teams") or {}
+                try:
+                    when = datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(CST)
+                except ValueError:
+                    continue
+                if when < before and goals.get("home") is not None and goals.get("away") is not None:
+                    found.append((when, (teams.get("home") or {}).get("id"), goals.get("home"), goals.get("away")))
+        except Exception:
+            pass
+    found.sort(key=lambda item: item[0])
+    uniq = []
+    seen = set()
+    for item in found:
+        token = item[0].isoformat()
+        if token in seen:
+            continue
+        seen.add(token)
+        uniq.append(item)
+    return uniq[-5:]
+
+
+def prematch_adjust(book, fixture, home_id, away_id, kickoff_text, key, recent_cache, lam_h, lam_a):
+    """Small pre-match corrections. Missing samples stay textual and do not invent a score."""
+    note = {"lam_h": lam_h, "lam_a": lam_a, "grade_adj": 0, "text": "", "home_elo": None, "away_elo": None, "same_league": False}
+    try:
+        kickoff = datetime.strptime(kickoff_text, "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+    except ValueError:
+        note["text"] = "开球时间无法对齐，休息、近况和交锋未计入。"
+        return note
+    now = now_cst()
+    rows = league_history(book, fixture, now)
+    league = (fixture or {}).get("league") or {}
+    cup = (league.get("type") or "").lower() == "cup" or league.get("id") in CUP_IDS
+    note["same_league"] = not cup
+    home_rest, home_rest_text = rest_days(home_id, kickoff, key, recent_cache, rows)
+    away_rest, away_rest_text = rest_days(away_id, kickoff, key, recent_cache, rows)
+    if home_rest is not None and home_rest < 3:
+        lam_h *= 0.97
+        note["grade_adj"] -= 2
+    elif home_rest is not None and home_rest > 6:
+        note["grade_adj"] -= 1
+    if away_rest is not None and away_rest < 3:
+        lam_a *= 0.97
+        note["grade_adj"] -= 2
+    elif away_rest is not None and away_rest > 6:
+        note["grade_adj"] -= 1
+    home_home = side_form(rows, home_id, kickoff, True)
+    away_away = side_form(rows, away_id, kickoff, False)
+    if len(home_home) >= 3 and len(away_away) >= 3:
+        home_ppg = sum(item[1] for item in home_home) / len(home_home)
+        away_ppg = sum(item[1] for item in away_away) / len(away_away)
+        if home_ppg - away_ppg >= 1.0:
+            lam_h *= 1.03
+            lam_a *= 0.98
+            note["grade_adj"] += 2
+        elif away_ppg - home_ppg >= 1.0:
+            lam_a *= 1.03
+            lam_h *= 0.98
+            note["grade_adj"] -= 2
+    meetings = h2h_games(book, home_id, away_id, kickoff, key)
+    h2h_text = "直接交锋暂无"
+    if meetings:
+        home_wins = draws = away_wins = 0
+        for _when, host, gh, ga in meetings:
+            home_goals, away_goals = (gh, ga) if host == home_id else (ga, gh)
+            if home_goals > away_goals:
+                home_wins += 1
+            elif home_goals == away_goals:
+                draws += 1
+            else:
+                away_wins += 1
+        h2h_text = f"直接交锋近{len(meetings)}场，主队{home_wins}胜{draws}平{away_wins}负"
+        if len(meetings) >= 3:
+            if home_wins - away_wins >= 2:
+                lam_h *= 1.02
+                note["grade_adj"] += 1
+            elif away_wins - home_wins >= 2:
+                lam_a *= 1.02
+                note["grade_adj"] -= 1
+    if note["same_league"] and rows:
+        elo = build_elo(rows)
+        note["home_elo"] = elo.get(home_id)
+        note["away_elo"] = elo.get(away_id)
+    note["lam_h"], note["lam_a"] = lam_h, lam_a
+    note["grade_adj"] = max(-6, min(6, note["grade_adj"]))
+    note["text"] = (
+        f"休息：主队{home_rest_text}，客队{away_rest_text}。"
+        f"主客场：{form_text('主队主场', home_home)}；{form_text('客队客场', away_away)}。"
+        f"{h2h_text}，只作说明和微调。"
+    )
+    return note
+
+
+def elo_compare(prematch, model_top):
+    home_elo, away_elo = prematch.get("home_elo"), prematch.get("away_elo")
+    if home_elo is None or away_elo is None:
+        return "ELO：样本不足或不是同一联赛，不和 Dixon-Coles 对比。", 0
+    gap = (home_elo + 60) - away_elo
+    expect = 1 / (1 + 10 ** (-gap / 400))
+    if gap >= 40:
+        elo_top = "主胜"
+    elif gap <= -40:
+        elo_top = "客胜"
+    else:
+        elo_top = "接近"
+    text = f"球队实力 ELO：主队{home_elo:.0f}，客队{away_elo:.0f}，主场修正后主队预期得分{expect:.2f}。"
+    if not model_top or elo_top == "接近":
+        return text + "双方接近，不改方向。", 0
+    if elo_top == model_top:
+        return text + f"ELO 与 Dixon-Coles 同看{model_top}。", 2
+    return text + f"ELO 看{elo_top}，Dixon-Coles 看{model_top}，只作对照，不替换 20/80。", -2
+
+
+def strength_text(table, home_id, away_id, home_rate, away_rate, prematch):
+    home, away = table_row(table, home_id), table_row(table, away_id)
+    bits = ["球队实力："]
+    if home:
+        bits.append(f"主队第{home.get('rank')}名{home.get('points')}分")
+    else:
+        bits.append("主队积分暂无")
+    if away:
+        bits.append(f"，客队第{away.get('rank')}名{away.get('points')}分")
+    else:
+        bits.append("，客队积分暂无")
+    if home_rate and away_rate:
+        bits.append(
+            f"。进攻防守：主队{home_rate['attack']:+.2f}/{home_rate['defense']:+.2f}，"
+            f"客队{away_rate['attack']:+.2f}/{away_rate['defense']:+.2f}"
+        )
+    if prematch.get("home_elo") is not None and prematch.get("away_elo") is not None:
+        bits.append(f"。ELO {prematch['home_elo']:.0f} 对 {prematch['away_elo']:.0f}")
+    bits.append("。")
+    return "".join(bits)
+
+
 def poisson(k, lam):
     return math.exp(-lam) * lam**k / math.factorial(k)
 
@@ -1071,6 +1378,20 @@ def remember(history, track, row):
     bucket.append(row)
 
 
+def remember_day(history, row):
+    bucket = history.setdefault("listed", [])
+    for item in bucket:
+        if item.get("id") != row["id"]:
+            continue
+        if item.get("settled") or item.get("result"):
+            return
+        for key in ("date", "track", "match_no", "home", "away", "kickoff", "pick", "dual", "confidence", "single_rate", "api_fixture_id"):
+            if key in row:
+                item[key] = row[key]
+        return
+    bucket.append(row)
+
+
 def batch_stats(rows, size=10, hit_key="hit"):
     settled = sorted((row for row in rows if row.get("settled")), key=lambda row: row.get("kickoff") or "")
     hits = sum(1 for row in settled if row.get(hit_key))
@@ -1174,7 +1495,7 @@ def direction_candidates(fixtures, limit=DIRECTION_LIMIT):
     return [fixture for _when, fixture in chosen[:limit]]
 
 
-def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book=None):
+def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book=None, recent_cache=None):
     """Model-only single and double. No 体彩 odds and no listing grade."""
     info = fixture.get("fixture") or {}
     league = fixture.get("league") or {}
@@ -1185,10 +1506,12 @@ def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book
     kickoff = when.strftime("%Y-%m-%d %H:%M")
     fid = info.get("id")
     injury_note = "未取到伤停"
+    needs, missing = {}, []
     weather = {"label": "—", "harsh": False}
     home_rate = away_rate = None
     lam_h = lam_a = None
     model = None
+    prematch = None
     try:
         found, _why = weather_for((info.get("venue") or {}).get("city") or "", kickoff, geo_cache)
         if found:
@@ -1229,6 +1552,10 @@ def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book
             lam_h, lam_a, rest_note = rest_stars(lam_h, lam_a, needs)
             if rest_note:
                 injury_note = f"{injury_note}。{rest_note}"
+            if recent_cache is None:
+                recent_cache = {}
+            prematch = prematch_adjust(book, fixture, home_id, away_id, kickoff, key, recent_cache, lam_h, lam_a)
+            lam_h, lam_a = prematch["lam_h"], prematch["lam_a"]
             model = score_matrix(lam_h, lam_a, rated["rho"])
     except Exception as exc:
         injury_note = f"动态数据不完整：{exc}"[:80]
@@ -1252,9 +1579,16 @@ def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book
             f"客队进攻{away_rate['attack']:+.2f}、防守{away_rate['defense']:+.2f}。"
             f"主场优势{rated['home_adv']:.2f}。本场期望进球{lam_h:.2f}对{lam_a:.2f}。"
         )
+        if prematch:
+            elo_note, _elo_adj = elo_compare(prematch, single_name)
+            context += prematch.get("text") or ""
+            context += elo_note
     elif not model_points:
         context += "这场联赛的完场还不够，进攻和防守没估出来。"
     return {
+        "_needs": needs, "_harsh": weather.get("harsh"),
+        "_missing": {side: [pid for tid, pid, name in missing if tid == team and pid]
+                     for side, team in (("home", home_id), ("away", away_id))},
         "match_no": "",
         "league": FOCUS_LEAGUE_IDS.get(league.get("id")) or (league.get("name") or ""),
         "home": chinese_team((teams.get("home") or {}).get("name")),
@@ -1299,17 +1633,23 @@ def result_label(home_goals, away_goals):
 
 def settle(history, ledger, key):
     pending_ids = []
-    for track in ("primary", "secondary", "direction"):
+    for track in ("primary", "secondary", "direction", "listed"):
         for row in history.get(track) or []:
             if not row.get("settled") and row.get("api_fixture_id"):
                 pending_ids.append(str(row["api_fixture_id"]))
+    paired = [p for p in history.get("comparison", []) if not p.get("result") and not p.get("void")]
+    pending_ids.extend(str(p["api_fixture_id"]) for p in paired)
     for order in ledger.get("orders") or []:
         if order.get("status") == "待结算":
             for leg in order.get("legs") or []:
                 if leg.get("api_fixture_id"):
                     pending_ids.append(str(leg["api_fixture_id"]))
+    for ticket in history.get("parlays", []):
+        if not ticket.get("settled"):
+            pending_ids.extend(str(fid) for fid in ticket.get("api_fixture_ids", []) if fid)
     pending_ids = list(dict.fromkeys(pending_ids))
     finished = {}
+    regular = {}
     if key and pending_ids:
         for offset in range(0, len(pending_ids), 20):
             chunk = "-".join(pending_ids[offset:offset + 20])
@@ -1317,9 +1657,22 @@ def settle(history, ledger, key):
             for fixture in payload.get("response") or []:
                 short = ((fixture.get("fixture") or {}).get("status") or {}).get("short")
                 goals = fixture.get("goals") or {}
+                fid = str(fixture["fixture"]["id"])
+                if short in ("CANC", "ABD", "AWD", "WO"):
+                    regular[fid] = "void"
+                if short in ("FT", "AET", "PEN"):
+                    ft = goals if short == "FT" else (fixture.get("score") or {}).get("fulltime") or {}
+                    if ft.get("home") is not None and ft.get("away") is not None:
+                        regular[fid] = result_label(ft["home"], ft["away"])
                 if short in ("FT", "AET", "PEN") and goals.get("home") is not None and goals.get("away") is not None:
                     finished[str(fixture["fixture"]["id"])] = (goals["home"], goals["away"])
-    for track in ("primary", "secondary", "direction"):
+    for pair in paired:
+        result = regular.get(str(pair["api_fixture_id"]))
+        if result == "void":
+            pair["void"] = True
+        elif result:
+            pair["result"] = result
+    for track in ("primary", "secondary", "direction", "listed"):
         for row in history.get(track) or []:
             if row.get("settled"):
                 continue
@@ -1426,6 +1779,8 @@ def history_public(history, ledger):
                 "hits": sum(1 for row in parlay_settled if row.get("hit")),
                 "rate": round(sum(1 for row in parlay_settled if row.get("hit")) / len(parlay_settled) * 100, 1) if parlay_settled else None,
             },
+            "listed": list(reversed(history.get("listed") or ((history.get("primary") or []) + (history.get("secondary") or [])))),
+            "parlays": list(reversed(parlay_rows)),
             "recent": list(reversed((history.get("primary") or []) + (history.get("secondary") or [])))[:30],
         },
         "ledger": {
@@ -1450,8 +1805,11 @@ def settle_only():
     settle(history, ledger, key)
     published = history_public(history, ledger)
     board_doc.update(published)
+    board_doc["comparison"] = comparison.publish(history)
     board_doc["updated_at"] = iso(now_cst())
     board_doc["beijing_now"] = now_cst().strftime("%Y-%m-%d %H:%M")
+    import build_search
+    history["search"] = build_search.record_current(board_doc, history)
     save("board.json", board_doc)
     save("history.json", history)
     save("ledger.json", ledger)
@@ -1469,10 +1827,12 @@ def main():
     force_lottery = os.environ.get("REFRESH_LOTTERY", "").lower() in ("1", "true", "yes")
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
+    previous_board = load("board.json", {})
     odds_state = load("odds_state.json", {})
     geo_cache = load("geo_cache.json", {})
     table_cache = {}
     squad_cache = {}
+    recent_cache = {}
     book = RatingBook(key) if key else None
     sources = {"lottery": {}, "api_football": {"ok": False, "message": "未配置 API_FOOTBALL_KEY"}, "weather": {"ok": False, "message": "未请求"}}
     try:
@@ -1511,11 +1871,13 @@ def main():
         context_rest = ""
         lineup = "未公布"
         lineup_confirmed = False
+        needs, ready, missing = {}, [], []
         weather = {"label": "—", "harsh": False}
         api_fixture_id = None
         home_id = away_id = None
         home_rate = away_rate = None
         lam_h = lam_a = None
+        prematch = None
         if fixture:
             api_fixture_id = fixture["fixture"]["id"]
             home_id = fixture["teams"]["home"]["id"]
@@ -1564,6 +1926,8 @@ def main():
                         context_rest = rest_note
                     else:
                         context_rest = ""
+                    prematch = prematch_adjust(book, fixture, home_id, away_id, match["kickoff"], key, recent_cache, lam_h, lam_a)
+                    lam_h, lam_a = prematch["lam_h"], prematch["lam_a"]
                     model = score_matrix(lam_h, lam_a, rated["rho"])
                     lineups = api_get(f"/fixtures/lineups?fixture={api_fixture_id}", key)
                     ready = [item for item in (lineups.get("response") or []) if item.get("startXI")]
@@ -1628,8 +1992,22 @@ def main():
             context += "这场联赛的完场还不够，进攻和防守没估出来。"
         if context_rest:
             context += context_rest
+        form_adj = 0
+        if prematch:
+            elo_note, elo_adj = elo_compare(prematch, model_top)
+            form_adj = max(-6, min(6, (prematch.get("grade_adj") or 0) + elo_adj))
+            table = []
+            if fixture and key:
+                try:
+                    table = league_table(fixture, key, table_cache)
+                except Exception:
+                    table = []
+            context += strength_text(table, home_id, away_id, home_rate, away_rate, prematch)
+            context += prematch.get("text") or ""
+            context += elo_note
+            context += f"首发：{'已确认' if lineup_confirmed else '未公布'}。伤停按门将、后卫、中场、前锋分开计。"
         strength = min(40, round(single_rate * 0.55))
-        grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + motive_adj + (4 if lineup_confirmed else 0)))
+        grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + motive_adj + (4 if lineup_confirmed else 0) + form_adj))
         confidence = grade
         reasons = []
         if not fixture:
@@ -1668,6 +2046,10 @@ def main():
         )
         scored.append({
             **{k: match[k] for k in ("match_no", "league", "home", "away", "handicap", "cutoff", "kickoff", "single", "odds")},
+            "_opening": opening, "_lineups": ready, "_needs": needs, "_harsh": weather.get("harsh"),
+            "_missing": {side: [pid for tid, pid, name in missing if tid == team and pid]
+                         for side, team in (("home", home_id), ("away", away_id))},
+            "started": bool(match.get("started") or match_started(match)),
             "api_fixture_id": api_fixture_id,
             "points": shown,
             "pick": pick,
@@ -1700,9 +2082,9 @@ def main():
     elif key:
         sources["weather"] = {"ok": False, "message": "没有可用的球场坐标或预报"}
 
-    qualified_rows = sorted([item for item in scored if item["qualified"]], key=lambda item: -item["confidence"])
+    qualified_rows = sorted([item for item in scored if item["qualified"] and not item.get("started")], key=lambda item: -item["confidence"])
     primary = qualified_rows[:4]
-    secondary = qualified_rows[4:]
+    secondary = qualified_rows[4:10]
     chosen = {item["match_no"] for item in primary + secondary}
     board = []
     for item in sorted(scored, key=lambda row: -row["confidence"]):
@@ -1711,8 +2093,10 @@ def main():
         item = dict(item)
         item["why_out"] = "；".join(item["blockers"]) or "名额已满，分数靠后"
         if item["secondary_ok"] and item["match_no"] not in {row["match_no"] for row in secondary}:
-            item["why_out"] = "副推池只保留分数最高的 4 场"
+            item["why_out"] = "上榜最多 10 场，分数靠后"
         board.append(item)
+
+    carried = carry_started(previous_board, {item.get("match_no") for item in scored})
 
     def public(item, extra=""):
         return {
@@ -1728,7 +2112,36 @@ def main():
             "qualified": bool(item.get("qualified")),
             "reason": item["reason"], "why_out": extra or item.get("why_out") or "",
             "single": item["single"], "api_fixture_id": item.get("api_fixture_id"),
+            "started": bool(item.get("started") or match_started(item)),
         }
+
+    def combo_groups(rows, size):
+        if len(rows) < size:
+            return []
+        groups = []
+
+        def walk(start, chosen):
+            if len(chosen) == size:
+                groups.append(list(chosen))
+                return
+            for index in range(start, len(rows)):
+                chosen.append(rows[index])
+                walk(index + 1, chosen)
+                chosen.pop()
+
+        walk(0, [])
+
+        def avg(group):
+            return sum(item.get("confidence") or 0 for item in group) / len(group)
+
+        def chance(group):
+            prod = 1.0
+            for item in group:
+                prod *= (item.get("single_rate") or 0) / 100
+            return prod
+
+        groups.sort(key=lambda group: (-chance(group), -avg(group)))
+        return groups[:6]
 
     def combo(size):
         source = primary + [item for item in secondary if item["match_no"] not in {row["match_no"] for row in primary}]
@@ -1768,7 +2181,7 @@ def main():
                 fid = (fixture.get("fixture") or {}).get("id")
                 if fid in used_ids:
                     continue
-                row = score_direction(fixture, key, geo_cache, table_cache, squad_cache, book)
+                row = score_direction(fixture, key, geo_cache, table_cache, squad_cache, book, recent_cache)
                 if row.get("single_pick"):
                     model_rows.append(row)
         except Exception as exc:
@@ -1776,6 +2189,8 @@ def main():
     blended_rows.sort(key=lambda item: -(item.get("single_rate") or 0))
     model_rows.sort(key=lambda item: -(item.get("single_rate") or 0))
     direction_rows = (blended_rows + model_rows)[:DIRECTION_CAP]
+    if key:
+        comparison.capture(direction_rows, history, fixtures, now_cst(), lambda path: api_get(path, key), now_cst)
     kept_ids = {f"dir-{item.get('api_fixture_id') or item.get('match_no')}" for item in direction_rows}
     history["direction"] = [
         row for row in (history.get("direction") or [])
@@ -1794,12 +2209,27 @@ def main():
             "settled": False, "hit": None, "hit_dual": None, "score": "",
         })
     singles = [public(item) for item in scored if item["single"]]
+    record_day = now_cst().strftime("%Y-%m-%d")
     for item in primary:
+        if item.get("started"):
+            continue
         remember(history, "primary", {
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
+            "date": now_cst().strftime("%Y-%m-%d"),
             "track": "主推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
             "kickoff": item["kickoff"], "pick": item.get("single_pick") or item["pick"][:1],
             "dual": item["pick"], "confidence": item["confidence"],
+            "single_rate": item.get("single_rate") or 0,
+            "api_fixture_id": item.get("api_fixture_id"),
+            "settled": False, "hit": None, "score": "",
+        })
+        remember_day(history, {
+            "id": f"{record_day}-{item['match_no']}",
+            "date": record_day,
+            "track": "主推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
+            "kickoff": item["kickoff"], "pick": item.get("single_pick") or item["pick"][:1],
+            "dual": item["pick"], "confidence": item["confidence"],
+            "single_rate": item.get("single_rate") or 0,
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
@@ -1812,14 +2242,49 @@ def main():
             "legs": [leg_from(placed)],
         })
     for item in secondary:
+        if item.get("started"):
+            continue
         remember(history, "secondary", {
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
+            "date": now_cst().strftime("%Y-%m-%d"),
             "track": "副推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
             "kickoff": item["kickoff"], "pick": item.get("single_pick") or item["pick"][:1],
             "dual": item["pick"], "confidence": item["confidence"],
+            "single_rate": item.get("single_rate") or 0,
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
+        remember_day(history, {
+            "id": f"{record_day}-{item['match_no']}",
+            "date": record_day,
+            "track": "副推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
+            "kickoff": item["kickoff"], "pick": item.get("single_pick") or item["pick"][:1],
+            "dual": item["pick"], "confidence": item["confidence"],
+            "single_rate": item.get("single_rate") or 0,
+            "api_fixture_id": item.get("api_fixture_id"),
+            "settled": False, "hit": None, "score": "",
+        })
+    listed_now = [item for item in primary + secondary if not item.get("started")]
+    listed_now = sorted(listed_now, key=lambda item: -(item.get("confidence") or 0))
+    for size, kind in ((2, "2串1"), (3, "3串1"), (4, "4串1")):
+        for legs in combo_groups(listed_now, size):
+            ticket_picks = []
+            for leg in legs:
+                single = leg.get("single_pick") or leg["pick"][:1]
+                if (leg.get("single_rate") or 0) >= 60:
+                    ticket_picks.append(list(single))
+                else:
+                    ticket_picks.append(list(leg.get("pick") or single))
+            ordered = sorted(legs, key=lambda leg: leg.get("kickoff") or "")
+            remember(history, "parlays", {
+                "id": f"{record_day}-{kind}-" + "-".join(leg["match_no"] for leg in ordered),
+                "date": record_day,
+                "kind": kind,
+                "api_fixture_ids": [leg.get("api_fixture_id") for leg in ordered],
+                "picks": [ticket_picks[legs.index(leg)] for leg in ordered],
+                "legs": [{"match_no": leg["match_no"], "home": leg["home"], "away": leg["away"], "kickoff": leg["kickoff"], "pick": ticket_picks[legs.index(leg)]} for leg in ordered],
+                "settled": False, "hit": None,
+            })
     two = combo(2)
     if two and len(primary) >= 2:
         legs = primary[:2]
@@ -1828,13 +2293,6 @@ def main():
             copied = dict(leg)
             copied["pick"] = leg.get("single_pick") or leg["pick"][:1]
             singles_only.append(copied)
-        remember(history, "parlays", {
-            "id": "parlay2-" + "-".join(leg["match_no"] for leg in legs),
-            "kind": "2串1",
-            "api_fixture_ids": [leg.get("api_fixture_id") for leg in legs],
-            "picks": [leg["pick"] for leg in singles_only],
-            "settled": False, "hit": None,
-        })
         place_order(ledger, {
             "id": "order-parlay2-" + "-".join(f"{leg['kickoff'][:10]}-{leg['match_no']}" for leg in legs),
             "type": "2串1",
@@ -1842,7 +2300,7 @@ def main():
             "legs": [leg_from(leg) for leg in singles_only],
         })
     for item in scored:
-        if not item["single"] or not item.get("qualified") or not item.get("api_fixture_id"):
+        if not item["single"] or not item.get("qualified") or not item.get("api_fixture_id") or item.get("started"):
             continue
         placed = dict(item)
         placed["pick"] = item.get("single_pick") or item["pick"][:1]
@@ -1867,15 +2325,18 @@ def main():
         "listed_count": len(primary),
         "sale_dates": [day.strftime("%m月%d日") for day in (sale_window()[0], sale_window()[0] + timedelta(days=1))],
         "sources": sources,
-        "primary": [public(item) for item in primary],
-        "secondary": [public(item, "；".join(item["blockers"])) for item in secondary],
+        "primary": [public(item) for item in primary] + carried["primary"],
+        "secondary": [public(item, "；".join(item["blockers"])) for item in secondary] + carried["secondary"],
         "combos": {"2": combo(2), "3": combo(3), "4": combo(4)},
         "singles": singles,
-        "board": [public(item) for item in board],
+        "board": [public(item) for item in board] + carried["board"],
+        "comparison": comparison.publish(history),
         "direction": [public(item) for item in direction_rows],
         **published,
         "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
     }
+    import build_search
+    history["search"] = build_search.record_current(board_doc, history)
     save("board.json", board_doc)
     save("history.json", history)
     save("ledger.json", ledger)
