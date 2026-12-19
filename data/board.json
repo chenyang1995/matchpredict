@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T22:54:30+08:00",
-  "beijing_now": "2026-12-19 22:54",
+  "updated_at": "2026-12-19T23:34:09+08:00",
+  "beijing_now": "2026-12-19 23:34",
   "on_sale_count": 20,
   "listed_count": 4,
   "sale_dates": [
@@ -2837,28 +2837,28 @@
     }
   ],
   "comparison": {
-    "count": 1,
+    "count": 2,
     "old": {
-      "single": 0,
-      "dual": 0,
+      "single": 1,
+      "dual": 1,
       "draws": 0,
       "draw_hits": 0,
       "surprises": 0,
       "caught": 0,
-      "stakes": 1,
-      "profit": -10,
-      "brier": 0.9002
+      "stakes": 2,
+      "profit": -7.3,
+      "brier": 0.5273
     },
     "new": {
-      "single": 0,
-      "dual": 0,
+      "single": 1,
+      "dual": 1,
       "draws": 0,
       "draw_hits": 0,
       "surprises": 0,
       "caught": 0,
-      "stakes": 1,
-      "profit": -10,
-      "brier": 1.037
+      "stakes": 2,
+      "profit": -7.3,
+      "brier": 0.6486
     },
     "recent": [
       {
@@ -3259,7 +3259,8 @@
           "市场热门主胜，较实力模型高+9.1个百分点",
           "首次记录至当前 63.6% → 69.1%",
           "3家公司概率极差 2.3%"
-        ]
+        ],
+        "result": "主胜"
       },
       {
         "api_fixture_id": 1557519,
@@ -3996,27 +3997,27 @@
   ],
   "direction_history": {
     "single": {
-      "settled": 3,
-      "hits": 1,
-      "rate": null,
-      "batches": [],
-      "progress": {
-        "batch_no": 1,
-        "completed": 3,
-        "size": 100,
-        "hits": 1
-      }
-    },
-    "dual": {
-      "settled": 3,
+      "settled": 4,
       "hits": 2,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 3,
+        "completed": 4,
         "size": 100,
         "hits": 2
+      }
+    },
+    "dual": {
+      "settled": 4,
+      "hits": 3,
+      "rate": null,
+      "batches": [],
+      "progress": {
+        "batch_no": 1,
+        "completed": 4,
+        "size": 100,
+        "hits": 3
       }
     },
     "recent": [
@@ -4485,10 +4486,12 @@
           "主胜",
           "平"
         ],
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "hit_dual": true,
+        "score": "4:0",
+        "result": "主胜",
+        "settled_at": "2026-12-19T23:34:09+08:00"
       },
       {
         "api_fixture_id": 1552265,
@@ -4639,32 +4642,32 @@
   },
   "history": {
     "primary": {
-      "settled": 8,
-      "hits": 6,
-      "rate": null,
-      "batches": [],
-      "progress": {
-        "batch_no": 1,
-        "completed": 8,
-        "size": 10,
-        "hits": 6
-      }
-    },
-    "primary_dual": {
-      "settled": 8,
+      "settled": 9,
       "hits": 7,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 8,
+        "completed": 9,
         "size": 10,
         "hits": 7
       }
     },
-    "secondary": {
-      "settled": 10,
+    "primary_dual": {
+      "settled": 9,
       "hits": 8,
+      "rate": null,
+      "batches": [],
+      "progress": {
+        "batch_no": 1,
+        "completed": 9,
+        "size": 10,
+        "hits": 8
+      }
+    },
+    "secondary": {
+      "settled": 11,
+      "hits": 9,
       "rate": 80.0,
       "batches": [
         {
@@ -4674,11 +4677,16 @@
           "rate": 80.0
         }
       ],
-      "progress": null
+      "progress": {
+        "batch_no": 2,
+        "completed": 1,
+        "size": 10,
+        "hits": 1
+      }
     },
     "secondary_dual": {
-      "settled": 10,
-      "hits": 8,
+      "settled": 11,
+      "hits": 9,
       "rate": 80.0,
       "batches": [
         {
@@ -4688,7 +4696,12 @@
           "rate": 80.0
         }
       ],
-      "progress": null
+      "progress": {
+        "batch_no": 2,
+        "completed": 1,
+        "size": 10,
+        "hits": 1
+      }
     },
     "parlay": {
       "settled": 59,
@@ -5110,9 +5123,11 @@
         "confidence": 64,
         "single_rate": 68,
         "api_fixture_id": 1570501,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "4:0",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-19-周六006",
@@ -15053,9 +15068,11 @@
         ],
         "confidence": 60,
         "api_fixture_id": 1570501,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "4:0",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-20-周日005",
@@ -15417,10 +15434,10 @@
   },
   "ledger": {
     "initial": 1000,
-    "balance": 602.28,
+    "balance": 665.78,
     "invested": 1300.0,
-    "payout": 902.28,
-    "profit": -397.72,
+    "payout": 965.78,
+    "profit": -334.22,
     "orders": [
       {
         "id": "order-parlay2-2026-12-21-周日012-2026-12-20-周日004",
@@ -15585,13 +15602,15 @@
               "handicap_home": 2.06,
               "handicap_draw": 3.25,
               "handicap_away": 2.9
-            }
+            },
+            "result": "主胜",
+            "score": "4:0"
           }
         ],
         "stake": 50.0,
-        "status": "待结算",
-        "payout": 0,
-        "profit": 0,
+        "status": "中奖",
+        "payout": 63.5,
+        "profit": 13.5,
         "time": "2026-12-19T17:49:20+08:00"
       },
       {
@@ -16345,6 +16364,6 @@
   "health": {
     "status": "正常",
     "count": 5,
-    "last_success": "2026-12-19 22:54"
+    "last_success": "2026-12-19 23:34"
   }
 }

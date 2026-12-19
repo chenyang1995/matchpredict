@@ -1,8 +1,8 @@
 {
   "initial": 1000,
-  "balance": 602.28,
+  "balance": 665.78,
   "invested": 1300.0,
-  "payout": 902.28,
+  "payout": 965.78,
   "orders": [
     {
       "id": "order-parlay2-2026-12-21-周日012-2026-12-20-周日004",
@@ -167,13 +167,15 @@
             "handicap_home": 2.06,
             "handicap_draw": 3.25,
             "handicap_away": 2.9
-          }
+          },
+          "result": "主胜",
+          "score": "4:0"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 63.5,
+      "profit": 13.5,
       "time": "2026-12-19T17:49:20+08:00"
     },
     {
