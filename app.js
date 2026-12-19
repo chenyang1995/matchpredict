@@ -348,13 +348,11 @@ function matchPhase(row) {
   if (start == null) return "未开赛";
   const now = Date.now();
   if (now < start) return "未开赛";
-  if (now < start + 115 * 60 * 1000) return "比赛中";
-  return "done";
+  return now < start + 115 * 60 * 1000 ? "比赛中" : "待同步赛果";
 }
 function resultState(row, mode) {
   const phase = matchPhase(row);
   if (phase !== "done") return phase;
-  if (!row.result) return "比赛中";
   return matchHit(row, mode) ? "中" : "未中";
 }
 function recordKey(row) {
@@ -381,7 +379,7 @@ function recordLabel(key) {
 function resultIndex() {
   const history = board.history || {};
   const stored = storedHistory || {};
-  const rows = [...(stored.primary || []), ...(stored.secondary || []), ...(history.recent || []), ...(history.listed || [])];
+  const rows = [...(stored.primary || []), ...(stored.secondary || []), ...(history.recent || []), ...(history.listed || []), ...(stored.listed || []), ...(stored.sale || [])];
   const map = new Map();
   rows.forEach((row) => {
     if (!row || !row.result) return;
@@ -510,7 +508,8 @@ function settleTicket(ticket, listed) {
     return { phase, hit: row.result ? pick.includes(row.result) : null, result: row.result };
   });
   if (states.some((item) => item.phase !== "done" || !item.result)) {
-    const playing = states.some((item) => item.phase === "比赛中" || (item.phase === "done" && !item.result));
+    if (states.some(item => item.phase === "待同步赛果")) return { ...ticket, settled:false, hit:null, phase:"待同步赛果" };
+    const playing = states.some(item => item.phase === "比赛中");
     return { ...ticket, settled: false, hit: null, phase: playing ? "比赛中" : "未开赛" };
   }
   return { ...ticket, settled: true, hit: states.every((item) => item.hit), phase: "done" };
@@ -576,7 +575,7 @@ function searchListedPick(row) {
 function searchState(row) {
   if (row.result) return searchListedPick(row).includes(row.result) ? "中" : "未中";
   const phase = matchPhase(row);
-  return phase === "done" ? "比赛中" : phase;
+  return phase;
 }
 function renderMatchSearch() {
   const box = document.getElementById("matchSearchBody");
@@ -788,7 +787,7 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   const page = btn.dataset.page;
   if (page === "plan") renderPlanBook();
   if (page === "direction") renderDirection();
-  if (page === "rate" || page === "direction") refreshResults();
+  if (["history","sim","rate","direction"].includes(page)) refreshResults();
   document.getElementById("homePage").style.display = page === "home" ? "block" : "none";
   document.getElementById("todayPage").style.display = (page === "today" || page === "home") ? "block" : "none";
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
@@ -1026,9 +1025,12 @@ function settledOf(leg) {
     const row = directionArchive().find(r => r.api_fixture_id === leg.directionId);
     return row?.void ? {voided:true} : row;
   }
-  const recent = (board.history || {}).recent || [];
-  return recent.find((item) => item.settled && item.kickoff === leg.kickoff && item.home === leg.home && item.away === leg.away)
-    || recent.find((item) => item.settled && item.match_no && item.match_no === leg.match_no && item.kickoff === leg.kickoff)
+  const recent = [...(storedHistory?.sale || []), ...(storedHistory?.listed || []),
+    ...(storedHistory?.primary || []), ...(storedHistory?.secondary || []), ...(board.history?.recent || [])];
+  const exact = recent.find(item => item.kickoff === leg.kickoff && item.home === leg.home &&
+    item.away === leg.away && (item.result || item.void));
+  if (exact) return exact.void ? {voided:true} : exact;
+  return recent.find((item) => item.settled && item.match_no && item.match_no === leg.match_no && item.kickoff === leg.kickoff)
     || null;
 }
 function officialRound(value) {
@@ -1402,6 +1404,8 @@ function fetchLocalJson(name) {
 }
 function loadBoard() {
   return Promise.all([fetchGithubJson("board.json").catch(() => fetchLocalJson("board.json")), fetchLocalJson("recovered-parlays.json"), fetchGithubJson("history.json").catch(() => fetchLocalJson("history.json")), fetchLocalJson("match-search.json")]).then(([data, tickets, history, searchRows]) => {
+    if (!data || (!history && storedHistory)) throw new Error("刷新未完成");
+    if (board.beijing_now && board.beijing_now > data.beijing_now) return;
     board = data;
     recoveredParlays = Array.isArray(tickets) ? tickets : [];
     storedHistory = history && (history.listed || history.primary || history.parlays) ? history : null;
@@ -1417,67 +1421,41 @@ function loadBoard() {
     renderRefresh(data.beijing_now);
   });
 }
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+let lastResultRead = 0;
 async function refreshResults() {
+  if (Date.now() - lastResultRead < 60000) return;
+  lastResultRead = Date.now();
   const history = await fetchGithubJson("history.json").catch(() => null);
   if (!history?.direction) return;
   storedHistory = history;
+  matchSearchRows = history.search || matchSearchRows;
+  renderHistory();
+  renderMatchSearch();
   renderDirection();
   renderRate();
   updateSimBook(settleSimOrders);
 }
 setInterval(() => {
-  if (!document.hidden && (document.getElementById("ratePage").offsetWidth ||
-      document.getElementById("directionPage").offsetWidth)) refreshResults();
+  if (!document.hidden && ["ratePage","directionPage","simulationPage","historyPage"].some(id => document.getElementById(id).offsetWidth)) refreshResults();
 }, 300000);
-async function latestWorkflow(name) {
-  const url = `https://api.github.com/repos/chenyang1995/matchpredict/actions/workflows/${name}/runs?per_page=1&t=${Date.now()}`;
-  const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
-  if (!res.ok) return null;
-  const data = await res.json();
-  return (data.workflow_runs || [])[0] || null;
-}
-async function waitForFreshBoard(previous) {
-  for (let i = 0; i < 18; i += 1) {
-    await sleep(5000);
-    const scan = await latestWorkflow("scan.yml").catch(() => null);
-    const plan = await latestWorkflow("fc3d.yml").catch(() => null);
-    const busy = [scan, plan].some((run) => run && (run.status === "queued" || run.status === "in_progress"));
-    const data = await fetchGithubJson("board.json");
-    if (data.beijing_now && data.beijing_now !== previous) {
-      board = data;
-      storedHistory = await fetchGithubJson("history.json").catch(() => storedHistory);
-      document.getElementById("clock").textContent = clockText(data.beijing_now);
-      document.getElementById("count").textContent = "今日单场：" + (data.on_sale_count ?? "—");
-      renderBoard();
-      renderHistory();
-      renderDirection();
-      renderRate();
-      renderOrders();
-      renderRefresh(data.beijing_now);
-      await renderPlanBook();
-      return true;
-    }
-    if (!busy && i >= 2) return false;
-  }
-  return false;
-}
-document.getElementById("manualRefreshBtn").addEventListener("click", () => {
+document.getElementById("manualRefreshBtn").addEventListener("click", async () => {
   const button = document.getElementById("manualRefreshBtn");
   button.disabled = true;
   button.textContent = "更新中";
-  localStorage.setItem("mp-manual-refresh", nowBeijingText());
-  const before = board && board.beijing_now;
-  Promise.all([loadBoard(), renderPlanBook()]).then(() => waitForFreshBoard(before)).then((fresh) => {
-    if (!fresh) showToast("已重读最新数据。完场结算大约每 20 分钟跑一次。");
-  }).catch(() => {
-    document.getElementById("primary").innerHTML = `<div class="analysis">没有连上 GitHub。</div>`;
-  }).finally(() => {
+  const before = board.beijing_now;
+  try {
+    await Promise.all([loadBoard(), renderPlanBook()]);
+    lastResultRead = Date.now();
+    try { localStorage.setItem("mp-manual-refresh", nowBeijingText()); } catch {}
+    renderRefresh(board.beijing_now);
+    const message = board.beijing_now === before ? "后台暂无新一轮数据" : "已读取新一轮数据";
+    showToast(message + " · " + board.beijing_now);
+  } catch {
+    showToast("刷新失败，请稍后重试");
+  } finally {
     button.disabled = false;
     button.textContent = "手动刷新";
-  });
+  }
 });
 const posters = ["football-home-clean.png", "football-1.png", "football-2.png", "football-3.png"];
 const poster = document.querySelector(".home-poster");
