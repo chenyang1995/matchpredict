@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T07:41:47+08:00",
-  "beijing_now": "2026-12-19 07:41",
+  "updated_at": "2026-12-19T09:07:54+08:00",
+  "beijing_now": "2026-12-19 09:07",
   "on_sale_count": 30,
   "listed_count": 4,
   "sale_dates": [
@@ -284,11 +284,11 @@
       },
       "weather": "15°C 小雨",
       "lineup": "未公布",
-      "injury": "缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、D. Rensch（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）",
+      "injury": "缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜52 平25 客胜23。模型看主胜，市场看主胜。双选 主胜或平，胜率 77%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第4名33分，已赛15场。客队第7名24分，已赛15场。主队输这场后全胜仍有99分，不低于现在的安全线12分。客队输这场后全胜仍有90分，不低于现在的安全线12分。实力：主队进攻+0.48、防守+0.36，客队进攻+0.23、防守+0.25。主场优势0.15。本场期望进球1.53对0.91。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、D. Rensch（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）。天气：15°C 小雨。首发：未公布。",
+      "reason": "合成主胜52 平25 客胜23。模型看主胜，市场看主胜。双选 主胜或平，胜率 77%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第4名33分，已赛15场。客队第7名24分，已赛15场。主队输这场后全胜仍有99分，不低于现在的安全线12分。客队输这场后全胜仍有90分，不低于现在的安全线12分。实力：主队进攻+0.48、防守+0.36，客队进攻+0.23、防守+0.25。主场优势0.15。本场期望进球1.53对0.91。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）。天气：15°C 小雨。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1550238
@@ -1063,59 +1063,6 @@
   ],
   "board": [
     {
-      "match_no": "周日014",
-      "league": "德甲",
-      "home": "沙尔克",
-      "away": "门兴",
-      "kickoff": "2026-12-21 02:30",
-      "cutoff": "2026-12-20 22:40",
-      "handicap": "-1",
-      "points": {
-        "主胜": 42,
-        "平": 27,
-        "客胜": 31
-      },
-      "pick": [
-        "主胜",
-        "客胜"
-      ],
-      "single_pick": [
-        "主胜"
-      ],
-      "single_rate": 42,
-      "dual_rate": 73,
-      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第16名10分，已赛13场。客队第18名6分，已赛13场。主队输这场后全胜仍有70分，不低于现在的安全线13分。客队输这场后全胜仍有66分，不低于现在的安全线13分。实力：主队进攻-0.61、防守+0.04，客队进攻-0.14、防守-0.14。主场优势0.28。本场期望进球0.98对0.99。",
-      "confidence": 48,
-      "model_points": {
-        "主胜": 34,
-        "平": 32,
-        "客胜": 34
-      },
-      "market_points": {
-        "主胜": 45,
-        "平": 25,
-        "客胜": 30
-      },
-      "odds": {
-        "home": 1.97,
-        "draw": 3.48,
-        "away": 2.9,
-        "handicap_home": 3.82,
-        "handicap_draw": 3.95,
-        "handicap_away": 1.6
-      },
-      "weather": "8°C 多云",
-      "lineup": "未公布",
-      "injury": "缺阵 主队 J. Dina Ebimbe（中场）、B. Lasme（前锋）、R. Schallenberg（中场）、L. Vozar（中场）、M. Wober（后卫）；客队 D. Hashioka（后卫）、E. Leopold（中场）、J. Leszczynski（后卫）、L. Ullrich（后卫）",
-      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
-      "low_price": false,
-      "qualified": false,
-      "reason": "合成主胜42 平27 客胜31。模型看主胜，市场看主胜。双选 主胜或客胜，胜率 73%。单选 主胜，胜率 42%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第16名10分，已赛13场。客队第18名6分，已赛13场。主队输这场后全胜仍有70分，不低于现在的安全线13分。客队输这场后全胜仍有66分，不低于现在的安全线13分。实力：主队进攻-0.61、防守+0.04，客队进攻-0.14、防守-0.14。主场优势0.28。本场期望进球0.98对0.99。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Dina Ebimbe（中场）、B. Lasme（前锋）、R. Schallenberg（中场）、L. Vozar（中场）、M. Wober（后卫）；客队 D. Hashioka（后卫）、E. Leopold（中场）、J. Leszczynski（后卫）、L. Ullrich（后卫）。天气：8°C 多云。首发：未公布。",
-      "why_out": "综合分 48，未到 50",
-      "single": false,
-      "api_fixture_id": 1575263
-    },
-    {
       "match_no": "周日006",
       "league": "英超",
       "home": "桑德兰",
@@ -1263,13 +1210,13 @@
         "handicap_draw": 4.15,
         "handicap_away": 1.61
       },
-      "weather": "8°C 小雨",
+      "weather": "8°C 多云",
       "lineup": "未公布",
       "injury": "缺阵 主队 M. Guiu（前锋）、A. Ouedraogo（中场）、N. Seiwald（中场）；客队 S. Inacio（前锋）、G. Kobel（门将）、G. Konstantelias（中场）、F. Nmecha（中场）、L. Reggiani（后卫）",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": false,
-      "reason": "合成主胜43 平23 客胜34。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 77%。单选 主胜，胜率 43%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第5名22分，已赛13场。客队第1名30分，已赛13场。主队输这场后全胜仍有82分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.36、防守+0.04，客队进攻+0.20、防守+0.52。主场优势0.28。本场期望进球1.36对1.39。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Guiu（前锋）、A. Ouedraogo（中场）、N. Seiwald（中场）；客队 S. Inacio（前锋）、G. Kobel（门将）、G. Konstantelias（中场）、F. Nmecha（中场）、L. Reggiani（后卫）。天气：8°C 小雨。首发：未公布。",
+      "reason": "合成主胜43 平23 客胜34。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 77%。单选 主胜，胜率 43%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第5名22分，已赛13场。客队第1名30分，已赛13场。主队输这场后全胜仍有82分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.36、防守+0.04，客队进攻+0.20、防守+0.52。主场优势0.28。本场期望进球1.36对1.39。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Guiu（前锋）、A. Ouedraogo（中场）、N. Seiwald（中场）；客队 S. Inacio（前锋）、G. Kobel（门将）、G. Konstantelias（中场）、F. Nmecha（中场）、L. Reggiani（后卫）。天气：8°C 多云。首发：未公布。",
       "why_out": "模型看客胜，市场看主胜，第一方向相反，不进推荐",
       "single": false,
       "api_fixture_id": 1575258
@@ -1379,6 +1326,59 @@
       "why_out": "模型看客胜，市场看主胜，第一方向相反，不进推荐",
       "single": false,
       "api_fixture_id": 1550246
+    },
+    {
+      "match_no": "周日014",
+      "league": "德甲",
+      "home": "沙尔克",
+      "away": "门兴",
+      "kickoff": "2026-12-21 02:30",
+      "cutoff": "2026-12-20 22:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 42,
+        "平": 27,
+        "客胜": 31
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 42,
+      "dual_rate": 73,
+      "context": "Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第16名10分，已赛13场。客队第18名6分，已赛13场。主队输这场后全胜仍有70分，不低于现在的安全线13分。客队输这场后全胜仍有66分，不低于现在的安全线13分。实力：主队进攻-0.61、防守+0.04，客队进攻-0.14、防守-0.14。主场优势0.28。本场期望进球0.98对1.01。",
+      "confidence": 33,
+      "model_points": {
+        "主胜": 33,
+        "平": 32,
+        "客胜": 35
+      },
+      "market_points": {
+        "主胜": 45,
+        "平": 25,
+        "客胜": 30
+      },
+      "odds": {
+        "home": 1.97,
+        "draw": 3.48,
+        "away": 2.9,
+        "handicap_home": 3.82,
+        "handicap_draw": 3.95,
+        "handicap_away": 1.6
+      },
+      "weather": "8°C 多云",
+      "lineup": "未公布",
+      "injury": "缺阵 主队 J. Dina Ebimbe（中场）、B. Lasme（前锋）、R. Schallenberg（中场）、L. Vozar（中场）、M. Wober（后卫）；客队 D. Hashioka（后卫）、E. Leopold（中场）、L. Ullrich（后卫）",
+      "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
+      "low_price": false,
+      "qualified": false,
+      "reason": "合成主胜42 平27 客胜31。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 73%。单选 主胜，胜率 42%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第16名10分，已赛13场。客队第18名6分，已赛13场。主队输这场后全胜仍有70分，不低于现在的安全线13分。客队输这场后全胜仍有66分，不低于现在的安全线13分。实力：主队进攻-0.61、防守+0.04，客队进攻-0.14、防守-0.14。主场优势0.28。本场期望进球0.98对1.01。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Dina Ebimbe（中场）、B. Lasme（前锋）、R. Schallenberg（中场）、L. Vozar（中场）、M. Wober（后卫）；客队 D. Hashioka（后卫）、E. Leopold（中场）、L. Ullrich（后卫）。天气：8°C 多云。首发：未公布。",
+      "why_out": "模型看客胜，市场看主胜，第一方向相反，不进推荐",
+      "single": false,
+      "api_fixture_id": 1575263
     },
     {
       "match_no": "周六001",
@@ -2298,11 +2298,11 @@
       },
       "weather": "15°C 小雨",
       "lineup": "未公布",
-      "injury": "缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、D. Rensch（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）",
+      "injury": "缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": true,
-      "reason": "合成主胜52 平25 客胜23。模型看主胜，市场看主胜。双选 主胜或平，胜率 77%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第4名33分，已赛15场。客队第7名24分，已赛15场。主队输这场后全胜仍有99分，不低于现在的安全线12分。客队输这场后全胜仍有90分，不低于现在的安全线12分。实力：主队进攻+0.48、防守+0.36，客队进攻+0.23、防守+0.25。主场优势0.15。本场期望进球1.53对0.91。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、D. Rensch（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）。天气：15°C 小雨。首发：未公布。",
+      "reason": "合成主胜52 平25 客胜23。模型看主胜，市场看主胜。双选 主胜或平，胜率 77%。单选 主胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第4名33分，已赛15场。客队第7名24分，已赛15场。主队输这场后全胜仍有99分，不低于现在的安全线12分。客队输这场后全胜仍有90分，不低于现在的安全线12分。实力：主队进攻+0.48、防守+0.36，客队进攻+0.23、防守+0.25。主场优势0.15。本场期望进球1.53对0.91。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 G. Mancini（后卫）、N. Molina（中场）、L. Pellegrini（中场）、Wesley Franca（中场）、M. Hermoso（后卫）；客队 J. Cabal（后卫）、K. Grabara（门将）、M. Locatelli（中场）、A. Milik（前锋）、K. Thuram（中场）、J. Ekhator（前锋）。天气：15°C 小雨。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1550238
@@ -2561,13 +2561,13 @@
         "handicap_draw": 4.15,
         "handicap_away": 1.61
       },
-      "weather": "8°C 小雨",
+      "weather": "8°C 多云",
       "lineup": "未公布",
       "injury": "缺阵 主队 M. Guiu（前锋）、A. Ouedraogo（中场）、N. Seiwald（中场）；客队 S. Inacio（前锋）、G. Kobel（门将）、G. Konstantelias（中场）、F. Nmecha（中场）、L. Reggiani（后卫）",
       "move": "较初盘 +0.0% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "qualified": false,
-      "reason": "合成主胜43 平23 客胜34。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 77%。单选 主胜，胜率 43%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第5名22分，已赛13场。客队第1名30分，已赛13场。主队输这场后全胜仍有82分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.36、防守+0.04，客队进攻+0.20、防守+0.52。主场优势0.28。本场期望进球1.36对1.39。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Guiu（前锋）、A. Ouedraogo（中场）、N. Seiwald（中场）；客队 S. Inacio（前锋）、G. Kobel（门将）、G. Konstantelias（中场）、F. Nmecha（中场）、L. Reggiani（后卫）。天气：8°C 小雨。首发：未公布。",
+      "reason": "合成主胜43 平23 客胜34。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 77%。单选 主胜，胜率 43%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第5名22分，已赛13场。客队第1名30分，已赛13场。主队输这场后全胜仍有82分，不低于现在的安全线13分。客队输这场后全胜仍有90分，不低于现在的安全线13分。实力：主队进攻+0.36、防守+0.04，客队进攻+0.20、防守+0.52。主场优势0.28。本场期望进球1.36对1.39。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Guiu（前锋）、A. Ouedraogo（中场）、N. Seiwald（中场）；客队 S. Inacio（前锋）、G. Kobel（门将）、G. Konstantelias（中场）、F. Nmecha（中场）、L. Reggiani（后卫）。天气：8°C 多云。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1575258
