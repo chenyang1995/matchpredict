@@ -162,7 +162,8 @@ function renderSaleList() {
     const singleText = ready ? `单选 ${single} ${row.single_rate || 0}%` : "单选 —";
     const dualText = ready ? `双选 ${single}或${cover} ${row.dual_rate || 0}%` : "双选 —";
     const odds = row.odds || {};
-    return `<article class="sale-row${row.qualified ? " on" : ""}"><span class="sale-time">${kickDate(row)} ${kickTime(row)}</span><span class="sale-teams"><b>${row.home || ""}</b><span class="vs">VS</span><b>${row.away || ""}</b></span><span class="sale-score">${row.confidence ?? "—"}</span><span class="sale-meta">${row.league || ""} · ${row.match_no || ""} · ${singleText} · ${dualText} · 体彩 ${odds.home ?? "—"} / ${odds.draw ?? "—"} / ${odds.away ?? "—"} · ${state}</span></article>`;
+    const pick = ready ? `<b class="sale-dir">单选 ${single}</b> ${row.single_rate || 0}%` : "单选 —";
+    return `<article class="sale-row${row.qualified ? " on" : ""}"><span class="sale-time">${kickDate(row)} ${kickTime(row)}</span><span class="sale-teams"><b class="sale-home">${row.home || ""}</b><span class="vs">VS</span><b class="sale-away">${row.away || ""}</b></span><span class="sale-score">${row.confidence ?? "—"}</span><span class="sale-meta">${row.league || ""} · ${row.match_no || ""} · ${pick} · ${dualText} · 体彩 ${odds.home ?? "—"} / ${odds.draw ?? "—"} / ${odds.away ?? "—"} · ${state}</span></article>`;
   }).join("") || `<div class="analysis">今天没有体彩在售场次。</div>`;
 }
 function listedPool() {
