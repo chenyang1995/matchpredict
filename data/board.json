@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-20T04:54:47+08:00",
-  "beijing_now": "2026-12-20 04:54",
+  "updated_at": "2026-12-20T05:30:34+08:00",
+  "beijing_now": "2026-12-20 05:30",
   "on_sale_count": 20,
   "listed_count": 4,
   "sale_dates": [
@@ -17241,6 +17241,6 @@
   "health": {
     "status": "正常",
     "count": 10,
-    "last_success": "2026-12-20 04:54"
+    "last_success": "2026-12-20 05:30"
   }
 }
