@@ -362,5 +362,18 @@
   "Falmer": {
     "lat": 50.86529,
     "lon": -0.07733
+  },
+  "Glasgow": {
+    "lat": 55.86515,
+    "lon": -4.25763
+  },
+  "Saint Redon": null,
+  "Funchal": {
+    "lat": 32.66568,
+    "lon": -16.92547
+  },
+  "Deventer": {
+    "lat": 52.255,
+    "lon": 6.16389
   }
 }
