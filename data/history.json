@@ -192,9 +192,11 @@
       ],
       "confidence": 64,
       "api_fixture_id": 1557517,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "3:2",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周六011",
@@ -374,9 +376,11 @@
       "confidence": 55,
       "single_rate": 55,
       "api_fixture_id": 1575262,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:5",
+      "result": "客胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-20-周日011",
@@ -664,9 +668,11 @@
       ],
       "confidence": 54,
       "api_fixture_id": 1575262,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:5",
+      "result": "客胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周六009",
@@ -1195,8 +1201,8 @@
           "主胜"
         ]
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "parlay2-周六013-周六001",
@@ -1992,8 +1998,8 @@
         1575257,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-18-2串1-周六011-周日012",
@@ -2033,8 +2039,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-2串1-周六013-周六011",
@@ -2115,8 +2121,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-18-3串1-周五001-周五003-周五005",
@@ -3380,8 +3386,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-3串1-周五006-周六013-周六011",
@@ -3490,8 +3496,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-18-3串1-周六013-周六011-周日012",
@@ -3545,8 +3551,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-4串1-周五001-周五002-周五004-周五008",
@@ -4856,8 +4862,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-18-4串1-周五005-周五006-周六013-周六011",
@@ -4994,8 +5000,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-18-4串1-周五006-周五008-周六013-周六011",
@@ -5132,8 +5138,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-18-4串1-周五006-周六013-周六011-周日012",
@@ -5201,8 +5207,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周五005-周五006",
@@ -5406,8 +5412,8 @@
         1575257,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-2串1-周六001-周六011",
@@ -5529,8 +5535,8 @@
         1556197,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周六011-周日012",
@@ -5570,8 +5576,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周六013-周六011",
@@ -5738,8 +5744,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-2串1-周六013-周日013",
@@ -5781,8 +5787,8 @@
         1557524,
         1575262
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周五005-周五006-周六013",
@@ -5891,8 +5897,8 @@
         1575257,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周五005-周六013-周日012",
@@ -5946,8 +5952,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周五006-周五008-周六013",
@@ -6056,8 +6062,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周五006-周六013-周六011",
@@ -6166,8 +6172,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周六001-周六011-周日012",
@@ -6221,8 +6227,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六001-周六013-周六011",
@@ -6386,8 +6392,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六009-周六013-周日012",
@@ -6443,8 +6449,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六013-周六011-周六016",
@@ -6555,8 +6561,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六013-周六016-周日012",
@@ -6612,8 +6618,8 @@
         1557523,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周六013-周六019-周日012",
@@ -6669,8 +6675,8 @@
         1550238,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六013-周日005-周日012",
@@ -6724,8 +6730,8 @@
         1653659,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六013-周日012-周日013",
@@ -6781,8 +6787,8 @@
         1557517,
         1575262
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-4串1-周五005-周五006-周六011-周日012",
@@ -6850,8 +6856,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周五005-周五006-周六013-周六011",
@@ -6988,8 +6994,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-4串1-周五005-周六013-周六011-周日012",
@@ -7057,8 +7063,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周五006-周五008-周六013-周六011",
@@ -7195,8 +7201,8 @@
         1557524,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-4串1-周五006-周六013-周六011-周日012",
@@ -7264,8 +7270,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六001-周六013-周六011-周日005",
@@ -7402,8 +7408,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六001-周六013-周日002-周日012",
@@ -7471,8 +7477,8 @@
         1552265,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六001-周六013-周日004-周日012",
@@ -7540,8 +7546,8 @@
         1570500,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六001-周六013-周日005-周日012",
@@ -7609,8 +7615,8 @@
         1653659,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六009-周六013-周六011-周日012",
@@ -7680,8 +7686,8 @@
         1557518,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周六016-周日012",
@@ -7751,8 +7757,8 @@
         1557523,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周六019-周日012",
@@ -7822,8 +7828,8 @@
         1550238,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周日005-周日012",
@@ -7891,8 +7897,8 @@
         1653659,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周日009-周日012",
@@ -7962,8 +7968,8 @@
         1550245,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周日011-周日012",
@@ -8033,8 +8039,8 @@
         1570496,
         1557517
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周日012-周日013",
@@ -8104,8 +8110,8 @@
         1557517,
         1575262
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周六008-周六013",
@@ -8221,8 +8227,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周六008-周六013-周六011",
@@ -8325,8 +8331,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周六008-周六011-周日012",
@@ -8377,8 +8383,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周六013-周六011-周日005",
@@ -8494,8 +8500,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周日002-周日012",
@@ -8559,8 +8565,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周日004-周日012",
@@ -8624,8 +8630,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六008-周六013-周六011-周日005",
@@ -8754,8 +8760,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周六013-周日005",
@@ -8975,8 +8981,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周六011-周日005-周日012",
@@ -9027,8 +9033,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六010-周六013-周六011-周日012",
@@ -9092,8 +9098,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周六013-周六011-周日002-周日005",
@@ -9222,8 +9228,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周日005-周日012",
@@ -9261,8 +9267,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-2串1-周日002-周日012",
@@ -9300,8 +9306,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-2串1-周日004-周日012",
@@ -9339,8 +9345,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-2串1-周日002-周日005",
@@ -9508,8 +9514,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周日004-周日005-周日012",
@@ -9560,8 +9566,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周日002-周日004-周日012",
@@ -9612,8 +9618,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-3串1-周日002-周日004-周日005",
@@ -9718,8 +9724,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-3串1-周日002-周日012-周日013",
@@ -9772,8 +9778,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-4串1-周日002-周日004-周日005-周日012",
@@ -9837,8 +9843,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周日002-周日005-周日012-周日013",
@@ -9904,8 +9910,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周日004-周日005-周日012-周日013",
@@ -9971,8 +9977,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周日002-周日004-周日012-周日013",
@@ -10038,8 +10044,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-19-4串1-周日002-周日005-周日010-周日012",
@@ -10105,8 +10111,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-19-4串1-周日004-周日005-周日010-周日012",
@@ -10172,8 +10178,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-2串1-周日005-周日012",
@@ -10211,8 +10217,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-2串1-周日002-周日012",
@@ -10250,8 +10256,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-2串1-周日004-周日012",
@@ -10289,8 +10295,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-2串1-周日002-周日005",
@@ -10458,8 +10464,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-3串1-周日004-周日005-周日012",
@@ -10510,8 +10516,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-3串1-周日002-周日004-周日012",
@@ -10562,8 +10568,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-3串1-周日002-周日004-周日005",
@@ -10668,8 +10674,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-3串1-周日002-周日012-周日013",
@@ -10722,8 +10728,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-4串1-周日002-周日004-周日005-周日012",
@@ -10787,8 +10793,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日002-周日005-周日012-周日013",
@@ -10854,8 +10860,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日004-周日005-周日012-周日013",
@@ -10921,8 +10927,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日002-周日004-周日012-周日013",
@@ -10988,8 +10994,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-4串1-周日002-周日005-周日010-周日012",
@@ -11055,8 +11061,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日004-周日005-周日010-周日012",
@@ -11122,8 +11128,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-3串1-周日005-周日010-周日012",
@@ -11176,8 +11182,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日002-周日005-周日011-周日012",
@@ -11243,8 +11249,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日002-周日004-周日005-周日013",
@@ -11310,8 +11316,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-3串1-周日004-周日012-周日013",
@@ -11364,8 +11370,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-2串1-周日012-周日013",
@@ -11405,8 +11411,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-2串1-周日005-周日013",
@@ -11446,8 +11452,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-2串1-周日004-周日013",
@@ -11487,8 +11493,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-3串1-周日004-周日005-周日013",
@@ -11541,8 +11547,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-3串1-周日004-周日010-周日012",
@@ -11595,8 +11601,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-4串1-周日004-周日005-周日011-周日012",
@@ -11662,8 +11668,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日004-周日005-周日009-周日012",
@@ -11729,8 +11735,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日004-周日005-周日012-周一004",
@@ -11865,8 +11871,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-2串1-周日010-周日012",
@@ -11906,8 +11912,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-2串1-周日011-周日012",
@@ -11947,8 +11953,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-2串1-周日005-周日010",
@@ -12042,8 +12048,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-3串1-周日005-周日009-周日012",
@@ -12096,8 +12102,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-3串1-周日005-周日012-周一004",
@@ -12206,8 +12212,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-4串1-周日005-周日011-周日012-周日013",
@@ -12275,8 +12281,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日005-周日009-周日012-周日013",
@@ -12344,8 +12350,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日005-周日010-周日011-周日012",
@@ -12413,8 +12419,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-4串1-周日005-周日012-周日013-周一004",
@@ -12551,8 +12557,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": false
     },
     {
       "id": "2026-12-20-2串1-周日012-周一004",
@@ -12635,8 +12641,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-2串1-周日011-周日013",
@@ -12678,8 +12684,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-3串1-周日011-周日012-周日013",
@@ -12734,8 +12740,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-3串1-周日010-周日011-周日012",
@@ -12790,8 +12796,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-3串1-周日012-周日013-周一004",
@@ -13029,8 +13035,8 @@
           ]
         }
       ],
-      "settled": false,
-      "hit": null
+      "settled": true,
+      "hit": true
     },
     {
       "id": "2026-12-20-4串1-周日010-周日012-周日013-周一004",
@@ -13674,9 +13680,11 @@
       "confidence": 64,
       "single_rate": 71,
       "api_fixture_id": 1557517,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "3:2",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-18-周日013",
@@ -13696,9 +13704,11 @@
       "confidence": 54,
       "single_rate": 52,
       "api_fixture_id": 1575262,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:5",
+      "result": "客胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周五003",
@@ -14294,9 +14304,11 @@
       "confidence": 66,
       "single_rate": 71,
       "api_fixture_id": 1557517,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "3:2",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周日013",
@@ -14316,9 +14328,11 @@
       "confidence": 54,
       "single_rate": 52,
       "api_fixture_id": 1575262,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:5",
+      "result": "客胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-19-周日010",
@@ -14384,9 +14398,11 @@
       "confidence": 66,
       "single_rate": 71,
       "api_fixture_id": 1557517,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "3:2",
+      "result": "主胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-20-周日004",
@@ -14478,9 +14494,11 @@
       "confidence": 55,
       "single_rate": 54,
       "api_fixture_id": 1575262,
-      "settled": false,
-      "hit": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "score": "1:5",
+      "result": "客胜",
+      "hit_dual": true
     },
     {
       "id": "2026-12-20-周日009",
@@ -15345,8 +15363,8 @@
       "reason": "合成主胜71 平18 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 71%。综合分 64，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.14对0.70。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）。天气：6°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1557517,
-      "result": "",
-      "score": ""
+      "result": "主胜",
+      "score": "3:2"
     },
     {
       "id": "2026-12-18-周日013-柏林联合",
@@ -15368,8 +15386,8 @@
       "reason": "合成主胜24 平24 客胜52。模型看客胜，市场看客胜。双选 客胜或平，胜率 76%。单选 客胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第17名7分，已赛13场。客队第13名16分，已赛13场。主队输这场后全胜仍有67分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻-0.29、防守-0.14，客队进攻+0.13、防守-0.02。主场优势0.28。本场期望进球1.20对1.56。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Juranovic（后卫）、R. Khedira（中场）、D. Kohn（中场）、A. Markgraf（后卫）、R. Skov（中场）；客队 Bernardo（后卫）、W. Burger（中场）、N. De Cat（中场）、V. Gendrey（后卫）、A. Hajdari（后卫）、O. Kabak（后卫）。天气：6°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1575262,
-      "result": "",
-      "score": ""
+      "result": "客胜",
+      "score": "1:5"
     },
     {
       "id": "2026-12-18-周日014-沙尔克",
@@ -16255,8 +16273,8 @@
       "reason": "合成主胜71 平18 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 71%。综合分 66，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.16。主场优势0.21。本场期望进球2.20对0.68。球队实力：主队第1名34分，客队第19名11分。进攻防守：主队+0.29/+0.60，客队+0.17/-0.16。ELO 1665 对 1511。休息：主队休息8天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场13分，进11失4；客队客场近5场1分，进3失11。直接交锋近2场，主队1胜0平1负，只作说明和微调。球队实力 ELO：主队1665，客队1511，主场修正后主队预期得分0.77。ELO 与 Dixon-Coles 同看主胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）。天气：8°C 晴。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1557517,
-      "result": "",
-      "score": ""
+      "result": "主胜",
+      "score": "3:2"
     },
     {
       "id": "2026-12-19-周日013-柏林联合",
@@ -16278,8 +16296,8 @@
       "reason": "合成主胜24 平24 客胜52。模型看客胜，市场看客胜。双选 客胜或主胜，胜率 76%。单选 客胜，胜率 52%。综合分 54，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第17名7分，已赛13场。客队第13名16分，已赛13场。主队输这场后全胜仍有67分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻-0.29、防守-0.14，客队进攻+0.13、防守-0.02。主场优势0.28。本场期望进球1.20对1.57。球队实力：主队第17名7分，客队第13名16分。进攻防守：主队-0.29/-0.14，客队+0.13/-0.02。ELO 1417 对 1525。休息：主队休息9天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场5分，进4失8；客队客场近5场4分，进4失8。直接交锋近2场，主队0胜0平2负，只作说明和微调。球队实力 ELO：主队1417，客队1525，主场修正后主队预期得分0.43。ELO 与 Dixon-Coles 同看客胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Juranovic（后卫）、R. Khedira（中场）、D. Kohn（中场）、A. Markgraf（后卫）、R. Skov（中场）；客队 Bernardo（后卫）、W. Burger（中场）、N. De Cat（中场）、V. Gendrey（后卫）、A. Hajdari（后卫）、O. Kabak（后卫）。天气：6°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1575262,
-      "result": "",
-      "score": ""
+      "result": "客胜",
+      "score": "1:5"
     },
     {
       "id": "2026-12-19-周日014-沙尔克",
@@ -16700,8 +16718,8 @@
       "reason": "合成主胜71 平18 客胜11。模型看主胜，市场看主胜。双选 主胜或平，胜率 89%。单选 主胜，胜率 71%。综合分 66，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Premier League Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的13分。主队第1名34分，已赛15场。客队第19名11分，已赛15场。主队输这场后全胜仍有100分，不低于现在的安全线13分。客队输这场后全胜仍有77分，不低于现在的安全线13分。实力：主队进攻+0.29、防守+0.60，客队进攻+0.17、防守-0.15。主场优势0.21。本场期望进球2.19对0.68。球队实力：主队第1名34分，客队第19名11分。进攻防守：主队+0.29/+0.60，客队+0.17/-0.15。ELO 1665 对 1511。休息：主队休息8天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场13分，进11失4；客队客场近5场1分，进3失11。直接交锋近2场，主队1胜0平1负，只作说明和微调。球队实力 ELO：主队1665，客队1511，主场修正后主队预期得分0.77。ELO 与 Dixon-Coles 同看主胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 B. Saka（前锋）、M. Zubimendi（中场）；客队 C. Baleba（中场）、L. Martinez（后卫）、B. Sesko（前锋）、L. Yoro（后卫）、M. Cunha（前锋）。天气：8°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1557517,
-      "result": "",
-      "score": ""
+      "result": "主胜",
+      "score": "3:2"
     },
     {
       "id": "2026-12-20-周日013-柏林联合",
@@ -16723,8 +16741,8 @@
       "reason": "合成主胜24 平22 客胜54。模型看客胜，市场看客胜。双选 客胜或主胜，胜率 78%。单选 客胜，胜率 54%。综合分 55，上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Bundesliga Regular Season - 14。双循环共34轮，降级区3队，安全线是第15名的13分。主队第17名7分，已赛13场。客队第14名16分，已赛13场。主队输这场后全胜仍有67分，不低于现在的安全线13分。客队输这场后全胜仍有76分，不低于现在的安全线13分。实力：主队进攻-0.29、防守-0.14，客队进攻+0.13、防守-0.02。主场优势0.28。本场期望进球1.20对1.56。球队实力：主队第17名7分，客队第14名16分。进攻防守：主队-0.29/-0.14，客队+0.13/-0.02。ELO 1417 对 1525。休息：主队休息9天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场5分，进4失8；客队客场近5场4分，进4失8。直接交锋近2场，主队0胜0平2负，只作说明和微调。球队实力 ELO：主队1417，客队1525，主场修正后主队预期得分0.43。ELO 与 Dixon-Coles 同看客胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 J. Juranovic（后卫）、R. Khedira（中场）、D. Kohn（中场）、A. Markgraf（后卫）、R. Skov（中场）；客队 Bernardo（后卫）、W. Burger（中场）、N. De Cat（中场）、V. Gendrey（后卫）、A. Hajdari（后卫）、O. Kabak（后卫）。天气：6°C 多云。首发：未公布。",
       "why_out": "",
       "api_fixture_id": 1575262,
-      "result": "",
-      "score": ""
+      "result": "客胜",
+      "score": "1:5"
     },
     {
       "id": "2026-12-20-周日014-沙尔克",
@@ -17325,7 +17343,13 @@
       "dual": [
         "主胜",
         "平"
-      ]
+      ],
+      "result": "主胜",
+      "score": "3:2",
+      "settled_at": "2026-12-21T02:26:42+08:00",
+      "settled": true,
+      "hit": true,
+      "hit_dual": true
     },
     {
       "api_fixture_id": 1575262,
@@ -17338,7 +17362,13 @@
       "dual": [
         "客胜",
         "平"
-      ]
+      ],
+      "result": "客胜",
+      "score": "1:5",
+      "settled_at": "2026-12-21T02:26:42+08:00",
+      "settled": true,
+      "hit": true,
+      "hit_dual": true
     },
     {
       "api_fixture_id": 1575263,
@@ -17759,11 +17789,13 @@
       "single_rate": 71,
       "dual_rate": 89,
       "api_fixture_id": 1557517,
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": "",
-      "date": "2026-12-19"
+      "settled": true,
+      "hit": true,
+      "hit_dual": true,
+      "score": "3:2",
+      "date": "2026-12-19",
+      "result": "主胜",
+      "settled_at": "2026-12-21T02:26:42+08:00"
     },
     {
       "id": "dir-1557518",
@@ -18008,10 +18040,12 @@
         "客胜",
         "主胜"
       ],
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "hit_dual": true,
+      "score": "1:5",
+      "result": "客胜",
+      "settled_at": "2026-12-21T02:26:42+08:00"
     },
     {
       "api_fixture_id": 1556200,
@@ -18612,10 +18646,12 @@
         "主胜",
         "平"
       ],
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
+      "settled": true,
+      "hit": true,
+      "hit_dual": true,
+      "score": "3:2",
+      "result": "主胜",
+      "settled_at": "2026-12-21T02:26:42+08:00"
     },
     {
       "api_fixture_id": 1575264,
@@ -21218,7 +21254,11 @@
       "league": null,
       "home": "阿森纳",
       "away": "曼联",
-      "api_fixture_id": 1557517
+      "api_fixture_id": 1557517,
+      "result": "主胜",
+      "score": "3:2",
+      "half": "2:1",
+      "settled_at": "2026-12-21T02:26:42+08:00"
     },
     {
       "kickoff": "2026-12-21 00:30",
@@ -21226,7 +21266,11 @@
       "league": null,
       "home": "柏林联合",
       "away": "霍芬海姆",
-      "api_fixture_id": 1575262
+      "api_fixture_id": 1575262,
+      "result": "客胜",
+      "score": "1:5",
+      "half": "0:3",
+      "settled_at": "2026-12-21T02:26:42+08:00"
     },
     {
       "kickoff": "2026-12-21 02:30",

@@ -1,8 +1,8 @@
 {
   "initial": 1000,
-  "balance": 958.1,
+  "balance": 1346.89,
   "invested": 1600.0,
-  "payout": 1558.1,
+  "payout": 1946.89,
   "orders": [
     {
       "id": "primary-2026-12-22-周一004",
@@ -51,7 +51,9 @@
             "handicap_home": 1.85,
             "handicap_draw": 3.43,
             "handicap_away": 3.25
-          }
+          },
+          "result": "主胜",
+          "score": "3:2"
         },
         {
           "match_no": "周日013",
@@ -67,13 +69,15 @@
             "handicap_home": 2.05,
             "handicap_draw": 3.65,
             "handicap_away": 2.65
-          }
+          },
+          "result": "客胜",
+          "score": "1:5"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 94.55,
+      "profit": 44.55,
       "time": "2026-12-20T22:00:58+08:00"
     },
     {
@@ -125,7 +129,9 @@
             "handicap_home": 1.85,
             "handicap_draw": 3.43,
             "handicap_away": 3.25
-          }
+          },
+          "result": "主胜",
+          "score": "3:2"
         },
         {
           "match_no": "周日005",
@@ -141,13 +147,15 @@
             "handicap_home": 1.81,
             "handicap_draw": 3.65,
             "handicap_away": 3.19
-          }
+          },
+          "result": "平",
+          "score": "2:2"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
+      "status": "未中",
       "payout": 0,
-      "profit": 0,
+      "profit": -50.0,
       "time": "2026-12-20T21:01:09+08:00"
     },
     {
@@ -199,13 +207,15 @@
             "handicap_home": 2.1,
             "handicap_draw": 3.55,
             "handicap_away": 2.62
-          }
+          },
+          "result": "客胜",
+          "score": "1:5"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 76.0,
+      "profit": 26.0,
       "time": "2026-12-20T19:45:35+08:00"
     },
     {
@@ -227,7 +237,9 @@
             "handicap_home": 1.8,
             "handicap_draw": 3.75,
             "handicap_away": 3.15
-          }
+          },
+          "result": "主胜",
+          "score": "3:2"
         },
         {
           "match_no": "周日004",
@@ -243,13 +255,15 @@
             "handicap_home": 2.3,
             "handicap_draw": 3.48,
             "handicap_away": 2.4
-          }
+          },
+          "result": "主胜",
+          "score": "3:2"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 86.8,
+      "profit": 36.8,
       "time": "2026-12-19T22:45:15+08:00"
     },
     {
@@ -517,7 +531,9 @@
             "handicap_home": 2.46,
             "handicap_draw": 3.9,
             "handicap_away": 2.1
-          }
+          },
+          "result": "主胜",
+          "score": "2:1"
         },
         {
           "match_no": "周日012",
@@ -533,13 +549,15 @@
             "handicap_home": 1.8,
             "handicap_draw": 3.75,
             "handicap_away": 3.15
-          }
+          },
+          "result": "主胜",
+          "score": "3:2"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 69.44,
+      "profit": 19.44,
       "time": "2026-12-19T03:53:27+08:00"
     },
     {
@@ -699,13 +717,15 @@
             "handicap_home": 1.8,
             "handicap_draw": 3.75,
             "handicap_away": 3.15
-          }
+          },
+          "result": "主胜",
+          "score": "3:2"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 62.0,
+      "profit": 12.0,
       "time": "2026-12-18T17:33:34+08:00"
     },
     {
