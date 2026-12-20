@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-21T02:56:43+08:00",
-  "beijing_now": "2026-12-21 02:56",
+  "updated_at": "2026-12-21T03:25:44+08:00",
+  "beijing_now": "2026-12-21 03:25",
   "on_sale_count": 5,
   "listed_count": 1,
   "sale_dates": [
@@ -1874,27 +1874,27 @@
   ],
   "direction_history": {
     "single": {
-      "settled": 26,
+      "settled": 27,
       "hits": 15,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 26,
+        "completed": 27,
         "size": 100,
         "hits": 15
       }
     },
     "dual": {
-      "settled": 26,
-      "hits": 22,
+      "settled": 27,
+      "hits": 23,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 26,
+        "completed": 27,
         "size": 100,
-        "hits": 22
+        "hits": 23
       }
     },
     "recent": [
@@ -2009,10 +2009,12 @@
           "主胜",
           "平"
         ],
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "hit_dual": true,
+        "score": "2:2",
+        "result": "平",
+        "settled_at": "2026-12-21T03:25:44+08:00"
       },
       {
         "api_fixture_id": 1584509,
@@ -18371,7 +18373,7 @@
   "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "health": {
     "status": "异常",
-    "count": 5,
+    "count": 7,
     "last_success": "2026-12-21 02:26"
   }
 }

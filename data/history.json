@@ -19508,10 +19508,12 @@
         "主胜",
         "平"
       ],
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": ""
+      "settled": true,
+      "hit": false,
+      "hit_dual": true,
+      "score": "2:2",
+      "result": "平",
+      "settled_at": "2026-12-21T03:25:44+08:00"
     },
     {
       "api_fixture_id": 1575578,
