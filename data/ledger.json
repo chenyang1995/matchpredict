@@ -1,9 +1,37 @@
 {
   "initial": 1000,
-  "balance": 770.1,
-  "invested": 1550.0,
-  "payout": 1320.1,
+  "balance": 790.1,
+  "invested": 1600.0,
+  "payout": 1390.1,
   "orders": [
+    {
+      "id": "primary-2026-12-22-周一004",
+      "type": "首推单场",
+      "label": "周一004 毕尔巴鄂 VS 贝蒂斯 单选主胜 双选主胜/客胜",
+      "legs": [
+        {
+          "match_no": "周一004",
+          "label": "毕尔巴鄂 VS 贝蒂斯",
+          "api_fixture_id": 1570494,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.87,
+            "draw": 3.3,
+            "away": 3.32,
+            "handicap_home": 3.65,
+            "handicap_draw": 3.61,
+            "handicap_away": 1.7
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-20T22:56:30+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-21-周日012-2026-12-21-周日013",
       "type": "2串1",
@@ -267,13 +295,15 @@
             "handicap_home": 2.3,
             "handicap_draw": 3.48,
             "handicap_away": 2.4
-          }
+          },
+          "result": "主胜",
+          "score": "3:2"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 70.0,
+      "profit": 20.0,
       "time": "2026-12-19T20:58:42+08:00"
     },
     {
