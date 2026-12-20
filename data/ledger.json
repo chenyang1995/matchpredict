@@ -1,9 +1,81 @@
 {
   "initial": 1000,
-  "balance": 903.1,
-  "invested": 1350.0,
+  "balance": 803.1,
+  "invested": 1450.0,
   "payout": 1253.1,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-21-周日012-2026-12-20-周日005",
+      "type": "2串1",
+      "label": "周日012 主胜 + 周日005 主胜",
+      "legs": [
+        {
+          "match_no": "周日012",
+          "label": "阿森纳 VS 曼联",
+          "api_fixture_id": 1557517,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.22,
+            "draw": 5.2,
+            "away": 7.85,
+            "handicap_home": 1.85,
+            "handicap_draw": 3.43,
+            "handicap_away": 3.25
+          }
+        },
+        {
+          "match_no": "周日005",
+          "label": "里昂 VS 南锡",
+          "api_fixture_id": 1653659,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.23,
+            "draw": 5.05,
+            "away": 7.8,
+            "handicap_home": 1.81,
+            "handicap_draw": 3.65,
+            "handicap_away": 3.19
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-20T21:01:09+08:00"
+    },
+    {
+      "id": "primary-2026-12-20-周日011",
+      "type": "首推单场",
+      "label": "周日011 塞尔塔 VS 马竞 单选客胜 双选客胜/平",
+      "legs": [
+        {
+          "match_no": "周日011",
+          "label": "塞尔塔 VS 马竞",
+          "api_fixture_id": 1570496,
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 3.95,
+            "draw": 3.35,
+            "away": 1.7,
+            "handicap_home": 1.84,
+            "handicap_draw": 2.97,
+            "handicap_away": 3.85
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-20T21:01:09+08:00"
+    },
     {
       "id": "primary-2026-12-21-周日013",
       "type": "首推单场",
