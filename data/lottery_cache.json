@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T11:50:49+08:00",
+  "fetched_at": "2026-12-20T12:50:05+08:00",
   "matches": [
     {
       "match_no": "周日001",
@@ -12,11 +12,11 @@
       "single": false,
       "odds": {
         "home": 2.14,
-        "draw": 3.7,
-        "away": 2.49,
-        "handicap_home": 4.08,
-        "handicap_draw": 4.3,
-        "handicap_away": 1.51
+        "draw": 3.6,
+        "away": 2.54,
+        "handicap_home": 4.0,
+        "handicap_draw": 4.25,
+        "handicap_away": 1.53
       },
       "fixture_id": "2043580"
     },
@@ -107,8 +107,8 @@
       "single": false,
       "odds": {
         "home": 2.23,
-        "draw": 3.0,
-        "away": 2.8,
+        "draw": 2.94,
+        "away": 2.85,
         "handicap_home": 5.15,
         "handicap_draw": 3.85,
         "handicap_away": 1.46
@@ -144,12 +144,12 @@
       "kickoff": "2026-12-20 22:00",
       "single": false,
       "odds": {
-        "home": 2.04,
-        "draw": 3.22,
-        "away": 2.95,
-        "handicap_home": 4.2,
+        "home": 2.12,
+        "draw": 3.17,
+        "away": 2.84,
+        "handicap_home": 4.45,
         "handicap_draw": 3.85,
-        "handicap_away": 1.56
+        "handicap_away": 1.53
       },
       "fixture_id": "2043587"
     },
@@ -163,12 +163,12 @@
       "kickoff": "2026-12-20 22:00",
       "single": false,
       "odds": {
-        "home": 1.84,
-        "draw": 3.1,
-        "away": 3.66,
-        "handicap_home": 3.8,
-        "handicap_draw": 3.45,
-        "handicap_away": 1.71
+        "home": 1.87,
+        "draw": 3.05,
+        "away": 3.61,
+        "handicap_home": 3.89,
+        "handicap_draw": 3.4,
+        "handicap_away": 1.7
       },
       "fixture_id": "2043588"
     },
@@ -182,12 +182,12 @@
       "kickoff": "2026-12-20 22:30",
       "single": false,
       "odds": {
-        "home": 1.77,
+        "home": 1.73,
         "draw": 3.68,
-        "away": 3.3,
-        "handicap_home": 3.25,
-        "handicap_draw": 3.75,
-        "handicap_away": 1.77
+        "away": 3.45,
+        "handicap_home": 3.2,
+        "handicap_draw": 3.65,
+        "handicap_away": 1.81
       },
       "fixture_id": "2043589"
     },
@@ -223,9 +223,9 @@
         "home": 1.24,
         "draw": 5.0,
         "away": 7.5,
-        "handicap_home": 1.8,
-        "handicap_draw": 3.82,
-        "handicap_away": 3.1
+        "handicap_home": 1.81,
+        "handicap_draw": 3.72,
+        "handicap_away": 3.15
       },
       "fixture_id": "2043591"
     },
