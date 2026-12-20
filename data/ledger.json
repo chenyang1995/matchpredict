@@ -1,9 +1,37 @@
 {
   "initial": 1000,
-  "balance": 953.1,
-  "invested": 1300.0,
+  "balance": 903.1,
+  "invested": 1350.0,
   "payout": 1253.1,
   "orders": [
+    {
+      "id": "primary-2026-12-21-周日013",
+      "type": "首推单场",
+      "label": "周日013 柏林联合 VS 霍芬海姆 单选客胜 双选客胜/主胜",
+      "legs": [
+        {
+          "match_no": "周日013",
+          "label": "柏林联合 VS 霍芬海姆",
+          "api_fixture_id": 1575262,
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 4.1,
+            "draw": 4.2,
+            "away": 1.52,
+            "handicap_home": 2.1,
+            "handicap_draw": 3.55,
+            "handicap_away": 2.62
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-20T19:45:35+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-21-周日012-2026-12-20-周日004",
       "type": "2串1",
