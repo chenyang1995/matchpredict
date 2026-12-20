@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-20T23:37:49+08:00",
-  "beijing_now": "2026-12-20 23:37",
+  "updated_at": "2026-12-20T23:46:38+08:00",
+  "beijing_now": "2026-12-20 23:46",
   "on_sale_count": 5,
   "listed_count": 1,
   "sale_dates": [
@@ -957,92 +957,6 @@
       "why_out": "模型看客胜，市场看主胜，第一方向相反，不进推荐",
       "single": false,
       "api_fixture_id": 1550246,
-      "started": true
-    },
-    {
-      "match_no": "周日003",
-      "league": "意甲",
-      "home": "佛罗伦萨",
-      "away": "博洛尼亚",
-      "kickoff": "2026-12-20 19:30",
-      "cutoff": "2026-12-20 19:10",
-      "handicap": "-1",
-      "points": {
-        "主胜": 45,
-        "平": 26,
-        "客胜": 29
-      },
-      "pick": [
-        "主胜",
-        "客胜"
-      ],
-      "single_pick": [
-        "主胜"
-      ],
-      "single_rate": 45,
-      "dual_rate": 74,
-      "context": "Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第17名12分，已赛15场。客队第8名22分，已赛15场。主队输这场后全胜仍有78分，不低于现在的安全线12分。客队输这场后全胜仍有88分，不低于现在的安全线12分。实力：主队进攻-0.06、防守-0.12，客队进攻+0.03、防守+0.13。主场优势0.13。本场期望进球1.01对1.24。球队实力：主队第17名12分，客队第8名22分。进攻防守：主队-0.06/-0.12，客队+0.03/+0.13。ELO 1448 对 1531。休息：主队休息3天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场近5场6分，进9失9；客队客场近5场10分，进9失5。直接交锋近2场，主队1胜1平0负，只作说明和微调。球队实力 ELO：主队1448，客队1531，主场修正后主队预期得分0.47。双方接近，不改方向。首发：已确认。伤停按门将、后卫、中场、前锋分开计。",
-      "confidence": 39,
-      "model_points": {
-        "主胜": 31,
-        "平": 27,
-        "客胜": 42
-      },
-      "market_points": {
-        "主胜": 48,
-        "平": 26,
-        "客胜": 26
-      },
-      "odds": {
-        "home": 1.81,
-        "draw": 3.38,
-        "away": 3.43,
-        "handicap_home": 4.25,
-        "handicap_draw": 3.25,
-        "handicap_away": 1.68
-      },
-      "weather": "16°C 小雨",
-      "lineup": "已确认",
-      "injury": "缺阵 主队 M. Pongracic（后卫）、V. Valdepenas（后卫）、A. Njie（前锋）；客队 R. Alhassane（后卫）、A. Dovbyk（前锋）、J. Enem（前锋）、L. Ferguson（中场）、E. Holm（后卫）、R. Orsolini（前锋）",
-      "move": "较初盘 -10.0% · 近1小时 +0.0% · 正常",
-      "low_price": false,
-      "odds_prev": {
-        "home": 1.81,
-        "draw": 3.38,
-        "away": 3.43
-      },
-      "book_odds": {
-        "books": [
-          {
-            "name": "Bet365",
-            "home": 2.15,
-            "draw": 3.4,
-            "away": 3.3
-          },
-          {
-            "name": "William Hill",
-            "home": 2.1,
-            "draw": 3.25,
-            "away": 3.3
-          },
-          {
-            "name": "Pinnacle",
-            "home": 2.17,
-            "draw": 3.36,
-            "away": 3.67
-          }
-        ],
-        "median": {
-          "home": 2.15,
-          "draw": 3.36,
-          "away": 3.3
-        }
-      },
-      "qualified": false,
-      "reason": "合成主胜45 平26 客胜29。模型看客胜，市场看主胜。双选 主胜或客胜，胜率 74%。单选 主胜，胜率 45%。综合分不够，不上榜。前提是体彩在售。胜率按模型 20%、去水位赔率 80%。Serie A Regular Season - 16。双循环共38轮，降级区3队，安全线是第17名的12分。主队第17名12分，已赛15场。客队第8名22分，已赛15场。主队输这场后全胜仍有78分，不低于现在的安全线12分。客队输这场后全胜仍有88分，不低于现在的安全线12分。实力：主队进攻-0.06、防守-0.12，客队进攻+0.03、防守+0.13。主场优势0.13。本场期望进球1.01对1.24。球队实力：主队第17名12分，客队第8名22分。进攻防守：主队-0.06/-0.12，客队+0.03/+0.13。ELO 1448 对 1531。休息：主队休息3天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场近5场6分，进9失9；客队客场近5场10分，进9失5。直接交锋近2场，主队1胜1平0负，只作说明和微调。球队实力 ELO：主队1448，客队1531，主场修正后主队预期得分0.47。双方接近，不改方向。首发：已确认。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 M. Pongracic（后卫）、V. Valdepenas（后卫）、A. Njie（前锋）；客队 R. Alhassane（后卫）、A. Dovbyk（前锋）、J. Enem（前锋）、L. Ferguson（中场）、E. Holm（后卫）、R. Orsolini（前锋）。天气：16°C 小雨。首发：已确认。",
-      "why_out": "模型看客胜，市场看主胜，第一方向相反，不进推荐",
-      "single": false,
-      "api_fixture_id": 1550240,
       "started": true
     }
   ],
@@ -2321,41 +2235,6 @@
       ]
     },
     {
-      "api_fixture_id": 1570500,
-      "league": "西甲",
-      "match_no": "",
-      "home": "巴列卡诺",
-      "away": "马拉加",
-      "kickoff": "2026-12-20 21:00",
-      "single_rate": 66,
-      "dual_rate": 89,
-      "confidence": 73,
-      "league_id": 140,
-      "price": 1.6,
-      "book_count": 3,
-      "spread": 2.4,
-      "gap": 43,
-      "id": "dir-1570500",
-      "date": "2026-12-19",
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "settled": true,
-      "hit": true,
-      "hit_dual": true,
-      "score": "3:2",
-      "result": "主胜",
-      "settled_at": "2026-12-20T22:56:30+08:00",
-      "single_pick": [
-        "主胜"
-      ]
-    },
-    {
       "api_fixture_id": 1653659,
       "league": "法国杯",
       "match_no": "",
@@ -2479,10 +2358,12 @@
         "主胜",
         "平"
       ],
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": "",
+      "settled": true,
+      "hit": false,
+      "hit_dual": false,
+      "score": "2:3",
+      "result": "客胜",
+      "settled_at": "2026-12-20T23:46:38+08:00",
       "single_pick": [
         "主胜"
       ]
@@ -2719,41 +2600,6 @@
       ]
     },
     {
-      "api_fixture_id": 1584509,
-      "league": "土超",
-      "match_no": "",
-      "home": "Samsunspor",
-      "away": "Gaziantep FK",
-      "kickoff": "2026-12-20 21:00",
-      "single_rate": 56,
-      "dual_rate": 81,
-      "confidence": 63,
-      "league_id": 203,
-      "price": 2.0,
-      "book_count": 3,
-      "spread": 0.4,
-      "gap": 31,
-      "id": "dir-1584509",
-      "date": "2026-12-20",
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "settled": true,
-      "hit": false,
-      "hit_dual": true,
-      "score": "1:1",
-      "result": "平",
-      "settled_at": "2026-12-20T22:56:30+08:00",
-      "single_pick": [
-        "主胜"
-      ]
-    },
-    {
       "api_fixture_id": 1558712,
       "league": "比甲",
       "match_no": "",
@@ -2789,25 +2635,25 @@
   ],
   "direction_history": {
     "single": {
-      "settled": 17,
+      "settled": 18,
       "hits": 10,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 17,
+        "completed": 18,
         "size": 100,
         "hits": 10
       }
     },
     "dual": {
-      "settled": 17,
+      "settled": 18,
       "hits": 15,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 17,
+        "completed": 18,
         "size": 100,
         "hits": 15
       }
@@ -3100,10 +2946,12 @@
           "主胜",
           "平"
         ],
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "hit_dual": false,
+        "score": "2:3",
+        "result": "客胜",
+        "settled_at": "2026-12-20T23:46:38+08:00"
       },
       {
         "api_fixture_id": 1557520,
@@ -19089,7 +18937,7 @@
   "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "health": {
     "status": "正常",
-    "count": 13,
-    "last_success": "2026-12-20 23:37"
+    "count": 5,
+    "last_success": "2026-12-20 23:46"
   }
 }
