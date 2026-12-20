@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-20T17:46:01+08:00",
-  "beijing_now": "2026-12-20 17:46",
+  "updated_at": "2026-12-20T17:56:31+08:00",
+  "beijing_now": "2026-12-20 17:56",
   "on_sale_count": 19,
   "listed_count": 4,
   "sale_dates": [
@@ -2442,28 +2442,28 @@
     }
   ],
   "comparison": {
-    "count": 7,
+    "count": 8,
     "old": {
       "single": 3,
       "dual": 5,
-      "draws": 3,
+      "draws": 4,
       "draw_hits": 0,
-      "surprises": 2,
+      "surprises": 3,
       "caught": 0,
-      "stakes": 7,
-      "profit": -30.5,
-      "brier": 0.6522
+      "stakes": 8,
+      "profit": -40.5,
+      "brier": 0.6792
     },
     "new": {
       "single": 3,
       "dual": 5,
-      "draws": 3,
+      "draws": 4,
       "draw_hits": 0,
-      "surprises": 2,
+      "surprises": 3,
       "caught": 0,
-      "stakes": 7,
-      "profit": -30.5,
-      "brier": 0.7459
+      "stakes": 8,
+      "profit": -40.5,
+      "brier": 0.764
     },
     "recent": [
       {
@@ -2598,7 +2598,8 @@
           "市场热门主胜，较实力模型高+6.8个百分点",
           "首次记录至当前 41.0% → 41.8%",
           "3家公司概率极差 1.6%"
-        ]
+        ],
+        "result": "平"
       },
       {
         "api_fixture_id": 1557524,
@@ -17629,7 +17630,7 @@
   "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "health": {
     "status": "正常",
-    "count": 19,
-    "last_success": "2026-12-20 17:46"
+    "count": 12,
+    "last_success": "2026-12-20 17:56"
   }
 }
