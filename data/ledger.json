@@ -1,8 +1,8 @@
 {
   "initial": 1000,
-  "balance": 790.1,
+  "balance": 873.1,
   "invested": 1600.0,
-  "payout": 1390.1,
+  "payout": 1473.1,
   "orders": [
     {
       "id": "primary-2026-12-22-周一004",
@@ -95,13 +95,15 @@
             "handicap_home": 3.11,
             "handicap_draw": 3.5,
             "handicap_away": 1.88
-          }
+          },
+          "result": "主胜",
+          "score": "2:1"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
-      "payout": 0,
-      "profit": 0,
+      "status": "中奖",
+      "payout": 83.0,
+      "profit": 33.0,
       "time": "2026-12-20T22:00:58+08:00"
     },
     {
@@ -267,13 +269,15 @@
             "handicap_home": 1.85,
             "handicap_draw": 3.6,
             "handicap_away": 3.12
-          }
+          },
+          "result": "平",
+          "score": "2:2"
         }
       ],
       "stake": 50.0,
-      "status": "待结算",
+      "status": "未中",
       "payout": 0,
-      "profit": 0,
+      "profit": -50.0,
       "time": "2026-12-19T22:45:15+08:00"
     },
     {

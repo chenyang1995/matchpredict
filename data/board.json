@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-20T23:46:38+08:00",
-  "beijing_now": "2026-12-20 23:46",
+  "updated_at": "2026-12-21T00:35:16+08:00",
+  "beijing_now": "2026-12-21 00:35",
   "on_sale_count": 5,
   "listed_count": 1,
   "sale_dates": [
@@ -961,28 +961,28 @@
     }
   ],
   "comparison": {
-    "count": 11,
+    "count": 17,
     "old": {
-      "single": 5,
-      "dual": 8,
-      "draws": 4,
+      "single": 8,
+      "dual": 14,
+      "draws": 6,
       "draw_hits": 0,
-      "surprises": 3,
+      "surprises": 4,
       "caught": 0,
-      "stakes": 11,
-      "profit": -43.4,
-      "brier": 0.599
+      "stakes": 17,
+      "profit": -46.7,
+      "brier": 0.612
     },
     "new": {
-      "single": 6,
-      "dual": 8,
-      "draws": 4,
+      "single": 10,
+      "dual": 14,
+      "draws": 6,
       "draw_hits": 0,
-      "surprises": 3,
+      "surprises": 4,
       "caught": 0,
-      "stakes": 11,
-      "profit": -9.1,
-      "brier": 0.639
+      "stakes": 17,
+      "profit": 16.2,
+      "brier": 0.6257
     },
     "recent": [
       {
@@ -1118,7 +1118,8 @@
           "市场热门主胜，较实力模型高+7.6个百分点",
           "首次记录至当前 49.6% → 51.6%",
           "3家公司概率极差 2.1%"
-        ]
+        ],
+        "result": "主胜"
       },
       {
         "api_fixture_id": 1550245,
@@ -1184,7 +1185,8 @@
           "市场热门主胜，较实力模型高+0.9个百分点",
           "首次记录至当前 47.7% → 45.9%",
           "3家公司概率极差 1.3%"
-        ]
+        ],
+        "result": "主胜"
       },
       {
         "api_fixture_id": 1550246,
@@ -1251,7 +1253,8 @@
           "市场热门主胜，较实力模型高+15.4个百分点",
           "首次记录至当前 44.2% → 42.4%",
           "3家公司概率极差 1.1%"
-        ]
+        ],
+        "result": "客胜"
       },
       {
         "api_fixture_id": 1557525,
@@ -1319,7 +1322,8 @@
           "市场热门主胜，较实力模型高+3.6个百分点",
           "首次记录至当前 46.7% → 42.6%",
           "3家公司概率极差 1.2%"
-        ]
+        ],
+        "result": "主胜"
       },
       {
         "api_fixture_id": 1557526,
@@ -1387,7 +1391,8 @@
           "市场热门主胜，较实力模型高-5.6个百分点",
           "首次记录至当前 39.4% → 37.4%",
           "3家公司概率极差 0.5%"
-        ]
+        ],
+        "result": "平"
       },
       {
         "api_fixture_id": 1653659,
@@ -1451,7 +1456,8 @@
           "市场热门主胜，较实力模型高+19.4个百分点",
           "首次记录至当前 70.2% → 71.4%",
           "3家公司概率极差 0.7%"
-        ]
+        ],
+        "result": "平"
       },
       {
         "api_fixture_id": 1570500,
@@ -2635,27 +2641,27 @@
   ],
   "direction_history": {
     "single": {
-      "settled": 18,
-      "hits": 10,
+      "settled": 21,
+      "hits": 12,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 18,
+        "completed": 21,
         "size": 100,
-        "hits": 10
+        "hits": 12
       }
     },
     "dual": {
-      "settled": 18,
-      "hits": 15,
+      "settled": 21,
+      "hits": 18,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 18,
+        "completed": 21,
         "size": 100,
-        "hits": 15
+        "hits": 18
       }
     },
     "recent": [
@@ -2977,10 +2983,12 @@
           "主胜",
           "平"
         ],
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "hit_dual": true,
+        "score": "4:0",
+        "result": "主胜",
+        "settled_at": "2026-12-21T00:35:16+08:00"
       },
       {
         "api_fixture_id": 1575573,
@@ -3099,10 +3107,12 @@
           "客胜",
           "主胜"
         ],
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "hit_dual": true,
+        "score": "1:2",
+        "result": "客胜",
+        "settled_at": "2026-12-21T00:35:16+08:00"
       },
       {
         "api_fixture_id": 1653659,
@@ -3128,10 +3138,12 @@
           "主胜",
           "平"
         ],
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "hit_dual": true,
+        "score": "2:2",
+        "result": "平",
+        "settled_at": "2026-12-21T00:35:16+08:00"
       },
       {
         "api_fixture_id": 1575261,
@@ -3569,8 +3581,8 @@
   },
   "history": {
     "primary": {
-      "settled": 14,
-      "hits": 11,
+      "settled": 16,
+      "hits": 12,
       "rate": 80.0,
       "batches": [
         {
@@ -3582,14 +3594,14 @@
       ],
       "progress": {
         "batch_no": 2,
-        "completed": 4,
+        "completed": 6,
         "size": 10,
-        "hits": 3
+        "hits": 4
       }
     },
     "primary_dual": {
-      "settled": 14,
-      "hits": 13,
+      "settled": 16,
+      "hits": 15,
       "rate": 90.0,
       "batches": [
         {
@@ -3601,14 +3613,14 @@
       ],
       "progress": {
         "batch_no": 2,
-        "completed": 4,
+        "completed": 6,
         "size": 10,
-        "hits": 4
+        "hits": 6
       }
     },
     "secondary": {
-      "settled": 21,
-      "hits": 15,
+      "settled": 25,
+      "hits": 18,
       "rate": 70.0,
       "batches": [
         {
@@ -3626,14 +3638,14 @@
       ],
       "progress": {
         "batch_no": 3,
-        "completed": 1,
+        "completed": 5,
         "size": 10,
-        "hits": 1
+        "hits": 4
       }
     },
     "secondary_dual": {
-      "settled": 21,
-      "hits": 17,
+      "settled": 25,
+      "hits": 21,
       "rate": 80.0,
       "batches": [
         {
@@ -3651,15 +3663,15 @@
       ],
       "progress": {
         "batch_no": 3,
-        "completed": 1,
+        "completed": 5,
         "size": 10,
-        "hits": 1
+        "hits": 5
       }
     },
     "parlay": {
-      "settled": 91,
+      "settled": 105,
       "hits": 50,
-      "rate": 54.9
+      "rate": 47.6
     },
     "listed": [
       {
@@ -3702,9 +3714,11 @@
         "confidence": 53,
         "single_rate": 52,
         "api_fixture_id": 1575260,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "2:1",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-20-周日011",
@@ -3746,9 +3760,11 @@
         "confidence": 52,
         "single_rate": 46,
         "api_fixture_id": 1550245,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "1:0",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-20-周日013",
@@ -3814,9 +3830,11 @@
         "confidence": 62,
         "single_rate": 68,
         "api_fixture_id": 1653659,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "score": "2:2",
+        "result": "平",
+        "hit_dual": true
       },
       {
         "id": "2026-12-20-周日004",
@@ -3904,9 +3922,11 @@
         "confidence": 51,
         "single_rate": 49,
         "api_fixture_id": 1575260,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "2:1",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-19-周日013",
@@ -3992,9 +4012,11 @@
         "confidence": 53,
         "single_rate": 47,
         "api_fixture_id": 1550245,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "1:0",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-19-周日005",
@@ -4014,9 +4036,11 @@
         "confidence": 61,
         "single_rate": 66,
         "api_fixture_id": 1653659,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "score": "2:2",
+        "result": "平",
+        "hit_dual": true
       },
       {
         "id": "2026-12-19-周日004",
@@ -4606,9 +4630,11 @@
         "confidence": 51,
         "single_rate": 47,
         "api_fixture_id": 1550245,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "1:0",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-18-周六019",
@@ -6265,8 +6291,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-20-2串1-周日011-周日012",
@@ -7650,8 +7676,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-20-3串1-周日002-周日004-周日012",
@@ -7884,8 +7910,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-20-2串1-周日002-周日005",
@@ -7923,8 +7949,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-20-2串1-周日004-周日012",
@@ -8600,8 +8626,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-3串1-周日002-周日004-周日012",
@@ -8834,8 +8860,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-2串1-周日002-周日005",
@@ -8873,8 +8899,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-2串1-周日004-周日012",
@@ -9120,8 +9146,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-4串1-周六010-周六013-周六011-周日012",
@@ -9380,8 +9406,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-2串1-周六013-周日002",
@@ -9458,8 +9484,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-4串1-周六008-周六013-周日005-周日012",
@@ -9588,8 +9614,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-4串1-周六013-周六011-周日004-周日012",
@@ -9835,8 +9861,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-3串1-周六008-周六011-周日012",
@@ -10948,8 +10974,8 @@
           1557518,
           1653659
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-4串1-周五006-周六013-周六011-周日012",
@@ -11936,8 +11962,8 @@
           1557524,
           1653659
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": false
       },
       {
         "id": "2026-12-19-3串1-周六001-周六013-周六011",
@@ -17192,9 +17218,11 @@
         ],
         "confidence": 50,
         "api_fixture_id": 1557525,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "2:1",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-20-周日010",
@@ -17212,9 +17240,11 @@
         ],
         "confidence": 52,
         "api_fixture_id": 1575260,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "2:1",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-20-周六018",
@@ -17430,9 +17460,11 @@
         ],
         "confidence": 61,
         "api_fixture_id": 1653659,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "score": "2:2",
+        "result": "平",
+        "hit_dual": true
       },
       {
         "id": "2026-12-20-周日002",
@@ -17514,9 +17546,11 @@
         ],
         "confidence": 51,
         "api_fixture_id": 1550245,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "score": "1:0",
+        "result": "主胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-19-周六009",
@@ -17784,10 +17818,10 @@
   },
   "ledger": {
     "initial": 1000,
-    "balance": 790.1,
+    "balance": 873.1,
     "invested": 1600.0,
-    "payout": 1390.1,
-    "profit": -209.9,
+    "payout": 1473.1,
+    "profit": -126.9,
     "orders": [
       {
         "id": "primary-2026-12-22-周一004",
@@ -17880,13 +17914,15 @@
               "handicap_home": 3.11,
               "handicap_draw": 3.5,
               "handicap_away": 1.88
-            }
+            },
+            "result": "主胜",
+            "score": "2:1"
           }
         ],
         "stake": 50.0,
-        "status": "待结算",
-        "payout": 0,
-        "profit": 0,
+        "status": "中奖",
+        "payout": 83.0,
+        "profit": 33.0,
         "time": "2026-12-20T22:00:58+08:00"
       },
       {
@@ -18052,13 +18088,15 @@
               "handicap_home": 1.85,
               "handicap_draw": 3.6,
               "handicap_away": 3.12
-            }
+            },
+            "result": "平",
+            "score": "2:2"
           }
         ],
         "stake": 50.0,
-        "status": "待结算",
+        "status": "未中",
         "payout": 0,
-        "profit": 0,
+        "profit": -50.0,
         "time": "2026-12-19T22:45:15+08:00"
       },
       {
@@ -18937,7 +18975,7 @@
   "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "health": {
     "status": "正常",
-    "count": 5,
-    "last_success": "2026-12-20 23:46"
+    "count": 20,
+    "last_success": "2026-12-21 00:35"
   }
 }
