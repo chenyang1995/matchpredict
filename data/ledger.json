@@ -1,9 +1,81 @@
 {
   "initial": 1000,
-  "balance": 870.1,
-  "invested": 1450.0,
+  "balance": 770.1,
+  "invested": 1550.0,
   "payout": 1320.1,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-21-周日012-2026-12-21-周日013",
+      "type": "2串1",
+      "label": "周日012 主胜 + 周日013 客胜",
+      "legs": [
+        {
+          "match_no": "周日012",
+          "label": "阿森纳 VS 曼联",
+          "api_fixture_id": 1557517,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.22,
+            "draw": 5.2,
+            "away": 7.85,
+            "handicap_home": 1.85,
+            "handicap_draw": 3.43,
+            "handicap_away": 3.25
+          }
+        },
+        {
+          "match_no": "周日013",
+          "label": "柏林联合 VS 霍芬海姆",
+          "api_fixture_id": 1575262,
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 3.9,
+            "draw": 4.2,
+            "away": 1.55,
+            "handicap_home": 2.05,
+            "handicap_draw": 3.65,
+            "handicap_away": 2.65
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-20T22:00:58+08:00"
+    },
+    {
+      "id": "primary-2026-12-20-周日010",
+      "type": "首推单场",
+      "label": "周日010 弗赖堡 VS 斯图加特 单选主胜 双选主胜/客胜",
+      "legs": [
+        {
+          "match_no": "周日010",
+          "label": "弗赖堡 VS 斯图加特",
+          "api_fixture_id": 1575260,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.66,
+            "draw": 3.8,
+            "away": 3.65,
+            "handicap_home": 3.11,
+            "handicap_draw": 3.5,
+            "handicap_away": 1.88
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-20T22:00:58+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-21-周日012-2026-12-20-周日005",
       "type": "2串1",
