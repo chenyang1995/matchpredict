@@ -416,5 +416,9 @@
   "Ponta Delgada": {
     "lat": 37.73952,
     "lon": -25.66874
+  },
+  "Campbelltown": {
+    "lat": 40.27759,
+    "lon": -76.58525
   }
 }
