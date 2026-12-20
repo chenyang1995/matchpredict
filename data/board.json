@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-21T05:55:11+08:00",
-  "beijing_now": "2026-12-21 05:55",
+  "updated_at": "2026-12-21T06:06:15+08:00",
+  "beijing_now": "2026-12-21 06:06",
   "on_sale_count": 5,
   "listed_count": 1,
   "sale_dates": [
@@ -18247,7 +18247,7 @@
   "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "health": {
     "status": "正常",
-    "count": 5,
-    "last_success": "2026-12-21 05:55"
+    "count": 6,
+    "last_success": "2026-12-21 06:06"
   }
 }
