@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-21T05:16:55+08:00",
-  "beijing_now": "2026-12-21 05:16",
+  "updated_at": "2026-12-21T05:55:11+08:00",
+  "beijing_now": "2026-12-21 05:55",
   "on_sale_count": 5,
   "listed_count": 1,
   "sale_dates": [
@@ -1606,41 +1606,6 @@
   },
   "direction": [
     {
-      "api_fixture_id": 1552266,
-      "league": "荷甲",
-      "match_no": "",
-      "home": "PSV Eindhoven",
-      "away": "PEC Zwolle",
-      "kickoff": "2026-12-21 03:00",
-      "single_rate": 80,
-      "dual_rate": 93,
-      "confidence": 86,
-      "league_id": 88,
-      "price": 1.12,
-      "book_count": 3,
-      "spread": 1.8,
-      "gap": 67,
-      "id": "dir-1552266",
-      "date": "2026-12-20",
-      "pick": [
-        "主胜",
-        "平"
-      ],
-      "dual": [
-        "主胜",
-        "平"
-      ],
-      "settled": true,
-      "hit": true,
-      "hit_dual": true,
-      "score": "1:0",
-      "result": "主胜",
-      "settled_at": "2026-12-21T05:02:24+08:00",
-      "single_pick": [
-        "主胜"
-      ]
-    },
-    {
       "api_fixture_id": 1570497,
       "league": "西甲",
       "match_no": "",
@@ -1665,10 +1630,12 @@
         "客胜",
         "平"
       ],
-      "settled": false,
-      "hit": null,
-      "hit_dual": null,
-      "score": "",
+      "settled": true,
+      "hit": true,
+      "hit_dual": true,
+      "score": "0:3",
+      "result": "客胜",
+      "settled_at": "2026-12-21T05:55:11+08:00",
       "single_pick": [
         "客胜"
       ]
@@ -1775,27 +1742,27 @@
   ],
   "direction_history": {
     "single": {
-      "settled": 29,
-      "hits": 16,
+      "settled": 30,
+      "hits": 17,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 29,
+        "completed": 30,
         "size": 100,
-        "hits": 16
+        "hits": 17
       }
     },
     "dual": {
-      "settled": 29,
-      "hits": 24,
+      "settled": 30,
+      "hits": 25,
       "rate": null,
       "batches": [],
       "progress": {
         "batch_no": 1,
-        "completed": 29,
+        "completed": 30,
         "size": 100,
-        "hits": 24
+        "hits": 25
       }
     },
     "recent": [
@@ -2003,10 +1970,12 @@
           "客胜",
           "平"
         ],
-        "settled": false,
-        "hit": null,
-        "hit_dual": null,
-        "score": ""
+        "settled": true,
+        "hit": true,
+        "hit_dual": true,
+        "score": "0:3",
+        "result": "客胜",
+        "settled_at": "2026-12-21T05:55:11+08:00"
       },
       {
         "api_fixture_id": 1653655,
@@ -18278,7 +18247,7 @@
   "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "health": {
     "status": "正常",
-    "count": 6,
-    "last_success": "2026-12-21 05:16"
+    "count": 5,
+    "last_success": "2026-12-21 05:55"
   }
 }
