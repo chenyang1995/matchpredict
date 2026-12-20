@@ -1,25 +1,6 @@
 {
-  "fetched_at": "2026-12-20T15:00:49+08:00",
+  "fetched_at": "2026-12-20T15:56:08+08:00",
   "matches": [
-    {
-      "match_no": "周日001",
-      "league": "澳超",
-      "home": "阿德莱德",
-      "away": "纽喷气机",
-      "handicap": "-1",
-      "cutoff": "2026-12-20 15:40",
-      "kickoff": "2026-12-20 16:00",
-      "single": false,
-      "odds": {
-        "home": 2.1,
-        "draw": 3.6,
-        "away": 2.6,
-        "handicap_home": 3.95,
-        "handicap_draw": 4.15,
-        "handicap_away": 1.55
-      },
-      "fixture_id": "2043580"
-    },
     {
       "match_no": "周日002",
       "league": "荷甲",
@@ -30,12 +11,12 @@
       "kickoff": "2026-12-20 19:15",
       "single": false,
       "odds": {
-        "home": 1.34,
-        "draw": 4.65,
-        "away": 5.6,
-        "handicap_home": 2.02,
+        "home": 1.32,
+        "draw": 4.75,
+        "away": 5.85,
+        "handicap_home": 1.98,
         "handicap_draw": 3.8,
-        "handicap_away": 2.62
+        "handicap_away": 2.7
       },
       "fixture_id": "2043581"
     },
@@ -106,9 +87,9 @@
       "kickoff": "2026-12-20 22:00",
       "single": false,
       "odds": {
-        "home": 2.23,
-        "draw": 2.94,
-        "away": 2.85,
+        "home": 2.25,
+        "draw": 2.9,
+        "away": 2.86,
         "handicap_home": 5.15,
         "handicap_draw": 3.85,
         "handicap_away": 1.46
@@ -125,9 +106,9 @@
       "kickoff": "2026-12-20 22:00",
       "single": false,
       "odds": {
-        "home": 2.0,
-        "draw": 3.02,
-        "away": 3.25,
+        "home": 1.97,
+        "draw": 3.05,
+        "away": 3.3,
         "handicap_home": 4.15,
         "handicap_draw": 3.65,
         "handicap_away": 1.6
@@ -144,12 +125,12 @@
       "kickoff": "2026-12-20 22:00",
       "single": false,
       "odds": {
-        "home": 2.18,
-        "draw": 3.12,
-        "away": 2.78,
-        "handicap_home": 4.55,
-        "handicap_draw": 3.95,
-        "handicap_away": 1.5
+        "home": 2.1,
+        "draw": 3.2,
+        "away": 2.85,
+        "handicap_home": 4.35,
+        "handicap_draw": 3.9,
+        "handicap_away": 1.53
       },
       "fixture_id": "2043587"
     },
@@ -182,12 +163,12 @@
       "kickoff": "2026-12-20 22:30",
       "single": false,
       "odds": {
-        "home": 1.73,
-        "draw": 3.68,
-        "away": 3.45,
-        "handicap_home": 3.2,
-        "handicap_draw": 3.65,
-        "handicap_away": 1.81
+        "home": 1.7,
+        "draw": 3.75,
+        "away": 3.52,
+        "handicap_home": 3.15,
+        "handicap_draw": 3.6,
+        "handicap_away": 1.84
       },
       "fixture_id": "2043589"
     },
@@ -205,8 +186,8 @@
         "draw": 3.43,
         "away": 1.7,
         "handicap_home": 1.83,
-        "handicap_draw": 3.25,
-        "handicap_away": 3.5
+        "handicap_draw": 3.15,
+        "handicap_away": 3.65
       },
       "fixture_id": "2043590"
     },
