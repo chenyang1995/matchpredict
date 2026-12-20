@@ -420,5 +420,17 @@
   "Campbelltown": {
     "lat": 40.27759,
     "lon": -76.58525
+  },
+  "Trabzon": {
+    "lat": 41.005,
+    "lon": 39.72694
+  },
+  "Vila do Conde": {
+    "lat": 41.35326,
+    "lon": -8.74516
+  },
+  "Vila Nova de Famalicao": {
+    "lat": 41.40797,
+    "lon": -8.51978
   }
 }
