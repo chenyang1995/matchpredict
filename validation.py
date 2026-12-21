@@ -1,0 +1,191 @@
+"""Replay only timestamped, pre-match records. No later odds or outcome-based pairing."""
+from collections import defaultdict
+from datetime import datetime, timedelta
+from math import isfinite
+from comparison import LABELS, PRICES
+
+
+def replay(rows, model):
+    seen, games, pending = set(), [], {}
+    books = {"dual": [], "pair": []}
+    def add(kind, legs):
+        # The first match must still be open at the time the second is locked.
+        result = None
+        if all(p.get("result") in LABELS or p.get("void") for p, _, _ in legs):
+            stake = 20 if kind == "dual" else 10
+            if all(p.get("void") for p, _, _ in legs):
+                return
+            paid = 10
+            for p, picks, _ in legs:
+                if p.get("void"):
+                    continue
+                label = p["result"]
+                paid *= p["odds"][PRICES[LABELS.index(label)]] if label in picks else 0
+            result = round(paid-stake, 2)
+        books[kind].append((legs[-1][0]["kickoff"][:10], result))
+
+    for p in rows:
+        try:
+            when = datetime.fromisoformat(p["at"])
+            kickoff = datetime.fromisoformat(p["kickoff"]).replace(tzinfo=when.tzinfo)
+            odds = [p["odds"][k] for k in PRICES]
+            probs = p[model]
+            if not when.tzinfo or when >= kickoff or not p.get("api_fixture_id") or len(probs)!=3:
+                continue
+            if not all(isfinite(v) and v>1 for v in odds):
+                continue
+            ranked = p.get("old_pick") if model=="old" else None
+            ranked = ranked or sorted(LABELS,key=lambda k:-probs[LABELS.index(k)])
+            if len(set(ranked[:2]))==2 and set(ranked[:2])<=set(LABELS):
+                games.append((when,p,ranked,kickoff))
+        except (KeyError,ValueError,TypeError):
+            continue
+    for at,p,picks,kick in sorted(games,key=lambda x:(x[0],x[1]["api_fixture_id"])):
+        if p["api_fixture_id"] in seen:
+            continue
+        seen.add(p["api_fixture_id"])
+        add("dual", [(p,picks[:2],kick)])
+        # Older records had no scan id. Use fixed ten-minute blocks for historical replay only.
+        batch = p.get("batch") or int(at.timestamp()//600)
+        first = pending.pop(batch,None)
+        if first and first[2]>at:
+            add("pair",[first,(p,picks[:1],kick)])
+        else:
+            pending[batch]=(p,picks[:1],kick)
+
+    def metrics(tickets, unit):
+        done = [v for _,v in tickets if v is not None]
+        net = peak = dd = streak = worst = 0
+        for v in done:
+            net += v
+            peak=max(peak,net)
+            dd=max(dd,peak-net)
+            streak=streak+1 if v<0 else 0
+            worst=max(streak,worst)
+        cost=len(done)*unit
+        return dict(count=len(done),pending=len(tickets)-len(done),cost=cost,net=round(net,2),
+                    roi=round(net*100/cost,2) if cost else None,drawdown=round(dd,2),loss_run=worst)
+    out={"eligible":len(seen),"excluded":len(rows)-len(seen)}
+    for kind, tickets in books.items():
+        unit=20 if kind=="dual" else 10
+        monthly=defaultdict(list)
+        for t in tickets:
+            monthly[t[0][:7]].append(t)
+        out[kind]=dict(**metrics(tickets,unit),months={k:metrics(v,unit) for k,v in monthly.items()})
+    return out
+
+
+def lock_markets(history, board, stamp):
+    rows={(r["kickoff"],r["match_no"]):r for k in ("primary","secondary","board") for r in board.get(k,[])}
+    log=history.setdefault("market_locks",[])
+    index={(x["kickoff"],x["match_no"]):x for x in log}
+    for g in board.get("goal_fixtures",[]):
+        key=g["kickoff"],g["match_no"]
+        row=rows.get(key,{})
+        if g["kickoff"]<=stamp.strftime("%Y-%m-%d %H:%M") or g.get("started") or row.get("started"):
+            continue
+        a=row.get("analysis") or {}
+        estimate=g.get("estimate")
+        line=a.get("line")
+        prices=[(row.get("odds") or {}).get("handicap_"+k) or 0 for k in PRICES]
+        valid=a.get("handicap") and line is not None and min(prices)>1
+        if not valid and not estimate:
+            continue
+        if key not in index:
+            index[key]=dict(kickoff=key[0],match_no=key[1],home=g["home"],away=g["away"])
+            log.append(index[key])
+        item=index[key]
+        if row.get("api_fixture_id"):
+            item.setdefault("api_fixture_id",row["api_fixture_id"])
+        if estimate:
+            item.setdefault("goal",dict(span=estimate["span"],low=estimate["low"],source=estimate["source"],at=stamp.isoformat()))
+        if valid:
+            prob=a["handicap"]
+            top,second,_=sorted(range(3),key=lambda i:-prob[i])
+            item.setdefault("line",dict(value=line,pick=top,at=stamp.isoformat(),
+                firm=prob[top]>=45 and prob[top]-prob[second]>=10 and prices[top]==min(prices)))
+
+
+def report(history):
+    scores={(r["kickoff"],r["match_no"]):r for r in history.get("draws",[]) if r.get("score") and not r.get("void")}
+    out={k:[0,0] for k in ("range","size","handicap","firm","model","market")}
+    def add(name,hit):
+        out[name][0]+=int(hit)
+        out[name][1]+=1
+    for x in history.get("market_locks",[]):
+        r=scores.get((x["kickoff"],x["match_no"]))
+        if not r or (x["home"],x["away"])!=(r["home"],r["away"]):
+            continue
+        h,a=map(int,r["score"].split(":"))
+        if "goal" in x:
+            g=x["goal"]
+            ok=g["span"]<=h+a<=g["span"]+1
+            add("range",ok)
+            add(g["source"],ok)
+            if g["low"]!=50:
+                add("size",(g["low"]>50)==(h+a<=2))
+        if "line" in x:
+            l=x["line"]
+            delta=h+l["value"]-a
+            ok=l["pick"]==(0 if delta>0 else 1 if delta==0 else 2)
+            add("handicap",ok)
+            if l["firm"]:
+                add("firm",ok)
+    return out
+
+
+def monitor(board, history, api, now):
+    q={k:api[k] for k in ("spent","results","remaining","limited")}
+    day=now.date().isoformat()
+    usage=history.setdefault("api_usage",{})
+    usage[day]=usage.get(day,0)+q["spent"]+q["results"]
+    board["quota"]=dict(q,day=day,today=usage[day],budget=7500)
+    rows=history.get("comparison",[])
+    board["quota"]["overdue"]=sum(1 for x in history.get("draws",[]) if not x.get("result") and not x.get("void")
+        and x.get("kickoff") and x["kickoff"]<(now-timedelta(hours=3)).strftime("%Y-%m-%d %H:%M"))
+    board["validation"]={"review":review(rows),"markets":report(history),"old":replay(rows,"old"),"new":replay(rows,"new"),
+                         "live":replay([x for x in rows if x.get("version")==91],"new")}
+
+
+def review(rows):
+    """Diagnostic groups, using only features recorded before kick-off."""
+    stats=defaultdict(lambda:[0,0])
+    def tally(key,ok):
+        stats[key][0]+=int(ok)
+        stats[key][1]+=1
+    for r in rows:
+        result=r.get("result")
+        if result not in LABELS or r.get("void"):
+            continue
+        top=LABELS[r["new"].index(max(r["new"]))]
+        price=(r.get("odds") or {}).get(PRICES[LABELS.index(top)])
+        if price and price>1:
+            tally("low" if price<1.5 else "other",result==top)
+        tally("home",top=="主胜")
+        tally("actual_home",result=="主胜")
+        if r.get("version")!=91:
+            continue
+        warn="防平" in r["tags"] or (r.get("analysis") or {}).get("draw_alert")
+        if warn:
+            tally("warn_draw",result=="平")
+        if result=="平":
+            tally("recall",warn)
+        votes=[r.get("model_pick"),r.get("market_pick"),(r.get("performance") or {}).get("pick")]
+        if votes[2] in LABELS:
+            tally("third",votes[2]==result)
+            if all(x in LABELS for x in votes):
+                tally("consensus" if len(set(votes))==1 else "split",top==result)
+        if "数据不足" in r["tags"]:
+            tally("thin",top==result)
+        else:
+            tally("rich",top==result)
+        from comparison import market
+        price_probs=market(r.get("odds"))
+        if price_probs:
+            upset=price_probs[LABELS.index(result)]<.25
+            flag="冷门风险" in r["tags"]
+            if upset:
+                tally("cold_recall",flag)
+            if flag:
+                tally("cold",upset)
+    return dict(stats)

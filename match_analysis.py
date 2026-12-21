@@ -73,7 +73,10 @@ def diagnostic(markets, row, form, games):
         reasons.append("同组赛果平局较多")
     if row.get("_needs") and all(row["_needs"].get(x)=="must_draw" for x in ("home","away")):
         reasons.append("双方有保平需求")
-    warning = draw is not None and (draw >= 30 or (draw >= 25 and len(reasons) >= 2))
+    flags=(row.get("seven") or {}).get("tags",[])
+    if "防平" in flags:
+        reasons.append("七维模型提示防平")
+    warning = "防平" in flags or draw is not None and (draw >= 30 or (draw >= 25 and len(reasons) >= 2))
     return dict(**markets, form=form, votes=votes, draw=draw, draw_alert=warning,
                 reasons=reasons, sample=len(unique), freq=freq)
 

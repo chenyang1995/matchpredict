@@ -43,6 +43,8 @@ def profile(team, games, lineup, kickoff, missing, clubs, coach_days):
     """Use completed fixtures only. Missing xG stays missing even on a win."""
     starts, defenses, chances, goals, results, dates = [], [], [], [], [], []
     contributions, shared = Counter(), Counter()
+    names = {}
+    bench = Counter()
     shots=[]
     for game in games:
         side = "home" if game["teams"]["home"]["id"] == team else "away"
@@ -72,7 +74,10 @@ def profile(team, games, lineup, kickoff, missing, clubs, coach_days):
             pid = player["player"].get("id")
             if not pid or not player.get("statistics"):
                 continue
+            names[pid] = player["player"].get("name") or str(pid)
             stat = player["statistics"][0]
+            if stat.get("games",{}).get("substitute") and (stat.get("games",{}).get("minutes") or 0)>0:
+                bench[pid]+=1
             production = stat.get("goals") or {}
             contributions[pid] += (production.get("total") or 0) + .7 * (production.get("assists") or 0)
             contributions[pid] += .12 * ((stat.get("passes") or {}).get("key") or 0)
@@ -95,6 +100,10 @@ def profile(team, games, lineup, kickoff, missing, clubs, coach_days):
     if len(chances) >= 3:
         result.update(xg=round(mean(chances), 2), goals=round(mean(goals), 2), samples=len(chances))
     if sum(contributions.values()) and (confirmed or missing):
+        result["absent"] = [dict(name=names[i],share=round(100*v/sum(contributions.values()),1))
+                            for i,v in contributions.most_common() if i in out and v>0][:3]
+        if confirmed:
+            result["promoted"] = [names[i] for i in bench if i in current and bench[i]>=2]
         result["lost"] = round(sum(contributions[i] for i in out) / sum(contributions.values()), 3)
     if confirmed and starts:
         result["rotation"] = 11 - len(set(current) & starts[0])
@@ -206,15 +215,19 @@ def forecast(base, row, profiles):
     low = all(p.get("xg", 99) < 1.25 for p in profiles)
     if both or (abs(probs[0]-probs[2]) < .15 and (low or probs[1] >= .28)):
         tags.append("防平")
+    if "防平" not in tags and (probs[1]>=.30 or (probs[1]>=.24 and gap<.10 and low)):
+        tags.append("防平")
     if favorite in (0,2):
         fav = profiles[favorite//2]
-        if prices[favorite]-probs[favorite] >= .1 or fav.get("lost",0) >= .3 or fav.get("rest",7) < 3 or fav.get("goals",0)-fav.get("xg",0) > .7:
+        if ranked[0]!=favorite or prices[favorite]-probs[favorite] >= .1 or fav.get("lost",0) >= .3 or fav.get("rest",7) < 3 or fav.get("goals",0)-fav.get("xg",0) > .7:
             tags.append("冷门风险")
     missing = [name for name in WEIGHTS if name not in parts]
     if len(parts) < 5 or not all(p.get("confirmed") for p in profiles):
         tags[0] = "数据不足"
         if gap < .12:
             tags.append("模糊方向")
+    if len(books)>1 and prices and spread>.08:
+        tags.append("报价分歧")
     return {"prob": probs, "tags": tags, "gap": round(100*gap,1), "missing": missing, "notes": notes}
 
 
@@ -246,12 +259,30 @@ def make_pair(row, profiles, now):
     base = normalized([row["model_points"][k] for k in LABELS])
     test = forecast(base, row, profiles)
     old = normalized([row["points"][k] for k in LABELS])
+    analysis=dict(row.get("analysis") or {})
+    if analysis:
+        analysis["draw"]=round(100*test["prob"][1],1)
+        analysis["draw_alert"]="防平" in test["tags"] or (analysis["draw"]>=25 and len(analysis.get("reasons",[]))>=2)
     return {**{k: row.get(k) for k in ("api_fixture_id","home","away","kickoff","league","odds","analysis","handicap")},
-            "at": now.isoformat(timespec="seconds"), "old": old, "old_pick": row.get("pick"),
+            "analysis":analysis, "at": now.isoformat(timespec="seconds"), "old": old, "old_pick": row.get("pick"),
             "new": test.pop("prob"), "profiles": profiles, "performance":performance(profiles),
             "model_pick":LABELS[base.index(max(base))],
             "market_pick":max(row["market_points"],key=row["market_points"].get) if row.get("market_points") else None,
             **test}
+
+
+def production(row, lock, profiles):
+    """Use the exact seven-dimensional prediction from the pre-game lock when available."""
+    if not row.get("pick") or not row.get("model_points"):
+        return {}
+    if lock and lock.get("kickoff")==row["kickoff"] and not lock.get("result") and not lock.get("void"):
+        return lock
+    base = normalized([row["model_points"][k] for k in LABELS])
+    profiles = profiles or [{},{}]
+    test = forecast(base,row,profiles)
+    test["new"] = test.pop("prob")
+    test["performance"] = performance(profiles)
+    return test
 
 
 def capture(rows, history, fixtures, now, request, clock):
@@ -293,7 +324,9 @@ def capture(rows, history, fixtures, now, request, clock):
             stamp = clock()
             if stamp >= when:
                 continue
-            saved.append(make_pair(row, profiles, stamp))
+            local = row.get("_profiles") or [{},{}]
+            profiles = [{**a,**b} for a,b in zip(local,profiles)]
+            saved.append(dict(make_pair(row, profiles, stamp),batch=now.isoformat(timespec="seconds"),version=91))
             seen.add(fid)
         except (ValueError, TypeError, KeyError, OSError, IndexError, AttributeError) as exc:
             print("comparison skipped", fid, type(exc).__name__)

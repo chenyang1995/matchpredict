@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import comparison
+import validation
 from statistics import mean
 import match_analysis
 import goals
@@ -1006,7 +1007,16 @@ def prematch_adjust(book, fixture, home_id, away_id, kickoff_text, key, recent_c
         note["grade_adj"] -= 1
     cutoff = min(now, kickoff)
     games = list(dict.fromkeys(r for r in rows if _as_cst(r[4]) and _as_cst(r[4]) < cutoff))
-    note["form_signal"] = match_analysis.form_signal(side_form(games,home_id,cutoff),side_form(games,away_id,cutoff))
+    recent = [side_form(games,t,cutoff) for t in (home_id,away_id)]
+    note["form_signal"] = match_analysis.form_signal(*recent)
+    note["profiles"] = []
+    for matches, rest in zip(recent,(home_rest,away_rest)):
+        profile = {"games":len(matches)}
+        if rest is not None:
+            profile["rest"] = rest
+        if len(matches)>=3:
+            profile["form"] = mean(comparison.clip(g[2]-g[3]) for g in matches)
+        note["profiles"].append(profile)
     note["hist_games"] = games
     home_home = side_form(rows, home_id, kickoff, True)
     away_away = side_form(rows, away_id, kickoff, False)
@@ -2006,7 +2016,7 @@ def settle_only():
     samples = direction_feed.observe(history.get("direction",[]), key, now_cst(), api_get)
     direction_feed.emit(history,ledger,board_doc,samples)
     ledger["desk"]["updated_at"] = iso(now_cst())
-    board_doc["quota"]={k:_api[k] for k in ("spent","results","remaining","limited")}
+    validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
     save("history.json", history)
     save("ledger.json", ledger)
@@ -2060,6 +2070,7 @@ def main():
     else:
         sources["api_football"] = {"ok": False, "message": "仓库 Secret API_FOOTBALL_KEY 还没有配置，实力模型、伤停、首发和自动结算未运行"}
 
+    prepared = []
     scored = []
     weather_ok = 0
     for match in pool:
@@ -2160,17 +2171,42 @@ def main():
                 book_odds = None
         model_points = to_points(model) if model else None
         market_points = to_points(market) if market else None
-        blended = blend_triple(model, market) if model and market else None
-        shown = to_points(blended) if blended else {"主胜": 0, "平": 0, "客胜": 0}
+        baseline = blend_triple(model, market) if model and market else None
+        old_pick = rank_triple(baseline)[:2] if baseline else []
+        raw = dict(match, api_fixture_id=api_fixture_id, model_points=model_points, market_points=market_points,
+                   points=to_points(baseline) if baseline else {}, pick=old_pick, single_pick=old_pick[:1],
+                   agree=bool(baseline and rank_triple(model)[0]==rank_triple(market)[0]),
+                   started=bool(match.get("started") or match_started(match)), injury=injury_note, book_odds=book_odds,
+                   _opening=opening, _lineups=ready, _needs=needs, _harsh=weather.get("harsh"),
+                   _missing={side:[pid for tid,pid,name in missing if tid==team and pid]
+                             for side,team in (("home",home_id),("away",away_id))})
+        markets = None
+        if model and prematch:
+            markets = match_analysis.score_markets(lam_h,lam_a,rated["rho"],match.get("handicap"),tau)
+            raw["_profiles"] = prematch.get("profiles")
+            raw["analysis"] = match_analysis.diagnostic(markets,raw,prematch.get("form_signal"),prematch.get("hist_games",[]))
+        prepared.append((raw,fixture,market,model,prematch,markets,home_id,away_id,home_rate,away_rate,
+                         lam_h,lam_a,rated if model else None,context_rest,weather,lineup,lineup_confirmed,state,odds_prev))
+
+    if key and fixtures:
+        comparison.capture([r for r,*_ in prepared if r.get("single_pick")],history,fixtures,
+                           now_cst(),lambda path: api_get(path,key),now_cst)
+    locks = {p["api_fixture_id"]:p for p in history.get("comparison",[]) if not p.get("void") and not p.get("result")}
+    for (match,fixture,market,model,prematch,markets,home_id,away_id,home_rate,away_rate,
+         lam_h,lam_a,rated,context_rest,weather,lineup,lineup_confirmed,state,odds_prev) in prepared:
+        api_fixture_id, injury_note, book_odds = match["api_fixture_id"], match["injury"], match["book_odds"]
+        model_points,market_points = match["model_points"],match["market_points"]
+        signals = comparison.production(match,locks.get(api_fixture_id),(prematch or {}).get("profiles"))
+        blended = signals.get("new")
+        shown = to_points(blended) if blended else {"主胜":0,"平":0,"客胜":0}
         ranked = rank_triple(blended)[:2] if blended else []
-        pick = ranked
-        single_pick = ranked[:1]
-        single_name = single_pick[0] if single_pick else None
-        single_rate = shown[single_name] if single_name else 0
-        dual_rate = (shown[ranked[0]] + shown[ranked[1]]) if len(ranked) == 2 else 0
-        model_top = rank_triple(model)[0] if model else None
+        pick, single_pick = ranked, ranked[:1]
+        single_name = ranked[0] if ranked else None
+        single_rate = shown.get(single_name,0)
+        dual_rate = sum(shown[k] for k in ranked)
+        model_top = single_name
         market_top = rank_triple(market)[0] if market else None
-        agree = bool(model_top and market_top and model_top == market_top)
+        agree = bool(single_name and single_name==market_top)
         move_text, _danger = move_label(LABEL_ODDS[single_name], state) if single_name else ("没有合成方向", False)
         motive_adj, context = 0, "未取到赛事阶段和积分榜"
         if fixture and key and single_name:
@@ -2217,7 +2253,7 @@ def main():
         elif not market_points:
             reasons.append("没有体彩赔率，不能合成方向")
         elif not agree:
-            reasons.append(f"模型看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
+            reasons.append(f"七维看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif _danger:
             reasons.append("赔率急升，方向不稳，不上榜")
         elif grade < 50:
@@ -2227,8 +2263,8 @@ def main():
         qualified = bool(blended) and agree and not _danger and grade >= 50
         if model_points and market_points and single_name:
             direction = (
-                f"合成主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"
-                f"模型看{model_top}，市场看{market_top}。"
+                f"七维主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"
+                f"七维看{model_top}，市场看{market_top}。"
                 f"双选 {ranked[0]}或{ranked[1]}，胜率 {dual_rate}%。"
                 f"单选 {single_name}，胜率 {single_rate}%。"
             )
@@ -2238,17 +2274,16 @@ def main():
             direction = "数学模型未算出，不用赔率单独定方向。"
         summary = (
             direction
-            + (f"综合分 {grade}，上榜。" if qualified else "综合分不够，不上榜。")
-            + "前提是体彩在售。胜率按模型 20%、去水位赔率 80%。"
+            + (f"综合分 {grade}，上榜。" if qualified else "未通过上榜条件。")
+            + "体彩在售时采用七维胜平负概率。"
             + f"{context}。"
             + "命中率等完场后每满 10 场再算。"
             + f"伤停：{injury_note}。天气：{weather.get('label')}。首发：{lineup}。"
         )
         scored.append({
             **{k: match[k] for k in ("match_no", "league", "home", "away", "handicap", "cutoff", "kickoff", "single", "odds")},
-            "_opening": opening, "_lineups": ready, "_needs": needs, "_harsh": weather.get("harsh"),
-            "_missing": {side: [pid for tid, pid, name in missing if tid == team and pid]
-                         for side, team in (("home", home_id), ("away", away_id))},
+            "_needs": match["_needs"],
+            "seven": {k:signals[k] for k in ("tags","missing","gap","performance","at") if k in signals},
             "started": bool(match.get("started") or match_started(match)),
             "api_fixture_id": api_fixture_id,
             "points": shown,
@@ -2278,7 +2313,6 @@ def main():
         })
 
         if model and prematch:
-            markets = match_analysis.score_markets(lam_h,lam_a,rated["rho"],match.get("handicap"),tau)
             scored[-1]["analysis"] = match_analysis.diagnostic(markets,scored[-1],prematch.get("form_signal"),
                                                                 prematch.get("hist_games",[]))
 
@@ -2310,7 +2344,7 @@ def main():
             "points": item["points"], "pick": item["pick"], "single_pick": item.get("single_pick") or [],
             "single_rate": item.get("single_rate") or 0, "dual_rate": item.get("dual_rate") or 0,
             "context": item.get("context") or "", "confidence": item["confidence"],
-            "model_points": item.get("model_points"), "market_points": item.get("market_points"),
+            "model_points": item.get("model_points"), "market_points": item.get("market_points"), "seven":item.get("seven"),
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
             "odds_prev": item.get("odds_prev"), "book_odds": item.get("book_odds"),
@@ -2395,8 +2429,6 @@ def main():
                     candidates.append(candidate)
             except (ValueError, KeyError, TypeError, OSError) as exc:
                 print("direction skipped", fid, type(exc).__name__)
-        comparison.capture([r for r in scored if r.get("single_pick")], history, fixtures,
-                           now_cst(), lambda path: api_get(path, key), now_cst)
     select_directions(history, candidates, now_cst())
     history["_direction_audit"] = audit
     direction_rows = [r for r in history.get("direction", []) if not r.get("settled") and not r.get("void")]
@@ -2544,13 +2576,23 @@ def main():
         goals.publish(board_doc,http_get)
     elif previous_board.get("goal_fixtures"):
         board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
+    if lottery and not sources["lottery"].get("cached"):
+        # TTG-only fixtures may be absent from the standard 1X2 sale list.
+        ttg=[]
+        keys={(r["kickoff"],r["match_no"]) for r in scored}
+        for row in board_doc.get("goal_fixtures",[]):
+            if (row["kickoff"],row["match_no"]) not in keys:
+                f=choose_fixture(row,fixtures) if fixtures else None
+                ttg.append(dict(row,api_fixture_id=f["fixture"]["id"] if f else None))
+        record_draws(history,ttg)
+        validation.lock_markets(history,board_doc,now_cst())
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
     samples = direction_feed.observe(history.get("direction",[]), key, now_cst(), api_get)
     direction_feed.emit(history,ledger,board_doc,samples)
     ledger["desk"]["updated_at"] = iso(now_cst())
-    board_doc["quota"]={k:_api[k] for k in ("spent","results","remaining","limited")}
+    validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
     save("history.json", history)
     save("ledger.json", ledger)

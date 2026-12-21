@@ -151,17 +151,17 @@ function oddsLine(row) {
 }
 function listingReason(r,on,pick) {
   if(!on) return r.why_out || (r.qualified ? "本轮未进入推荐名单" : "暂无明确的未上榜原因");
-  const model = r.model_points?.[pick], market = r.market_points?.[pick];
+  const model = (r.seven?.tags?r.points:r.model_points)?.[pick], market = r.market_points?.[pick];
   if(model == null || market == null) return r.reason?.split("。")[0] || "缺少赛前概率记录";
   const stable = r.move?.endsWith("正常") ? "，赔率变动正常" : "";
-  return `模型与市场均看${pick}（${model}% / ${market}%）${stable}`;
+  return `${r.seven?.tags?"七维":"模型"}与市场均看${pick}（${model}% / ${market}%）${stable}`;
 }
 function fixtureLine(r,on,single=false,listed=false) {
   const pick = r.single_pick?.[0] || r.pick?.[0];
   const odds = r.odds || {};
   const featured = (board.primary||[]).includes(r);
   const other = ["主胜","平","客胜"].find(name=>!(r.pick||[]).includes(name));
-  const stats = listed && pick ? `<span class="core-stats">模型 ${r.model_points?.[pick]??"—"}%　市场 ${r.market_points?.[pick]??"—"}%　${other||""} ${r.points?.[other]??"—"}%</span>` : "";
+  const stats = listed && pick ? `<span class="core-stats">基础 ${r.model_points?.[pick]??"—"}%　市场 ${r.market_points?.[pick]??"—"}%　${other||""} ${r.points?.[other]??"—"}%</span>` : "";
   const movement = oddsMove(r).trim();
   const handicap = odds.handicap_home ? `让球（${r.handicap||""}） ${odds.handicap_home} / ${odds.handicap_draw} / ${odds.handicap_away}` : "";
   const price = odds.home ? `体彩 ${odds.home} / ${odds.draw} / ${odds.away}` : handicap||"暂无体彩赔率";
@@ -760,7 +760,7 @@ function renderHistory() {
         const name=home!==away ? (home?leg.home:leg.away) : leg.home+" vs "+leg.away;
         misses.push(`<span class="miss"><b>${name} 未中</b>　预测 ${picks.join("或")} · 实际 ${game.score||""} ${game.result}</span>`);
       }
-      const review = missed && forecast?.single_rate ? `<br>赛前单选 ${forecast.pick?.[0]||""} ${forecast.single_rate}%${forecast.reason?" · "+forecast.reason:""}`:"";
+      const review = missed ? postMatch(game,picks)+(forecast?.single_rate ? `<br>赛前单选 ${forecast.pick?.[0]||""} ${forecast.single_rate}%${forecast.reason?" · "+forecast.reason:""}`:""):"";
       return `<p>${game.kickoff||leg.kickoff||""}　${leg.match_no||""} ${leg.home} vs ${leg.away}　综合分 ${game.confidence??leg.confidence??"—"}　预测 ${picks.join("或")||"—"}　${game.score||""} ${game.result||""}　<b>${verdict}</b>${review}</p>`;
     }).join("");
     const names = legs.map(l=>l.home+" vs "+l.away).join(" / ") || (row.api_fixture_ids||[]).join(" / ") || kind;
@@ -831,7 +831,7 @@ function comparisonTable(stats, live) {
   const ratio = (hits, all) => all ? (hits / all * 100).toFixed(1) + "%" : "—";
   const rows = ["old", "new"].map((model, i) => {
     const x = stats[model];
-    const label = live ? ["现有模型", "七维模型"][i] : ["基础实力", "加状态和休息"][i];
+    const label = live ? ["原模型", "七维模型"][i] : ["基础实力", "加状态和休息"][i];
     if (!x) return "";
     return `<tr><td>${label}</td><td>${ratio(x.single,stats.count)}</td><td>${ratio(x.dual,stats.count)}</td>
       <td>${ratio(x.draw_hits,x.draws)}</td><td>${ratio(x.caught,x.surprises)}</td>
@@ -844,6 +844,8 @@ function profileLine(p) {
   if (p.samples) fields.push(`近${p.samples}场场均 xG ${p.xg}，进球 ${p.goals}`);
   if(p.on_target!=null)fields.push(`场均射正 ${p.on_target} · 射门转化 ${(p.conversion*100).toFixed(1)}%`);
   if (p.lost != null) fields.push(`未首发或缺阵球员贡献占比 ${Math.round(p.lost*100)}%`);
+  if(p.absent?.length)fields.push("未首发或缺阵 "+p.absent.map(x=>safeName(x.name)+" "+x.share+"%").join("、"));
+  if(p.promoted?.length)fields.push("近期替补转首发 "+p.promoted.map(safeName).join("、"));
   if (p.rotation != null) fields.push(`轮换 ${p.rotation} 人，首发延续 ${Math.round(p.continuity*100)}%`);
   if (p.defense != null) fields.push(`防线重合 ${Math.round(p.defense*100)}%`);
   if (p.minutes != null) fields.push(`首发搭档平均共同首发 ${p.minutes} 分钟`);
@@ -862,7 +864,7 @@ function renderComparison() {
     const outcome = pair.void ? "已作废" : pair.result || "待结算";
     return `<details><summary>${pair.kickoff}　${pair.home} vs ${pair.away} · ${pair.tags.join(" · ")} · ${outcome}</summary>
       原单选 / 双选　${pair.old_pick[0]} / ${pair.old_pick.join("或")}<br>
-      新单选 / 双选　${picks[0].label} / ${picks.slice(0,2).map(p=>p.label).join("或")}　前两项相差 ${pair.gap} 个百分点<br>
+      七维单选 / 双选　${picks[0].label} / ${picks.slice(0,2).map(p=>p.label).join("或")}　前两项相差 ${pair.gap} 个百分点<br>
       ${picks.map(p=>p.label+" "+(p.value*100).toFixed(1)+"%").join("　")}<br>
       ${pair.performance?`模型 / 市场 / 实战　${pair.model_pick} / ${pair.market_pick||"—"} / ${pair.performance.pick}<br>${pair.performance.risks.join(" · ")}<br>`:""}
       主队 · ${profileLine(pair.profiles[0])}<br>客队 · ${profileLine(pair.profiles[1])}<br>
@@ -923,6 +925,7 @@ function renderTrackRates(prefix, records) {
 function renderRate() {
   renderTrackRates("sale", storedHistory?.sale || []);
   renderDiagnostics();
+  renderValidation();
 }
 const matchSearch = document.getElementById("matchSearch");
 if (matchSearch) matchSearch.addEventListener("input", renderMatchSearch);
@@ -1428,8 +1431,7 @@ function loadBoard() {
     if (!data || (!history && storedHistory)) throw new Error("刷新未完成");
     if (board.beijing_now && board.beijing_now > data.beijing_now) return;
     board = data;
-    const q=data.quota;
-    document.getElementById("quota").textContent=q?`本轮足球 API ${q.spent+q.results} 次 · 余量 ${q.remaining??"未返回"}${q.limited?" · 已限制采集":""}`:"";
+    showQuota(data.quota);
     recoveredParlays = Array.isArray(tickets) ? tickets : [];
     storedHistory = history && (history.listed || history.primary || history.parlays) ? history : null;
     matchSearchRows = history?.search || (Array.isArray(searchRows) ? searchRows : []);
@@ -1447,7 +1449,12 @@ let lastResultRead = 0;
 async function refreshResults() {
   if (Date.now() - lastResultRead < 60000) return;
   lastResultRead = Date.now();
-  const history = await fetchGithubJson("history.json").catch(() => null);
+  const [history,latest]=await Promise.all(["history.json","board.json"].map(n=>fetchGithubJson(n).catch(()=>null)));
+  if(latest?.updated_at && latest.updated_at>board.updated_at){
+    board=latest;
+    renderRefresh(board.beijing_now);
+    showQuota(board.quota);
+  }
   if (!history?.draws) return;
   storedHistory = history;
   matchSearchRows = history.search || matchSearchRows;
@@ -1563,10 +1570,7 @@ function rotatePoster(now) {
 }
 function applyDailyTheme() {
   rotatePoster(Date.now());
-  const text = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
-  const day = Number(text.slice(-2));
-  const light = document.getElementById("lightTheme");
-  if (light) light.media = day % 2 ? "all" : "not all";
+  document.documentElement.dataset.theme=Math.floor((Date.now()+28800000)/86400000)%2?"mint":"blue";
 }
 applyDailyTheme();
 setInterval(() => {
@@ -1605,10 +1609,11 @@ function handicapHint(row){
   return `让球 ${row.handicap} · ${leader} ${p[top]}%　${unclear?"分歧或优势小 · 观察":"模型与盘口同向"}`;
 }
 function riskLine(r){
-  const pair=board.comparison?.recent?.find(x=>x.api_fixture_id===r.api_fixture_id);
+  const pair=r.seven?.tags?r.seven:board.comparison?.recent?.find(x=>x.api_fixture_id===r.api_fixture_id);
   const hint=handicapHint(r);
   const risks=[];
   if(r.analysis?.draw_alert||pair?.tags?.includes("防平")) risks.push("留意平局");
+  if(pair?.tags?.includes("报价分歧"))risks.push("报价分歧");
   if(pair?.tags?.includes("冷门风险"))risks.push("冷门风险");
   if(pair?.performance?.risks?.length)risks.push(...pair.performance.risks.slice(0,2));
   if(/缺阵|有伤停/.test(r.injury||"")){
@@ -1625,6 +1630,7 @@ function analysisDetail(r){
   if(!a)return "";
   const f=a.form;
   return `<div class="insight">
+    ${r.seven?.tags?`<p><b>七维主模型 · ${r.seven.at?"赛前锁定":"赛前初评"}</b>　${r.seven.tags.join(" · ")}<br>前两项相差 ${r.seven.gap} 个百分点。${r.seven.missing.length?"沿用基础概率的维度有 "+r.seven.missing.join("、"):"七项数据齐全"}</p>`:""}
     ${a.handicap.length?`<p>主队 ${r.handicap}　${a.handicap.map((p,i)=>["让胜","让平","让负"][i]+" "+p+"%").join("　")}<br>主队常规时间进球加让球数，再与客队比较。</p>`:""}
     <p>模型 / 市场 / 近况　<b>${a.votes.map(x=>x||"待补").join(" / ")}</b><br>
     ${f?`近 ${f.sizes.join(" / ")} 场均进失球　主 ${f.home.join(" / ")}　客 ${f.away.join(" / ")}`:"近况样本不足，暂不判断"}</p>
@@ -1673,10 +1679,10 @@ function renderDiagnostics(){
   const consistent=r=>new Set(r.analysis.votes).size===1;
   function rate(rows){return pct(rows.filter(r=>r.single_pick[0]===scores.get(r.api_fixture_id)).length,rows.length)}
   const groups=[comparable.filter(consistent),comparable.filter(r=>!consistent(r))];
-  document.getElementById("diagnostics").innerHTML=`<p>锁定首份赛前预测 ${all.length} 场，已结算 ${done.length} 场。提示与近况仅供对照，不调整主推权重。</p>
+  document.getElementById("diagnostics").innerHTML=`<p>锁定首份赛前预测 ${all.length} 场，已结算 ${done.length} 场。近况与七维实战判断分开统计。</p>
     <p>实际平局 ${pct(draws.length,done.length)}　提示命中 ${pct(hits,flags.length)}　平局识别 ${pct(hits,draws.length)}</p>
     <p>双选漏平 ${draws.filter(r=>!r.pick.includes("平")).length} 场　误报 ${flags.length-hits} 场</p>
-    <p>模型、市场、近况一致时单选命中 ${rate(groups[0])}　有分歧时 ${rate(groups[1])}</p>`;
+    <p>基础、市场、近况一致时单选命中 ${rate(groups[0])}　有分歧时 ${rate(groups[1])}</p>`;
 }
 let swipeStart;
 document.addEventListener("touchstart",e=>{
@@ -1691,3 +1697,40 @@ document.addEventListener("touchend",e=>{
   const buttons=[...document.querySelectorAll(".nav button")];
   buttons[buttons.findIndex(b=>b.classList.contains("active"))-Math.sign(dx)]?.click();
 },{passive:true});
+
+function showQuota(q){
+    document.getElementById("quota").textContent=q?`本轮足球 API ${q.spent+q.results} 次 · 今日脚本已记录 ${q.today??"—"}/7500 · 开球超 3 小时待同步 ${q.overdue??"—"} 场 · 余量 ${q.remaining??"未返回"}${q.limited?" · 已限制采集":""}`:"";
+}
+function safeName(value){
+  const el=document.createElement("span");
+  el.textContent=String(value);
+  return el.innerHTML;
+}
+function postMatch(game,picks){
+  const p=(storedHistory?.comparison||[]).find(x=>x.api_fixture_id && x.api_fixture_id===game.api_fixture_id && x.kickoff===game.kickoff);
+  if(!p)return "<br>未保留完整赛前快照，无法核实失误原因。";
+  const i=["主胜","平","客胜"].indexOf(game.result);
+  if(i<0)return "";
+  const facts=[`赛前对照 · 七维给实际方向 ${(100*p.new[i]).toFixed(1)}%，原模型给 ${(100*p.old[i]).toFixed(1)}%`];
+  if(i===1)facts.push(p.tags.includes("防平")||p.analysis?.draw_alert?"赛前已提示防平，所选方向未覆盖":"平局漏报");
+  else if(p.tags.includes("冷门风险"))facts.push("赛前已有冷门预警");
+  if(p.gap<12)facts.push("前两项仅差 "+p.gap+" 个百分点");
+  if(p.missing.length)facts.push("缺少独立数据 · "+p.missing.join("、"));
+  facts.push(...(p.performance?.risks||[]));
+  return "<br>"+facts.map(safeName).join("。");
+}
+function renderValidation(){
+  const v=board?.validation;
+  const roi=document.getElementById("returns"),markets=document.getElementById("marketRates");
+  if(!v){roi.textContent=markets.textContent="等待首轮赛前记录";return}
+  const rate=a=>a?.[1]?`${a[0]}/${a[1]} · ${(100*a[0]/a[1]).toFixed(1)}%`:"待结算";
+  const list=(obj,labels)=>Object.entries(labels).map(([k,label])=>`<div class="reading"><span>${label}</span><b>${rate(obj?.[k])}</b></div>`).join("");
+  markets.innerHTML=list(v.markets,{range:"进球区间",model:"其中 · 球队模型",market:"其中 · 赔率估算",size:"大小 2.5 球",handicap:"让球首选",firm:"其中 · 非观察场次"})+"<p>首次赛前记录，按常规时间结算。大小概率相等时不计。</p>";
+  roi.innerHTML=["live","new","old"].map((k,i)=>`<p><b>${["上线后 · 七维","全部样本 · 七维","全部样本 · 原模型"][i]}</b>　有效 ${v[k].eligible} 场</p>`+
+    ["pair","dual"].map((kind,j)=>{
+      const x=v[k][kind];
+      return `<div class="reading"><span>${j?"单场双选":"2 串 1"} · ${x.count} 笔</span><b>${x.count?signedMoney(x.net)+"　"+x.roi+"%":"待结算"}</b></div>`;
+    }).join("")).join("")+"<p>双选各 10 元。2 串 1 每组 10 元，按同批锁定顺序配对。旧版按固定 10 分钟分组回放。全部样本含上线后数据，模拟结果不代表未来收益。</p>";
+  document.getElementById("diagnostics").insertAdjacentHTML("beforeend",list(v.review,{home:"七维首选主胜",actual_home:"实际主胜",low:"首选低于 1.50 · 命中",other:"首选 1.50 及以上 · 命中"})+
+    "<p>以下仅统计新版临场锁定样本。冷门按实际结果去水概率低于 25% 计算。</p>"+list(v.review,{warn_draw:"防平提示命中",recall:"实际平局识别",cold:"冷门提示命中",cold_recall:"实际冷门识别",third:"实战独立判断命中",consensus:"三方一致 · 七维命中",split:"三方分歧 · 七维命中",thin:"资料不足 · 命中",rich:"资料较全 · 命中"}));
+}
