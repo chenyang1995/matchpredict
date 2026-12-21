@@ -1657,10 +1657,11 @@ function renderGoals(){
     const a=r.estimate||r.analysis;
     const label=`<span><small>${r.match_no}　${r.league}　${r.kickoff.slice(5)}</small><b>${r.home} <em>vs</em> ${r.away}</b></span>`;
     if(!a)return `<div class="goal-row sheet">${label}<small>等待球队数据或进球赔率</small></div>`;
-    const high=(100-a.low).toFixed(1);
+    const low=Number(a.low), high=100-low;
+    const goalSide=(label,pct)=>`<span class="${pct>50?"favored":""}">${label}<strong>${pct>50?"倾向 · ":pct===50?"持平 · ":""}${pct.toFixed(1)}%</strong></span>`;
     return `<details class="sheet" data-id="${r.match_no}" ${open.has(r.match_no)?"open":""}>
       <summary class="goal-row">${label}<span class="goal-range">${a.span}–${a.span+1} 球　${a.span_pct}%<small>${a.source==="market"?"体彩赔率估算":"球队模型"}</small></span>
-      <span class="goal-pct"><span>≤2 球 ${a.low}%</span><span>≥3 球 ${high}%</span>
+      <span class="goal-pct">${goalSide("3 球以下（0–2 球）",low)}${goalSide("3 球及以上",high)}
       <i style="--low:${a.low}%"></i></span></summary>
       <div class="goal-chart">${a.totals.map((n,i)=>`<div><small>${n}%</small><i style="height:${n*2}px" class="${i===a.span||i===a.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("")}</div>
       <p class="goal-note">${a.source==="market"?"球队模型数据不足，按体彩 0–7+ 球八档赔率去除水位后估算。":`模型预期进球　主 ${a.expected[0]} · 客 ${a.expected[1]}　${a.approx?"由已存的赛前预期值近似计算":"基于赛前攻防强度与低比分修正"}`}</p>

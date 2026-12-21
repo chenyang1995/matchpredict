@@ -272,13 +272,19 @@ summary,label{cursor:pointer}
 .subline span:empty{display:none}
 .insight,#diagnostics{font-size:14px;line-height:1.75}
 .insight{border-block:1px solid var(--line)}
-.goal-row,.sheet>summary.goal-row{display:grid;grid-template-columns:minmax(230px,1.5fr) minmax(142px,1fr) minmax(210px,1fr);align-items:center;gap:14px;padding-block:18px}
+.goal-row,.sheet>summary.goal-row{display:grid;grid-template-columns:minmax(230px,1.5fr) minmax(142px,1fr) minmax(252px,1fr);align-items:center;gap:14px;padding-block:18px}
 .goal-row small,.goal-note,.goal-chart small,#custom .small-sp{color:var(--soft);font-weight:400;font-size:12px}
 .goal-row b{display:block;font-size:17px;margin-top:4px}
 .goal-row em{font-style:normal;color:var(--soft);font-weight:400;font-size:13px}
 .goal-range{color:var(--gold);font-size:17px}
 .goal-pct{display:grid;grid-template-columns:1fr 1fr;gap:8px 0;font-size:13px;font-weight:500}
 .goal-pct span+span{text-align:right}
+.goal-pct span{color:var(--soft);white-space:nowrap}
+.goal-pct strong{display:block;font-size:14px;margin-top:2px;font-weight:500}
+.goal-pct .favored{color:var(--gold);font-weight:700}
+.goal-pct .favored strong{font-weight:700}
+.goal-pct span+span.favored{color:var(--green)}
+@media(max-width:360px){.goal-pct span{font-size:12px}}
 .goal-pct i{grid-column:1/-1;border-radius:6px;height:5px;background:linear-gradient(to right,var(--gold) var(--low),var(--green) var(--low))}
 .goal-note{margin:6px 0 16px;line-height:1.65}
 .goal-chart{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;text-align:center;border-top:1px solid var(--line);padding:18px 0;font-size:13px}
