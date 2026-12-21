@@ -170,8 +170,9 @@ function fixtureLine(r,on,single=false,listed=false) {
   const info = r.reason || [r.context,r.injury,r.weather,r.lineup].filter(Boolean).join("。") || "暂无详细资料";
   const probs = ["主胜","平","客胜"].map(name=>`${name} ${r.points?.[name]??"—"}%`).join("　");
   const featured = on && !r.archived;
+  const drawBadge = featured ? drawWarning(r) : "";
   return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}${featured?" featured-fixture":""}">
-    ${featured ? rankedSummary(r, choices) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"")}
+    ${featured ? rankedSummary(r, choices, drawBadge) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"")}
     <div class="explanation">
       <p>${r.kickoff}　${r.league||""}　${r.score||""} ${r.result||""}　${on?"上榜":"未上榜"}</p>
       <p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?r.why_out||r.reason||"当时未保存理由":reason}</p>
@@ -182,7 +183,7 @@ function fixtureLine(r,on,single=false,listed=false) {
     </div>
   </details>`;
 }
-function rankedSummary(row, choices) {
+function rankedSummary(row, choices, drawBadge) {
   const odds = row.odds || {};
   const labels = [["主","home"],["平","draw"],["客","away"]];
   const handicap = row.handicap && labels.some(([,key])=>odds["handicap_"+key] != null);
@@ -197,6 +198,7 @@ function rankedSummary(row, choices) {
     <span class="featured-odds">${labels.map(([label,key])=>`<span>${label}<b>${price(odds[key])}</b></span>`).join("")}</span>
     ${handicap ? `<span class="featured-handicap"><b>让球 ${Number(row.handicap)>0?"+":""}${Number(row.handicap)}</b>
         <span>${labels.map(([label,key])=>`<span>${{主:"让胜",平:"让平",客:"让负"}[label]} <b>${price(odds["handicap_"+key])}</b></span>`).join("")}</span></span>` : ""}
+    ${drawBadge}
     <span class="featured-footer"><span class="compactpick">${choices}</span><span class="resultmark">${row.confidence!=null?row.confidence+"分":""} <span class="star">★ 上榜</span></span></span>
   </summary>`;
 }
@@ -244,6 +246,14 @@ function archivedFixtures(){
     index.set(key,{...r,...d,archived:true});
   }
   return index;
+}
+function drawWarning(row) {
+  if (!row.seven?.tags?.includes("防平") && !row.analysis?.draw_alert) return "";
+  const probability = Number(row.analysis?.draw ?? row.points?.["平"]);
+  if (!(probability > 0 && probability <= 100)) return "";
+  const reasons = (row.analysis?.reasons || []).filter(reason => reason !== "七维模型提示防平").slice(0,2);
+  if (row.pick?.length === 2 && !row.pick.includes("平")) reasons.push("双选未覆盖平局");
+  return `<span class="draw-badge"><b>⚠ 留意平局 ${probability}%</b>${reasons.length?`<small>${reasons.join(" · ")}</small>`:""}</span>`;
 }
 function renderSaleList(){
   const keys=new Set(fullListing().filter(onHome).map(issueKey));

@@ -2353,6 +2353,8 @@ def main():
         })
 
         if model and prematch:
+            if blended:
+                markets = match_analysis.score_markets(lam_h,lam_a,rated["rho"],match.get("handicap"),tau,outcome=blended)
             scored[-1]["analysis"] = match_analysis.diagnostic(markets,scored[-1],prematch.get("form_signal"),
                                                                 prematch.get("hist_games",[]))
 

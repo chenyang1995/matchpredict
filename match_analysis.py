@@ -1,4 +1,4 @@
-"""Pre-match diagnostics kept separate from the production 1X2 forecast."""
+"""Score distributions and pre-match diagnostics."""
 import math
 from statistics import mean
 
@@ -13,8 +13,8 @@ def percentages(values):
     return out
 
 
-def score_markets(lh, la, rho, line, correction):
-    """Keep the tail in 7+. The 0..6 grid of the original model is unchanged."""
+def score_markets(lh, la, rho, line, correction, outcome=None):
+    """Keep the 7+ tail, and align result marginals to the production forecast."""
     total = [0.] * 8
     try:
         line = int(str(line).strip())
@@ -27,21 +27,36 @@ def score_markets(lh, la, rho, line, correction):
         for n in range(1, 24):
             a.append(a[-1]*rate/n)
         return a
+    cells = []
+    base_outcomes = [0., 0., 0.]
     away = masses(la)
     for i, ph in enumerate(masses(lh)):
         for j, pa in enumerate(away):
             p = ph*pa*max(.01, correction(i, j, lh, la, rho))
-            total[min(i+j,7)] += p
-            if i == j and i < 3:
-                ties.append(p)
-            if line is not None:
-                margins[0 if i+line>j else 1 if i+line==j else 2] += p
+            result = 0 if i > j else 1 if i == j else 2
+            base_outcomes[result] += p
+            cells.append((i,j,p,result))
+    # Preserve relative score probabilities within each 1X2 result.
+    weights = [1.] * 3
+    if outcome is not None and all(base_outcomes):
+        weights = [target/base for target,base in zip(outcome,base_outcomes)]
+    expected_home = expected_away = 0.
+    for i,j,p,result in cells:
+        p *= weights[result]
+        expected_home += i*p
+        expected_away += j*p
+        total[min(i+j,7)] += p
+        if i == j and i < 3:
+            ties.append(p)
+        if line is not None:
+            margins[0 if i+line>j else 1 if i+line==j else 2] += p
     span = max(range(6), key=lambda i: total[i]+total[i+1])
     return dict(totals=percentages(total), low=round(sum(total[:3])*100/sum(total),1),
                 span=span, span_pct=round(sum(total[span:span+2])*100/sum(total),1),
                 line=line, handicap=percentages(margins) if line is not None else [],
                 ties=[round(p*100/sum(total),1) for p in ties],
-                expected=[round(lh,2),round(la,2)])
+                expected=([round(expected_home/sum(total),2),round(expected_away/sum(total),2)]
+                          if outcome is not None else [round(lh,2),round(la,2)]))
 
 
 def form_signal(home, away):

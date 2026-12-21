@@ -176,3 +176,17 @@ body :is(#saleList,#primary,#singleGrid) .featured-footer .resultmark {flex-dire
 [data-theme="white"] #refreshBar button:hover,
 [data-theme="white"] .rate-tabs button.active {color:#fffaf2}
 [data-theme="white"] .featured-handicap {color:#815522}
+
+.draw-badge {
+  display:flex;
+  gap:3px 9px;
+  align-items:baseline;
+  flex-wrap:wrap;
+  padding:4px 7px;
+  border-radius:5px;
+  background:color-mix(in srgb,#ffbb79 10%,var(--panel));
+  color:#ffbb79;
+  font-size:12px;
+}
+.draw-badge small {color:var(--soft);font-size:11px}
+[data-theme="white"] .draw-badge {color:#87501e}
