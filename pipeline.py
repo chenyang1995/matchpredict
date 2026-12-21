@@ -40,7 +40,7 @@ ALIASES = {
     "曼城": ["manchester city"], "曼联": ["manchester united"], "阿森纳": ["arsenal"],
     "利物浦": ["liverpool"], "切尔西": ["chelsea"], "热刺": ["tottenham"],
     "纽卡斯尔": ["newcastle"], "阿斯顿维拉": ["aston villa"], "维拉": ["aston villa"],
-    "布莱顿": ["brighton"], "西汉姆": ["west ham"], "埃弗顿": ["everton"],
+    "布莱顿": ["brighton"], "西汉姆": ["west ham"], "伯明翰": ["birmingham"], "西汉姆联": ["west ham"], "埃弗顿": ["everton"],
     "狼队": ["wolves", "wolverhampton"], "伯恩茅斯": ["bournemouth"], "富勒姆": ["fulham"],
     "水晶宫": ["crystal palace"], "布伦特福德": ["brentford"], "诺丁汉": ["nottingham forest"],
     "森林": ["nottingham forest"], "莱斯特": ["leicester"], "利兹": ["leeds"],
@@ -1771,6 +1771,44 @@ def record_sale(history, rows, day):
         known.add(str(fid))
 
 
+def recover_missing(history, key, now):
+    """Use at most one additional date per full scan, never infer missing results."""
+    if not key:
+        return
+    pending = {}
+    for r in history.get("draws", []):
+        if r.get("api_fixture_id") or r.get("result") or r.get("void"):
+            continue
+        kick = kickoff_at(r)
+        if not kick or not timedelta(hours=3) <= now-kick <= timedelta(days=30):
+            continue
+        pending.setdefault(r["kickoff"][:10], []).append(r)
+    if not pending:
+        return
+    attempted = history.setdefault("repair_dates", {})
+    day = min(pending, key=lambda d:attempted.get(d,""))
+    if attempted.get(day)==now.date().isoformat():
+        return
+    try:
+        fixtures, errors = fetch_fixtures(key,[day])
+        if errors:
+            return
+        attempted[day] = now.date().isoformat()
+        for r in pending[day]:
+            hits=set()
+            for f in fixtures:
+                if not choose_fixture(r,[f]):
+                    continue
+                info=f["fixture"]
+                when=datetime.fromisoformat(info["date"].replace("Z","+00:00")).astimezone(CST)
+                if when==kickoff_at(r) and info.get("id"):
+                    hits.add(info["id"])
+            if len(hits)==1:
+                r["api_fixture_id"]=hits.pop()
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        print("Draw recovery skipped",day,type(exc).__name__)
+
+
 def record_draws(history, rows):
     """Results have their own archive, including games without a forecast."""
     draws = history.setdefault("draws", [])
@@ -2437,6 +2475,7 @@ def main():
     if "draws" not in history:
         record_draws(history, [r for r in history.get("search", []) if r.get("kickoff") and r.get("match_no")])
     record_draws(history, scored)
+    recover_missing(history, key, now_cst())
     match_analysis.record(history, scored, now_cst())
     record_sale(history, [r for r in scored if not match_started(r)], record_day)
     for item in primary:

@@ -72,3 +72,17 @@ class Tests(unittest.TestCase):
             self.assertEqual(item["analysis"]["draw"],item["points"]["平"])
             self.assertFalse(item["qualified"])
             self.assertFalse(p.load("ledger.json",{}).get("orders"))
+
+    def test_recover_only_unique_ids(self):
+        h={"draws":[dict(home="伯明翰",away="西汉姆联",kickoff="2026-12-19 20:30")]}
+        f=dict(teams=dict(home=dict(name="Birmingham"),away=dict(name="West Ham United")),
+               fixture=dict(id=123,date="2026-12-19T12:30:00+00:00"))
+        now=p.datetime(2026,12,21,tzinfo=p.CST)
+        with patch.object(p,"fetch_fixtures",return_value=([f,dict(f,fixture=dict(f["fixture"],id=124))],[])):
+            p.recover_missing(h,"test",now)
+            self.assertNotIn("api_fixture_id",h["draws"][0])
+        with patch.object(p,"fetch_fixtures",return_value=([f],[])) as request:
+            p.recover_missing(h,"test",now)
+            request.assert_not_called()
+            p.recover_missing(h,"test",now+timedelta(days=1))
+            self.assertEqual(h["draws"][0]["api_fixture_id"],123)
