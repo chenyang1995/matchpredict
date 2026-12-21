@@ -200,3 +200,11 @@ body :is(#saleList,#primary,#singleGrid) .featured-footer .resultmark {flex-dire
 .replay-row {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .replay-row b {margin-left:auto;font-variant-numeric:tabular-nums}
 .replay-row small {flex-basis:100%}
+
+#goalsList.goal-cards {background:none;border:0;padding:0}
+#goalsList .goal-listed {box-shadow:inset 4px 0 var(--gold);border-color:var(--gold)}
+#goalsList .goal-listed .goal-range small {color:var(--gold);font-weight:600}
+@media(max-width:820px) {
+  #goalsList .goal-row {grid-template-columns:minmax(0,1fr) auto;gap:12px 6px}
+  #goalsList .goal-pct {grid-column:1/-1}
+}

@@ -1749,6 +1749,7 @@ function renderGoals(){
   goalDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
   if(days.includes(prev))goalDay.value=prev;
   const root=document.getElementById("goalsList");
+  root.classList.toggle("goal-cards", !line);
   const open=new Set([...root.querySelectorAll("[open]")].map(x=>x.dataset.id));
   const group=all.filter(r=>!goalDay.value||issueDate(r)===goalDay.value);
   const ranked=r=>line?r.line_ranked:r.goal_ranked;
@@ -1766,13 +1767,27 @@ function renderGoals(){
       choices=`<b>主 ${signed} · ${names[tip.pick]} ${tip.prob[tip.pick]}%</b><span>领先 ${tip.gap} 个百分点</span>`;
       choices += `<small class="line-notice">${handicapNotice(r)}</small>`;
       detail=`<div class="linePrices">${names.map((n,i)=>`<span>${n}　${tip.prob[i]}%<br>赔率 ${tip.prices[i]??"—"}</span>`).join("")}</div>`;
-    }else if(!line&&a?.totals){
-      const low=Number(a.low);
-      const side=low===50?"两边持平":low>50?"3 球以下":"3 球及以上";
-      choices=`<b>${a.span}–${a.span+1} 球 ${a.span_pct}%</b><span>${side} ${Math.max(low,100-low).toFixed(1)}%</span>`;
-      detail=`<p>3 球以下（0–2 球）${low.toFixed(1)}%　·　3 球及以上 ${(100-low).toFixed(1)}%</p>
-        <div class="goal-chart">${a.totals.map((n,i)=>`<div><small>${n}%</small><i style="height:${n*2}px" class="${i===a.span||i===a.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("")}</div>
-        <p>${a.source==="market"?"按体彩八档赔率估算":a.expected?"球队模型 · 预期进球 "+a.expected.join(" / "):"球队模型"}${r.market_span!=null?"　市场 "+r.market_span+"–"+(r.market_span+1)+" 球":""}</p>`;
+    } else if (!line) {
+      const label = `<span><small>${r.match_no}　${r.league}　${r.kickoff.slice(5)}</small>
+        <b>${r.home} <em>vs</em> ${r.away}</b></span>`;
+      if (!a?.totals) return `<div class="goal-row sheet">${label}<small>${reason}</small></div>`;
+      const low = Number(a.low);
+      const goalSide = (name, pct) => `<span class="${pct>50?"favored":""}">${name}
+        <strong>${pct>50?"倾向 · ":pct===50?"持平 · ":""}${pct.toFixed(1)}%</strong></span>`;
+      const chart = a.totals.map((n,i)=>`<div><small>${n}%</small>
+        <i style="height:${n*2}px" class="${i===a.span||i===a.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("");
+      const source = a.source==="market" ? "体彩赔率估算" : "球队模型";
+      const expected = a.expected ? `预期进球　主 ${a.expected[0]} · 客 ${a.expected[1]}` : source;
+      return `<details class="sheet ${ranked(r)?"goal-listed":""}" data-id="${id}" ${open.has(id)?"open":""}>
+        <summary class="goal-row">${label}
+          <span class="goal-range">${a.span}–${a.span+1} 球　${a.span_pct}%
+            <small>${source}${ranked(r)?" · ★ 上榜":""}</small></span>
+          <span class="goal-pct">${goalSide("3 球以下（0–2 球）",low)}${goalSide("3 球及以上",100-low)}
+            <i style="--low:${low}%"></i></span>
+        </summary>
+        <div class="goal-chart">${chart}</div>
+        <p class="goal-note">${expected}　${reason}${r.market_span!=null?"　市场 "+r.market_span+"–"+(r.market_span+1)+" 球":""}</p>
+      </details>`;
     }
     return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
       ${compactSummary({...r,confidence:null},ranked(r),choices)}
