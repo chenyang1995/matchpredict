@@ -185,7 +185,7 @@ function fixtureLine(r,on,single=false,listed=false) {
 }
 function rankedSummary(row, choices, drawBadge) {
   const odds = row.odds || {};
-  const labels = [["主","home"],["平","draw"],["客","away"]];
+  const labels = [["主胜","home"],["平局","draw"],["客胜","away"]];
   const handicap = row.handicap && labels.some(([,key])=>odds["handicap_"+key] != null);
   const price = value => Number(value) > 1 ? Number(value).toFixed(2) : "—";
   const kick = (row.kickoff || "").replace(/^\d{4}-(\d{2})-(\d{2}) /,(_,m,d)=>`${Number(m)}月${Number(d)}日 `);
@@ -197,7 +197,7 @@ function rankedSummary(row, choices, drawBadge) {
     <span class="featured-teams"><strong>${row.home}</strong><em>VS</em><strong>${row.away}</strong></span>
     <span class="featured-odds">${labels.map(([label,key])=>`<span>${label}<b>${price(odds[key])}</b></span>`).join("")}</span>
     ${handicap ? `<span class="featured-handicap"><b>让球 ${Number(row.handicap)>0?"+":""}${Number(row.handicap)}</b>
-        <span>${labels.map(([label,key])=>`<span>${{主:"让胜",平:"让平",客:"让负"}[label]} <b>${price(odds["handicap_"+key])}</b></span>`).join("")}</span></span>` : ""}
+        <span>${labels.map(([label,key])=>`<span>${{主胜:"让胜",平局:"让平",客胜:"让负"}[label]} <b>${price(odds["handicap_"+key])}</b></span>`).join("")}</span></span>` : ""}
     ${drawBadge}
     <span class="featured-footer"><span class="compactpick">${choices}</span><span class="resultmark">${row.confidence!=null?row.confidence+"分":""} <span class="star">★ 上榜</span></span></span>
   </summary>`;

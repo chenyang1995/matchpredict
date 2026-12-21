@@ -136,8 +136,29 @@ body :is(#saleList,#primary,#singleGrid) .featured-fixture > .featured-summary {
 .featured-teams {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
 body :is(#saleList,#primary,#singleGrid) .featured-teams strong {font-size:17px}
 .featured-teams strong:last-child {text-align:right}
-.featured-odds {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;font-size:12px;color:var(--muted)}
-.featured-odds > span {display:flex;align-items:center;justify-content:space-between;gap:3px;background:var(--tile);padding:4px 7px;border-radius:5px}
+.featured-odds {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;
+  padding:3px 0;
+  font-size:12px;
+  color:var(--soft);
+  font-variant-numeric:tabular-nums;
+}
+.featured-odds > span {
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.featured-odds > span:first-child {justify-content:flex-start}
+.featured-odds > span:last-child {justify-content:flex-end}
+.featured-odds b {font-size:14px;font-weight:650}
+@media(max-width:360px) {
+  .featured-odds > span {gap:3px}
+  .featured-odds b {font-size:13px}
+}
 .featured-odds b,.featured-handicap span b {color:var(--white)}
 .featured-handicap {font-size:12px;color:#ffbb79}
 .featured-footer {border-top:1px solid var(--line);padding-top:6px}
