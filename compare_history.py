@@ -7,7 +7,7 @@ import pipeline as mp
 
 def replay():
     pairs = []
-    for block in mp.load("league_fixtures.json", {}).values():
+    for block in mp.load("league_results.json", {}).values():
         games = sorted([(g["h"], g["a"], g["gh"], g["ga"], datetime.fromisoformat(g["t"]))
                         for g in block["rows"]], key=lambda g: g[-1])
         if len(games) < 160:

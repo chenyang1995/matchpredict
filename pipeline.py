@@ -613,7 +613,11 @@ class RatingBook:
 
     def __init__(self, key):
         self.key = key
-        self.raw = load("league_fixtures.json", {})
+        # Season scores are inputs for offline replay. Fitted parameters stay local.
+        self.raw = load("league_results.json", {})
+        for token, block in load("league_fixtures.json", {}).items():
+            if block.get("rows") or token not in self.raw:
+                self.raw[token] = block
         self.team_league = load("team_league.json", {})
         self.fits = {}
         self.dirty = False
@@ -621,6 +625,8 @@ class RatingBook:
     def save(self):
         if not self.dirty:
             return
+        results = {token: {"rows": block["rows"]} for token, block in self.raw.items() if block.get("rows")}
+        _save_compact("league_results.json", results)
         _save_compact("league_fixtures.json", self.raw)
         _save_compact("team_league.json", self.team_league)
         self.dirty = False
@@ -631,7 +637,7 @@ class RatingBook:
         fresh = block.get("fetched_at") and time.time() - block["fetched_at"] < FIT_TTL and block.get("rows") is not None
         if not fresh and self.key:
             fetched = self._fetch_season(league_id, season)
-            if fetched is not None:
+            if fetched or (fetched == [] and not block.get("rows")):
                 block = {"fetched_at": time.time(), "rows": fetched}
                 self.raw[token] = block
                 self.dirty = True
@@ -2476,6 +2482,13 @@ def main():
         **published,
         "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
     }
+    if not lottery and previous_board and not sources["lottery"].get("ok"):
+        # A clean runner has no local lottery fallback. Keep the published fixtures
+        # while still updating completed games and the independent directions.
+        for field in ("primary", "secondary", "board", "singles", "combos",
+                      "on_sale_count", "listed_count", "sale_dates"):
+            if field in previous_board:
+                board_doc[field] = previous_board[field]
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)

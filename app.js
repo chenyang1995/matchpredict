@@ -20,7 +20,7 @@ function kickoffStarted(row) {
   return kick.getTime() <= Date.now();
 }
 function openListed(row) {
-  return !kickoffStarted(row);
+  return onHome(row) && !kickoffStarted(row);
 }
 function whyDrop(row) {
   const books = ((row.book_odds || {}).books || []).map((book) => `${book.name} ${book.home} / ${book.draw} / ${book.away}`).join("<br>");
@@ -65,20 +65,31 @@ let simOpenDate = "";
 let matchSearchRows = [];
 function renderBoard() {
   if (!simOrders.length) loadSim();
-  const qualified = listedPool().sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
+  renderHomeFixtures();
+  fillSimChoices();
+  updateSimBook(settleSimOrders);
+  renderOrders();
+}
+// Match numbers repeat each week. Only remove confirmed results for the same issue.
+function issueKey(row) {
+  return issueDate(row) + "/" + row.match_no;
+}
+let closedMatches = new Set();
+function onHome(row) {
+  return !row.result && !row.void && !closedMatches.has(issueKey(row));
+}
+function renderHomeFixtures() {
+  const qualified = listedPool().filter(onHome).sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
   const core = document.getElementById("primary");
   const expanded = new Set([...core.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
-  core.innerHTML = fullListing().map(r=>fixtureLine(r,true,false,true)).join("") || "暂无上榜球队";
+  core.innerHTML = fullListing().filter(onHome).map(r=>fixtureLine(r,true,false,true)).join("") || "暂无未完场的上榜球队";
   core.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
   renderCombos();
   const grid = document.getElementById("singleGrid");
   const open = new Set([...grid.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
-  grid.innerHTML = qualified.map(singleCard).join("") || `<div class="analysis">今天没有上榜场次。</div>`;
+  grid.innerHTML = qualified.map(singleCard).join("") || `<div class="analysis">暂无未完场的单场推荐。</div>`;
   grid.querySelectorAll(".fixture").forEach(x=>x.open=open.has(x.dataset.match));
   renderSaleList();
-  fillSimChoices();
-  updateSimBook(settleSimOrders);
-  renderOrders();
 }
 
 function saleRows() {
@@ -179,7 +190,7 @@ saleDay.onchange=renderSaleList;
 const onlyListed=document.getElementById("onlyListed");
 onlyListed.onchange=renderSaleList;
 function renderSaleList(){
-  const keys=listedKeys(), rows=saleRows().filter(r=>!onlyListed.checked||keys.has(r.match_no)).sort((a,b)=>String(a.match_no).localeCompare(b.match_no));
+  const keys=listedKeys(), rows=saleRows().filter(onHome).filter(r=>!onlyListed.checked||keys.has(r.match_no)).sort((a,b)=>String(a.match_no).localeCompare(b.match_no));
   const days=[...new Set(rows.map(issueDate))].sort();
   const prev=saleDay.value;
   saleDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
@@ -191,19 +202,20 @@ function renderSaleList(){
     const group=rows.filter(r=>issueDate(r)===day);
     const count=group.filter(r=>keys.has(r.match_no)).length;
     return `<details data-day="${day}" ${closed.has(day)?"":"open"}><summary>${day}　${group.length} 场　<span class="day-count">上榜 ${count} 场</span></summary>${group.map(r=>fixtureLine(r,keys.has(r.match_no))).join("")}</details>`;
-  }).join("")||"暂无场次";
+  }).join("")||"暂无符合条件的场次。已结束的比赛可在「赛程与战绩」查看。";
   box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
 }
 const resultDay=document.getElementById("resultDay");
 resultDay.onchange=renderResults;
 function renderResults(){
   const h=storedHistory||{}, map=new Map();
-  for(const r of [...matchSearchRows,...(h.listed||[]),...(h.sale||[]),...(h.draws||[])]){
-    if(!r.match_no||!r.kickoff||!kickoffStarted(r))continue;
-    const k=issueDate(r)+r.match_no;
-    if(!map.get(k)?.result||r.result)map.set(k,r);
+  for(const r of [...saleRows(),...matchSearchRows,...(board.history?.recent||[]),...(h.listed||[]),...(h.sale||[]),...(h.draws||[])]){
+    if(!r.match_no||!r.kickoff||(!r.result&&!r.void&&!kickoffStarted(r)))continue;
+    const k=issueKey(r), old=map.get(k);
+    if(!old || (!old.result && !old.void) || r.result || r.void)map.set(k,r);
   }
   const rows=[...map.values()].sort((a,b)=>a.match_no.localeCompare(b.match_no));
+  closedMatches = new Set(rows.filter(r => r.result || r.void).map(issueKey));
   const days=[...new Set(rows.map(issueDate))].sort().reverse(), prev=resultDay.value;
   resultDay.replaceChildren(...days.map(d=>new Option(d,d)));
   if(days.includes(prev))resultDay.value=prev;
@@ -1373,8 +1385,8 @@ function loadBoard() {
     recoveredParlays = Array.isArray(tickets) ? tickets : [];
     storedHistory = history && (history.listed || history.primary || history.parlays) ? history : null;
     matchSearchRows = history?.search || (Array.isArray(searchRows) ? searchRows : []);
-    renderBoard();
     renderResults();
+    renderBoard();
     renderHistory();
     renderMatchSearch();
     renderDirection();
@@ -1392,6 +1404,7 @@ async function refreshResults() {
   storedHistory = history;
   matchSearchRows = history.search || matchSearchRows;
   renderResults();
+  renderHomeFixtures();
   renderHistory();
   renderMatchSearch();
   renderDirection();
@@ -1399,7 +1412,7 @@ async function refreshResults() {
   updateSimBook(settleSimOrders);
 }
 setInterval(() => {
-  if (!document.hidden && ["ratePage","directionPage","simulationPage","historyPage"].some(id => document.getElementById(id).offsetWidth)) refreshResults();
+  if (!document.hidden) refreshResults();
 }, 300000);
 document.getElementById("manualRefreshBtn").addEventListener("click", async () => {
   const button = document.getElementById("manualRefreshBtn");

@@ -5,3 +5,8 @@ __pycache__/
 .venv/
 *.pem
 .DS_Store
+
+# Generated during a scan. Historical results and odds state are tracked separately.
+/data/*_cache.json
+/data/league_fixtures.json
+/data/team_league.json
