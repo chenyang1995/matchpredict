@@ -20,7 +20,7 @@
        [order.label,order.strategy,order.time].some(s=>typeof s!=="string"||/[<>]/.test(s))) return false;
     return Array.isArray(order.legs) && order.legs.length>0 && order.legs.length<=10 &&
       order.legs.every(leg=>leg && Array.isArray(leg.names) && leg.names.length>0 &&
-        leg.names.length<=2 && leg.names.every(n=>["主胜","平","客胜"].includes(n)));
+        (leg.line==null||Number.isSafeInteger(leg.line)) && leg.names.length<=3 && new Set(leg.names).size===leg.names.length && leg.names.every(n=>["主胜","平","客胜"].includes(n)));
   }
   el("chooseBook").onclick=()=>fileInput.click();
   fileInput.onchange=async()=>{

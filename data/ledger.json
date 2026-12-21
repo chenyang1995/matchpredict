@@ -1,8 +1,8 @@
 {
   "initial": 1000,
-  "balance": 1346.89,
-  "invested": 1600.0,
-  "payout": 1946.89,
+  "balance": 1038.99,
+  "invested": 1100.0,
+  "payout": 1138.99,
   "orders": [
     {
       "id": "primary-2026-12-22-周一004",
@@ -805,373 +805,736 @@
       "payout": 94.38,
       "profit": 44.38,
       "time": "2026-12-18T11:45:18+08:00"
-    },
-    {
-      "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周五008",
-      "type": "2串1",
-      "label": "周五006 主胜/平 + 周五008 主胜/平",
-      "legs": [
-        {
-          "match_no": "周五006",
-          "label": "拜仁 VS 不来梅",
-          "api_fixture_id": 1575257,
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "odds": {
-            "home": 1.25,
-            "draw": 5.35,
-            "away": 6.55,
-            "handicap_home": 1.74,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.12
-          },
-          "result": "主胜",
-          "score": "2:0"
-        },
-        {
-          "match_no": "周五008",
-          "label": "温哥华 VS 新英格兰",
-          "api_fixture_id": 1657004,
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
-          },
-          "result": "主胜",
-          "score": "1:0"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 89.38,
-      "profit": 39.38,
-      "time": "2026-12-18T11:16:22+08:00"
-    },
-    {
-      "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周五005",
-      "type": "2串1",
-      "label": "周五006 主胜/平 + 周五005 客胜/主胜",
-      "legs": [
-        {
-          "match_no": "周五006",
-          "label": "拜仁 VS 不来梅",
-          "api_fixture_id": 1575257,
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "odds": {
-            "home": 1.25,
-            "draw": 5.35,
-            "away": 6.55,
-            "handicap_home": 1.74,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.12
-          },
-          "result": "主胜",
-          "score": "2:0"
-        },
-        {
-          "match_no": "周五005",
-          "label": "格拉夫 VS 赫拉克勒",
-          "api_fixture_id": 1551928,
-          "pick": [
-            "客胜",
-            "主胜"
-          ],
-          "odds": {
-            "home": 4.18,
-            "draw": 4.2,
-            "away": 1.51,
-            "handicap_home": 2.17,
-            "handicap_draw": 3.7,
-            "handicap_away": 2.45
-          },
-          "result": "客胜",
-          "score": "0:3"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 94.38,
-      "profit": 44.38,
-      "time": "2026-12-18T11:06:37+08:00"
-    },
-    {
-      "id": "primary-2026-12-19-周五003",
-      "type": "首推单场",
-      "label": "周五003 纽伦堡 VS 奥斯纳布 主胜/客胜",
-      "legs": [
-        {
-          "match_no": "周五003",
-          "label": "纽伦堡 VS 奥斯纳布",
-          "api_fixture_id": 1576275,
-          "pick": [
-            "主胜",
-            "客胜"
-          ],
-          "odds": {
-            "home": 1.62,
-            "draw": 3.72,
-            "away": 3.95,
-            "handicap_home": 2.9,
-            "handicap_draw": 3.55,
-            "handicap_away": 1.95
-          },
-          "result": "平",
-          "score": "2:2"
-        }
-      ],
-      "stake": 50.0,
-      "status": "未中",
-      "payout": 0,
-      "profit": -50.0,
-      "time": "2026-12-18T11:06:37+08:00"
-    },
-    {
-      "id": "primary-2026-12-19-周五002",
-      "type": "首推单场",
-      "label": "周五002 尼斯 VS 图卢兹 主胜/客胜",
-      "legs": [
-        {
-          "match_no": "周五002",
-          "label": "尼斯 VS 图卢兹",
-          "api_fixture_id": 1653662,
-          "pick": [
-            "主胜",
-            "客胜"
-          ],
-          "odds": {
-            "home": 1.95,
-            "draw": 3.45,
-            "away": 2.97,
-            "handicap_home": 3.75,
-            "handicap_draw": 3.85,
-            "handicap_away": 1.63
-          },
-          "result": "主胜",
-          "score": "3:1"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 97.5,
-      "profit": 47.5,
-      "time": "2026-12-18T11:06:37+08:00"
-    },
-    {
-      "id": "primary-2026-12-19-周五006",
-      "type": "首推单场",
-      "label": "周五006 拜仁 VS 不来梅 主胜/平",
-      "legs": [
-        {
-          "match_no": "周五006",
-          "label": "拜仁 VS 不来梅",
-          "api_fixture_id": 1575257,
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "odds": {
-            "home": 1.25,
-            "draw": 5.35,
-            "away": 6.55,
-            "handicap_home": 1.74,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.12
-          },
-          "result": "主胜",
-          "score": "2:0"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 62.5,
-      "profit": 12.5,
-      "time": "2026-12-18T11:06:37+08:00"
-    },
-    {
-      "id": "order-parlay2-2026-12-19-周五008-2026-12-19-周五004",
-      "type": "2串1",
-      "label": "周五008 主胜/平 + 周五004 客胜/主胜",
-      "legs": [
-        {
-          "match_no": "周五008",
-          "label": "温哥华 VS 新英格兰",
-          "api_fixture_id": 1657004,
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
-          },
-          "result": "主胜",
-          "score": "1:0"
-        },
-        {
-          "match_no": "周五004",
-          "label": "弗洛西诺 VS 拉齐奥",
-          "api_fixture_id": 1550241,
-          "pick": [
-            "客胜",
-            "主胜"
-          ],
-          "odds": {
-            "home": 2.71,
-            "draw": 3.85,
-            "away": 1.96,
-            "handicap_home": 1.61,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.65
-          },
-          "result": "客胜",
-          "score": "2:6"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 140.14,
-      "profit": 90.14,
-      "time": "2026-12-18T11:03:26+08:00"
-    },
-    {
-      "id": "primary-2026-12-18-周五001",
-      "type": "首推单场",
-      "label": "周五001 悉尼FC VS 珀斯光荣 主胜/平",
-      "legs": [
-        {
-          "match_no": "周五001",
-          "label": "悉尼FC VS 珀斯光荣",
-          "api_fixture_id": 1593720,
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "odds": {
-            "home": 1.58,
-            "draw": 3.65,
-            "away": 4.3,
-            "handicap_home": 2.84,
-            "handicap_draw": 3.4,
-            "handicap_away": 2.03
-          },
-          "result": "主胜",
-          "score": "2:1"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 79.0,
-      "profit": 29.0,
-      "time": "2026-12-18T11:03:26+08:00"
-    },
-    {
-      "id": "primary-2026-12-19-周五005",
-      "type": "首推单场",
-      "label": "周五005 格拉夫 VS 赫拉克勒 客胜/主胜",
-      "legs": [
-        {
-          "match_no": "周五005",
-          "label": "格拉夫 VS 赫拉克勒",
-          "api_fixture_id": 1551928,
-          "pick": [
-            "客胜",
-            "主胜"
-          ],
-          "odds": {
-            "home": 4.18,
-            "draw": 4.2,
-            "away": 1.51,
-            "handicap_home": 2.17,
-            "handicap_draw": 3.7,
-            "handicap_away": 2.45
-          },
-          "result": "客胜",
-          "score": "0:3"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 75.5,
-      "profit": 25.5,
-      "time": "2026-12-18T11:03:26+08:00"
-    },
-    {
-      "id": "primary-2026-12-19-周五004",
-      "type": "首推单场",
-      "label": "周五004 弗洛西诺 VS 拉齐奥 客胜/主胜",
-      "legs": [
-        {
-          "match_no": "周五004",
-          "label": "弗洛西诺 VS 拉齐奥",
-          "api_fixture_id": 1550241,
-          "pick": [
-            "客胜",
-            "主胜"
-          ],
-          "odds": {
-            "home": 2.71,
-            "draw": 3.85,
-            "away": 1.96,
-            "handicap_home": 1.61,
-            "handicap_draw": 4.1,
-            "handicap_away": 3.65
-          },
-          "result": "客胜",
-          "score": "2:6"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 98.0,
-      "profit": 48.0,
-      "time": "2026-12-18T11:03:26+08:00"
-    },
-    {
-      "id": "primary-2026-12-19-周五008",
-      "type": "首推单场",
-      "label": "周五008 温哥华 VS 新英格兰 主胜/平",
-      "legs": [
-        {
-          "match_no": "周五008",
-          "label": "温哥华 VS 新英格兰",
-          "api_fixture_id": 1657004,
-          "pick": [
-            "主胜",
-            "平"
-          ],
-          "odds": {
-            "home": 1.43,
-            "draw": 3.75,
-            "away": 5.75,
-            "handicap_home": 2.38,
-            "handicap_draw": 3.36,
-            "handicap_away": 2.37
-          },
-          "result": "主胜",
-          "score": "1:0"
-        }
-      ],
-      "stake": 50.0,
-      "status": "中奖",
-      "payout": 71.5,
-      "profit": 21.5,
-      "time": "2026-12-18T11:03:26+08:00"
     }
-  ]
+  ],
+  "v88_review": {
+    "totals": {
+      "balance": 1346.89,
+      "invested": 1600.0,
+      "payout": 1946.89
+    },
+    "orders": [
+      {
+        "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周五008",
+        "type": "2串1",
+        "label": "周五006 主胜/平 + 周五008 主胜/平",
+        "legs": [
+          {
+            "match_no": "周五006",
+            "label": "拜仁 VS 不来梅",
+            "api_fixture_id": 1575257,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.25,
+              "draw": 5.35,
+              "away": 6.55,
+              "handicap_home": 1.74,
+              "handicap_draw": 4.1,
+              "handicap_away": 3.12
+            },
+            "result": "主胜",
+            "score": "2:0"
+          },
+          {
+            "match_no": "周五008",
+            "label": "温哥华 VS 新英格兰",
+            "api_fixture_id": 1657004,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.43,
+              "draw": 3.75,
+              "away": 5.75,
+              "handicap_home": 2.38,
+              "handicap_draw": 3.36,
+              "handicap_away": 2.37
+            },
+            "result": "主胜",
+            "score": "1:0"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 89.38,
+        "profit": 39.38,
+        "time": "2026-12-18T11:16:22+08:00"
+      },
+      {
+        "id": "order-parlay2-2026-12-19-周五006-2026-12-19-周五005",
+        "type": "2串1",
+        "label": "周五006 主胜/平 + 周五005 客胜/主胜",
+        "legs": [
+          {
+            "match_no": "周五006",
+            "label": "拜仁 VS 不来梅",
+            "api_fixture_id": 1575257,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.25,
+              "draw": 5.35,
+              "away": 6.55,
+              "handicap_home": 1.74,
+              "handicap_draw": 4.1,
+              "handicap_away": 3.12
+            },
+            "result": "主胜",
+            "score": "2:0"
+          },
+          {
+            "match_no": "周五005",
+            "label": "格拉夫 VS 赫拉克勒",
+            "api_fixture_id": 1551928,
+            "pick": [
+              "客胜",
+              "主胜"
+            ],
+            "odds": {
+              "home": 4.18,
+              "draw": 4.2,
+              "away": 1.51,
+              "handicap_home": 2.17,
+              "handicap_draw": 3.7,
+              "handicap_away": 2.45
+            },
+            "result": "客胜",
+            "score": "0:3"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 94.38,
+        "profit": 44.38,
+        "time": "2026-12-18T11:06:37+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五003",
+        "type": "首推单场",
+        "label": "周五003 纽伦堡 VS 奥斯纳布 主胜/客胜",
+        "legs": [
+          {
+            "match_no": "周五003",
+            "label": "纽伦堡 VS 奥斯纳布",
+            "api_fixture_id": 1576275,
+            "pick": [
+              "主胜",
+              "客胜"
+            ],
+            "odds": {
+              "home": 1.62,
+              "draw": 3.72,
+              "away": 3.95,
+              "handicap_home": 2.9,
+              "handicap_draw": 3.55,
+              "handicap_away": 1.95
+            },
+            "result": "平",
+            "score": "2:2"
+          }
+        ],
+        "stake": 50.0,
+        "status": "未中",
+        "payout": 0,
+        "profit": -50.0,
+        "time": "2026-12-18T11:06:37+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五002",
+        "type": "首推单场",
+        "label": "周五002 尼斯 VS 图卢兹 主胜/客胜",
+        "legs": [
+          {
+            "match_no": "周五002",
+            "label": "尼斯 VS 图卢兹",
+            "api_fixture_id": 1653662,
+            "pick": [
+              "主胜",
+              "客胜"
+            ],
+            "odds": {
+              "home": 1.95,
+              "draw": 3.45,
+              "away": 2.97,
+              "handicap_home": 3.75,
+              "handicap_draw": 3.85,
+              "handicap_away": 1.63
+            },
+            "result": "主胜",
+            "score": "3:1"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 97.5,
+        "profit": 47.5,
+        "time": "2026-12-18T11:06:37+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五006",
+        "type": "首推单场",
+        "label": "周五006 拜仁 VS 不来梅 主胜/平",
+        "legs": [
+          {
+            "match_no": "周五006",
+            "label": "拜仁 VS 不来梅",
+            "api_fixture_id": 1575257,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.25,
+              "draw": 5.35,
+              "away": 6.55,
+              "handicap_home": 1.74,
+              "handicap_draw": 4.1,
+              "handicap_away": 3.12
+            },
+            "result": "主胜",
+            "score": "2:0"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 62.5,
+        "profit": 12.5,
+        "time": "2026-12-18T11:06:37+08:00"
+      },
+      {
+        "id": "order-parlay2-2026-12-19-周五008-2026-12-19-周五004",
+        "type": "2串1",
+        "label": "周五008 主胜/平 + 周五004 客胜/主胜",
+        "legs": [
+          {
+            "match_no": "周五008",
+            "label": "温哥华 VS 新英格兰",
+            "api_fixture_id": 1657004,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.43,
+              "draw": 3.75,
+              "away": 5.75,
+              "handicap_home": 2.38,
+              "handicap_draw": 3.36,
+              "handicap_away": 2.37
+            },
+            "result": "主胜",
+            "score": "1:0"
+          },
+          {
+            "match_no": "周五004",
+            "label": "弗洛西诺 VS 拉齐奥",
+            "api_fixture_id": 1550241,
+            "pick": [
+              "客胜",
+              "主胜"
+            ],
+            "odds": {
+              "home": 2.71,
+              "draw": 3.85,
+              "away": 1.96,
+              "handicap_home": 1.61,
+              "handicap_draw": 4.1,
+              "handicap_away": 3.65
+            },
+            "result": "客胜",
+            "score": "2:6"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 140.14,
+        "profit": 90.14,
+        "time": "2026-12-18T11:03:26+08:00"
+      },
+      {
+        "id": "primary-2026-12-18-周五001",
+        "type": "首推单场",
+        "label": "周五001 悉尼FC VS 珀斯光荣 主胜/平",
+        "legs": [
+          {
+            "match_no": "周五001",
+            "label": "悉尼FC VS 珀斯光荣",
+            "api_fixture_id": 1593720,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.58,
+              "draw": 3.65,
+              "away": 4.3,
+              "handicap_home": 2.84,
+              "handicap_draw": 3.4,
+              "handicap_away": 2.03
+            },
+            "result": "主胜",
+            "score": "2:1"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 79.0,
+        "profit": 29.0,
+        "time": "2026-12-18T11:03:26+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五005",
+        "type": "首推单场",
+        "label": "周五005 格拉夫 VS 赫拉克勒 客胜/主胜",
+        "legs": [
+          {
+            "match_no": "周五005",
+            "label": "格拉夫 VS 赫拉克勒",
+            "api_fixture_id": 1551928,
+            "pick": [
+              "客胜",
+              "主胜"
+            ],
+            "odds": {
+              "home": 4.18,
+              "draw": 4.2,
+              "away": 1.51,
+              "handicap_home": 2.17,
+              "handicap_draw": 3.7,
+              "handicap_away": 2.45
+            },
+            "result": "客胜",
+            "score": "0:3"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 75.5,
+        "profit": 25.5,
+        "time": "2026-12-18T11:03:26+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五004",
+        "type": "首推单场",
+        "label": "周五004 弗洛西诺 VS 拉齐奥 客胜/主胜",
+        "legs": [
+          {
+            "match_no": "周五004",
+            "label": "弗洛西诺 VS 拉齐奥",
+            "api_fixture_id": 1550241,
+            "pick": [
+              "客胜",
+              "主胜"
+            ],
+            "odds": {
+              "home": 2.71,
+              "draw": 3.85,
+              "away": 1.96,
+              "handicap_home": 1.61,
+              "handicap_draw": 4.1,
+              "handicap_away": 3.65
+            },
+            "result": "客胜",
+            "score": "2:6"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 98.0,
+        "profit": 48.0,
+        "time": "2026-12-18T11:03:26+08:00"
+      },
+      {
+        "id": "primary-2026-12-19-周五008",
+        "type": "首推单场",
+        "label": "周五008 温哥华 VS 新英格兰 主胜/平",
+        "legs": [
+          {
+            "match_no": "周五008",
+            "label": "温哥华 VS 新英格兰",
+            "api_fixture_id": 1657004,
+            "pick": [
+              "主胜",
+              "平"
+            ],
+            "odds": {
+              "home": 1.43,
+              "draw": 3.75,
+              "away": 5.75,
+              "handicap_home": 2.38,
+              "handicap_draw": 3.36,
+              "handicap_away": 2.37
+            },
+            "result": "主胜",
+            "score": "1:0"
+          }
+        ],
+        "stake": 50.0,
+        "status": "中奖",
+        "payout": 71.5,
+        "profit": 21.5,
+        "time": "2026-12-18T11:03:26+08:00"
+      }
+    ]
+  },
+  "desk": {
+    "log": [
+      [
+        "hhg6x9a9PxfPiaBv3prViw2Nlz9poSRBIegE0UKdmp7w/pDvl5mxS1yq3hmgtolp2m5Xr2HwPqa6bPODFIt9Pj0vGKjhZ8qa/RgeRg8s56kH8TlB+HLS1/aUXejkzQevJA12Bhd1o3z5CUcdD2zKYo6CMeqXNUsioZbGxF5w4isPT1pY21jgNnDNnUXrml2oLjJW62E1JueGcb856epAKgSOUdDEiYsTQXSdxrmMV6nReStZPsAWtslCCPv8lm76hV+B9vEIXy2q2TOjYoGWTxpjZfYKQjaGHrv1562zv3NpmgO4YtLDLKyYbvDULRwLdlwu285GTphHMN0Ui6Miuk/+onyWKK+ll7gNSGnLLNvZU72H4mxL87kVCkGXDb8iEaUTfK7+sWeJJCXYqOCsxJHs1NdSchPqT3BBW6+RcCPrNoXm8iSjODeweaye5BaCjqqAdNov/WEOg2gdYPC4633xiHcnJxNEZj1BDF2D0FqZsXyEY0B12Wx1y2uX+PLn",
+        "UbnV4cv7rJNj+/Ph",
+        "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"
+      ]
+    ],
+    "watch": [
+      {
+        "api_fixture_id": 1557518,
+        "kickoff": "2026-12-19 23:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557517,
+        "kickoff": "2026-12-21 00:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575264,
+        "kickoff": "2026-12-19 22:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1570500,
+        "kickoff": "2026-12-20 21:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1552265,
+        "kickoff": "2026-12-20 19:15",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1570501,
+        "kickoff": "2026-12-19 21:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557519,
+        "kickoff": "2026-12-19 20:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557523,
+        "kickoff": "2026-12-20 01:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1550238,
+        "kickoff": "2026-12-20 03:45",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1584503,
+        "kickoff": "2026-12-19 21:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575259,
+        "kickoff": "2026-12-19 22:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1653651,
+        "kickoff": "2026-12-19 22:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1584508,
+        "kickoff": "2026-12-19 18:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575261,
+        "kickoff": "2026-12-19 22:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1653659,
+        "kickoff": "2026-12-20 21:45",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1550246,
+        "kickoff": "2026-12-20 22:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1570495,
+        "kickoff": "2026-12-20 04:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1556736,
+        "kickoff": "2026-12-20 20:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575573,
+        "kickoff": "2026-12-20 04:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557520,
+        "kickoff": "2026-12-20 22:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1653665,
+        "kickoff": "2026-12-20 21:45",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1558714,
+        "kickoff": "2026-12-20 23:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1552264,
+        "kickoff": "2026-12-20 23:45",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1584504,
+        "kickoff": "2026-12-21 00:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1552266,
+        "kickoff": "2026-12-21 03:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1653655,
+        "kickoff": "2026-12-21 00:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1570497,
+        "kickoff": "2026-12-21 04:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575575,
+        "kickoff": "2026-12-21 02:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1584509,
+        "kickoff": "2026-12-20 21:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1558712,
+        "kickoff": "2026-12-21 01:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575578,
+        "kickoff": "2026-12-22 02:45",
+        "settled": false
+      },
+      {
+        "api_fixture_id": 1575576,
+        "kickoff": "2026-12-22 04:45",
+        "settled": false
+      },
+      {
+        "api_fixture_id": 1584510,
+        "kickoff": "2026-12-22 01:00",
+        "settled": false
+      }
+    ],
+    "legacy": [
+      {
+        "api_fixture_id": 1557524,
+        "kickoff": "2026-12-19 23:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557517,
+        "kickoff": "2026-12-21 00:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557518,
+        "kickoff": "2026-12-19 23:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1653659,
+        "kickoff": "2026-12-20 21:45",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1552265,
+        "kickoff": "2026-12-20 19:15",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1570500,
+        "kickoff": "2026-12-20 21:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1570501,
+        "kickoff": "2026-12-19 21:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575264,
+        "kickoff": "2026-12-19 22:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1552262,
+        "kickoff": "2026-12-19 23:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557523,
+        "kickoff": "2026-12-20 01:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1550238,
+        "kickoff": "2026-12-20 03:45",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575262,
+        "kickoff": "2026-12-21 00:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1556200,
+        "kickoff": "2026-12-19 13:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557519,
+        "kickoff": "2026-12-19 20:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557522,
+        "kickoff": "2026-12-19 23:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575265,
+        "kickoff": "2026-12-19 22:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575260,
+        "kickoff": "2026-12-20 22:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1550245,
+        "kickoff": "2026-12-20 22:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1570496,
+        "kickoff": "2026-12-20 23:15",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1556199,
+        "kickoff": "2026-12-19 14:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1570499,
+        "kickoff": "2026-12-20 01:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557525,
+        "kickoff": "2026-12-20 22:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557521,
+        "kickoff": "2026-12-22 04:00",
+        "settled": false
+      },
+      {
+        "api_fixture_id": 1570494,
+        "kickoff": "2026-12-22 04:00",
+        "settled": false
+      },
+      {
+        "api_fixture_id": 1556195,
+        "kickoff": "2026-12-19 15:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1557526,
+        "kickoff": "2026-12-20 22:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1550239,
+        "kickoff": "2026-12-21 03:45",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1550237,
+        "kickoff": "2026-12-20 01:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575258,
+        "kickoff": "2026-12-20 01:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1550240,
+        "kickoff": "2026-12-20 19:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1550246,
+        "kickoff": "2026-12-20 22:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1575263,
+        "kickoff": "2026-12-21 02:30",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1593724,
+        "kickoff": "2026-12-20 16:00",
+        "settled": true
+      },
+      {
+        "api_fixture_id": 1593723,
+        "kickoff": "2026-12-19 16:40",
+        "settled": true
+      }
+    ],
+    "checked": {
+      "1593725": "2026-12-21T14:08:21+08:00",
+      "1557521": "2026-12-21T14:08:49+08:00",
+      "1570494": "2026-12-21T14:08:49+08:00"
+    },
+    "updated_at": "2026-12-21T14:08:50+08:00"
+  }
 }

@@ -43,6 +43,7 @@ def profile(team, games, lineup, kickoff, missing, clubs, coach_days):
     """Use completed fixtures only. Missing xG stays missing even on a win."""
     starts, defenses, chances, goals, results, dates = [], [], [], [], [], []
     contributions, shared = Counter(), Counter()
+    shots=[]
     for game in games:
         side = "home" if game["teams"]["home"]["id"] == team else "away"
         if game["teams"][side]["id"] != team:
@@ -59,6 +60,9 @@ def profile(team, games, lineup, kickoff, missing, clubs, coach_days):
                 goals.append(scored)
             except ValueError:
                 pass
+        shot_map={x["type"]:x.get("value") for x in stats}
+        if shot_map.get("Total Shots") and shot_map.get("Shots on Goal") is not None:
+            shots.append((shot_map["Total Shots"],shot_map["Shots on Goal"],scored))
         xi = starters(side_block(game.get("lineups"), team))
         if len(xi) == 11:
             starts.append(set(xi))
@@ -84,6 +88,10 @@ def profile(team, games, lineup, kickoff, missing, clubs, coach_days):
         result["rest"] = round((kickoff - max(dates)).total_seconds() / 86400, 1)
     if len(results) >= 3:
         result["form"] = mean(results)
+    if len(shots)>=3:
+        attempts=sum(x[0] for x in shots)
+        result.update(on_target=round(mean(x[1] for x in shots),2),
+                      conversion=round(sum(x[2] for x in shots)/attempts,3))
     if len(chances) >= 3:
         result.update(xg=round(mean(chances), 2), goals=round(mean(goals), 2), samples=len(chances))
     if sum(contributions.values()) and (confirmed or missing):
@@ -210,20 +218,47 @@ def forecast(base, row, profiles):
     return {"prob": probs, "tags": tags, "gap": round(100*gap,1), "missing": missing, "notes": notes}
 
 
+def performance(profiles):
+    """Third view with no odds, handicap or Dixon-Coles inputs. Abstain on conflict."""
+    home,away=profiles
+    signals=[]
+    risks=[]
+    for field,threshold,name in (("xg",.3,"机会质量"),("on_target",1,"射正"),("form",.3,"近况")):
+        if field in home and field in away:
+            diff=home[field]-away[field]
+            signals.append((name,1 if diff>threshold else -1 if diff < -threshold else 0))
+    for team,p in zip(("主队","客队"),profiles):
+        for flag,note in ((p.get("lost",0)>=.25,"缺少主要进攻贡献者"),
+                          (p.get("defense",1)<.6,"防线变动较大"),
+                          (p.get("rest",7)<3,"休息不足三天"),
+                          (p.get("goals",0)-p.get("xg",10)>.7,"进球明显高于机会质量"),
+                          (p.get("rotation",0)>=5,"首发大幅轮换")):
+            if flag:
+                risks.append(team+note)
+    directions={n for _,n in signals if n}
+    pick="资料不足" if len(signals)<2 else "分歧" if len(directions)>1 else "接近" if not directions else "主胜" if 1 in directions else "客胜"
+    if pick in ("主胜","客胜") and any(r.startswith(pick[0]) for r in risks):
+        pick="需复核"
+    return dict(pick=pick,signals=signals,risks=risks)
+
+
 def make_pair(row, profiles, now):
     base = normalized([row["model_points"][k] for k in LABELS])
     test = forecast(base, row, profiles)
     old = normalized([row["points"][k] for k in LABELS])
-    return {**{k: row.get(k) for k in ("api_fixture_id","home","away","kickoff","league","odds")},
+    return {**{k: row.get(k) for k in ("api_fixture_id","home","away","kickoff","league","odds","analysis","handicap")},
             "at": now.isoformat(timespec="seconds"), "old": old, "old_pick": row.get("pick"),
-            "new": test.pop("prob"), "profiles": profiles, **test}
+            "new": test.pop("prob"), "profiles": profiles, "performance":performance(profiles),
+            "model_pick":LABELS[base.index(max(base))],
+            "market_pick":max(row["market_points"],key=row["market_points"].get) if row.get("market_points") else None,
+            **test}
 
 
 def capture(rows, history, fixtures, now, request, clock):
     saved = history.setdefault("comparison", [])
     seen = {p["api_fixture_id"] for p in saved}
     by_id = {f["fixture"]["id"]: f for f in fixtures}
-    budget = 80
+    budget = 40
     deadline = monotonic() + 120
 
     def get(path):
@@ -239,7 +274,11 @@ def capture(rows, history, fixtures, now, request, clock):
         except (OSError, ValueError, TypeError):
             return []
 
-    for row in sorted(rows, key=lambda r: r["kickoff"]):
+    for row in sorted(rows, key=lambda r: (not bool((r.get("analysis") or {}).get("draw_alert")
+                                                   or r.get("agree") is False or "缺阵" in (r.get("injury") or "")),
+                                           r["kickoff"])):
+        if budget<=0 or monotonic()>=deadline:
+            break
         fid = row.get("api_fixture_id")
         if not fid or fid in seen or not row.get("model_points") or fid not in by_id or row.get("started"):
             continue
@@ -265,7 +304,8 @@ def summary(rows):
     output = {"count": len(finished)}
     for key in ("old", "new"):
         single = dual = draws = draw_hits = surprises = caught = stakes = 0
-        profit = error = 0
+        profit = error = dual_cost = dual_return = 0
+        buckets = {}
         for p in finished:
             y = LABELS.index(p["result"])
             probs = p[key]
@@ -283,9 +323,19 @@ def summary(rows):
                 if prices[y] < .25:
                     surprises += 1
                     caught += ranks[0] == y
+                if len(ranks)>=2:
+                    dual_cost += 20
+                    if y in ranks[:2]:
+                        dual_return += 10*p["odds"][PRICES[y]]
+                bucket=buckets.setdefault(LABELS[ranks[0]],dict(n=0,hits=0,actual=0))
+                bucket["n"]+=1
+                bucket["hits"]+=int(ranks[0]==y)
                 stakes += 1
                 profit += 10 * ((p["odds"][PRICES[y]] if ranks[0] == y else 0) - 1)
-        output[key] = dict(single=single, dual=dual, draws=draws, draw_hits=draw_hits,
+        for label in LABELS:
+            buckets.setdefault(label,dict(n=0,hits=0))["actual"]=sum(p["result"]==label and bool(market(p.get("odds"))) for p in finished)
+        output[key] = dict(bias=buckets,dual_cost=dual_cost,dual_return=round(dual_return,2),
+                           dual_net=round(dual_return-dual_cost,2),single=single, dual=dual, draws=draws, draw_hits=draw_hits,
                            surprises=surprises, caught=caught, stakes=stakes,
                            profit=round(profit, 2), brier=round(error/len(finished), 4) if finished else None)
     return output

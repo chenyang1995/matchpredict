@@ -57,9 +57,9 @@ def remember(index, day, item, listed):
     current["away"] = item.get("away") or current["away"]
     current["kickoff"] = item.get("kickoff") or current["kickoff"]
     current["api_fixture_id"] = item.get("api_fixture_id") or current.get("api_fixture_id")
-    if item.get("confidence") is not None:
+    if not current["listed"] and item.get("confidence") is not None:
         current["confidence"] = item.get("confidence")
-    if listed:
+    if listed and not current["listed"]:
         current["listed"] = True
         current["pick"] = single
         current["dual"] = dual

@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import json
 import comparison
-from statistics import mean, median
+from statistics import mean
+import match_analysis
+import goals
+import direction_feed
 import math
 import os
 import re
@@ -99,7 +102,9 @@ ALIASES = {
     "利雅得胜利": ["al nassr"], "利雅得新月": ["al hilal"], "吉达联合": ["al ahli"],
     "开罗国民": ["al ahly"], "萨尔茨堡": ["salzburg"], "布鲁日": ["club brugge"],
     "加拉塔萨雷": ["galatasaray"], "费内巴切": ["fenerbahce"], "贝西克塔斯": ["besiktas"],
-    "奥林匹亚科斯": ["olympiacos"], "本菲卡B": ["benfica"],
+    "奥林匹亚科斯": ["olympiacos"], "本菲卡B": ["benfica b"],
+    "里奥阿维": ["rio ave"], "法马利康": ["famalicao"],
+    "麦克阿瑟": ["macarthur"], "中央海岸": ["central coast mariners", "central coast"],
 }
 
 
@@ -129,7 +134,7 @@ def save(name, obj):
 def http_get(url, headers=None, timeout=25):
     req = urllib.request.Request(url, headers=headers or {"User-Agent": "MatchPredict/1.0"})
     ctx = None
-    if os.environ.get("INSECURE_SSL") == "1":
+    if os.environ.get("INSECURE_SSL") == "1" and not headers:
         ctx = ssl._create_unverified_context()
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=ctx) as res:
@@ -243,16 +248,42 @@ def fetch_lottery(force=False):
     return matches, {"ok": True, "message": f"读取开售名单 {len(matches)} 场", "count": len(matches), "cached": False}
 
 
-def api_get(path, key):
+# One runner, one subscription. Keep a separate reserve for final scores.
+_api = {}
+def reset_budget():
+    _api.update(cache={}, spent=0, results=0, remaining=None, limited=False)
+
+
+reset_budget()
+
+
+def api_get(path, key, *, settlement=False):
+    if path in _api["cache"]:
+        return _api["cache"][path]
+    category = "results" if settlement else "spent"
+    left = _api["remaining"]
+    if _api[category] >= (10 if settlement else 180) or (left is not None and left <= (0 if settlement else 350)):
+        _api["limited"] = True
+        return {"_status":429,"_remaining":0,"errors":{"budget":"预留赛果额度"},"response":[]}
+    _api[category] += 1
+    if left is not None:
+        _api["remaining"] -= 1
     status, headers, body = http_get(API + path, headers={"x-apisports-key": key})
     try:
         payload = json.loads(body.decode("utf-8", "replace"))
     except json.JSONDecodeError:
         payload = {"errors": {"body": body[:180].decode("utf-8", "replace")}}
     payload["_status"] = status
-    remaining = headers.get("x-ratelimit-requests-remaining") or headers.get("X-RateLimit-Remaining")
+    remaining = {k.lower():v for k,v in headers.items()}.get("x-ratelimit-requests-remaining")
     if remaining is not None:
         payload["_remaining"] = remaining
+        if str(remaining).isdigit():
+            _api["remaining"] = int(remaining)
+    if status==429 or (payload.get("errors") and "limit" in str(payload["errors"]).lower()):
+        _api["remaining"]=0
+        _api["limited"]=True
+    elif status==200 and not payload.get("errors"):
+        _api["cache"][path]=payload
     return payload
 
 
@@ -260,7 +291,7 @@ BOOK_PREF = ("Bet365", "William Hill", "Pinnacle", "Bwin", "Unibet", "1xBet")
 
 
 def fetch_book_odds(fixture_id, key):
-    """Three bookmaker 1X2 prices and their median. Missing books stay absent."""
+    """Three bookmaker 1X2 prices. Missing books stay absent."""
     if not fixture_id or not key:
         return None
     payload = api_get(f"/odds?fixture={fixture_id}", key)
@@ -294,13 +325,7 @@ def fetch_book_odds(fixture_id, key):
                 chosen.append(item)
             if len(chosen) == 3:
                 break
-    def mid(key_name):
-        vals = sorted(item[key_name] for item in chosen)
-        return vals[len(vals) // 2]
-    return {
-        "books": chosen,
-        "median": {"home": mid("home"), "draw": mid("draw"), "away": mid("away")},
-    }
+    return {"books":chosen}
 
 
 def kickoff_at(match):
@@ -396,6 +421,8 @@ def overround(odds):
 
 def alias_hits(chinese, english):
     target = norm_en(english)
+    if not target:
+        return False
     names = ALIASES.get(chinese) or []
     if chinese and norm_en(chinese) and norm_en(chinese) in target:
         return True
@@ -977,6 +1004,10 @@ def prematch_adjust(book, fixture, home_id, away_id, kickoff_text, key, recent_c
         note["grade_adj"] -= 2
     elif away_rest is not None and away_rest > 6:
         note["grade_adj"] -= 1
+    cutoff = min(now, kickoff)
+    games = list(dict.fromkeys(r for r in rows if _as_cst(r[4]) and _as_cst(r[4]) < cutoff))
+    note["form_signal"] = match_analysis.form_signal(side_form(games,home_id,cutoff),side_form(games,away_id,cutoff))
+    note["hist_games"] = games
     home_home = side_form(rows, home_id, kickoff, True)
     away_away = side_form(rows, away_id, kickoff, False)
     if len(home_home) >= 3 and len(away_away) >= 3:
@@ -1400,7 +1431,7 @@ def remember_day(history, row):
 
 
 def batch_stats(rows, size=10, hit_key="hit"):
-    settled = sorted((row for row in rows if row.get("settled")), key=lambda row: row.get("kickoff") or "")
+    settled = sorted((row for row in rows if row.get("settled") and not row.get("void")), key=lambda row: row.get("kickoff") or "")
     hits = sum(1 for row in settled if row.get(hit_key))
     total = len(settled)
     batches = []
@@ -1548,7 +1579,8 @@ def score_direction(fixture, key, geo_cache, table_cache, squad_cache=None, book
                 squad_cache = {}
             lam_h, home_notes = cut_roles(lam_h, home_missing, squad_roles(home_id, key, squad_cache))
             lam_a, away_notes = cut_roles(lam_a, away_missing, squad_roles(away_id, key, squad_cache))
-            injury_note = "无关键位置伤停"
+            injury_note = ("伤停暂未核实" if injury_payload.get("errors") or injury_payload.get("_status",200)!=200
+                           else "未收录明确伤停" if not missing else "有伤停，位置待核实")
             if home_notes or away_notes:
                 injury_note = "缺阵 " + "；".join(
                     [f"主队 {'、'.join(home_notes)}" if home_notes else "", f"客队 {'、'.join(away_notes)}" if away_notes else ""]
@@ -1641,19 +1673,23 @@ def result_label(home_goals, away_goals):
 
 def independent_direction(item, league_id):
     """Use only the team model and external 1X2 feeds, never lottery prices."""
-    if league_id not in DIRECTION_LEAGUES or not item.get("api_fixture_id"):
+    if (league_id not in DIRECTION_LEAGUES or not item.get("api_fixture_id")
+            or item.get("_harsh") or item.get("injury","").startswith("动态数据不完整")):
         return None
     points = item.get("model_points")
     if not points or sum(points.values()) != 100:
         return None
     first, second = top_two(points)
+    if first!="平":
+        side = "home" if first=="主胜" else "away"
+        if len((item.get("_missing") or {}).get(side,[])) >= 5:
+            return None
     strength = points[first]
     gap = strength - points[second]
     if strength < 48 or gap < 12:
         return None
-    price_key = LABEL_ODDS[first]
     books = (item.get("book_odds") or {}).get("books") or []
-    usable = {b["name"]: b for b in books if b.get("name") and comparison.market(b)
+    usable = {b["name"]: b for b in books if b.get("name") and all((b.get(k) or 0)>1 for k in LABEL_ODDS.values()) and comparison.market(b)
               and 0 <= overround(b) <= .10}
     if len(usable) < 2:
         return None
@@ -1664,13 +1700,14 @@ def independent_direction(item, league_id):
     score = round(.65 * strength + .20 * min(100, gap*2) + .15 * (100 - 500*spread))
     if score < 55:
         return None
-    price = round(median(b[price_key] for b in usable.values()), 3)
+    source = next((usable[n] for n in BOOK_PREF if n in usable), usable[sorted(usable)[0]])
+    prices = {label:source[key] for label,key in LABEL_ODDS.items()}
     return {**item, "league": FOCUS_LEAGUE_IDS[league_id], "league_id": league_id,
             "points": points, "single_pick": [first], "pick": [first, second],
             "single_rate": strength, "dual_rate": strength + points[second], "confidence": score,
-            "price": price, "book_count": len(usable), "spread": round(spread*100, 1),
+            "price": prices[first], "prices": prices, "source":source["name"], "book_count": len(usable), "spread": round(spread*100, 1),
             "gap": gap, "odds": {}, "market_points": None, "match_no": "",
-            "reason": "独立模型方向，外部公司胜平负赔率中位数", "move": "", "context": "",
+            "reason": "独立模型方向，同一公司三项赛前报价", "move": "", "context": "",
             "qualified": False, "single": False, "handicap": "", "cutoff": "", "odds_prev": None}
 
 
@@ -1691,8 +1728,8 @@ def select_directions(history, candidates, now):
                 continue
             record = {k: item.get(k) for k in ("api_fixture_id", "league", "match_no", "home", "away",
                                               "kickoff", "single_rate", "dual_rate", "confidence", "league_id",
-                                              "price", "book_count", "spread", "gap")}
-            record.update(id=f"dir-{fid}", date=now.date().isoformat(), pick=item["single_pick"],
+                                              "price", "prices", "source", "book_count", "spread", "gap", "injury")}
+            record.update(id=f"dir-{fid}", locked_at=iso(now), date=now.date().isoformat(), pick=item["single_pick"],
                           dual=item["pick"], settled=False, hit=None, hit_dual=None, score="")
             records.append(record)
             indexed[fid] = record
@@ -1786,7 +1823,7 @@ def settle(history, ledger, key):
     if key and pending_ids:
         for offset in range(0, len(pending_ids), 20):
             chunk = "-".join(pending_ids[offset:offset + 20])
-            payload = api_get(f"/fixtures?ids={chunk}", key)
+            payload = api_get(f"/fixtures?ids={chunk}", key, settlement=True)
             if payload.get("_status", 200) != 200 or payload.get("errors"):
                 raise ValueError(f"HTTP {payload.get('_status')} {payload.get('errors')}")
             for fixture in payload.get("response") or []:
@@ -1803,22 +1840,21 @@ def settle(history, ledger, key):
                             halves[fid] = f"{half['home']}:{half['away']}"
                         scores[fid] = f"{ft['home']}:{ft['away']}"
                         regular[fid] = result_label(ft["home"], ft["away"])
-                if short in ("FT", "AET", "PEN") and goals.get("home") is not None and goals.get("away") is not None:
-                    finished[str(fixture["fixture"]["id"])] = (goals["home"], goals["away"])
+                        finished[fid] = (ft["home"], ft["away"])
     stamp = iso(now_cst())
     for record in draw_pending:
         fid = str(record["api_fixture_id"])
         if regular.get(fid) == "void":
-            record["void"] = True
+            record.update(void=True,settled_at=stamp)
         elif fid in scores:
             record.update(result=regular[fid], score=scores[fid], half=halves.get(fid), settled_at=stamp)
     for record in sale_pending + direction_pending:
         fid = str(record["api_fixture_id"])
         if regular.get(fid) == "void":
-            record["void"] = True
+            record.update(void=True,settled_at=stamp)
         elif fid in scores:
             record.update(result=regular[fid], score=scores[fid], settled_at=stamp, settled=True,
-                          hit=regular[fid] == (record.get("single") or record["pick"][0]), hit_dual=regular[fid] in record["dual"])
+                          hit=regular[fid] == (record.get("single") or (record.get("pick") or [None])[0]), hit_dual=regular[fid] in (record.get("dual") or []))
     for pair in paired:
         result = regular.get(str(pair["api_fixture_id"]))
         if result == "void":
@@ -1828,6 +1864,9 @@ def settle(history, ledger, key):
     for track in ("primary", "secondary", "listed"):
         for row in history.get(track) or []:
             if row.get("settled"):
+                continue
+            if regular.get(str(row.get("api_fixture_id"))) == "void":
+                row.update(void=True, settled=True, hit=None, hit_dual=None)
                 continue
             score = finished.get(str(row.get("api_fixture_id")))
             if not score:
@@ -1842,22 +1881,16 @@ def settle(history, ledger, key):
         if order.get("status") != "待结算":
             continue
         legs = order.get("legs") or []
-        if not legs or any(str(leg.get("api_fixture_id")) not in finished for leg in legs):
+        if not legs or any(str(leg.get("api_fixture_id")) not in regular for leg in legs):
             continue
-        hit = True
-        price = 1.0
         for leg in legs:
-            score = finished[str(leg["api_fixture_id"])]
-            label = result_label(*score)
-            leg["result"] = label
-            leg["score"] = f"{score[0]}:{score[1]}"
-            if label not in (leg.get("pick") or []):
-                hit = False
-            else:
-                odd = (leg.get("odds") or {}).get(LABEL_ODDS[label])
-                price *= odd or 1
-        order["status"] = "中奖" if hit else "未中"
-        order["payout"] = round(order["stake"] * price, 2) if hit else 0
+            fid = str(leg["api_fixture_id"])
+            leg.update(result=regular[fid],score=scores.get(fid,""))
+        payout = match_analysis.payout(order)
+        if payout is None:
+            continue
+        order["status"] = "退回" if all(l["result"]=="void" for l in legs) else ("中奖" if payout else "未中")
+        order["payout"] = payout
         order["profit"] = round(order["payout"] - order["stake"], 2)
         ledger["balance"] = round(ledger.get("balance", 0) + order["payout"], 2)
         ledger["payout"] = round(ledger.get("payout", 0) + order["payout"], 2)
@@ -1865,7 +1898,9 @@ def settle(history, ledger, key):
         for row in history.get(track) or []:
             if track == "parlays" and not row.get("settled"):
                 ids = [str(item) for item in row.get("api_fixture_ids") or []]
-                if ids and all(item in finished for item in ids):
+                if ids and any(regular.get(item)=="void" for item in ids):
+                    row.update(void=True,settled=True,hit=None)
+                elif ids and all(item in finished for item in ids):
                     row["settled"] = True
                     row["hit"] = all(result_label(*finished[item]) in pick for item, pick in zip(ids, row.get("picks") or []))
     return len(regular)
@@ -1874,11 +1909,12 @@ def settle(history, ledger, key):
 def place_order(ledger, order):
     if any(item.get("id") == order["id"] for item in ledger.get("orders") or []):
         return
-    if ledger.get("balance", 0) < STAKE:
+    stake = STAKE * math.prod(len(l["pick"]) for l in order["legs"])
+    if not stake or ledger.get("balance", 0) < stake:
         return
-    ledger["balance"] = round(ledger["balance"] - STAKE, 2)
-    ledger["invested"] = round(ledger.get("invested", 0) + STAKE, 2)
-    order["stake"] = STAKE
+    ledger["balance"] = round(ledger["balance"] - stake, 2)
+    ledger["invested"] = round(ledger.get("invested", 0) + stake, 2)
+    order["stake"] = stake
     order["status"] = "待结算"
     order["payout"] = 0
     order["profit"] = 0
@@ -1916,13 +1952,8 @@ def backfill_dual_hits(history):
 def history_public(history, ledger):
     backfill_dual_hits(history)
     parlay_rows = history.get("parlays") or []
-    parlay_settled = [row for row in parlay_rows if row.get("settled")]
+    parlay_settled = [row for row in parlay_rows if row.get("settled") and not row.get("void")]
     return {
-        "direction_history": {
-            "single": batch_stats(history.get("direction") or [], 100, "hit"),
-            "dual": batch_stats(history.get("direction") or [], 100, "hit_dual"),
-            "recent": list(reversed(history.get("direction") or []))[:60],
-        },
         "history": {
             "primary": batch_stats(history.get("primary") or []),
             "primary_dual": batch_stats(history.get("primary") or [], 10, "hit_dual"),
@@ -1953,6 +1984,7 @@ def settle_only():
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
+    direction_feed.restore(history,ledger)
     board_doc = load("board.json", {})
     if not key:
         raise SystemExit("未配置 API_FOOTBALL_KEY，不能结算完场")
@@ -1971,6 +2003,10 @@ def settle_only():
     update_health(board_doc, previous, count, {**board_doc.get("sources", {}), "results": source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
+    samples = direction_feed.observe(history.get("direction",[]), key, now_cst(), api_get)
+    direction_feed.emit(history,ledger,board_doc,samples)
+    ledger["desk"]["updated_at"] = iso(now_cst())
+    board_doc["quota"]={k:_api[k] for k in ("spent","results","remaining","limited")}
     save("board.json", board_doc)
     save("history.json", history)
     save("ledger.json", ledger)
@@ -1980,6 +2016,7 @@ def settle_only():
 
 
 def main():
+    reset_budget()
     DATA.mkdir(exist_ok=True)
     if os.environ.get("SETTLE_ONLY", "").lower() in ("1", "true", "yes"):
         settle_only()
@@ -1988,6 +2025,7 @@ def main():
     force_lottery = os.environ.get("REFRESH_LOTTERY", "").lower() in ("1", "true", "yes")
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
+    direction_feed.restore(history,ledger)
     previous_board = load("board.json", {})
     odds_state = load("odds_state.json", {})
     geo_cache = load("geo_cache.json", {})
@@ -2071,7 +2109,8 @@ def main():
                     away_missing = [(pid, name) for team_id, pid, name in missing if team_id == away_id][:6]
                     lam_h, home_notes = cut_roles(lam_h, home_missing, squad_roles(home_id, key, squad_cache))
                     lam_a, away_notes = cut_roles(lam_a, away_missing, squad_roles(away_id, key, squad_cache))
-                    injury_note = "无关键位置伤停"
+                    injury_note = ("伤停暂未核实" if injury_payload.get("errors") or injury_payload.get("_status",200)!=200
+                           else "未收录明确伤停" if not missing else "有伤停，位置待核实")
                     if home_notes or away_notes:
                         injury_note = "缺阵 " + "；".join(
                             [f"主队 {'、'.join(home_notes)}" if home_notes else "", f"客队 {'、'.join(away_notes)}" if away_notes else ""]
@@ -2238,6 +2277,11 @@ def main():
             "secondary_ok": False,
         })
 
+        if model and prematch:
+            markets = match_analysis.score_markets(lam_h,lam_a,rated["rho"],match.get("handicap"),tau)
+            scored[-1]["analysis"] = match_analysis.diagnostic(markets,scored[-1],prematch.get("form_signal"),
+                                                                prematch.get("hist_games",[]))
+
     if weather_ok:
         sources["weather"] = {"ok": True, "message": f"已取 {weather_ok} 场开赛时段天气"}
     elif key:
@@ -2270,6 +2314,7 @@ def main():
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
             "odds_prev": item.get("odds_prev"), "book_odds": item.get("book_odds"),
+            "analysis": item.get("analysis"), "lineup_confirmed": item.get("lineup_confirmed",False),
             "qualified": bool(item.get("qualified")),
             "reason": item["reason"], "why_out": extra or item.get("why_out") or "",
             "single": item["single"], "api_fixture_id": item.get("api_fixture_id"),
@@ -2322,11 +2367,14 @@ def main():
         }
 
     candidates = []
+    audit = {}
     if key and fixtures:
         known = {r["api_fixture_id"] for r in history.get("direction", [])}
         # Use only the independent fixture feed. Rotate through the pool within
         # the existing eight detailed evaluations per full scan.
         available = [f for f in direction_candidates(fixtures) if f["fixture"]["id"] not in known]
+        if sum(not r.get("settled") and not match_started(r) for r in history.get("direction",[]))>=DIRECTION_CAP:
+            available=[]
         checked = history.get("direction_checked", {})
         available.sort(key=lambda f: checked.get(str(f["fixture"]["id"]), ""))
         history["direction_checked"] = {
@@ -2337,6 +2385,8 @@ def main():
             history["direction_checked"][str(fid)] = iso(now_cst())
             try:
                 row = score_direction(fixture, key, geo_cache, table_cache, squad_cache, book, recent_cache)
+                if row.get("single_pick"):
+                    audit[str(fid)] = row["single_pick"][0]
                 if row.get("single_rate", 0) < 48:
                     continue
                 row["book_odds"] = fetch_book_odds(fid, key)
@@ -2348,12 +2398,14 @@ def main():
         comparison.capture([r for r in scored if r.get("single_pick")], history, fixtures,
                            now_cst(), lambda path: api_get(path, key), now_cst)
     select_directions(history, candidates, now_cst())
+    history["_direction_audit"] = audit
     direction_rows = [r for r in history.get("direction", []) if not r.get("settled") and not r.get("void")]
     singles = [public(item) for item in scored if item["single"]]
     record_day = now_cst().strftime("%Y-%m-%d")
     if "draws" not in history:
         record_draws(history, [r for r in history.get("search", []) if r.get("kickoff") and r.get("match_no")])
     record_draws(history, scored)
+    match_analysis.record(history, scored, now_cst())
     record_sale(history, [r for r in scored if not match_started(r)], record_day)
     for item in primary:
         if item.get("started"):
@@ -2478,7 +2530,6 @@ def main():
         "singles": singles,
         "board": [public(item) for item in board] + carried["board"],
         "comparison": comparison.publish(history),
-        "direction": [{**r, "single_pick": r["pick"], "pick": r["dual"]} for r in direction_rows],
         **published,
         "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
     }
@@ -2489,9 +2540,17 @@ def main():
                       "on_sale_count", "listed_count", "sale_dates"):
             if field in previous_board:
                 board_doc[field] = previous_board[field]
+    if lottery and not sources["lottery"].get("cached"):
+        goals.publish(board_doc,http_get)
+    elif previous_board.get("goal_fixtures"):
+        board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
+    samples = direction_feed.observe(history.get("direction",[]), key, now_cst(), api_get)
+    direction_feed.emit(history,ledger,board_doc,samples)
+    ledger["desk"]["updated_at"] = iso(now_cst())
+    board_doc["quota"]={k:_api[k] for k in ("spent","results","remaining","limited")}
     save("board.json", board_doc)
     save("history.json", history)
     save("ledger.json", ledger)

@@ -4,19 +4,16 @@ header,#refreshBar,#homePage,body>section[id]{width:var(--page);margin-inline:au
 header{height:56px;gap:10px}
 #refreshBar{padding-block:5px 12px;gap:18px;color:var(--soft)}
 #refreshBar .home-search{margin-left:auto}
-#ticketBtn,#ticket button,#resultDay{border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:18px;font-weight:600;padding:7px 14px;cursor:pointer}
-#ticketBtn{white-space:nowrap}
+#goalDay,#resultDay{border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:18px;font-weight:600;padding:7px 14px;cursor:pointer}
 #homePage{margin-top:18px}
 #todayPage{padding-top:0}
-#directionPage{padding-bottom:0!important}
-#ratePage{padding-top:0!important}
 body h2,body .section-title{font-size:22px;line-height:1.25;letter-spacing:-.5px;margin:30px 0 14px}
 .linehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px}
 .linehead h2,body>section>h2:first-child{margin-top:0}
 .linehead h2{margin-bottom:0}
 .linehead label,#comboPresets small,#historyPage>p{color:var(--soft);font-size:13px;font-weight:500}
 input[type=checkbox]{accent-color:var(--gold);vertical-align:middle}
-.sheet,#ticket{background:var(--panel);border:1px solid var(--line);color:var(--white);border-radius:18px;padding:8px 20px;margin-bottom:14px;overflow-wrap:anywhere}
+.sheet{background:var(--panel);border:1px solid var(--line);color:var(--white);border-radius:18px;padding:8px 20px;margin-bottom:14px;overflow-wrap:anywhere}
 summary,label{cursor:pointer}
 .sheet>summary,[data-day]>summary{font-size:15px;font-weight:600;padding:12px 0}
 [data-day]>summary{color:var(--soft);font-size:13px}
@@ -32,15 +29,6 @@ summary,label{cursor:pointer}
 .fixture>div{padding:0 4px 14px;font-size:13px;line-height:1.8;color:var(--soft)}
 #customResult{margin:10px 0;font-size:13px;color:var(--soft)}
 #historyStats,.history-days{max-width:none!important}
-#directionBody .direction-main small{display:block;margin-top:3px;color:var(--soft);font-size:12px}
-.direction-main .home-name,.direction-main .away-name{color:var(--white);background:none;font-size:15px}
-#ticket{width:min(92vw,520px);max-height:88dvh;margin:auto;padding:24px}
-#ticket::backdrop{background:#0007;backdrop-filter:blur(4px)}
-#ticket form{float:right}
-#ticket h2{margin-top:6px}
-#ticket input{max-width:100%}
-#ticket textarea{width:100%;resize:vertical;display:block;margin:12px auto;padding:12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px}
-#ticket #analyze{background:var(--white);color:var(--bg)}
 #report{white-space:pre-wrap;line-height:1.9;margin-top:14px}
 @media(max-width:740px){
   :root{--page:calc(100% - 24px)}
@@ -63,8 +51,6 @@ summary,label{cursor:pointer}
   #resultDay{font-size:13px;padding:6px 9px}
   .sim-page,.sim-grid,.sim-card{min-width:0}
   .sim-record{overflow-wrap:anywhere}
-  #directionBody .direction-row{grid-template-columns:20px 44px minmax(0,1fr)}
-  #directionBody .direction-pick{grid-column:2/-1;text-align:left;font-size:12px}
 }
 @media(max-width:360px){#refreshBar{font-size:10px;gap:6px 2px}.nav button{font-size:12px}}
 
@@ -84,28 +70,22 @@ summary,label{cursor:pointer}
 #historyBody{margin-bottom:22px}
 .schedule-filters{display:flex;gap:18px;align-items:center}
 #saleDay{font:inherit;font-weight:500;color:var(--white);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 12px;cursor:pointer}
-#directionBody .direction-row{margin-bottom:8px;padding:16px}
-#ratePage .sheet{padding:18px 22px}
 #resultsList{max-height:47vh;overflow:auto}
 #resultsList .scoreline:first-child{border-top:none}
 #resultsList .scoreline b{text-align:center}
 #resultsList .scoreline span:last-child{color:var(--gold)}
-#ticketBtn:hover,#ticket button:hover,.fixture>summary:hover strong,summary:hover{color:var(--gold)}
+.fixture>summary:hover strong,summary:hover{color:var(--gold)}
 @media(min-width:961px){
   header{display:grid;grid-template-columns:1fr auto 1fr;height:66px}
   .logo{font-size:18px}
-  #ticketBtn{justify-self:end;padding:9px 18px}
   .nav button{font-size:14px;padding:8px 22px}
   #refreshBar{gap:24px;padding-block:2px 14px;font-size:13px}
   #refreshBar .home-search{flex-basis:254px}
   #refreshBar input,#manualRefreshBtn{height:34px}
 
-  #directionBody .direction-main{display:flex;align-items:center;gap:10px}
-  #directionBody .direction-main small{margin:0 0 0 auto;padding-right:18px}
-  .direction-pick{text-align:right}
   #historyPage .history-days{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
   #historyPage .history-days button{padding:17px}
-  #historyPage .linehead,#directionPage .linehead{margin-top:0}
+  #historyPage .linehead{margin-top:0}
 }
 @media(min-width:961px) and (max-width:1120px){
   #homePage{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
@@ -143,7 +123,7 @@ summary,label{cursor:pointer}
 #singleGrid .fixture strong{font-size:16px}
 #singleGrid .fixture .pair small{margin-top:2px}
 #singleGrid .fixture .code{line-height:1.4}
-.sim-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sim-options{grid-template-columns:repeat(5,minmax(0,1fr))}
 .sim-form{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 .sim-form>div,.sim-grid>div{min-width:0}
 @media(min-width:761px) and (max-width:960px){
@@ -286,3 +266,40 @@ summary,label{cursor:pointer}
 #comboForm button:disabled{opacity:.43;cursor:default}
 #customResult:empty{display:none}
 #report{font-size:14px}
+#goalsPage{padding-block:28px 52px}
+.subline{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--soft);line-height:1.5}
+.subline span+span{color:var(--gold)}
+.subline span:empty{display:none}
+.insight,#diagnostics{font-size:14px;line-height:1.75}
+.insight{border-block:1px solid var(--line)}
+.goal-row,.sheet>summary.goal-row{display:grid;grid-template-columns:minmax(230px,1.5fr) minmax(142px,1fr) minmax(210px,1fr);align-items:center;gap:14px;padding-block:18px}
+.goal-row small,.goal-note,.goal-chart small,#custom .small-sp{color:var(--soft);font-weight:400;font-size:12px}
+.goal-row b{display:block;font-size:17px;margin-top:4px}
+.goal-row em{font-style:normal;color:var(--soft);font-weight:400;font-size:13px}
+.goal-range{color:var(--gold);font-size:17px}
+.goal-pct{display:grid;grid-template-columns:1fr 1fr;gap:8px 0;font-size:13px;font-weight:500}
+.goal-pct span+span{text-align:right}
+.goal-pct i{grid-column:1/-1;border-radius:6px;height:5px;background:linear-gradient(to right,var(--gold) var(--low),var(--green) var(--low))}
+.goal-note{margin:6px 0 16px;line-height:1.65}
+.goal-chart{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;text-align:center;border-top:1px solid var(--line);padding:18px 0;font-size:13px}
+.goal-chart i{display:block;width:min(54%,48px);border-radius:4px 4px 0 0;margin:6px auto;background:var(--line)}
+.goal-chart .best{background:var(--gold)}
+.selection+.selection{border-top:1px solid var(--line)}
+#custom .small-sp{margin:4px 0 0}
+.choice-editor{padding:4px 4px 10px}
+.choice-editor>div{display:flex;gap:6px;margin-top:5px}
+.choice-editor button{font-size:13px;flex:1;cursor:pointer;padding:9px 2px;border-radius:10px;color:var(--soft);border:1px solid var(--line);background:var(--panel)}
+.choice-editor button[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 16%,var(--panel));border-color:var(--gold);color:var(--gold);font-weight:700}
+.choice-editor button:disabled{opacity:.55;cursor:default}
+#custom .choice-editor small{display:inline;color:inherit}
+@media(max-width:735px){
+  .goal-row,.sheet>summary.goal-row{grid-template-columns:1fr auto;gap:14px 6px}
+  .goal-pct{grid-column:1/-1}
+  .goal-row b,.goal-range{font-size:14px}
+  .goal-row small,.goal-chart small{font-size:11px}
+  .subline{font-size:11px}
+}
+.desk-link{margin-left:auto;justify-self:end;display:inline-flex;align-items:center;gap:6px;font-size:13px;text-decoration:none;color:var(--white);padding:8px 14px;border-radius:24px;white-space:nowrap;background:var(--panel);border:1px solid var(--line);font-weight:600}
+.desk-link svg,.desk-link:hover{color:var(--gold)}
+.goal-range small{display:block;margin-top:2px}
+@media(max-width:560px){.desk-link{font-size:12px;padding:6px 10px}.goal-range small{text-align:right}}

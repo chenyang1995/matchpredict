@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elyar Putbul · 足球赛事预测</title>
-<link rel="stylesheet" href="styles.css?v=87">
-<link rel="stylesheet" href="styles-light.css?v=87" id="lightTheme" media="not all">
+<link rel="stylesheet" href="styles.css?v=90">
+<link rel="stylesheet" href="styles-light.css?v=90" id="lightTheme" media="not all">
 <script>
 (function () {
   var text = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
@@ -14,13 +14,16 @@
   if (light) light.media = day % 2 ? "all" : "not all";
 })();
 </script>
-<link rel="stylesheet" href="layout.css?v=87"></head>
+<link rel="stylesheet" href="layout.css?v=90"></head>
 <body>
 <div class="topbar">
 <header>
   <div class="logo">Elyar Putbul</div>
-  <nav class="nav" aria-label="赛事导航"><button class="active" data-page="home">主页</button><button data-page="history">赛程与战绩</button><button data-page="sim">模拟投入</button><button data-page="direction">方向推荐</button></nav>
-<button id="ticketBtn">票面分析</button></header>
+  <nav class="nav" aria-label="赛事导航"><button class="active" data-page="home">主页</button><button data-page="history">赛程与战绩</button><button data-page="goals">进球数推荐</button><button data-page="sim">模拟投入</button></nav>
+  <a class="desk-link" id="deskLink" href="https://elyar-direction-desk.breezyrhubarb32.chatgpt.site/" target="_self">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>私人研究室
+  </a>
+</header>
 <div class="refresh-bar" id="refreshBar">
   <span>最后成功 <b id="lastRefresh">—</b></span><span>数据源 <b id="sourceStatus">—</b></span><span>本次更新 <b id="updatedCount">—</b></span>
 <button id="manualRefreshBtn">手动刷新</button>
@@ -34,7 +37,7 @@
 <main id="homePage">
 <section class="schedule">
   <div class="home-poster" role="region" aria-label="足球海报" tabindex="0">
-    <div class="poster-slide"><img draggable="false" src="football-home-clean.png" width="2048" height="961" alt="AI足球预测平台，用数据模型洞察赛事趋势，让赛前判断更有依据"></div>
+    <div class="poster-slide"><img draggable="false" fetchpriority="high" width="2048" height="961" alt="AI足球预测平台，用数据模型洞察赛事趋势，让赛前判断更有依据"></div>
   </div>
   <div class="poster-dots" role="group" aria-label="切换海报"></div>
 
@@ -50,6 +53,7 @@
   <span id="oddsNotice"></span>
   <details><summary>更新详情</summary>
     <div>数据时间 <span id="clock">—</span> · 在售 <span id="count">—</span></div>
+    <div id="quota"></div>
     <div id="manualRefresh" hidden>上次手动刷新 <span id="manualRefreshTime"></span></div>
   </details>
 </div>
@@ -94,7 +98,7 @@
 <div class="sheet" id="resultsList"></div><p>按场次编号日期查询 · 常规时间比分，最终以体彩公告为准</p>
   <h2 class="section-title">历史战绩</h2>
   <div class="rate-tabs" id="historyRateMode" role="group" aria-label="中奖率">
-    <button type="button" class="active" data-mode="listed">上榜中奖率</button>
+    <button type="button" class="active" data-mode="listed">上榜双向中奖率</button>
     <button type="button" data-mode="single">单场中奖率</button>
     <button type="button" data-mode="2">2串1中奖率</button>
     <button type="button" data-mode="3">3串1中奖率</button>
@@ -110,7 +114,8 @@
     <div id="saleSummary" style="margin:12px 0;line-height:1.9"></div>
     <div id="saleResults" style="overflow:auto;max-height:54vh"></div>
   </section></details>
-  <details style="margin-top:16px"><summary>七维模型对照</summary><div id="comparePanel"></div></details>
+  <details class="sheet"><summary>平局识别与三项判断</summary><div id="diagnostics"></div></details>
+  <details class="sheet"><summary>七维模型对照</summary><div id="comparePanel"></div></details>
 </section>
 <section id="simulationPage" class="sim-page">
   <div class="linehead"><h2>模拟投入</h2><span id="bookInfo"></span></div>
@@ -138,6 +143,7 @@
           <button class="sim-option active" data-strategy="单场模拟"><b>单场模拟</b><small>单场选择 · 独立记录</small></button>
           <button class="sim-option" data-strategy="2串1"><b>2串1</b><small>两场组合演练</small></button>
           <button class="sim-option" data-strategy="3串1"><b>3串1</b><small>三场组合演练</small></button>
+          <button class="sim-option" data-strategy="自选"><b>自选组合</b><small>沿用主页所选玩法</small></button>
           <button class="sim-option" data-strategy="4串一"><b>4串一</b><small>四场组合演练</small></button>
         </div>
         <div class="sim-form">
@@ -165,29 +171,12 @@
     </div>
   </div>
 </section>
-<section id="directionPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
-  <div class="linehead"><h2>方向推荐</h2>
-  <label class="date-select">比赛日期<select id="directionDay"></select></label></div>
-  <div id="directionBody"></div>
-  <details class="direction-help"><summary>方向评分说明</summary>
-    顶级联赛和正式杯赛，最多 15 场。独立赛程按模型首选概率、前两项差距、公司间一致性评分，55 分起。按常规时间赛果统计。</details>
-</section>
-<section id="ratePage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
-  <h2 class="section-title">推荐命中率</h2>
-
-  <section class="sheet">
-
-    <label class="date-select">统计范围<select id="directionScope"></select></label>
-    <div id="directionSummary" style="margin:12px 0;line-height:1.9"></div>
-    <div id="directionResults" style="overflow:auto;max-height:54vh"></div>
-  </section>
-
+<section id="goalsPage" hidden>
+  <div class="linehead"><h2>进球数推荐</h2><select id="goalDay" aria-label="场次日期"></select></div>
+  <p class="goal-note"><span id="goalCount"></span> · 常规时间含补时，展开查看 0–7+ 球分布。</p>
+  <div id="goalsList"></div>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<dialog id="ticket"><form method="dialog"><button>关闭</button></form><h2>票面分析</h2>
-<p>支持一张票多场普通胜平负。按场次编号自动拆分，只写队名时请每场一行。照片在本机识别，请核对文字。</p><input type="file" accept="image/*" id="photo"><p id="scanState" role="status"></p>
-<textarea id="ticketText" rows="5" aria-label="票面信息" placeholder="周六002 主胜　周六003 平&#10;周六004 客胜"></textarea>
-<button id="analyze">逐场分析</button><div id="report" aria-live="polite"></div></dialog>
-<script src="app.js?v=87"></script><script src="ticket.js?v=87"></script><script src="book.js?v=87"></script>
+<script src="app.js?v=90"></script><script src="book.js?v=90"></script>
 </body>
 </html>
