@@ -19,7 +19,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=92">
-<link rel="stylesheet" href="night.css?v=91"><link rel="stylesheet" href="compact.css?v=100"></head>
+<link rel="stylesheet" href="night.css?v=91"><link rel="stylesheet" href="compact.css?v=101"></head>
 <body>
 <div class="topbar">
 <header>
@@ -105,7 +105,6 @@
 <section id="historyPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px"><div class="linehead"><h2>体彩赛果</h2><select aria-label="场次日期" id="resultDay"></select></div>
 <div class="sheet" id="resultsList"></div><p>按场次编号日期查询 · 常规时间比分，最终以体彩公告为准</p>
   <div class="linehead"><h2 class="section-title">历史战绩</h2><a class="desk-link" href="https://elyar-results.breezyrhubarb32.chatgpt.site/">长期 ROI 回测</a></div>
-  <details class="sheet"><summary>模拟盈亏 · 2 串 1 与单场双选</summary><div id="returns"></div></details>
   <details class="sheet"><summary>进球数与让球命中率</summary><div id="marketRates"></div></details>
   <div class="rate-tabs" id="historyRateMode" role="group" aria-label="中奖率">
     <button type="button" class="active" data-mode="listed">上榜双向中奖率</button>
@@ -129,6 +128,11 @@
 </section>
 <section id="simulationPage" class="sim-page">
   <div class="linehead"><h2>模拟投入</h2><span id="bookInfo"></span></div>
+  <details class="sheet" id="autoReplay" open>
+    <summary>模拟盈亏 · 每场 100 元</summary>
+    <div id="returns"></div>
+    <small>单选 100 元，双向各 50 元，命中按对应赛前赔率返奖。2 串 1 每组 100 元。仅统计已结算记录，独立于手动账本。</small>
+  </details>
   <details class="sheet" id="backupBox">
     <summary>账本备份与恢复</summary>
     <p>记录保存在当前浏览器和网址。换地址前，请先下载备份，再到新地址导入。导入只补充缺少的订单，不覆盖原记录。</p>
@@ -188,6 +192,6 @@
   <div id="goalsList"></div>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=100"></script><script src="book.js?v=90"></script>
+<script src="app.js?v=101"></script><script src="book.js?v=90"></script>
 </body>
 </html>

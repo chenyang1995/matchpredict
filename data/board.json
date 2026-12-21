@@ -17963,22 +17963,42 @@
     "old": {
       "eligible": 19,
       "excluded": 0,
+      "single": {
+        "count": 19,
+        "pending": 0,
+        "cost": 1900,
+        "net": -497.0,
+        "roi": -26.16,
+        "drawdown": 634.0,
+        "loss_run": 3,
+        "months": {
+          "2026-12": {
+            "count": 19,
+            "pending": 0,
+            "cost": 1900,
+            "net": -497.0,
+            "roi": -26.16,
+            "drawdown": 634.0,
+            "loss_run": 3
+          }
+        }
+      },
       "dual": {
         "count": 19,
         "pending": 0,
-        "cost": 380,
-        "net": -6.3,
+        "cost": 1900,
+        "net": -31.5,
         "roi": -1.66,
-        "drawdown": 39.5,
+        "drawdown": 197.5,
         "loss_run": 4,
         "months": {
           "2026-12": {
             "count": 19,
             "pending": 0,
-            "cost": 380,
-            "net": -6.3,
+            "cost": 1900,
+            "net": -31.5,
             "roi": -1.66,
-            "drawdown": 39.5,
+            "drawdown": 197.5,
             "loss_run": 4
           }
         }
@@ -17986,19 +18006,19 @@
       "pair": {
         "count": 6,
         "pending": 0,
-        "cost": 60,
-        "net": -27.53,
+        "cost": 600,
+        "net": -275.3,
         "roi": -45.88,
-        "drawdown": 50.0,
+        "drawdown": 500.0,
         "loss_run": 5,
         "months": {
           "2026-12": {
             "count": 6,
             "pending": 0,
-            "cost": 60,
-            "net": -27.53,
+            "cost": 600,
+            "net": -275.3,
             "roi": -45.88,
-            "drawdown": 50.0,
+            "drawdown": 500.0,
             "loss_run": 5
           }
         }
@@ -18007,22 +18027,42 @@
     "new": {
       "eligible": 19,
       "excluded": 0,
+      "single": {
+        "count": 19,
+        "pending": 0,
+        "cost": 1900,
+        "net": 132.0,
+        "roi": 6.95,
+        "drawdown": 405.0,
+        "loss_run": 3,
+        "months": {
+          "2026-12": {
+            "count": 19,
+            "pending": 0,
+            "cost": 1900,
+            "net": 132.0,
+            "roi": 6.95,
+            "drawdown": 405.0,
+            "loss_run": 3
+          }
+        }
+      },
       "dual": {
         "count": 19,
         "pending": 0,
-        "cost": 380,
-        "net": 36.3,
+        "cost": 1900,
+        "net": 181.5,
         "roi": 9.55,
-        "drawdown": 39.5,
+        "drawdown": 197.5,
         "loss_run": 4,
         "months": {
           "2026-12": {
             "count": 19,
             "pending": 0,
-            "cost": 380,
-            "net": 36.3,
+            "cost": 1900,
+            "net": 181.5,
             "roi": 9.55,
-            "drawdown": 39.5,
+            "drawdown": 197.5,
             "loss_run": 4
           }
         }
@@ -18030,19 +18070,19 @@
       "pair": {
         "count": 6,
         "pending": 0,
-        "cost": 60,
-        "net": 31.39,
-        "roi": 52.32,
-        "drawdown": 40.0,
+        "cost": 600,
+        "net": 313.86,
+        "roi": 52.31,
+        "drawdown": 400.0,
         "loss_run": 4,
         "months": {
           "2026-12": {
             "count": 6,
             "pending": 0,
-            "cost": 60,
-            "net": 31.39,
-            "roi": 52.32,
-            "drawdown": 40.0,
+            "cost": 600,
+            "net": 313.86,
+            "roi": 52.31,
+            "drawdown": 400.0,
             "loss_run": 4
           }
         }
@@ -18051,11 +18091,31 @@
     "live": {
       "eligible": 1,
       "excluded": 0,
+      "single": {
+        "count": 1,
+        "pending": 0,
+        "cost": 100,
+        "net": -100,
+        "roi": -100.0,
+        "drawdown": 100,
+        "loss_run": 1,
+        "months": {
+          "2026-12": {
+            "count": 1,
+            "pending": 0,
+            "cost": 100,
+            "net": -100,
+            "roi": -100.0,
+            "drawdown": 100,
+            "loss_run": 1
+          }
+        }
+      },
       "dual": {
         "count": 1,
         "pending": 0,
-        "cost": 20,
-        "net": 22.6,
+        "cost": 100,
+        "net": 113.0,
         "roi": 113.0,
         "drawdown": 0,
         "loss_run": 0,
@@ -18063,8 +18123,8 @@
           "2026-12": {
             "count": 1,
             "pending": 0,
-            "cost": 20,
-            "net": 22.6,
+            "cost": 100,
+            "net": 113.0,
             "roi": 113.0,
             "drawdown": 0,
             "loss_run": 0

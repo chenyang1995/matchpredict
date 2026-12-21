@@ -25,12 +25,13 @@ class Tests(unittest.TestCase):
               dict(self.row,api_fixture_id=4,at=self.row["kickoff"]+"+08:00"),self.row]
         r=v.replay(rows,"new")
         self.assertEqual(r["eligible"],2)
-        self.assertEqual((r["dual"]["net"],r["dual"]["cost"]),(10,40))
-        self.assertEqual(r["pair"]["net"],-10)
+        self.assertEqual((r["single"]["net"],r["single"]["cost"],r["single"]["roi"]),(-50,200,-25))
+        self.assertEqual((r["dual"]["net"],r["dual"]["cost"],r["dual"]["roi"]),(50,200,25))
+        self.assertEqual(r["pair"]["net"],-100)
         rows[1]["result"]=None
         self.assertEqual(v.replay(rows,"new")["pair"]["pending"],1)
         rows[1]["void"]=True
-        self.assertEqual(v.replay(rows,"new")["dual"]["cost"],20)
+        self.assertEqual(v.replay(rows,"new")["dual"]["cost"],100)
 
     def test_goals(self):
         r=dict(self.row,analysis=dict(line=-1,handicap=[55,20,25]),estimate=dict(span=2,low=49,source="model"))

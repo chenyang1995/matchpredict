@@ -5,23 +5,25 @@ from math import isfinite
 from comparison import LABELS, PRICES
 
 
+STAKE = 100
+
+
 def replay(rows, model):
     seen, games, pending = set(), [], {}
-    books = {"dual": [], "pair": []}
+    books = {"single": [], "dual": [], "pair": []}
     def add(kind, legs):
         # The first match must still be open at the time the second is locked.
         result = None
         if all(p.get("result") in LABELS or p.get("void") for p, _, _ in legs):
-            stake = 20 if kind == "dual" else 10
             if all(p.get("void") for p, _, _ in legs):
                 return
-            paid = 10
+            paid = STAKE / 2 if kind == "dual" else STAKE
             for p, picks, _ in legs:
                 if p.get("void"):
                     continue
                 label = p["result"]
                 paid *= p["odds"][PRICES[LABELS.index(label)]] if label in picks else 0
-            result = round(paid-stake, 2)
+            result = round(paid-STAKE, 2)
         books[kind].append((legs[-1][0]["kickoff"][:10], result))
 
     for p in rows:
@@ -44,6 +46,7 @@ def replay(rows, model):
         if p["api_fixture_id"] in seen:
             continue
         seen.add(p["api_fixture_id"])
+        add("single", [(p,picks[:1],kick)])
         add("dual", [(p,picks[:2],kick)])
         # Older records had no scan id. Use fixed ten-minute blocks for historical replay only.
         batch = p.get("batch") or int(at.timestamp()//600)
@@ -67,7 +70,7 @@ def replay(rows, model):
                     roi=round(net*100/cost,2) if cost else None,drawdown=round(dd,2),loss_run=worst)
     out={"eligible":len(seen),"excluded":len(rows)-len(seen)}
     for kind, tickets in books.items():
-        unit=20 if kind=="dual" else 10
+        unit=STAKE
         monthly=defaultdict(list)
         for t in tickets:
             monthly[t[0][:7]].append(t)

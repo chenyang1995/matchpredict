@@ -1839,11 +1839,25 @@ function renderValidation(){
   const rate=a=>a?.[1]?`${a[0]}/${a[1]} · ${(100*a[0]/a[1]).toFixed(1)}%`:"待结算";
   const list=(obj,labels)=>Object.entries(labels).map(([k,label])=>`<div class="reading"><span>${label}</span><b>${rate(obj?.[k])}</b></div>`).join("");
   markets.innerHTML=list(v.markets,{range:"进球区间",rank_goal:"上榜 · 进球数",model:"其中 · 球队模型",market:"其中 · 赔率估算",size:"大小 2.5 球",handicap:"让球首选",rank_line:"上榜 · 让球",firm:"其中 · 非观察场次"})+"<p>首次赛前记录，按常规时间结算。大小概率相等时不计。</p>";
-  roi.innerHTML=["live","new","old"].map((k,i)=>`<p><b>${["上线后 · 七维","全部样本 · 七维","全部样本 · 原模型"][i]}</b>　有效 ${v[k].eligible} 场</p>`+
-    ["pair","dual"].map((kind,j)=>{
-      const x=v[k][kind];
-      return `<div class="reading"><span>${j?"单场双选":"2 串 1"} · ${x.count} 笔</span><b>${x.count?signedMoney(x.net)+"　"+x.roi+"%":"待结算"}</b></div>`;
-    }).join("")).join("")+"<p>双选各 10 元。2 串 1 每组 10 元，按同批锁定顺序配对。旧版按固定 10 分钟分组回放。全部样本含上线后数据，模拟结果不代表未来收益。</p>";
+  const strategies = [["single","单场单选"],["dual","单场双向"],["pair","2 串 1"]];
+  function replayRows(group) {
+    return strategies.map(([kind,label]) => {
+      const item = group?.[kind];
+      if (!item || item.cost !== item.count * 100) return `<p>${label} · 等待更新</p>`;
+      const pending = item.pending ? ` · 待结算 ${item.pending}` : "";
+      const stats = item.count
+        ? `投入 ${money(item.cost)} · 返奖 ${money(item.cost + item.net)} · 净盈亏 ${signedMoney(item.net)}`
+        : "暂无已结算记录";
+      const rate = item.count ? (item.roi > 0 ? "+" : "") + item.roi.toFixed(2) + "%" : "—";
+      return `<div class="replay-row"><span>${label} · ${item.count} ${kind==="pair"?"组":"场"}${pending}</span>
+        <b>收益率 ${rate}</b><small>${stats}</small></div>`;
+    }).join("");
+  }
+  roi.innerHTML = `<h3>七维模型 · 上线后</h3>${replayRows(v.live)}
+    <details><summary>全部赛前样本 · 含上线后</summary>
+      <h3>七维模型</h3>${replayRows(v.new)}
+      <h3>原模型</h3>${replayRows(v.old)}
+    </details>`;
   document.getElementById("diagnostics").insertAdjacentHTML("beforeend",list(v.review,{home:"七维首选主胜",actual_home:"实际主胜",low:"首选低于 1.50 · 命中",other:"首选 1.50 及以上 · 命中"})+
     "<p>以下仅统计新版临场锁定样本。冷门按实际结果去水概率低于 25% 计算。</p>"+list(v.review,{warn_draw:"防平提示命中",recall:"实际平局识别",cold:"冷门提示命中",cold_recall:"实际冷门识别",third:"实战独立判断命中",consensus:"三方一致 · 七维命中",split:"三方分歧 · 七维命中",thin:"资料不足 · 命中",rich:"资料较全 · 命中"}));
 }

@@ -192,3 +192,11 @@ body :is(#saleList,#primary,#singleGrid) .featured-footer .resultmark {flex-dire
 [data-theme="white"] .draw-badge {color:#87501e}
 
 .line-notice {color:var(--soft);font-size:12px;line-height:1.45;flex-basis:100%}
+
+#autoReplay {margin-bottom:12px}
+#autoReplay small {color:var(--soft);line-height:1.65;font-size:12px}
+#returns h3 {font-size:14px;margin:14px 0 4px}
+#returns details {margin:12px 0}
+.replay-row {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.replay-row b {margin-left:auto;font-variant-numeric:tabular-nums}
+.replay-row small {flex-basis:100%}
