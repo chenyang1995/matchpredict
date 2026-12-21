@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-21T17:39:10+08:00",
-  "beijing_now": "2026-12-21 17:39",
+  "updated_at": "2026-12-21T18:12:57+08:00",
+  "beijing_now": "2026-12-21 18:12",
   "on_sale_count": 4,
   "listed_count": 1,
   "sale_dates": [
@@ -86,18 +86,18 @@
         "draw": 4.5,
         "away": 1.26,
         "handicap_home": 3.05,
-        "handicap_draw": 3.14,
-        "handicap_away": 2.03
+        "handicap_draw": 3.07,
+        "handicap_away": 2.06
       },
-      "weather": "13°C 多云",
+      "weather": "13°C 小雨",
       "lineup": "未公布",
       "injury": "未收录明确伤停",
-      "move": "较初盘 -2.3% · 近1小时 -0.8% · 正常",
+      "move": "较初盘 -2.3% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "odds_prev": {
-        "home": 7.85,
-        "draw": 4.45,
-        "away": 1.27
+        "home": 8.06,
+        "draw": 4.5,
+        "away": 1.26
       },
       "book_odds": {
         "books": [
@@ -180,7 +180,7 @@
       },
       "lineup_confirmed": false,
       "qualified": true,
-      "reason": "七维主胜15 平23 客胜62。七维看客胜，市场看客胜。双选 客胜或平，胜率 85%。单选 客胜，胜率 62%。综合分 58，上榜。体彩在售时采用七维胜平负概率。Primeira Liga Regular Season - 15。双循环共34轮，降级区3队，安全线是第15名的12分。主队第10名17分，已赛14场。客队第1名40分，已赛14场。主队输这场后全胜仍有74分，不低于现在的安全线12分。客队输这场后全胜仍有97分，不低于现在的安全线12分。实力：主队进攻+0.07、防守+0.17，客队进攻+0.51、防守+0.68。主场优势0.14。本场期望进球0.69对1.62。球队实力：主队第10名17分，客队第1名40分。进攻防守：主队+0.07/+0.17，客队+0.51/+0.68。ELO 1535 对 1722。休息：主队休息9天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场近5场8分，进6失6；客队客场近5场13分，进11失5。直接交锋近2场，主队0胜1平1负，只作说明和微调。球队实力 ELO：主队1535，客队1722，主场修正后主队预期得分0.32。ELO 与 Dixon-Coles 同看客胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：未收录明确伤停。天气：13°C 多云。首发：未公布。",
+      "reason": "七维主胜15 平23 客胜62。七维看客胜，市场看客胜。双选 客胜或平，胜率 85%。单选 客胜，胜率 62%。综合分 58，上榜。体彩在售时采用七维胜平负概率。Primeira Liga Regular Season - 15。双循环共34轮，降级区3队，安全线是第15名的12分。主队第10名17分，已赛14场。客队第1名40分，已赛14场。主队输这场后全胜仍有74分，不低于现在的安全线12分。客队输这场后全胜仍有97分，不低于现在的安全线12分。实力：主队进攻+0.07、防守+0.17，客队进攻+0.51、防守+0.68。主场优势0.14。本场期望进球0.69对1.62。球队实力：主队第10名17分，客队第1名40分。进攻防守：主队+0.07/+0.17，客队+0.51/+0.68。ELO 1535 对 1722。休息：主队休息9天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场近5场8分，进6失6；客队客场近5场13分，进11失5。直接交锋近2场，主队0胜1平1负，只作说明和微调。球队实力 ELO：主队1535，客队1722，主场修正后主队预期得分0.32。ELO 与 Dixon-Coles 同看客胜。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：未收录明确伤停。天气：13°C 小雨。首发：未公布。",
       "why_out": "",
       "single": false,
       "api_fixture_id": 1575576,
@@ -392,21 +392,20 @@
         "客胜": 31
       },
       "market_points": {
-        "主胜": 47,
+        "主胜": 48,
         "平": 27,
-        "客胜": 26
+        "客胜": 25
       },
       "seven": {
         "tags": [
-          "数据不足",
-          "模糊方向"
+          "数据不足"
         ],
         "missing": [
           "机会",
           "阵容",
           "战意"
         ],
-        "gap": 11.9,
+        "gap": 12.1,
         "performance": {
           "pick": "资料不足",
           "signals": [
@@ -419,9 +418,9 @@
         }
       },
       "odds": {
-        "home": 1.85,
+        "home": 1.82,
         "draw": 3.25,
-        "away": 3.43,
+        "away": 3.55,
         "handicap_home": 3.85,
         "handicap_draw": 3.35,
         "handicap_away": 1.72
@@ -429,12 +428,12 @@
       "weather": "8°C 多云",
       "lineup": "未公布",
       "injury": "缺阵 主队 A. Anselmino（后卫）、E. Emegha（前锋）、J. Hato（后卫）、R. James（后卫）；客队 A. Garnacho（前锋）、L. Goretzka（中场）、V. Lindelof（后卫）",
-      "move": "较初盘 +0.5% · 近1小时 -2.1% · 正常",
+      "move": "较初盘 -1.1% · 近1小时 -1.6% · 正常",
       "low_price": false,
       "odds_prev": {
-        "home": 1.89,
+        "home": 1.85,
         "draw": 3.25,
-        "away": 3.3
+        "away": 3.43
       },
       "book_odds": {
         "books": [
@@ -554,9 +553,9 @@
         "客胜": 33
       },
       "market_points": {
-        "主胜": 46,
+        "主胜": 47,
         "平": 30,
-        "客胜": 24
+        "客胜": 23
       },
       "seven": {
         "tags": [
@@ -569,7 +568,7 @@
           "阵容",
           "战意"
         ],
-        "gap": 7.6,
+        "gap": 7.7,
         "performance": {
           "pick": "资料不足",
           "signals": [
@@ -582,22 +581,22 @@
         }
       },
       "odds": {
-        "home": 1.9,
-        "draw": 2.9,
-        "away": 3.73,
-        "handicap_home": 3.65,
-        "handicap_draw": 3.75,
-        "handicap_away": 1.67
+        "home": 1.86,
+        "draw": 2.95,
+        "away": 3.8,
+        "handicap_home": 3.56,
+        "handicap_draw": 3.65,
+        "handicap_away": 1.71
       },
       "weather": "12°C 小雨",
       "lineup": "未公布",
       "injury": "缺阵 主队 Y. Alvarez（后卫）、G. Guruzeta（前锋）；客队 Antony（中场）、D. Ceballos（中场）、P. Fornals（中场）、V. Gomez（后卫）、G. Lo Celso（中场）",
-      "move": "较初盘 +1.6% · 近1小时 +0.0% · 正常",
+      "move": "较初盘 -0.5% · 近1小时 -2.1% · 正常",
       "low_price": false,
       "odds_prev": {
         "home": 1.9,
-        "draw": 2.95,
-        "away": 3.65
+        "draw": 2.9,
+        "away": 3.73
       },
       "book_odds": {
         "books": [
@@ -819,18 +818,18 @@
     }
   ],
   "comparison": {
-    "count": 18,
+    "count": 19,
     "old": {
       "bias": {
         "主胜": {
-          "n": 17,
+          "n": 18,
           "hits": 8,
           "actual": 8
         },
         "客胜": {
           "n": 1,
           "hits": 1,
-          "actual": 4
+          "actual": 5
         },
         "平": {
           "n": 0,
@@ -838,30 +837,30 @@
           "actual": 6
         }
       },
-      "dual_cost": 360,
+      "dual_cost": 380,
       "dual_return": 373.7,
-      "dual_net": 13.7,
+      "dual_net": -6.3,
       "single": 9,
       "dual": 15,
       "draws": 6,
       "draw_hits": 0,
-      "surprises": 4,
+      "surprises": 5,
       "caught": 0,
-      "stakes": 18,
-      "profit": -39.7,
-      "brier": 0.5997
+      "stakes": 19,
+      "profit": -49.7,
+      "brier": 0.6186
     },
     "new": {
       "bias": {
         "主胜": {
-          "n": 14,
+          "n": 15,
           "hits": 8,
           "actual": 8
         },
         "客胜": {
           "n": 4,
           "hits": 3,
-          "actual": 4
+          "actual": 5
         },
         "平": {
           "n": 0,
@@ -869,18 +868,18 @@
           "actual": 6
         }
       },
-      "dual_cost": 360,
-      "dual_return": 373.7,
-      "dual_net": 13.7,
+      "dual_cost": 380,
+      "dual_return": 416.3,
+      "dual_net": 36.3,
       "single": 11,
-      "dual": 15,
+      "dual": 16,
       "draws": 6,
       "draw_hits": 0,
-      "surprises": 4,
+      "surprises": 5,
       "caught": 0,
-      "stakes": 18,
-      "profit": 23.2,
-      "brier": 0.619
+      "stakes": 19,
+      "profit": 13.2,
+      "brier": 0.6292
     },
     "recent": [
       {
@@ -1042,7 +1041,8 @@
           "3家公司概率极差 1.6%"
         ],
         "batch": "2026-12-21T14:34:10+08:00",
-        "version": 91
+        "version": 91,
+        "result": "客胜"
       },
       {
         "api_fixture_id": 1570496,
@@ -2268,26 +2268,27 @@
   },
   "history": {
     "primary": {
-      "settled": 19,
+      "settled": 20,
       "hits": 15,
-      "rate": 80.0,
+      "rate": 75.0,
       "batches": [
         {
           "batch_no": 1,
           "hits": 8,
           "size": 10,
           "rate": 80.0
+        },
+        {
+          "batch_no": 2,
+          "hits": 7,
+          "size": 10,
+          "rate": 70.0
         }
       ],
-      "progress": {
-        "batch_no": 2,
-        "completed": 9,
-        "size": 10,
-        "hits": 7
-      }
+      "progress": null
     },
     "primary_dual": {
-      "settled": 19,
+      "settled": 20,
       "hits": 18,
       "rate": 90.0,
       "batches": [
@@ -2296,14 +2297,15 @@
           "hits": 9,
           "size": 10,
           "rate": 90.0
+        },
+        {
+          "batch_no": 2,
+          "hits": 9,
+          "size": 10,
+          "rate": 90.0
         }
       ],
-      "progress": {
-        "batch_no": 2,
-        "completed": 9,
-        "size": 10,
-        "hits": 9
-      }
+      "progress": null
     },
     "secondary": {
       "settled": 27,
@@ -2379,9 +2381,11 @@
         "confidence": 57,
         "single_rate": 47,
         "api_fixture_id": 1593725,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "score": "2:3",
+        "result": "客胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-21-周一005",
@@ -16766,9 +16770,11 @@
         "confidence": 58,
         "single_rate": 56,
         "api_fixture_id": 1593725,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "score": "2:3",
+        "result": "客胜",
+        "hit_dual": false
       }
     ]
   },
@@ -16842,13 +16848,15 @@
               "handicap_home": 2.8,
               "handicap_draw": 3.25,
               "handicap_away": 2.11
-            }
+            },
+            "result": "客胜",
+            "score": "2:3"
           }
         ],
         "stake": 50.0,
-        "status": "待结算",
-        "payout": 0,
-        "profit": 0,
+        "status": "未中",
+        "payout": 0.0,
+        "profit": -50.0,
         "time": "2026-12-21T14:14:33+08:00"
       },
       {
@@ -17804,16 +17812,16 @@
   ],
   "health": {
     "status": "正常",
-    "count": 6,
-    "last_success": "2026-12-21 17:39"
+    "count": 4,
+    "last_success": "2026-12-21 18:12"
   },
   "quota": {
-    "spent": 0,
+    "spent": 47,
     "results": 1,
-    "remaining": 6948,
+    "remaining": 6900,
     "limited": false,
     "day": "2026-12-21",
-    "today": 234,
+    "today": 282,
     "budget": 7500,
     "overdue": 1
   },
@@ -17821,41 +17829,49 @@
     "review": {
       "other": [
         7,
-        11
+        12
       ],
       "home": [
-        14,
-        18
+        15,
+        19
       ],
       "actual_home": [
         8,
-        18
+        19
       ],
       "low": [
         4,
         7
+      ],
+      "thin": [
+        0,
+        1
+      ],
+      "cold_recall": [
+        0,
+        1
       ]
     },
     "markets": {
       "range": [
         0,
-        0
+        1
       ],
       "size": [
-        0,
-        0
+        1,
+        1
       ],
       "handicap": [
-        0,
-        0
+        1,
+        1
       ],
       "firm": [
-        0,
-        0
+        1,
+        1
       ],
       "model": [
         0,
-        0
+        1
       ],
       "market": [
         0,
@@ -17866,20 +17882,20 @@
       "eligible": 19,
       "excluded": 0,
       "dual": {
-        "count": 18,
-        "pending": 1,
-        "cost": 360,
-        "net": 13.7,
-        "roi": 3.81,
+        "count": 19,
+        "pending": 0,
+        "cost": 380,
+        "net": -6.3,
+        "roi": -1.66,
         "drawdown": 39.5,
         "loss_run": 4,
         "months": {
           "2026-12": {
-            "count": 18,
-            "pending": 1,
-            "cost": 360,
-            "net": 13.7,
-            "roi": 3.81,
+            "count": 19,
+            "pending": 0,
+            "cost": 380,
+            "net": -6.3,
+            "roi": -1.66,
             "drawdown": 39.5,
             "loss_run": 4
           }
@@ -17910,20 +17926,20 @@
       "eligible": 19,
       "excluded": 0,
       "dual": {
-        "count": 18,
-        "pending": 1,
-        "cost": 360,
-        "net": 13.7,
-        "roi": 3.81,
+        "count": 19,
+        "pending": 0,
+        "cost": 380,
+        "net": 36.3,
+        "roi": 9.55,
         "drawdown": 39.5,
         "loss_run": 4,
         "months": {
           "2026-12": {
-            "count": 18,
-            "pending": 1,
-            "cost": 360,
-            "net": 13.7,
-            "roi": 3.81,
+            "count": 19,
+            "pending": 0,
+            "cost": 380,
+            "net": 36.3,
+            "roi": 9.55,
             "drawdown": 39.5,
             "loss_run": 4
           }
@@ -17954,20 +17970,20 @@
       "eligible": 1,
       "excluded": 0,
       "dual": {
-        "count": 0,
-        "pending": 1,
-        "cost": 0,
-        "net": 0,
-        "roi": null,
+        "count": 1,
+        "pending": 0,
+        "cost": 20,
+        "net": 22.6,
+        "roi": 113.0,
         "drawdown": 0,
         "loss_run": 0,
         "months": {
           "2026-12": {
-            "count": 0,
-            "pending": 1,
-            "cost": 0,
-            "net": 0,
-            "roi": null,
+            "count": 1,
+            "pending": 0,
+            "cost": 20,
+            "net": 22.6,
+            "roi": 113.0,
             "drawdown": 0,
             "loss_run": 0
           }
