@@ -190,3 +190,5 @@ body :is(#saleList,#primary,#singleGrid) .featured-footer .resultmark {flex-dire
 }
 .draw-badge small {color:var(--soft);font-size:11px}
 [data-theme="white"] .draw-badge {color:#87501e}
+
+.line-notice {color:var(--soft);font-size:12px;line-height:1.45;flex-basis:100%}

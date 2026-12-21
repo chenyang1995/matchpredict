@@ -183,6 +183,24 @@ function fixtureLine(r,on,single=false,listed=false) {
     </div>
   </details>`;
 }
+function handicapNotice(row) {
+  const market = (board.goal_fixtures || []).find(item =>
+    item.kickoff === row.kickoff && item.match_no === row.match_no);
+  const tip = market?.line_tip;
+  const skip = reason => "让球暂不投入 · " + reason;
+  if (!market?.line_open) return skip(market?.line_open === false ? "未开售" : "开售清单待同步");
+  if (!tip || tip.value !== Number(row.handicap)) return skip("盘口待核对");
+  const index = tip.pick;
+  const probability = tip.prob?.[index];
+  const price = Number(tip.prices?.[index]);
+  const current = Number(row.odds?.[["handicap_home","handicap_draw","handicap_away"][index]]);
+  if (!Number.isFinite(price) || price <= 1 || current !== price || !(probability > 0 && probability <= 100))
+    return skip("概率或赔率待核对");
+  if (!market.line_ranked) return skip(market.line_reason || "未达到让球上榜条件");
+  if (row.seven?.tags?.includes("数据不足") || !row.seven?.tags) return skip("七维资料不足");
+  if (probability * price <= 100) return skip("模型概率未超过保本概率");
+  return `让球仅供模拟 · ${["让胜","让平","让负"][index]} ${probability}% · 保本概率 ${(100 / price).toFixed(1)}%`;
+}
 function rankedSummary(row, choices, drawBadge) {
   const odds = row.odds || {};
   const labels = [["主","home"],["平","draw"],["客","away"]];
@@ -198,6 +216,7 @@ function rankedSummary(row, choices, drawBadge) {
     <span class="featured-odds">${labels.map(([label,key])=>`<span>${label}<b>${price(odds[key])}</b></span>`).join("")}</span>
     ${handicap ? `<span class="featured-handicap"><b>让球 ${Number(row.handicap)>0?"+":""}${Number(row.handicap)}</b>
         <span>${labels.map(([label,key])=>`<span>${{主:"让胜",平:"让平",客:"让负"}[label]} <b>${price(odds["handicap_"+key])}</b></span>`).join("")}</span></span>` : ""}
+    ${handicap ? `<small class="line-notice">${handicapNotice(row)}</small>` : ""}
     ${drawBadge}
     <span class="featured-footer"><span class="compactpick">${choices}</span><span class="resultmark">${row.confidence!=null?row.confidence+"分":""} <span class="star">★ 上榜</span></span></span>
   </summary>`;
@@ -1745,6 +1764,7 @@ function renderGoals(){
     if(line&&tip){
       const names=["让胜","让平","让负"],signed=tip.value>0?"+"+tip.value:tip.value;
       choices=`<b>主 ${signed} · ${names[tip.pick]} ${tip.prob[tip.pick]}%</b><span>领先 ${tip.gap} 个百分点</span>`;
+      choices += `<small class="line-notice">${handicapNotice(r)}</small>`;
       detail=`<div class="linePrices">${names.map((n,i)=>`<span>${n}　${tip.prob[i]}%<br>赔率 ${tip.prices[i]??"—"}</span>`).join("")}</div>`;
     }else if(!line&&a?.totals){
       const low=Number(a.low);
