@@ -88,7 +88,7 @@ def lock_markets(history, board, stamp):
         estimate=g.get("estimate")
         line=a.get("line")
         prices=[(row.get("odds") or {}).get("handicap_"+k) or 0 for k in PRICES]
-        valid=a.get("handicap") and line is not None and min(prices)>1
+        valid=g.get("line_open",True) is True and a.get("handicap") and line is not None and min(prices)>1
         if not valid and not estimate:
             continue
         if key not in index:
@@ -98,17 +98,21 @@ def lock_markets(history, board, stamp):
         if row.get("api_fixture_id"):
             item.setdefault("api_fixture_id",row["api_fixture_id"])
         if estimate:
+            if g.get("goal_ranked"):
+                item.setdefault("rank_goal",dict(span=estimate["span"],at=stamp.isoformat()))
             item.setdefault("goal",dict(span=estimate["span"],low=estimate["low"],source=estimate["source"],at=stamp.isoformat()))
         if valid:
             prob=a["handicap"]
             top,second,_=sorted(range(3),key=lambda i:-prob[i])
+            if g.get("line_ranked"):
+                item.setdefault("rank_line",dict(value=line,pick=top,at=stamp.isoformat()))
             item.setdefault("line",dict(value=line,pick=top,at=stamp.isoformat(),
                 firm=prob[top]>=45 and prob[top]-prob[second]>=10 and prices[top]==min(prices)))
 
 
 def report(history):
     scores={(r["kickoff"],r["match_no"]):r for r in history.get("draws",[]) if r.get("score") and not r.get("void")}
-    out={k:[0,0] for k in ("range","size","handicap","firm","model","market")}
+    out={k:[0,0] for k in ("range","size","handicap","firm","model","market","rank_goal","rank_line")}
     def add(name,hit):
         out[name][0]+=int(hit)
         out[name][1]+=1
@@ -117,6 +121,13 @@ def report(history):
         if not r or (x["home"],x["away"])!=(r["home"],r["away"]):
             continue
         h,a=map(int,r["score"].split(":"))
+        if "rank_goal" in x:
+            span=x["rank_goal"]["span"]
+            add("rank_goal",span<=h+a<=span+1)
+        if "rank_line" in x:
+            line=x["rank_line"]
+            diff=h+line["value"]-a
+            add("rank_line",line["pick"]==(0 if diff>0 else 1 if diff==0 else 2))
         if "goal" in x:
             g=x["goal"]
             ok=g["span"]<=h+a<=g["span"]+1

@@ -2088,6 +2088,8 @@ def main():
         cached = load("lottery_cache.json", {}).get("matches") or []
         lottery = cached
         sources["lottery"] = {"ok": False, "message": f"体彩名单读取失败：{exc}", "count": len(cached), "cached": bool(cached)}
+    pools = goals.fetch_pools(http_get)
+    lottery = goals.merge(lottery,pools)
     pool = upcoming(lottery)
     fixtures = []
     api_errors = []
@@ -2611,20 +2613,12 @@ def main():
                       "on_sale_count", "listed_count", "sale_dates"):
             if field in previous_board:
                 board_doc[field] = previous_board[field]
-    if lottery and not sources["lottery"].get("cached"):
-        goals.publish(board_doc,http_get)
+    if lottery:
+        goals.publish(board_doc,pools)
+        if not sources["lottery"].get("cached"):
+            validation.lock_markets(history,board_doc,now_cst())
     elif previous_board.get("goal_fixtures"):
         board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
-    if lottery and not sources["lottery"].get("cached"):
-        # TTG-only fixtures may be absent from the standard 1X2 sale list.
-        ttg=[]
-        keys={(r["kickoff"],r["match_no"]) for r in scored}
-        for row in board_doc.get("goal_fixtures",[]):
-            if (row["kickoff"],row["match_no"]) not in keys:
-                f=choose_fixture(row,fixtures) if fixtures else None
-                ttg.append(dict(row,api_fixture_id=f["fixture"]["id"] if f else None))
-        record_draws(history,ttg)
-        validation.lock_markets(history,board_doc,now_cst())
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)

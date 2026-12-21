@@ -6,19 +6,20 @@ from match_analysis import percentages
 URL = "https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=ttg&channel=c"
 
 
-def fixtures(doc):
+def fixtures(doc, code="ttg"):
     if not doc.get("success"):
         raise ValueError("总进球开售列表未返回")
     for group in doc["value"]["matchInfoList"]:
         for r in group["subMatchList"]:
             if r.get("matchStatus") != "Selling" or r.get("isHide"):
                 continue
-            if r.get("poolList") and not any(x.get("poolCode")=="TTG" and x.get("poolStatus")=="Selling"
+            if r.get("poolList") and not any(x.get("poolCode")==code.upper() and x.get("poolStatus")=="Selling"
                                              for x in r["poolList"]):
                 continue
             yield dict(match_no=r["matchNumStr"],kickoff=r["matchDate"]+" "+r["matchTime"][:5],
                        home=r["homeTeamAbbName"],away=r["awayTeamAbbName"],league=r["leagueAbbName"],
-                       ttg=r.get("ttg") or {})
+                       single=any(x.get("single")==1 and x["poolCode"]=="HAD" for x in r.get("poolList") or []),
+                       match_id=r.get("matchId"), **{code:r.get(code) or {}})
 
 
 def market_totals(ttg):
@@ -57,11 +58,105 @@ def build(rows, official):
     return sorted(results.values(),key=lambda r:(r["kickoff"][:10],r["match_no"]))
 
 
-def publish(board, request):
-    rows=[r for name in ("primary","secondary","board") for r in board.get(name,[])]
+
+def fetch_pools(request):
+    pools={}
+    for code in ("ttg","hhad","had"):
+        try:
+            status,_,raw=request(URL.replace("=ttg","="+code),headers={"User-Agent":"Mozilla/5.0","Referer":"https://www.sporttery.cn/"},timeout=8)
+            if status==200:
+                pools[code]=list(fixtures(json.loads(raw),code))
+        except (ValueError,KeyError,TypeError,OSError,AttributeError):
+            continue
+    return pools
+
+
+def price(value):
     try:
-        status,_,raw=request(URL,headers={"User-Agent":"Mozilla/5.0","Referer":"https://www.sporttery.cn/"},timeout=8)
-        official=list(fixtures(json.loads(raw))) if status==200 else []
-    except (ValueError,KeyError,TypeError,OSError,AttributeError):
-        official=[]
-    board["goal_fixtures"]=build(rows,official)
+        n=float(value)
+        return n if math.isfinite(n) and n>1 else None
+    except (TypeError,ValueError):
+        return None
+
+
+def key(row):
+    return row["kickoff"],row["match_no"]
+
+
+def merge(rows,pools):
+    """Include single-pool matches before matching teams and running any model."""
+    by={key(r):dict(r,odds=dict(r["odds"])) for r in rows}
+    for code,items in pools.items():
+        for game in items:
+            if key(game) not in by:
+                by[key(game)]={**{k:game[k] for k in ("kickoff","match_no","home","away","league")},
+                    "single":False,"cutoff":"","fixture_id":"jc-"+str(game["match_id"] or key(game)),
+                    "handicap":"","odds":dict.fromkeys(("home","draw","away","handicap_home","handicap_draw","handicap_away"))}
+            r=by[key(game)]
+            if code=="ttg":
+                continue
+            raw=game[code]
+            prefix="handicap_" if code=="hhad" else ""
+            if prefix:
+                r["handicap"]=str(raw.get("goalLine") or "")
+            else:
+                r["single"]=game["single"]
+            for name in ("home","draw","away"):
+                r["odds"][prefix+name]=price(raw.get(name[0]))
+    return list(by.values())
+
+
+def publish(board, pools):
+    rows=[r for name in ("primary","secondary","board") for r in board.get(name,[])]
+    by={key(r):r for r in rows}
+    totals={key(r):market_totals(r["ttg"]) for r in pools.get("ttg",[])}
+    handicaps={key(r) for r in pools.get("hhad",[])}
+    items=build(rows,pools.get("ttg",[]))
+    for item in items:
+        k=key(item)
+        r=by.get(k,{})
+        a=r.get("analysis") or {}
+        estimate=item.get("estimate")
+        market=totals.get(k)
+        if "ttg" not in pools:
+            item["goal_reason"]="进球数开售清单暂未同步"
+        elif k not in totals:
+            item["goal_reason"]="本场未开进球数"
+            item.pop("estimate",None)
+        elif not market:
+            item["goal_reason"]="八档赔率待补"
+        elif not estimate or estimate["source"]!="model":
+            item["goal_reason"]="仅有市场估算"
+        elif estimate["span_pct"]<45:
+            item["goal_reason"]="区间概率低于 45%"
+        elif market["span"]!=estimate["span"]:
+            item["goal_reason"]="模型与市场区间不同"
+        else:
+            item["goal_ranked"]=True
+            item["goal_reason"]="模型与市场区间一致，概率达到 45%"
+        if market:
+            item["market_span"]=market["span"]
+        item["line_open"]=k in handicaps if "hhad" in pools else None
+        prices=[(r.get("odds") or {}).get("handicap_"+x) for x in ("home","draw","away")]
+        prob=a.get("handicap")
+        if item["line_open"] is False:
+            item["line_reason"]="本场未开让球"
+        elif not prob or a.get("line") is None:
+            item["line_reason"]="让球数或球队资料待补"
+        else:
+            first,second,_=sorted(range(3),key=lambda i:-prob[i])
+            gap=round(prob[first]-prob[second],1)
+            item["line_tip"]=dict(value=a["line"],prob=prob,pick=first,prices=prices,gap=gap)
+            if item["line_open"] is None:
+                item["line_reason"]="让球开售清单暂未同步"
+            elif not all(price(x) for x in prices):
+                item["line_reason"]="让球赔率待补"
+            elif prob[first]<45 or gap<10:
+                item["line_reason"]="首选不足 45% 或领先不足 10 个百分点"
+            elif prices[first]!=min(prices):
+                item["line_reason"]="模型与赔率方向不同"
+            else:
+                item["line_ranked"]=True
+                item["line_reason"]="模型与赔率同向，首选至少 45% 且领先至少 10 个百分点"
+    board["goal_fixtures"]=items
+    board["market_sources"]={k:len(v) for k,v in pools.items()}

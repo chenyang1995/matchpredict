@@ -1,0 +1,119 @@
+:root,:root[data-theme=blue]{--bg:#08091b;--panel:#121531;--tile:#1b2044;--line:#262e53;--muted:#9faacf;--soft:#b3bddd;--white:#f3f6ff;--gold:#88f437;--green:#79c7ff;--glow:#153363;--marked:#19374a;--corner:14px}
+:root[data-theme=mint]{--bg:#080f16;--panel:#101e2b;--tile:#152937;--line:#263e4e;--muted:#9db6bd;--soft:#b5cdd2;--gold:#37f1ae;--green:#82caff;--glow:#0a403a;--marked:#10392f}
+body{background:radial-gradient(ellipse 80% 400px at 45% -20%,var(--glow),transparent),var(--bg)}
+button.logo,#searchToggle{border:0;color:var(--white);background:transparent;cursor:pointer;padding:0}
+button.logo{font:800 19px system-ui;letter-spacing:-.6px}
+header{display:flex;height:62px;justify-content:space-between;flex-wrap:nowrap;padding-top:0}
+.tools{display:flex;align-items:center;gap:16px}
+body .nav{background:var(--panel);border:1px solid var(--line);display:flex;justify-content:space-around;padding:6px;overflow:visible}
+body .nav button{border-radius:13px;padding:0;width:44px;min-height:44px;flex:none;cursor:pointer;position:relative;color:var(--muted)}
+body .nav button.active{background:color-mix(in srgb,var(--gold) 13%,transparent);color:var(--gold);box-shadow:none}
+body .nav button svg{width:22px;height:22px}
+body .nav button:hover{color:var(--gold)}
+body .switcher{background:transparent;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0}
+body .switcher button{border-radius:0;font-size:14px;padding:0 1px;height:43px}
+body .switcher button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -3px var(--gold);background:none}
+body .switcher button:hover{color:var(--gold)}
+.days{display:grid;grid-template-columns:22px repeat(5,1fr) 22px;gap:7px;align-items:center}
+.days button{font:500 12px system-ui;background:var(--tile);color:var(--soft);border-radius:11px;border:1px solid var(--line);padding:6px 0;cursor:pointer}
+.days [data-jump]{font-size:23px;background:none;border:none}
+.days button b{display:block;font-size:16px;color:var(--white);margin-top:1px}
+.days button:disabled{opacity:.48;cursor:default}
+.days [aria-pressed=true],.days [aria-pressed=true] b{background:var(--gold);color:#081722;border-color:var(--gold)}
+#saleCount b{color:var(--white)}
+#saleCount,#goalCount{font-size:14px;white-space:nowrap}
+#marketRate,#goalCount b,.compact.ranked .compactpick b{color:var(--gold)}
+#scheduleView .linehead{justify-content:space-between;margin:14px 0}
+.schedule-filters label,#goalsPage label{white-space:nowrap}
+.schedule-filters label input,#marketOnly{appearance:none;position:relative;height:16px;width:28px;border-radius:20px;background:var(--line);border:0;margin:0 5px 0 0;cursor:pointer}
+.schedule-filters input:before,#marketOnly:before{content:"";position:absolute;left:3px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--soft)}
+.schedule-filters input:checked,#marketOnly:checked{background:var(--gold)}
+.schedule-filters input:checked:before,#marketOnly:checked:before{left:15px;background:var(--bg)}
+.schedule-filters #saleDay{padding:4px 8px;font-size:13px}
+body :is(#saleList,#primary,#singleGrid,#goalsList) .compact{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding-inline:0;overflow:hidden}
+body :is(#saleList,#primary,#singleGrid,#goalsList) .compact.ranked{border-bottom-color:transparent;background:linear-gradient(95deg,var(--marked),color-mix(in srgb,var(--gold) 9%,var(--panel)));border-radius:9px;box-shadow:inset 4px 0 var(--gold);margin-block:2px}
+body :is(#saleList,#primary,#singleGrid,#goalsList) .compact>summary{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:11px 10px;list-style:none;cursor:pointer}
+.compact summary::-webkit-details-marker{display:none}
+.compact .clockcode{color:var(--muted);font-size:11px;text-align:center}
+.compact .clockcode b{display:block;color:var(--white);font-size:13px;line-height:1.6}
+body :is(#saleList,#primary,#singleGrid,#goalsList) .compact strong{font-size:15px;letter-spacing:-.2px}
+.compact em{font-style:normal;font-size:10px;color:var(--muted);margin:0 4px}
+.compact .resultmark{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--soft)}
+.compact .resultmark i{font-style:normal;color:var(--muted);font-size:19px}
+.compact[open] .resultmark i{transform:rotate(90deg)}
+.compact .star{font-size:11px;color:#06181a;background:var(--gold);padding:2px 6px;border-radius:6px;font-weight:750;white-space:nowrap}
+.compact .compactpick{display:flex;align-items:center;gap:2px 11px;flex-wrap:wrap;color:var(--soft);font-size:12px;margin-top:2px}
+.compactpick b{color:var(--white);font-weight:550}
+body .compact .compactpick .dual{color:var(--soft)}
+body .compact.ranked .compactpick .dual{color:var(--green)}
+body .compact>.explanation{font-size:13px;padding:10px 12px;line-height:1.75;border-top:1px solid var(--line);color:var(--soft)}
+.source-info{margin:14px 0}
+#goalsPage .linehead{margin-bottom:12px}
+.rules{font-size:13px;margin-bottom:10px;line-height:1.7}
+.linePrices{display:flex;justify-content:space-between;padding:10px 0;gap:8px}
+#goalsList,#saleList{min-width:0}
+@media(min-width:961px){
+ body{padding-left:74px}
+ .topbar{background:var(--bg);backdrop-filter:none;display:flex;align-items:center;justify-content:space-between;width:var(--page);margin:auto;gap:20px;min-height:82px}
+ .topbar header{display:contents}
+ .topbar .tools{order:3}
+ #searchToggle{display:none}
+ #refreshBar{margin:0;padding:0;gap:16px;font-size:12px;flex:1;justify-content:flex-end}
+ #refreshBar .home-search{flex:1 0 145px;max-width:280px;margin:0}
+ #refreshBar input{border-radius:11px;height:38px}
+ body .nav{position:fixed;inset:0 auto 0 0;width:74px;height:100dvh;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;border-radius:0;padding-top:24px}
+ body .nav button.active:before{content:"";position:absolute;left:-15px;top:7px;height:30px;width:4px;border-radius:3px;background:var(--gold)}
+ body .nav button:is(:hover,:focus-visible):after{content:attr(aria-label);position:absolute;left:54px;white-space:nowrap;background:var(--tile);border:1px solid var(--line);padding:8px 13px;border-radius:9px;font-size:13px;z-index:4}
+ body #homePage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:20px}
+ .schedule,#todayPage,#goalsList{background:linear-gradient(155deg,color-mix(in srgb,var(--glow) 60%,var(--panel)),var(--panel) 36%);border:1px solid var(--line);border-radius:17px;padding:18px}
+ .compact .matchbody{min-width:0}
+ #saleList .matchbody,#goalsList .matchbody{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ #saleList .compactpick,#goalsList .compactpick{display:grid;gap:2px;margin:0;min-width:118px}
+ #saleList .resultmark{min-width:87px;justify-content:flex-end}
+ #todayPage{padding-top:6px}
+ #todayPage .resultmark{flex-direction:column;gap:2px}
+ #saleList .compact strong{font-size:16px}
+}
+@media(min-width:961px) and (max-width:1150px){
+ #refreshBar{flex-wrap:wrap;gap:8px}
+ #refreshBar span{font-size:11px}
+ #refreshBar .home-search{flex-basis:125px}
+ .schedule,#todayPage{padding:10px}
+ body #homePage{gap:12px}
+ #saleList .matchbody{display:block}
+ #saleList .compactpick{display:flex}
+}
+@media(max-width:960px){
+ body{padding-bottom:calc(85px + env(safe-area-inset-bottom))}
+ .topbar{position:static;background:none;backdrop-filter:none;border:0}
+ .topbar header{display:flex;margin:auto;width:var(--page)}
+ body .nav{position:fixed;inset:auto 0 0;width:100%;border-radius:18px 18px 0 0;padding:9px 6px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -10px 24px #0003;z-index:40;margin:0}
+ body .nav button.active{color:var(--bg);background:var(--gold);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 24%,transparent)}
+ #refreshBar:not(.opened){display:none}
+ #homePage{margin-top:0;margin-bottom:20px}
+ #compactTabs{margin:0 0 14px}
+ .days{gap:6px}
+ #saleDay{width:24px;padding:0;color:transparent;font-size:0}
+ #scheduleView .schedule-filters{gap:4px}
+ #saleCount{font-size:13px}
+ #saleDay option{color:var(--white);font-size:13px}
+ #scheduleView .schedule-filters #saleDay{display:none}
+ #goalsPage{padding-top:10px}
+}
+@media(max-width:540px){
+ body :is(#primary,#singleGrid,#saleList,#goalsList) .compact>summary{grid-template-columns:44px minmax(0,1fr) auto;padding:9px 7px;gap:8px}
+ .compact .resultmark{font-size:13px;gap:7px}
+ body :is(#primary,#singleGrid,#saleList,#goalsList) .compact strong{font-size:14px}
+ .compact .compactpick{font-size:11.5px;gap:1px 8px}
+ .compact .star{padding:2px 5px}
+ .compact .clockcode b{font-size:12px}
+ .compact .resultmark i{margin-right:3px}
+ .goal-chart small{font-size:10px}
+}
+@media(max-width:385px){
+ .compact .resultmark{flex-direction:column;gap:1px;font-size:12px}
+ .compact .resultmark i{display:none}
+ .compact .compactpick{font-size:11px}
+ button.logo{font-size:16px}
+ #compactTabs button{font-size:12px}
+}
