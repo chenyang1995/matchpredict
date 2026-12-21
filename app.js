@@ -169,8 +169,9 @@ function fixtureLine(r,on,single=false,listed=false) {
   const reason = listingReason(r,on,pick);
   const info = r.reason || [r.context,r.injury,r.weather,r.lineup].filter(Boolean).join("。") || "暂无详细资料";
   const probs = ["主胜","平","客胜"].map(name=>`${name} ${r.points?.[name]??"—"}%`).join("　");
-  return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}">
-    ${compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"")}
+  const featured = on && !r.archived;
+  return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}${featured?" featured-fixture":""}">
+    ${featured ? rankedSummary(r, choices) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"")}
     <div class="explanation">
       <p>${r.kickoff}　${r.league||""}　${r.score||""} ${r.result||""}　${on?"上榜":"未上榜"}</p>
       <p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?r.why_out||r.reason||"当时未保存理由":reason}</p>
@@ -180,6 +181,24 @@ function fixtureLine(r,on,single=false,listed=false) {
       ${whyDrop({...r,context:info.includes(r.context)?"":r.context})}`}
     </div>
   </details>`;
+}
+function rankedSummary(row, choices) {
+  const odds = row.odds || {};
+  const labels = [["主","home"],["平","draw"],["客","away"]];
+  const handicap = row.handicap && labels.some(([,key])=>odds["handicap_"+key] != null);
+  const price = value => Number(value) > 1 ? Number(value).toFixed(2) : "—";
+  const kick = (row.kickoff || "").replace(/^\d{4}-(\d{2})-(\d{2}) /,(_,m,d)=>`${Number(m)}月${Number(d)}日 `);
+  return `<summary class="featured-summary">
+    <span class="featured-meta">
+      <span><b>${row.match_no}</b><span>${row.league || ""}</span><span>${matchPhase(row)}</span></span>
+      <time>${kick}</time>
+    </span>
+    <span class="featured-teams"><strong>${row.home}</strong><em>VS</em><strong>${row.away}</strong></span>
+    <span class="featured-odds">${labels.map(([label,key])=>`<span>${label}<b>${price(odds[key])}</b></span>`).join("")}</span>
+    ${handicap ? `<span class="featured-handicap"><b>让球 ${Number(row.handicap)>0?"+":""}${Number(row.handicap)}</b>
+        <span>${labels.map(([label,key])=>`<span>${{主:"让胜",平:"让平",客:"让负"}[label]} <b>${price(odds["handicap_"+key])}</b></span>`).join("")}</span></span>` : ""}
+    <span class="featured-footer"><span class="compactpick">${choices}</span><span class="resultmark">${row.confidence!=null?row.confidence+"分":""} <span class="star">★ 上榜</span></span></span>
+  </summary>`;
 }
 function compactSummary(r,on,choices,state=""){
   return `<summary><span class="clockcode">${r.match_no}<b>${kickTime(r)}</b></span>
