@@ -155,3 +155,24 @@ body :is(#saleList,#primary,#singleGrid) .featured-footer .resultmark {flex-dire
 [data-theme="orange"] body .nav button.active {box-shadow:inset 0 0 0 1px #d48745}
 [data-theme="orange"] body .nav button.active::before {background:#ff9b50}
 [data-theme="orange"] #saleList .resultmark .star {box-shadow:0 0 0 1px #ffb86b}
+
+:root[data-theme="white"] {
+  color-scheme: light;
+  --bg: #f4f2ed;
+  --panel: #fdfbf7;
+  --tile: #eeeae1;
+  --line: #ddd5c6;
+  --muted: #6e655a;
+  --soft: #5f574d;
+  --white: #1c1b18;
+  --gold: #815522;
+  --green: #176845;
+  --glow: #e9e1d0;
+  --marked: #eee3cd;
+}
+[data-theme="white"] .days [aria-pressed=true],
+[data-theme="white"] .days [aria-pressed=true] b,
+[data-theme="white"] .compact .star,
+[data-theme="white"] #refreshBar button:hover,
+[data-theme="white"] .rate-tabs button.active {color:#fffaf2}
+[data-theme="white"] .featured-handicap {color:#815522}
