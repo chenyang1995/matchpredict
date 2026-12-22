@@ -169,7 +169,7 @@ function fixtureLine(r,on,listed=false) {
       <p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?r.why_out||r.reason||"当时未保存理由":reason}</p>
       ${r.archived?"":riskLine(r)+stats}
       ${r.archived?"":`      ${oddsLine(r)}${handicap}<br>${r.move||""}
-      <p>${probs}</p>${analysisDetail(r)}<p>${info}</p>
+      <p>${probs}</p>${analysisDetail(r)}${on ? listedGoalDetail(r) : ""}<p>${info}</p>
       ${whyDrop({...r,context:info.includes(r.context)?"":r.context})}`}
     </div>
   </details>`;
@@ -904,11 +904,16 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   const page = btn.dataset.page;
   document.querySelectorAll(".nav button").forEach(item=>item===btn?item.setAttribute("aria-current","page"):item.removeAttribute("aria-current"));
   window.scrollTo(0,0);
-  if (page === "goals" || page === "scores") {
-    const scorePage = page === "scores";
-    document.getElementById(scorePage ? "scorePageHeader" : "marketHeader").append(goalDay);
-    document.getElementById(scorePage ? "scoresPage" : "goalsPage")
-      .insertBefore(document.getElementById("marketCards"), scorePage ? null : document.getElementById("mixedRecommendations"));
+  const marketPages = {
+    scores: ["scoresPage", "scorePageHeader"],
+    totals: ["totalsPage", "totalsHeader"],
+    goals: ["goalsPage", "marketHeader"],
+  };
+  if (marketPages[page]) {
+    const [section, header] = marketPages[page];
+    document.getElementById(header).append(goalDay);
+    document.getElementById(section).insertBefore(document.getElementById("marketCards"),
+      page === "goals" ? document.getElementById("mixedRecommendations") : null);
     goalDay.value = "";
     marketOnly.checked = false;
     renderGoals();
@@ -919,6 +924,7 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
   document.getElementById("scoresPage").hidden = page !== "scores";
+  document.getElementById("totalsPage").hidden = page !== "totals";
   document.getElementById("goalsPage").hidden = page !== "goals";
 }));
 function officialRound(value) {
@@ -1214,7 +1220,7 @@ function analysisDetail(r){
   </div>`;
 }
 const goalDay=document.getElementById("goalDay"),marketOnly=document.getElementById("marketOnly");
-let marketKind="goals";
+let marketKind="line";
 goalDay.onchange=marketOnly.onchange=renderGoals;
 function marketArchive(history, line, ranked) {
   const key = row => JSON.stringify([row.kickoff, row.match_no, row.home, row.away]);
@@ -1268,9 +1274,24 @@ function renderMarketArchive(line, title) {
   return [ranked.hits, ranked.entries.length];
 }
 
+function listedGoalDetail(row) {
+  const market = (board.goal_fixtures || []).find(item => issueKey(item) === issueKey(row));
+  const estimate = market?.estimate || row.analysis;
+  if (!estimate?.totals) return "";
+  const low = Number(estimate.low);
+  const scores = row.analysis?.scores || estimate.scores || [];
+  return `<p><b>比分参考</b>　${scores.length ? scores.map(([home, away, p]) => `${home}:${away} · ${p.toFixed(1)}%`).join("　") : "暂无预测"}</p>
+    <p><b>进球数分析</b>　${estimate.span}–${estimate.span + 1} 球 · ${estimate.span_pct}%</p>
+    <p>0–2 球 ${low.toFixed(1)}%　·　3 球及以上 ${(100-low).toFixed(1)}%</p>
+    <div class="goal-chart">${estimate.totals.map((n,i)=>`<div><small>${n}%</small><i style="height:${n*2}px" class="${i===estimate.span||i===estimate.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("")}</div>
+    ${market?.lottery_pools?.ttg?.prices ? `<div class="goal-prices">${market.lottery_pools.ttg.prices.map((price,i) =>
+      `<span><strong>${mixedPickName("ttg",i)}</strong><small>${price.toFixed(2)}</small></span>`).join("")}</div>` : ""}
+    ${market?.goal_reason ? `<p>${safeName(market.goal_reason)}</p>` : ""}`;
+}
+
 function renderGoals(){
-  const scorePage = document.querySelector('.nav [data-page="scores"]').classList.contains("active");
-  const view = scorePage ? "scores" : marketKind;
+  const page = document.querySelector(".nav button.active")?.dataset.page;
+  const view = page === "scores" ? "scores" : page === "totals" ? "goals" : marketKind;
   const scores = view === "scores";
   const line = view === "line";
   const mixed = view === "mixed";
@@ -1301,7 +1322,7 @@ function renderGoals(){
   document.getElementById("marketRules").textContent=(line?"主队进球加让球数后比较。模型首选至少 45%，领先至少 10 个百分点且与最低赔率方向一致才上榜。":"相邻两档进球数合计概率至少 45%，球队模型与体彩赔率估算的首选区间相同才上榜。3 球及以上包含刚好 3 球。")+"仅按本玩法首次上榜方向统计，常规时间含补时。";
   root.innerHTML=visible.map(r=>{
     const id=view+issueKey(r),a=r.estimate||(!r.goal_reason&&r.analysis),tip=r.line_tip;
-    const reason=(line?r.line_reason:r.goal_reason)||"资料待补";
+    const teams = `<div class="score-teams"><small>${safeName(r.match_no)}</small><strong>${safeName(r.home)}</strong><small>VS</small><strong>${safeName(r.away)}</strong></div>`;
     if (scores) {
       const model = r.analysis?.scores ? r.analysis : a?.source === "model" ? a : r.analysis;
       const tiles = (model?.scores || []).slice(0, 3).map(([home, away, probability], index) =>
@@ -1309,26 +1330,22 @@ function renderGoals(){
       ).join("");
       const goals = model?.totals ? model : a;
       return `<article class="score-card">
-        <div class="score-teams"><strong>${safeName(r.home)}</strong><small>VS</small><strong>${safeName(r.away)}</strong></div>
+        ${teams}
         ${tiles ? `<div class="score-tiles">${tiles}</div>` : '<div class="score-reference">暂无比分预测</div>'}
         ${goals?.totals ? `<div class="score-reference">参考进球数 <b>${goals.span}–${goals.span + 1} 球</b> · ${goals.span_pct}%</div>` : ""}
       </article>`;
     }
-    let choices=`<span>${reason}</span>`,detail="",pct="";
+    if (!line) {
+      const recommendation = a?.totals ? `<b>${a.span}–${a.span + 1} 球</b> · ${a.span_pct}%` : "暂无进球数推荐";
+      return `<article class="score-card">${teams}<div class="score-reference">${recommendation}</div></article>`;
+    }
+    const reason = r.line_reason || "资料待补";
+    let choices = `<span>${reason}</span>`, detail = "";
     if(line&&tip){
       const names=["让胜","让平","让负"],signed=tip.value>0?"+"+tip.value:tip.value;
       choices=`<b>主 ${signed} · ${names[tip.pick]} ${tip.prob[tip.pick]}%</b><span>领先 ${tip.gap} 个百分点</span>`;
       choices += `<small class="line-notice">${handicapNotice(r)}</small>`;
       detail=`<div class="linePrices">${names.map((n,i)=>`<span>${n}　${tip.prob[i]}%<br>赔率 ${tip.prices[i]??"—"}</span>`).join("")}</div>`;
-    }else if(!line&&a?.totals){
-      const low=Number(a.low);
-      const side=low===50?"两边持平":low>50?"3 球以下":"3 球及以上";
-      choices=`<b>${a.span}–${a.span+1} 球 ${a.span_pct}%</b><span>${side} ${Math.max(low,100-low).toFixed(1)}%</span>`;
-      detail=`<p>3 球以下（0–2 球）${low.toFixed(1)}%　·　3 球及以上 ${(100-low).toFixed(1)}%</p>
-        <div class="goal-chart">${a.totals.map((n,i)=>`<div><small>${n}%</small><i style="height:${n*2}px" class="${i===a.span||i===a.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("")}</div>
-        ${r.lottery_pools?.ttg?.prices ? `<div class="goal-prices">${r.lottery_pools.ttg.prices.map((price,i)=>
-          `<span><strong>${mixedPickName("ttg",i)}</strong><small>${price.toFixed(2)}</small></span>`).join("")}</div>`:""}
-        <p>${a.source==="market"?"按体彩八档赔率估算":a.expected?"球队模型 · 预期进球 "+a.expected.join(" / "):"球队模型"}${r.market_span!=null?"　市场 "+r.market_span+"–"+(r.market_span+1)+" 球":""}</p>`;
     }
     return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
       ${compactSummary({...r,confidence:null},ranked(r),choices)}
