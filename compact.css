@@ -301,3 +301,63 @@ body .nav button:focus-visible {
   outline:2px solid var(--white);
   outline-offset:2px;
 }
+
+/* Softer surfaces and typography across all palettes. */
+body {
+  letter-spacing:.012em;
+}
+button,select,input {
+  letter-spacing:inherit;
+}
+button.logo {
+  letter-spacing:-.018em;
+}
+body h2,body h3,.score-teams strong {
+  letter-spacing:-.013em;
+  line-height:1.3;
+}
+body :is(.sheet,.schedule,#todayPage,#goalsList,.mixed-ticket,.rate-card) {
+  border-radius:22px;
+}
+body :is(#saleList,#primary) .compact.featured-fixture {
+  border-radius:18px;
+}
+body .score-card {
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(128deg,#ffffff09,transparent 75%),var(--panel);
+  margin-block:6px;
+}
+body :is(.score-tile,.featured-odds > span) {
+  border-radius:12px;
+}
+body :is(.days button,.rate-tabs button,select,#refreshBar button,.compact .star) {
+  border-radius:999px;
+}
+body .nav button {
+  border-radius:50%;
+}
+body .nav button.active::before {
+  display:none;
+}
+@media (min-width:961px) {
+  body .nav {
+    inset:12px auto 12px 7px;
+    width:60px;
+    height:auto;
+    border-radius:28px;
+  }
+}
+@media (max-width:960px) {
+  body .nav {
+    inset:auto 12px calc(8px + env(safe-area-inset-bottom));
+    width:auto;
+    border-radius:999px;
+    padding:6px;
+    background:color-mix(in srgb,var(--panel) 84%,var(--bg));
+    backdrop-filter:blur(18px);
+  }
+}
+@media (max-width:360px) {
+  body .nav button {width:38px;min-height:38px}
+}
