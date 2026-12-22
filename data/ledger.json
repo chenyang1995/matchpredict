@@ -1,9 +1,65 @@
 {
   "initial": 1000,
-  "balance": 1045.99,
-  "invested": 1250.0,
+  "balance": 945.99,
+  "invested": 1350.0,
   "payout": 1295.99,
   "orders": [
+    {
+      "id": "single-2026-12-23-周二002",
+      "type": "体彩单场",
+      "label": "周二002 国际米兰 VS 拉齐奥 主胜",
+      "legs": [
+        {
+          "match_no": "周二002",
+          "label": "国际米兰 VS 拉齐奥",
+          "api_fixture_id": 1643514,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.58,
+            "draw": 3.9,
+            "away": 4.0,
+            "handicap_home": 2.92,
+            "handicap_draw": 3.55,
+            "handicap_away": 1.94
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-22T11:58:23+08:00"
+    },
+    {
+      "id": "primary-2026-12-23-周二002",
+      "type": "首推单场",
+      "label": "周二002 国际米兰 VS 拉齐奥 单选主胜 双选主胜/客胜",
+      "legs": [
+        {
+          "match_no": "周二002",
+          "label": "国际米兰 VS 拉齐奥",
+          "api_fixture_id": 1643514,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.58,
+            "draw": 3.9,
+            "away": 4.0,
+            "handicap_home": 2.92,
+            "handicap_draw": 3.55,
+            "handicap_away": 1.94
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-22T11:58:23+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-22-周一005-2026-12-21-周一001",
       "type": "2串1",

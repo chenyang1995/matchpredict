@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "updated_at": "2026-12-22T11:50:25+08:00",
-  "beijing_now": "2026-12-22 11:50",
-  "on_sale_count": 0,
-  "listed_count": 0,
+  "updated_at": "2026-12-22T11:58:23+08:00",
+  "beijing_now": "2026-12-22 11:58",
+  "on_sale_count": 3,
+  "listed_count": 1,
   "sale_dates": [
     "12月22日",
     "12月23日"
@@ -11,8 +11,8 @@
   "sources": {
     "lottery": {
       "ok": true,
-      "message": "读取开售名单 0 场",
-      "count": 0,
+      "message": "读取开售名单 3 场",
+      "count": 3,
       "cached": false
     },
     "api_football": {
@@ -21,19 +21,390 @@
       "fixtures": 370
     },
     "weather": {
-      "ok": false,
-      "message": "没有可用的球场坐标或预报"
+      "ok": true,
+      "message": "已取 1 场开赛时段天气"
     }
   },
-  "primary": [],
+  "primary": [
+    {
+      "match_no": "周二002",
+      "league": "意超杯",
+      "home": "国际米兰",
+      "away": "拉齐奥",
+      "kickoff": "2026-12-23 04:00",
+      "cutoff": "2026-12-22 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 54,
+        "平": 21,
+        "客胜": 25
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 54,
+      "dual_rate": 79,
+      "context": "Super Cup Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻+0.72、防守+0.07，客队进攻+0.27、防守+0.25。主场优势0.12。本场期望进球2.16对1.45。球队实力：主队积分暂无，客队积分暂无。进攻防守：主队+0.72/+0.07，客队+0.27/+0.25。休息：主队休息4天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场暂无；客队客场暂无。直接交锋近2场，主队2胜0平0负，只作说明和微调。ELO：样本不足或不是同一联赛，不和 Dixon-Coles 对比。首发：未公布。伤停按门将、后卫、中场、前锋分开计。",
+      "confidence": 55,
+      "model_points": {
+        "主胜": 54,
+        "平": 20,
+        "客胜": 26
+      },
+      "market_points": {
+        "主胜": 55,
+        "平": 23,
+        "客胜": 22
+      },
+      "seven": {
+        "tags": [
+          "数据不足"
+        ],
+        "missing": [
+          "机会",
+          "阵容",
+          "战意",
+          "状态"
+        ],
+        "gap": 28.6,
+        "performance": {
+          "pick": "资料不足",
+          "signals": [],
+          "risks": []
+        }
+      },
+      "odds": {
+        "home": 1.58,
+        "draw": 3.9,
+        "away": 4.0,
+        "handicap_home": 2.92,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.94
+      },
+      "weather": "4°C 多云",
+      "lineup": "未公布",
+      "injury": "未收录明确伤停",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "odds_prev": null,
+      "book_odds": {
+        "books": [
+          {
+            "name": "Bet365",
+            "home": 1.73,
+            "draw": 3.8,
+            "away": 4.2
+          },
+          {
+            "name": "William Hill",
+            "home": 1.7,
+            "draw": 3.8,
+            "away": 4.2
+          },
+          {
+            "name": "Pinnacle",
+            "home": 1.78,
+            "draw": 4.05,
+            "away": 4.35
+          }
+        ]
+      },
+      "analysis": {
+        "totals": [
+          2.4,
+          10.4,
+          17.4,
+          21.0,
+          19.3,
+          13.7,
+          8.4,
+          7.4
+        ],
+        "low": 30.2,
+        "span": 3,
+        "span_pct": 40.3,
+        "line": -1,
+        "handicap": [
+          32.5,
+          21.6,
+          45.9
+        ],
+        "ties": [
+          2.4,
+          8.3,
+          6.9
+        ],
+        "expected": [
+          2.16,
+          1.45
+        ],
+        "form": null,
+        "votes": [
+          "主胜",
+          "主胜",
+          null
+        ],
+        "draw": 21,
+        "draw_alert": false,
+        "reasons": [],
+        "sample": 2,
+        "freq": 0.0
+      },
+      "lineup_confirmed": false,
+      "qualified": true,
+      "reason": "七维主胜54 平21 客胜25。七维看主胜，市场看主胜。双选 主胜或客胜，胜率 79%。单选 主胜，胜率 54%。综合分 55，上榜。体彩在售时采用七维胜平负概率。Super Cup Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻+0.72、防守+0.07，客队进攻+0.27、防守+0.25。主场优势0.12。本场期望进球2.16对1.45。球队实力：主队积分暂无，客队积分暂无。进攻防守：主队+0.72/+0.07，客队+0.27/+0.25。休息：主队休息4天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场暂无；客队客场暂无。直接交锋近2场，主队2胜0平0负，只作说明和微调。ELO：样本不足或不是同一联赛，不和 Dixon-Coles 对比。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：未收录明确伤停。天气：4°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": true,
+      "api_fixture_id": 1643514,
+      "started": false
+    }
+  ],
   "secondary": [],
   "combos": {
     "2": null,
     "3": null,
     "4": null
   },
-  "singles": [],
-  "board": [],
+  "singles": [
+    {
+      "match_no": "周二002",
+      "league": "意超杯",
+      "home": "国际米兰",
+      "away": "拉齐奥",
+      "kickoff": "2026-12-23 04:00",
+      "cutoff": "2026-12-22 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 54,
+        "平": 21,
+        "客胜": 25
+      },
+      "pick": [
+        "主胜",
+        "客胜"
+      ],
+      "single_pick": [
+        "主胜"
+      ],
+      "single_rate": 54,
+      "dual_rate": 79,
+      "context": "Super Cup Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻+0.72、防守+0.07，客队进攻+0.27、防守+0.25。主场优势0.12。本场期望进球2.16对1.45。球队实力：主队积分暂无，客队积分暂无。进攻防守：主队+0.72/+0.07，客队+0.27/+0.25。休息：主队休息4天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场暂无；客队客场暂无。直接交锋近2场，主队2胜0平0负，只作说明和微调。ELO：样本不足或不是同一联赛，不和 Dixon-Coles 对比。首发：未公布。伤停按门将、后卫、中场、前锋分开计。",
+      "confidence": 55,
+      "model_points": {
+        "主胜": 54,
+        "平": 20,
+        "客胜": 26
+      },
+      "market_points": {
+        "主胜": 55,
+        "平": 23,
+        "客胜": 22
+      },
+      "seven": {
+        "tags": [
+          "数据不足"
+        ],
+        "missing": [
+          "机会",
+          "阵容",
+          "战意",
+          "状态"
+        ],
+        "gap": 28.6,
+        "performance": {
+          "pick": "资料不足",
+          "signals": [],
+          "risks": []
+        }
+      },
+      "odds": {
+        "home": 1.58,
+        "draw": 3.9,
+        "away": 4.0,
+        "handicap_home": 2.92,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.94
+      },
+      "weather": "4°C 多云",
+      "lineup": "未公布",
+      "injury": "未收录明确伤停",
+      "move": "刚记下初盘",
+      "low_price": false,
+      "odds_prev": null,
+      "book_odds": {
+        "books": [
+          {
+            "name": "Bet365",
+            "home": 1.73,
+            "draw": 3.8,
+            "away": 4.2
+          },
+          {
+            "name": "William Hill",
+            "home": 1.7,
+            "draw": 3.8,
+            "away": 4.2
+          },
+          {
+            "name": "Pinnacle",
+            "home": 1.78,
+            "draw": 4.05,
+            "away": 4.35
+          }
+        ]
+      },
+      "analysis": {
+        "totals": [
+          2.4,
+          10.4,
+          17.4,
+          21.0,
+          19.3,
+          13.7,
+          8.4,
+          7.4
+        ],
+        "low": 30.2,
+        "span": 3,
+        "span_pct": 40.3,
+        "line": -1,
+        "handicap": [
+          32.5,
+          21.6,
+          45.9
+        ],
+        "ties": [
+          2.4,
+          8.3,
+          6.9
+        ],
+        "expected": [
+          2.16,
+          1.45
+        ],
+        "form": null,
+        "votes": [
+          "主胜",
+          "主胜",
+          null
+        ],
+        "draw": 21,
+        "draw_alert": false,
+        "reasons": [],
+        "sample": 2,
+        "freq": 0.0
+      },
+      "lineup_confirmed": false,
+      "qualified": true,
+      "reason": "七维主胜54 平21 客胜25。七维看主胜，市场看主胜。双选 主胜或客胜，胜率 79%。单选 主胜，胜率 54%。综合分 55，上榜。体彩在售时采用七维胜平负概率。Super Cup Final。没有这两队的积分榜，不判断保级或必须赢。实力：主队进攻+0.72、防守+0.07，客队进攻+0.27、防守+0.25。主场优势0.12。本场期望进球2.16对1.45。球队实力：主队积分暂无，客队积分暂无。进攻防守：主队+0.72/+0.07，客队+0.27/+0.25。休息：主队休息4天（近期赛程），客队休息4天（近期赛程）。主客场：主队主场暂无；客队客场暂无。直接交锋近2场，主队2胜0平0负，只作说明和微调。ELO：样本不足或不是同一联赛，不和 Dixon-Coles 对比。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：未收录明确伤停。天气：4°C 多云。首发：未公布。",
+      "why_out": "",
+      "single": true,
+      "api_fixture_id": 1643514,
+      "started": false
+    }
+  ],
+  "board": [
+    {
+      "match_no": "周二001",
+      "league": "葡超",
+      "home": "布拉加",
+      "away": "维塞乌",
+      "kickoff": "2026-12-23 02:45",
+      "cutoff": "2026-12-22 21:40",
+      "handicap": "-1",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": {
+        "主胜": 69,
+        "平": 20,
+        "客胜": 11
+      },
+      "seven": {},
+      "odds": {
+        "home": 1.27,
+        "draw": 4.5,
+        "away": 7.7,
+        "handicap_home": 2.01,
+        "handicap_draw": 3.3,
+        "handicap_away": 2.95
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "odds_prev": null,
+      "book_odds": null,
+      "analysis": null,
+      "lineup_confirmed": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。未通过上榜条件。体彩在售时采用七维胜平负概率。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null,
+      "started": false
+    },
+    {
+      "match_no": "周二003",
+      "league": "葡超",
+      "home": "里斯本",
+      "away": "埃斯托里",
+      "kickoff": "2026-12-23 04:45",
+      "cutoff": "2026-12-22 21:40",
+      "handicap": "-2",
+      "points": {
+        "主胜": 0,
+        "平": 0,
+        "客胜": 0
+      },
+      "pick": [],
+      "single_pick": [],
+      "single_rate": 0,
+      "dual_rate": 0,
+      "context": "未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。",
+      "confidence": 10,
+      "model_points": null,
+      "market_points": null,
+      "seven": {},
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "handicap_home": 2.22,
+        "handicap_draw": 3.96,
+        "handicap_away": 2.29
+      },
+      "weather": "—",
+      "lineup": "未公布",
+      "injury": "未取到伤停",
+      "move": "没有合成方向",
+      "low_price": false,
+      "odds_prev": null,
+      "book_odds": null,
+      "analysis": null,
+      "lineup_confirmed": false,
+      "qualified": false,
+      "reason": "数学模型未算出，不用赔率单独定方向。未通过上榜条件。体彩在售时采用七维胜平负概率。未取到赛事阶段和积分榜这场联赛的完场还不够，进攻和防守没估出来。。命中率等完场后每满 10 场再算。伤停：未取到伤停。天气：—。首发：未公布。",
+      "why_out": "未匹配到 API-Football 场次",
+      "single": false,
+      "api_fixture_id": null,
+      "started": false
+    }
+  ],
   "comparison": {
     "count": 19,
     "old": {
@@ -1590,6 +1961,28 @@
       "rate": 43.7
     },
     "listed": [
+      {
+        "id": "2026-12-22-周二002",
+        "date": "2026-12-22",
+        "track": "主推",
+        "match_no": "周二002",
+        "home": "国际米兰",
+        "away": "拉齐奥",
+        "kickoff": "2026-12-23 04:00",
+        "pick": [
+          "主胜"
+        ],
+        "dual": [
+          "主胜",
+          "客胜"
+        ],
+        "confidence": 55,
+        "single_rate": 54,
+        "api_fixture_id": 1643514,
+        "settled": false,
+        "hit": null,
+        "score": ""
+      },
       {
         "id": "2026-12-21-周一001",
         "date": "2026-12-21",
@@ -15992,38 +16385,92 @@
         ]
       },
       {
-        "id": "2026-12-21-周一001",
-        "date": "2026-12-21",
+        "id": "2026-12-23-周二002",
+        "date": "2026-12-22",
         "track": "主推",
-        "match_no": "周一001",
-        "home": "麦克阿瑟",
-        "away": "中央海岸",
-        "kickoff": "2026-12-21 16:00",
+        "match_no": "周二002",
+        "home": "国际米兰",
+        "away": "拉齐奥",
+        "kickoff": "2026-12-23 04:00",
         "pick": [
           "主胜"
         ],
         "dual": [
           "主胜",
-          "平"
+          "客胜"
         ],
-        "confidence": 58,
-        "single_rate": 56,
-        "api_fixture_id": 1593725,
-        "settled": true,
-        "hit": false,
-        "score": "2:3",
-        "result": "客胜",
-        "hit_dual": false
+        "confidence": 55,
+        "single_rate": 54,
+        "api_fixture_id": 1643514,
+        "settled": false,
+        "hit": null,
+        "score": ""
       }
     ]
   },
   "ledger": {
     "initial": 1000,
-    "balance": 1045.99,
-    "invested": 1250.0,
+    "balance": 945.99,
+    "invested": 1350.0,
     "payout": 1295.99,
-    "profit": 45.99,
+    "profit": -54.01,
     "orders": [
+      {
+        "id": "single-2026-12-23-周二002",
+        "type": "体彩单场",
+        "label": "周二002 国际米兰 VS 拉齐奥 主胜",
+        "legs": [
+          {
+            "match_no": "周二002",
+            "label": "国际米兰 VS 拉齐奥",
+            "api_fixture_id": 1643514,
+            "pick": [
+              "主胜"
+            ],
+            "odds": {
+              "home": 1.58,
+              "draw": 3.9,
+              "away": 4.0,
+              "handicap_home": 2.92,
+              "handicap_draw": 3.55,
+              "handicap_away": 1.94
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-22T11:58:23+08:00"
+      },
+      {
+        "id": "primary-2026-12-23-周二002",
+        "type": "首推单场",
+        "label": "周二002 国际米兰 VS 拉齐奥 单选主胜 双选主胜/客胜",
+        "legs": [
+          {
+            "match_no": "周二002",
+            "label": "国际米兰 VS 拉齐奥",
+            "api_fixture_id": 1643514,
+            "pick": [
+              "主胜"
+            ],
+            "odds": {
+              "home": 1.58,
+              "draw": 3.9,
+              "away": 4.0,
+              "handicap_home": 2.92,
+              "handicap_draw": 3.55,
+              "handicap_away": 1.94
+            }
+          }
+        ],
+        "stake": 50.0,
+        "status": "待结算",
+        "payout": 0,
+        "profit": 0,
+        "time": "2026-12-22T11:58:23+08:00"
+      },
       {
         "id": "order-parlay2-2026-12-22-周一005-2026-12-21-周一001",
         "type": "2串1",
@@ -16941,208 +17388,119 @@
   "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "goal_fixtures": [
     {
-      "match_no": "周一002",
-      "kickoff": "2026-12-22 02:45",
-      "home": "里奥阿维",
-      "away": "本菲卡",
+      "match_no": "周二001",
+      "kickoff": "2026-12-23 02:45",
+      "home": "布拉加",
+      "away": "维塞乌",
       "league": "葡超",
+      "started": false,
+      "lottery_pools": {},
+      "goal_reason": "进球数开售清单暂未同步",
+      "line_open": null,
+      "line_reason": "让球数或球队资料待补"
+    },
+    {
+      "match_no": "周二002",
+      "kickoff": "2026-12-23 04:00",
+      "home": "国际米兰",
+      "away": "拉齐奥",
+      "league": "意超杯",
       "started": false,
       "estimate": {
         "totals": [
-          2.3,
-          9.2,
-          16.7,
-          20.8,
+          2.4,
+          10.4,
+          17.4,
+          21.0,
           19.3,
-          14.4,
-          8.9,
-          8.4
+          13.7,
+          8.4,
+          7.4
         ],
         "span": 3,
-        "span_pct": 40.1,
-        "low": 28.2,
+        "span_pct": 40.3,
+        "low": 30.2,
         "expected": [
-          0.69,
-          3.04
+          2.16,
+          1.45
         ],
         "approx": null,
         "source": "model"
       },
-      "goal_reason": "进球数开售清单暂未同步",
-      "line_open": null,
-      "line_tip": {
-        "value": 2,
-        "prob": [
-          34.4,
-          21.2,
-          44.4
-        ],
-        "pick": 2,
-        "prices": [
-          3.88,
-          3.85,
-          1.61
-        ],
-        "gap": 10.0
-      },
-      "line_reason": "让球开售清单暂未同步"
-    },
-    {
-      "match_no": "周一003",
-      "kickoff": "2026-12-22 04:00",
-      "home": "切尔西",
-      "away": "维拉",
-      "league": "英超",
-      "started": false,
-      "estimate": {
-        "totals": [
-          5.3,
-          9.8,
-          21.9,
-          22.0,
-          18.1,
-          11.7,
-          6.4,
-          4.8
-        ],
-        "span": 2,
-        "span_pct": 43.9,
-        "low": 36.9,
-        "expected": [
-          1.77,
-          1.49
-        ],
-        "approx": null,
-        "source": "model"
-      },
+      "lottery_pools": {},
       "goal_reason": "进球数开售清单暂未同步",
       "line_open": null,
       "line_tip": {
         "value": -1,
         "prob": [
-          23.6,
-          19.3,
-          57.1
+          32.5,
+          21.6,
+          45.9
         ],
         "pick": 2,
         "prices": [
-          3.9,
-          3.71,
-          1.63
+          2.92,
+          3.55,
+          1.94
         ],
-        "gap": 33.5
+        "gap": 13.4
       },
       "line_reason": "让球开售清单暂未同步"
     },
     {
-      "match_no": "周一004",
-      "kickoff": "2026-12-22 04:00",
-      "home": "毕尔巴鄂",
-      "away": "贝蒂斯",
-      "league": "西甲",
-      "started": false,
-      "estimate": {
-        "totals": [
-          8.7,
-          17.5,
-          26.3,
-          21.7,
-          13.9,
-          7.2,
-          3.1,
-          1.6
-        ],
-        "span": 2,
-        "span_pct": 48.0,
-        "low": 52.5,
-        "expected": [
-          1.36,
-          1.21
-        ],
-        "approx": null,
-        "source": "model"
-      },
-      "goal_reason": "进球数开售清单暂未同步",
-      "line_open": null,
-      "line_tip": {
-        "value": -1,
-        "prob": [
-          18.6,
-          21.0,
-          60.4
-        ],
-        "pick": 2,
-        "prices": [
-          3.5,
-          3.4,
-          1.79
-        ],
-        "gap": 39.4
-      },
-      "line_reason": "让球开售清单暂未同步"
-    },
-    {
-      "match_no": "周一005",
-      "kickoff": "2026-12-22 04:45",
-      "home": "法马利康",
-      "away": "波尔图",
+      "match_no": "周二003",
+      "kickoff": "2026-12-23 04:45",
+      "home": "里斯本",
+      "away": "埃斯托里",
       "league": "葡超",
       "started": false,
-      "estimate": {
-        "totals": [
-          9.3,
-          23.4,
-          26.2,
-          20.7,
-          11.8,
-          5.5,
-          2.1,
-          1.0
-        ],
-        "span": 1,
-        "span_pct": 49.5,
-        "low": 58.9,
-        "expected": [
-          0.67,
-          1.66
-        ],
-        "approx": null,
-        "source": "model"
-      },
+      "lottery_pools": {},
       "goal_reason": "进球数开售清单暂未同步",
       "line_open": null,
-      "line_tip": {
-        "value": 1,
-        "prob": [
-          37.7,
-          28.1,
-          34.2
-        ],
-        "pick": 0,
-        "prices": [
-          3.38,
-          2.91,
-          2.0
-        ],
-        "gap": 3.5
-      },
-      "line_reason": "让球开售清单暂未同步"
+      "line_reason": "让球数或球队资料待补"
+    }
+  ],
+  "market_sources": {},
+  "mixed_fixtures": [
+    {
+      "kickoff": "2026-12-23 02:45",
+      "match_no": "周二001",
+      "home": "布拉加",
+      "away": "维塞乌",
+      "listed": false,
+      "markets": {}
+    },
+    {
+      "kickoff": "2026-12-23 04:00",
+      "match_no": "周二002",
+      "home": "国际米兰",
+      "away": "拉齐奥",
+      "listed": true,
+      "markets": {}
+    },
+    {
+      "kickoff": "2026-12-23 04:45",
+      "match_no": "周二003",
+      "home": "里斯本",
+      "away": "埃斯托里",
+      "listed": false,
+      "markets": {}
     }
   ],
   "health": {
-    "status": "异常",
-    "count": 0,
-    "last_success": "2026-12-21 21:45"
+    "status": "正常",
+    "count": 3,
+    "last_success": "2026-12-22 11:58"
   },
   "mixed_recommendations": [],
   "mixed_replay": {
     "open": {
-      "fixtures": 0,
+      "fixtures": 3,
       "priced": 0,
       "entries": []
     },
     "listed": {
-      "fixtures": 0,
+      "fixtures": 1,
       "priced": 0,
       "entries": []
     }
@@ -17162,12 +17520,12 @@
     ]
   },
   "quota": {
-    "spent": 0,
-    "results": 0,
-    "remaining": null,
+    "spent": 22,
+    "results": 1,
+    "remaining": 7461,
     "limited": false,
     "day": "2026-12-22",
-    "today": 184,
+    "today": 207,
     "budget": 7500,
     "overdue": 1
   },
