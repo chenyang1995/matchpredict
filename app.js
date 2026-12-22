@@ -276,9 +276,12 @@ function renderSaleList(){
   const all=archivedFixtures();
   for(const r of saleRows().filter(onHome))all.set(issueKey(r),r);
   const rows=[...all.values()].sort((a,b)=>issueKey(a).localeCompare(issueKey(b)));
-  const days=[...new Set(rows.map(issueDate))].sort();
   const today=beijingToday();
-  if(!activeDay)activeDay=days.find(d=>d>=today)||days.at(-1)||today;
+  const days=[...new Set(rows.map(issueDate))].filter(day=>day>=shiftDay(today,-9)).sort().slice(-10);
+  if(!days.includes(activeDay)){
+    activeDay=days.find(d=>d>=today)||days.at(-1)||today;
+    calendarStart="";
+  }
   if(!calendarStart)calendarStart=shiftDay(activeDay,-2);
   saleDay.replaceChildren(...days.map(d=>new Option(d,d)));
   saleDay.value=activeDay;
@@ -308,7 +311,7 @@ function renderResults(){
   }
   const rows=[...map.values()].sort((a,b)=>a.match_no.localeCompare(b.match_no));
   closedMatches = new Set(rows.filter(r => r.result || r.void).map(issueKey));
-  const days=[...new Set(rows.map(issueDate))].sort().reverse(), prev=resultDay.value;
+  const days=[...new Set(rows.map(issueDate))].filter(day=>recentDate(day)).sort().reverse(), prev=resultDay.value;
   resultDay.replaceChildren(...days.map(d=>new Option(d,d)));
   if(days.includes(prev))resultDay.value=prev;
   document.getElementById("resultsList").innerHTML=rows.filter(r=>issueDate(r)===resultDay.value).map(r=>
@@ -684,19 +687,6 @@ function archiveListed() {
   });
   return [...map.values()];
 }
-function capListedByDate(rows) {
-  const groups = new Map();
-  rows.forEach((row) => {
-    const day = recordKey(row) || "";
-    if (!groups.has(day)) groups.set(day, []);
-    groups.get(day).push(row);
-  });
-  const kept = [];
-  groups.forEach((list) => {
-    kept.push(...list.slice().sort((a, b) => (b.confidence || 0) - (a.confidence || 0) || String(a.kickoff || "").localeCompare(String(b.kickoff || ""))).slice(0, 10));
-  });
-  return kept;
-}
 function parlayInListed(ticket, listed) {
   const day = recordKey(ticket);
   const pool = listed.filter((row) => recordKey(row) === day);
@@ -732,8 +722,7 @@ function shiftDay(key, delta) {
   day.setUTCDate(day.getUTCDate() + delta);
   return day.toISOString().slice(0, 10);
 }
-function inLastDays(row, days) {
-  const key = recordKey(row);
+function recentDate(key, days = 10) {
   if (!key) return false;
   const end = beijingToday();
   return key >= shiftDay(end, 1 - days) && key <= end;
@@ -799,11 +788,10 @@ function ticketState(ticket) {
 function renderHistory() {
   const mode = ((document.querySelector("#historyRateMode button.active") || {}).dataset || {}).mode || "listed";
   const archive = archiveListed();
-  const listed = capListedByDate(archive);
+  const listed = archive;
   const parlayMode = mode === "2" || mode === "3" || mode === "4";
   const kind = mode === "2" ? "2串1" : mode === "3" ? "3串1" : mode === "4" ? "4串1" : "";
   const title = parlayMode ? kind : mode === "single" ? "单场" : "上榜双向";
-  // Keep the original daily top ten for rates. Other stored rows are view-only.
   const records = parlayMode ? archiveParlays().filter(row => (row.kind || "2串1") === kind) : archive;
   const pool = [], others = [];
   for (const row of records) {
@@ -811,13 +799,10 @@ function renderHistory() {
     const target = counted ? pool : others;
     target.push(parlayMode ? settleTicket(row, counted ? listed : archive) : row);
   }
-  const dates = [...new Set(records.map(recordKey).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+  const dates = [...new Set(records.map(recordKey).filter(day=>recentDate(day)))].sort((a, b) => b.localeCompare(a));
   if (historyOpenDate && !dates.includes(historyOpenDate)) historyOpenDate = "";
-  const recent = parlayMode
-    ? pool.filter((row) => inLastDays(row, 15))
-    : listedForDate(pool.filter((row) => inLastDays(row, 15)), "all");
-  const recentRate = historyRate(mode, recent);
-  document.getElementById("historyStats").innerHTML = `<strong>${title} · 近 15 日中奖率</strong><span>${historyRateLine(recentRate)}</span>`;
+  const totalRate = historyRate(mode, parlayMode ? pool : listedForDate(pool, "all"));
+  document.getElementById("historyStats").innerHTML = `<strong>${title} · 累计中奖率</strong><span>${historyRateLine(totalRate)}</span>`;
   const body = document.getElementById("historyBody");
   if (!body) return;
   if (!historyOpenDate) {
@@ -912,108 +897,59 @@ function renderMatchSearch() {
     </article>`;
   }).join("");
 }
-let comparisonReplay;
-fetchLocalJson("comparison-backtest.json").then(result => {
-  comparisonReplay = result;
-  if (board) renderComparison();
-});
-function comparisonTable(stats, live) {
-  const ratio = (hits, all) => all ? (hits / all * 100).toFixed(1) + "%" : "—";
-  const rows = ["old", "new"].map((model, i) => {
-    const x = stats[model];
-    const label = live ? ["原模型", "七维模型"][i] : ["基础实力", "加状态和休息"][i];
-    if (!x) return "";
-    return `<tr><td>${label}</td><td>${ratio(x.single,stats.count)}</td><td>${ratio(x.dual,stats.count)}</td>
-      <td>${ratio(x.draw_hits,x.draws)}</td><td>${ratio(x.caught,x.surprises)}</td>
-      <td>${x.brier ?? "—"}</td><td>${x.stakes ? signedMoney(x.profit) : "—"}</td><td>${x.dual_cost?signedMoney(x.dual_net):"—"}</td></tr>`;
-  }).join("");
-  return `<div style="overflow-x:auto"><table><thead><tr><th>模型</th><th>单选</th><th>双选</th><th>识别平局</th><th>识别冷门</th><th>Brier ↓</th><th>单选净盈亏</th><th>双选净盈亏</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-function profileLine(p) {
-  const fields = [];
-  if (p.samples) fields.push(`近${p.samples}场场均 xG ${p.xg}，进球 ${p.goals}`);
-  if(p.on_target!=null)fields.push(`场均射正 ${p.on_target} · 射门转化 ${(p.conversion*100).toFixed(1)}%`);
-  if (p.lost != null) fields.push(`未首发或缺阵球员贡献占比 ${Math.round(p.lost*100)}%`);
-  if(p.absent?.length)fields.push("未首发或缺阵 "+p.absent.map(x=>safeName(x.name)+" "+x.share+"%").join("、"));
-  if(p.promoted?.length)fields.push("近期替补转首发 "+p.promoted.map(safeName).join("、"));
-  if (p.rotation != null) fields.push(`轮换 ${p.rotation} 人，首发延续 ${Math.round(p.continuity*100)}%`);
-  if (p.defense != null) fields.push(`防线重合 ${Math.round(p.defense*100)}%`);
-  if (p.minutes != null) fields.push(`首发搭档平均共同首发 ${p.minutes} 分钟`);
-  if (p.pairs != null) fields.push(`同俱乐部 ${p.pairs} 对`);
-  if (p.coach_days != null) fields.push(`主帅任职 ${p.coach_days} 天`);
-  if (p.rest != null) fields.push(`休息 ${p.rest} 天`);
-  if (!p.confirmed) fields.push("首发未确认");
-  return fields.join(" · ");
-}
-function renderComparison() {
-  const panel = document.getElementById("comparePanel");
-  const stats = board.comparison || {count:0, recent:[]};
-  const labels = ["主胜","平","客胜"];
-  const matches = stats.recent.map(pair => {
-    const picks = pair.new.map((value,i) => ({value, label:labels[i]})).sort((a,b) => b.value-a.value);
-    const outcome = pair.void ? "已作废" : pair.result || "待结算";
-    return `<details><summary>${pair.kickoff}　${pair.home} vs ${pair.away} · ${pair.tags.join(" · ")} · ${outcome}</summary>
-      原单选 / 双选　${pair.old_pick[0]} / ${pair.old_pick.join("或")}<br>
-      七维单选 / 双选　${picks[0].label} / ${picks.slice(0,2).map(p=>p.label).join("或")}　前两项相差 ${pair.gap} 个百分点<br>
-      ${picks.map(p=>p.label+" "+(p.value*100).toFixed(1)+"%").join("　")}<br>
-      ${pair.performance?`模型 / 市场 / 实战　${pair.model_pick} / ${pair.market_pick||"—"} / ${pair.performance.pick}<br>${pair.performance.risks.join(" · ")}<br>`:""}
-      主队 · ${profileLine(pair.profiles[0])}<br>客队 · ${profileLine(pair.profiles[1])}<br>
-      ${pair.notes.join(" · ")}<br>未单独调整 · ${pair.missing.join("、") || "无"}</details>`;
-  }).join("");
-  const replay = comparisonReplay ? `<details><summary>历史回测 · ${comparisonReplay.count} 场</summary>
-    仅有赛果和赛程，按周滚动训练。缺少赛前赔率、首发和机会数据，回测只比较基础实力与状态、休息修正。
-    ${comparisonTable(comparisonReplay,false)}</details>` : "";
-  panel.innerHTML = `<b>七维模型对照　已结算 ${stats.count} / 300 场</b>
-    ${stats.count ? comparisonTable(stats,true) : "<div>开赛前 90 分钟内首次扫描锁定两组预测，完场后计入统计。</div>"}
-    ${["old","new"].map((k,i)=>{
-       const a=stats[k];if(!a?.dual_cost)return "";
-       return `<p>${i?"七维":"原模型"}双选 · 支出 ${money(a.dual_cost)} · 返还 ${money(a.dual_return)} · 净额 ${signedMoney(a.dual_net)}<br>首选 / 实际　${labels.map(x=>x+" "+a.bias[x].n+"/"+a.bias[x].actual).join("　")}</p>`;
-    }).join("")}
-    ${matches}${replay}
-    <details><summary>统计口径</summary>平局和冷门按实际发生场次计算单选识别率。冷门指赛前去水概率低于 25% 的结果。Brier 越低越好。单选每场 ¥10，双选两项各 ¥10，只按命中项返还，用锁定的体彩赔率结算，缺赔率跳过。缺项沿用基础概率。累计 300 场后人工评估。</details>`;
-}
-
 for (const id of ["saleScope"]) {
   document.getElementById(id).addEventListener("change", renderRate);
 }
-function renderTrackRates(prefix, records) {
-  const scope = document.getElementById(prefix + "Scope");
-  const finished = records.filter(r => r.result && !r.void)
-    .sort((a,b) => (a.settled_at || a.kickoff).localeCompare(b.settled_at || b.kickoff));
-  const batches = Math.max(1, Math.ceil(finished.length / 100));
+function renderTrackRates() {
+  const scope = document.getElementById("saleScope");
+  const fixtures = new Map();
+  const history = storedHistory || {};
+  for (const row of [...saleRows(), ...(history.sale || []), ...(history.draws || [])]) {
+    if (!row.kickoff || !row.match_no) continue;
+    const key = issueKey(row);
+    const previous = fixtures.get(key) || {};
+    fixtures.set(key, {
+      ...previous, ...row,
+      result: row.result || previous.result,
+      score: row.score || previous.score,
+      void: row.void || previous.void,
+      // Only the saved pre-match forecast counts toward accuracy.
+      single: typeof row.single === "string" ? row.single : previous.single,
+      dual: row.dual || previous.dual
+    });
+  }
+  const all = [...fixtures.values()];
   const selected = scope.value;
-  scope.replaceChildren(new Option("最新 100 场分组", "latest"));
-  for (let i = batches - 2; i >= 0; i--) {
-    scope.add(new Option(`第 ${i+1} 组 · ${i*100+1}–${Math.min((i+1)*100,finished.length)} 场`, String(i)));
-  }
-  const dates = [...new Set(records.map(r => r.date))].sort().reverse();
-  const dayLabel = prefix === "sale" ? "推荐日" : "比赛日";
-  for (const date of dates) scope.add(new Option(dayLabel + " " + date, date));
-  if (selected) scope.value = selected;
-  if (!scope.value) scope.value = "latest";
-  const byDate = dates.includes(scope.value);
-  const pool = records;
-  const start = (scope.value === "latest" ? batches - 1 : Number(scope.value)) * 100;
-  const scoped = byDate ? pool.filter(r => r.date === scope.value.replace("old-", "")) : finished.slice(start, start+100).reverse();
-  const done = scoped.filter(r => r.result && !r.void);
-  const hit = (r, dual) => dual ? r.dual.includes(r.result) : r.single === r.result;
-  function rate(dual) {
-    const hits = done.filter(r => hit(r,dual)).length;
-    return done.length ? `${hits}/${done.length}（${(hits*100/done.length).toFixed(1)}%）` : "—";
-  }
-  const pending = (byDate ? scoped : records).filter(r => !r.result && !r.void).length;
-  const progress = byDate ? `当日已结算 ${done.length} 场` : `第 ${start/100+1} 组 · 已结算 ${done.length}/100 场`;
-  document.getElementById(prefix + "Summary").innerHTML = `${progress}　${byDate ? "当日" : "全部"}待结算 ${pending} 场<br><b>单选 ${rate(false)}　双选 ${rate(true)}</b>`;
-  const mark = (r,dual) => r.result ? (hit(r,dual) ? "中" : "未中") : "";
-  const rows = scoped.map(r => `<tr><td>${r.date}<br>${r.home} vs ${r.away}</td>
-    <td>${r.single} ${mark(r,false)}</td><td>${r.dual.join("或")} ${mark(r,true)}</td>
-    <td>${r.void ? "作废" : r.result ? (r.score || "") + " " + r.result : "待结算"}</td></tr>`).join("");
-  document.getElementById(prefix + "Results").innerHTML = rows ?
-    `<table class="sim-record"><thead><tr><th>${dayLabel} / 对阵</th><th>单选</th><th>双选</th><th>赛果</th></tr></thead><tbody>${rows}</tbody></table>`
-    : "暂无结算记录，可按日期查看场次。";
+  const dates = [...new Set(all.map(issueDate).filter(day=>recentDate(day)))].sort().reverse();
+  scope.replaceChildren(new Option("累计统计", "all"), ...dates.map(day=>new Option(day, day)));
+  scope.value = dates.includes(selected) ? selected : "all";
+  const scoped = scope.value === "all" ? all : all.filter(row=>issueDate(row) === scope.value);
+  const settled = scoped.filter(row=>row.result && !row.void);
+  const scored = settled.filter(row=>row.single && row.dual?.length === 2);
+  const hit = (row, dual) => dual ? row.dual?.includes(row.result) : row.single === row.result;
+  const rate = dual => {
+    const hits = scored.filter(row=>hit(row,dual)).length;
+    return scored.length ? `${hits}/${scored.length}（${(hits*100/scored.length).toFixed(1)}%）` : "—";
+  };
+  const voided = scoped.filter(row=>row.void).length;
+  const pending = scoped.length - settled.length - voided;
+  document.getElementById("saleSummary").innerHTML =
+    `体彩开售 ${scoped.length} 场 · 已有赛果 ${settled.length} 场 · 待赛果 ${pending} 场 · 作废 ${voided} 场<br>
+    已有赛果但缺赛前预测 ${settled.length-scored.length} 场<br><b>单选 ${rate(false)}　双向 ${rate(true)}</b>`;
+  const rows = scoped.filter(row=>recentDate(issueDate(row)))
+    .sort((a,b)=>issueKey(b).localeCompare(issueKey(a))).map(row=>{
+      const status = row.void ? "作废" : row.result ? `${row.score || ""} ${row.result}` : "待赛果";
+      const single = row.single || "—", dual = row.dual?.join("或") || "—";
+      return `<tr><td>${issueDate(row)}<br>${row.home} vs ${row.away}</td>
+        <td>${single}${row.result && row.single && !row.void ? (hit(row,false)?" 中":" 未中"):""}</td>
+        <td>${dual}${row.result && row.dual?.length && !row.void ? (hit(row,true)?" 中":" 未中"):""}</td><td>${status}</td></tr>`;
+    }).join("");
+  document.getElementById("saleResults").innerHTML = rows ?
+    `<table class="sim-record"><thead><tr><th>比赛日 / 对阵</th><th>单选</th><th>双向</th><th>赛果</th></tr></thead><tbody>${rows}</tbody></table>`
+    : "最近 10 天暂无逐场记录。";
 }
 function renderRate() {
-  renderTrackRates("sale", storedHistory?.sale || []);
+  renderTrackRates();
   renderDiagnostics();
   renderValidation();
 }
@@ -1253,7 +1189,7 @@ function simDayStats(orders) {
 }
 function simRecentOrders() {
   const end = beijingToday();
-  const start = shiftDay(end, -14);
+  const start = shiftDay(end, -9);
   return simOrders.filter((order) => {
     const day = orderDay(order);
     return day && day >= start && day <= end;
@@ -1280,7 +1216,7 @@ function updateSimSummary() {
   document.getElementById("totalPayout").textContent = money(payout);
   document.getElementById("totalProfit").textContent = (stats.profit >= 0 ? "+" : "") + money(stats.profit);
   const title = document.getElementById("simLedgerTitle");
-  if (title) title.textContent = simOpenDate ? `${simOpenDate} 统计与账本` : "近15日统计与账本";
+  if (title) title.textContent = simOpenDate ? `${simOpenDate} 统计与账本` : "近 10 日统计与账本";
 }
 function renderOrders() {
   const body = document.getElementById("ledgerRows");
@@ -1288,7 +1224,7 @@ function renderOrders() {
   simOrders.forEach((order) => {
     if (!order.date) order.date = orderDay(order);
   });
-  const dates = [...new Set(simOrders.map(orderDay).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+  const dates = [...new Set(simOrders.map(orderDay).filter(day=>recentDate(day)))].sort((a, b) => b.localeCompare(a));
   if (simOpenDate && !dates.includes(simOpenDate)) simOpenDate = "";
   if (!simOrders.length) {
     if (brief) brief.innerHTML = '<div class="history-empty">暂无记录，选择策略并进行模拟投入</div>';
@@ -1530,7 +1466,6 @@ function loadBoard() {
     renderBoard();
     renderHistory();
     renderMatchSearch();
-    renderComparison();
     renderRate();
     renderOrders();
     renderRefresh(data.beijing_now);
@@ -1553,7 +1488,6 @@ async function refreshResults() {
   renderHomeFixtures();
   renderHistory();
   renderMatchSearch();
-  renderComparison();
   renderRate();
   updateSimBook(settleSimOrders);
 }
@@ -1669,7 +1603,6 @@ setInterval(() => {
   renderRefresh(board && board.beijing_now);
   if (board && (board.primary || board.board)) {
     renderBoard();
-    renderComparison();
   }
 }, 60000);
 renderOrders();
@@ -1742,7 +1675,7 @@ function renderGoals(){
   const fixtures=new Map(saleRows().filter(onHome).map(r=>[issueKey(r),r]));
   for(const r of board.goal_fixtures||[])if(onHome(r))fixtures.set(issueKey(r),{...fixtures.get(issueKey(r)),...r});
   const all=Array.from(fixtures.values()).sort((a,b)=>issueKey(a).localeCompare(issueKey(b)));
-  const days=[...new Set(all.map(issueDate))],prev=goalDay.value;
+  const days=[...new Set(all.map(issueDate))].sort().slice(-10),prev=goalDay.value;
   goalDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
   if(days.includes(prev))goalDay.value=prev;
   const root=document.getElementById("goalsList");
@@ -1821,7 +1754,7 @@ function postMatch(game,picks){
   if(!p)return "<br>未保留完整赛前快照，无法核实失误原因。";
   const i=["主胜","平","客胜"].indexOf(game.result);
   if(i<0)return "";
-  const facts=[`赛前对照 · 七维给实际方向 ${(100*p.new[i]).toFixed(1)}%，原模型给 ${(100*p.old[i]).toFixed(1)}%`];
+  const facts=[`赛前七维模型给实际赛果方向 ${(100*p.new[i]).toFixed(1)}%`];
   if(i===1)facts.push(p.tags.includes("防平")||p.analysis?.draw_alert?"赛前已提示防平，所选方向未覆盖":"平局漏报");
   else if(p.tags.includes("冷门风险"))facts.push("赛前已有冷门预警");
   if(p.gap<12)facts.push("前两项仅差 "+p.gap+" 个百分点");
@@ -1853,7 +1786,6 @@ function renderValidation(){
   roi.innerHTML = `<h3>七维模型 · 上线后</h3>${replayRows(v.live)}
     <details><summary>全部赛前样本 · 含上线后</summary>
       <h3>七维模型</h3>${replayRows(v.new)}
-      <h3>原模型</h3>${replayRows(v.old)}
     </details>`;
   document.getElementById("diagnostics").insertAdjacentHTML("beforeend",list(v.review,{home:"七维首选主胜",actual_home:"实际主胜",low:"首选低于 1.50 · 命中",other:"首选 1.50 及以上 · 命中"})+
     "<p>以下仅统计新版临场锁定样本。冷门按实际结果去水概率低于 25% 计算。</p>"+list(v.review,{warn_draw:"防平提示命中",recall:"实际平局识别",cold:"冷门提示命中",cold_recall:"实际冷门识别",third:"实战独立判断命中",consensus:"三方一致 · 七维命中",split:"三方分歧 · 七维命中",thin:"资料不足 · 命中",rich:"资料较全 · 命中"}));
