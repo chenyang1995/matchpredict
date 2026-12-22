@@ -1275,7 +1275,7 @@ setInterval(() => {
     renderBoard();
   }
 }, 60000);
-loadBoard().catch(() => {
+loadBoard().then(openAccountLink).catch(() => {
   document.getElementById("saleList").innerHTML = `<div class="analysis">没有读到数据。</div>`;
 });
 if (location.hash === "#combos") {
@@ -1607,12 +1607,20 @@ function renderAccountReview(group){
   const a=group.accounts;
   if(!a?.rows?.length){box.innerHTML="";return}
   const n=a.rows.length;
-  const summary=(title,item)=>`<div><small>${title} · 命中 ${item.hit}/${n}</small>
+  const summary=(title,item,total=n)=>`<div><small>${title} · ${item.hit}/${total} · ${(100*item.hit/total).toFixed(1)}%</small>
     <strong>${signedMoney(item.net)}</strong><small>投入 ${money(item.cost)} · 返奖 ${money(item.gross)}</small></div>`;
   const ledger=board.ledger;
   const pending=ledger?.orders?.filter(o=>o.status==="待结算").reduce((s,o)=>s+o.stake,0)||0;
+  const compare=location.hash==="#simulation";
+  const cards=(compare?["listed","open"]:[mixedScope]).map(scope=>{
+    const account=board.mixed_replay[scope]?.accounts;
+    if(!account?.rows?.length)return "";
+    const title=scope==="listed"?"上榜":"全场";
+    return summary(title+"单向",account.one,account.rows.length)+summary(title+"双向",account.two,account.rows.length);
+  }).join("");
   box.innerHTML=`<h4>模拟账户 · 历史补算</h4>
-    <div class="account-pair">${summary("单向",a.one)}${summary("双向",a.two)}</div>
+    <div class="account-pair">${cards}</div>
+    <h4>${mixedScope==="listed"?"上榜":"全场"}明细</h4>
     <p>${a.count} 场赛果 · 已试算 ${n} 场 · 缺方向或赔率 ${a.count-n} 场。每场 100 元，双向各 50 元。含未开放单关的比赛，仅供对照，不重复入账。百场验证只计有赛前记录和开售资格的玩法。</p>
     <details><summary>查看逐场盈亏</summary>${a.rows.map(r=>`<p><b>${safeName(r.game)}</b> · ${r.result}<br>单向 ${r.single} ${signedMoney(r.one-100)}　双向 ${r.dual.join("/")} ${signedMoney(r.two-100)}</p>`).join("")}</details>
     ${ledger?`<details><summary>原模拟账本 · 余额 ${money(ledger.balance)}</summary><p>全站共 ${ledger.orders.length} 笔 · 初始 ${money(ledger.initial)} · 累计投入 ${money(ledger.invested)} · 待结算 ${money(pending)} · 返奖 ${money(ledger.payout)} · 已结算盈亏 ${signedMoney(ledger.payout-ledger.invested+pending)}</p></details>`:""}`;
@@ -1861,3 +1869,12 @@ document.querySelectorAll("[data-market-view]").forEach(button=>button.addEventL
   });
   renderGoals();
 }));
+
+
+function openAccountLink(){
+  if(location.hash==="#simulation")document.querySelector('.nav button[data-page="sim"]').click();
+}
+window.addEventListener("hashchange",()=>{
+  openAccountLink();
+  if(board.mixed_replay)renderMixedResults();
+});
