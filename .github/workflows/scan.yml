@@ -4,9 +4,9 @@ on:
     branches: [main]
     paths: ['pipeline.py', 'build_search.py']
   schedule:
-    # 每小时第 15 分做完整扫描。第 5、25、45 分只结算已完场，避免比赛结束了还挂着未完赛。
-    - cron: "15 * * * *"
-    - cron: "5,25,45 * * * *"
+    # 每小时第 15、45 分完整扫描，第 5、25 分补结算。
+    - cron: "15,45 * * * *"
+    - cron: "5,25 * * * *"
   workflow_dispatch:
     inputs:
       refresh_lottery:
@@ -34,7 +34,7 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           REFRESH_LOTTERY: ${{ github.event.inputs.refresh_lottery }}
-          SETTLE_ONLY: ${{ github.event.inputs.settle_only || (github.event.schedule == '5,25,45 * * * *' && 'true') || '' }}
+          SETTLE_ONLY: ${{ github.event.inputs.settle_only || (github.event.schedule == '5,25 * * * *' && 'true') || '' }}
         run: python pipeline.py
       - name: Commit data
         run: |
