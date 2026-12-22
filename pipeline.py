@@ -12,8 +12,8 @@ import comparison
 import validation
 from statistics import mean
 import match_analysis
+import mixed_replay
 import goals
-import direction_feed
 import math
 import os
 import re
@@ -2032,7 +2032,6 @@ def settle_only():
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
-    direction_feed.restore(history,ledger)
     board_doc = load("board.json", {})
     if not key:
         raise SystemExit("未配置 API_FOOTBALL_KEY，不能结算完场")
@@ -2051,9 +2050,9 @@ def settle_only():
     update_health(board_doc, previous, count, {**board_doc.get("sources", {}), "results": source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
-    samples = direction_feed.observe(history.get("direction",[]), key, now_cst(), api_get)
-    direction_feed.emit(history,ledger,board_doc,samples)
-    ledger["desk"]["updated_at"] = iso(now_cst())
+    mixed_replay.lock_recommendations(board_doc,history,now_cst())
+    board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
+    board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
     save("history.json", history)
@@ -2073,7 +2072,6 @@ def main():
     force_lottery = os.environ.get("REFRESH_LOTTERY", "").lower() in ("1", "true", "yes")
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
-    direction_feed.restore(history,ledger)
     previous_board = load("board.json", {})
     odds_state = load("odds_state.json", {})
     geo_cache = load("geo_cache.json", {})
@@ -2442,38 +2440,6 @@ def main():
             "legs": [public(leg) for leg in legs],
         }
 
-    candidates = []
-    audit = {}
-    if key and fixtures:
-        known = {r["api_fixture_id"] for r in history.get("direction", [])}
-        # Use only the independent fixture feed. Rotate through the pool within
-        # the existing eight detailed evaluations per full scan.
-        available = [f for f in direction_candidates(fixtures) if f["fixture"]["id"] not in known]
-        if sum(not r.get("settled") and not match_started(r) for r in history.get("direction",[]))>=DIRECTION_CAP:
-            available=[]
-        checked = history.get("direction_checked", {})
-        available.sort(key=lambda f: checked.get(str(f["fixture"]["id"]), ""))
-        history["direction_checked"] = {
-            str(f["fixture"]["id"]): checked.get(str(f["fixture"]["id"]), "") for f in available
-        }
-        for fixture in available[:8]:
-            fid = fixture["fixture"]["id"]
-            history["direction_checked"][str(fid)] = iso(now_cst())
-            try:
-                row = score_direction(fixture, key, geo_cache, table_cache, squad_cache, book, recent_cache)
-                if row.get("single_pick"):
-                    audit[str(fid)] = row["single_pick"][0]
-                if row.get("single_rate", 0) < 48:
-                    continue
-                row["book_odds"] = fetch_book_odds(fid, key)
-                candidate = independent_direction(row, fixture["league"]["id"])
-                if candidate:
-                    candidates.append(candidate)
-            except (ValueError, KeyError, TypeError, OSError) as exc:
-                print("direction skipped", fid, type(exc).__name__)
-    select_directions(history, candidates, now_cst())
-    history["_direction_audit"] = audit
-    direction_rows = [r for r in history.get("direction", []) if not r.get("settled") and not r.get("void")]
     singles = [public(item) for item in scored if item["single"]]
     record_day = now_cst().strftime("%Y-%m-%d")
     if "draws" not in history:
@@ -2618,15 +2584,17 @@ def main():
     if lottery:
         goals.publish(board_doc,pools)
         if not sources["lottery"].get("cached"):
+            mixed_replay.capture(board_doc,history,now_cst())
+        if not sources["lottery"].get("cached"):
             validation.lock_markets(history,board_doc,now_cst())
     elif previous_board.get("goal_fixtures"):
         board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
-    samples = direction_feed.observe(history.get("direction",[]), key, now_cst(), api_get)
-    direction_feed.emit(history,ledger,board_doc,samples)
-    ledger["desk"]["updated_at"] = iso(now_cst())
+    mixed_replay.lock_recommendations(board_doc,history,now_cst())
+    board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
+    board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
     save("history.json", history)
@@ -2634,7 +2602,7 @@ def main():
     save("odds_state.json", odds_state)
     if book:
         book.save()
-    print(f"board matches={len(scored)} primary={len(primary)} secondary={len(secondary)} direction={len(direction_rows)} api={sources['api_football']['message']}")
+    print(f"board matches={len(scored)} primary={len(primary)} secondary={len(secondary)} api={sources['api_football']['message']}")
 
 
 if __name__ == "__main__":

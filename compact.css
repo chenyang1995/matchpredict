@@ -146,12 +146,6 @@ body :is(#saleList,#primary) .featured-footer .resultmark {flex-direction:row;mi
 
 
 /* A keeps the blue palette and adds orange to a few controls. */
-[data-theme="orange"] #deskLink {
-  color: #ffb268;
-  border-color: #86542e;
-  background: #352218;
-}
-[data-theme="orange"] #deskLink svg {color:#ffb268}
 [data-theme="orange"] body .nav button.active {box-shadow:inset 0 0 0 1px #d48745}
 [data-theme="orange"] body .nav button.active::before {background:#ff9b50}
 [data-theme="orange"] #saleList .resultmark .star {box-shadow:0 0 0 1px #ffb86b}
@@ -218,3 +212,27 @@ body :is(#saleList,#primary) .featured-footer .resultmark {flex-direction:row;mi
 }
 #compactTabs {grid-template-columns:repeat(3,minmax(0,1fr))}
 #todayPage .switcher {grid-template-columns:repeat(2,minmax(0,1fr))}
+
+#rateDashboard {margin:14px 0}
+#rateDashboard p {color:var(--soft);font-size:13px}
+#rateCards {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.rate-card {padding:12px;border:1px solid var(--line);border-radius:10px;display:grid;gap:4px;background:var(--tile)}
+.rate-card strong {font-size:24px;color:var(--gold)}
+.rate-card small {color:var(--soft)}
+.draw-badge {width:fit-content;max-width:100%;margin-block:3px}
+
+#mixedSimulation {margin:12px 0}
+#mixedSimulation h3 {margin:0 0 8px}
+.mixed-table {overflow:auto}
+.mixed-table table {min-width:520px}
+.mixed-table th[scope=row] {text-align:left}
+.mixed-table small,.mixed-leg small {display:block;color:var(--soft);font-weight:400}
+.mixed-ticket {padding:12px 0;border-top:1px solid var(--line)}
+.mixed-ticket strong {color:var(--gold)}
+.mixed-leg {margin:6px 0;padding:8px;border-radius:8px;background:var(--tile)}
+.mixed-ticket button {margin-top:8px}
+.game-note {color:var(--soft);font-size:12px;line-height:1.65}
+
+.goal-prices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.goal-prices span {background:var(--tile);border:1px solid var(--line);padding:5px;text-align:center;border-radius:5px}
+.goal-prices small {display:block;color:var(--soft)}

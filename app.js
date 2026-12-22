@@ -59,7 +59,6 @@ showMatchView();
 let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
 let recoveredParlays = [];
 let storedHistory = null;
-let historyOpenDate = "";
 let simOpenDate = "";
 let matchSearchRows = [];
 function renderBoard() {
@@ -164,12 +163,12 @@ function fixtureLine(r,on,listed=false) {
   const info = r.reason || [r.context,r.injury,r.weather,r.lineup].filter(Boolean).join("。") || "暂无详细资料";
   const probs = ["主胜","平","客胜"].map(name=>`${name} ${r.points?.[name]??"—"}%`).join("　");
   const featured = on && !r.archived;
-  const drawBadge = featured ? drawWarning(r) : "";
+  const drawBadge = !r.archived && onHome(r) ? drawWarning(r) : "";
   const singleBadge = !r.archived && r.single === true
     ? '<small class="lottery-single" title="体彩胜平负支持单场投注">体彩单关</small>'
     : "";
   return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}${featured?" featured-fixture":""}">
-    ${featured ? rankedSummary(r, choices, drawBadge, singleBadge) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"",singleBadge)}
+    ${featured ? rankedSummary(r, choices, drawBadge, singleBadge) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"",singleBadge,drawBadge)}
     <div class="explanation">
       <p>${r.kickoff}　${r.league||""}　${r.score||""} ${r.result||""}　${on?"上榜":"未上榜"}</p>
       <p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?r.why_out||r.reason||"当时未保存理由":reason}</p>
@@ -218,9 +217,9 @@ function rankedSummary(row, choices, drawBadge, singleBadge="") {
     <span class="featured-footer"><span class="compactpick">${choices}</span><span class="resultmark">${row.confidence!=null?row.confidence+"分":""} <span class="star">★ 上榜</span></span></span>
   </summary>`;
 }
-function compactSummary(r,on,choices,state="",singleBadge=""){
+function compactSummary(r,on,choices,state="",singleBadge="",drawBadge=""){
   return `<summary><span class="clockcode">${r.match_no}<b>${kickTime(r)}</b></span>
-    <span class="matchbody"><strong>${r.home} <em>VS</em> ${r.away}</strong>${singleBadge}<span class="compactpick">${choices}</span></span>
+    <span class="matchbody"><strong>${r.home} <em>VS</em> ${r.away}</strong>${singleBadge}<span class="compactpick">${choices}</span>${drawBadge}</span>
     <span class="resultmark">${state|| (r.confidence!=null?r.confidence+"分":"")}${on?'<span class="star">★ 上榜</span>':'<i>›</i>'}</span></summary>`;
 }
 const searchToggle=document.getElementById("searchToggle");
@@ -269,7 +268,7 @@ function drawWarning(row) {
   if (!(probability > 0 && probability <= 100)) return "";
   const reasons = (row.analysis?.reasons || []).filter(reason => reason !== "七维模型提示防平").slice(0,2);
   if (row.pick?.length === 2 && !row.pick.includes("平")) reasons.push("双选未覆盖平局");
-  return `<span class="draw-badge"><b>⚠ 留意平局 ${probability}%</b>${reasons.length?`<small>${reasons.join(" · ")}</small>`:""}</span>`;
+  return `<span class="draw-badge"><b>⚠ 可能平 ${probability}%</b>${reasons.length?`<small>${reasons.join(" · ")}</small>`:""}</span>`;
 }
 function renderSaleList(){
   const keys=new Set(fullListing().filter(onHome).map(issueKey));
@@ -757,7 +756,10 @@ function rateText(hits, settled) {
   return `命中 ${hits}　未中 ${settled - hits}　中奖率 ${(hits / settled * 100).toFixed(1)}%`;
 }
 function findListed(listed, leg, date) {
-  const rows = listed.filter((row) => (leg.api_fixture_id && row.api_fixture_id === leg.api_fixture_id) || (row.match_no === leg.match_no && row.home === leg.home));
+  const rows = listed.filter(row => {
+    if (leg.api_fixture_id && row.api_fixture_id) return row.api_fixture_id === leg.api_fixture_id;
+    return row.match_no === leg.match_no && row.home === leg.home && (!leg.kickoff || row.kickoff === leg.kickoff);
+  });
   if (date) {
     const same = rows.find((row) => recordKey(row) === date);
     if (same) return same;
@@ -785,70 +787,6 @@ function ticketState(ticket) {
   if (!ticket.settled) return ticket.phase || "未开赛";
   return ticket.hit ? "中" : "未中";
 }
-function renderHistory() {
-  const mode = ((document.querySelector("#historyRateMode button.active") || {}).dataset || {}).mode || "listed";
-  const archive = archiveListed();
-  const listed = archive;
-  const parlayMode = mode === "2" || mode === "3" || mode === "4";
-  const kind = mode === "2" ? "2串1" : mode === "3" ? "3串1" : mode === "4" ? "4串1" : "";
-  const title = parlayMode ? kind : mode === "single" ? "单场" : "上榜双向";
-  const records = parlayMode ? archiveParlays().filter(row => (row.kind || "2串1") === kind) : archive;
-  const pool = [], others = [];
-  for (const row of records) {
-    const counted = parlayMode ? parlayInListed(row, listed) : listed.includes(row);
-    const target = counted ? pool : others;
-    target.push(parlayMode ? settleTicket(row, counted ? listed : archive) : row);
-  }
-  const dates = [...new Set(records.map(recordKey).filter(day=>recentDate(day)))].sort((a, b) => b.localeCompare(a));
-  if (historyOpenDate && !dates.includes(historyOpenDate)) historyOpenDate = "";
-  const totalRate = historyRate(mode, parlayMode ? pool : listedForDate(pool, "all"));
-  document.getElementById("historyStats").innerHTML = `<strong>${title} · 累计中奖率</strong><span>${historyRateLine(totalRate)}</span>`;
-  const body = document.getElementById("historyBody");
-  if (!body) return;
-  if (!historyOpenDate) {
-    const buttons = dates.map((day) => {
-      const rows = pool.filter((row) => recordKey(row) === day);
-      const rate = historyRate(mode, rows);
-      return `<button type="button" data-date="${day}"><b>${day}</b><span>${historyRateLine(rate)}</span></button>`;
-    }).join("");
-    body.innerHTML = `<div class="history-days">${buttons || `<div class="history-empty">还没有按日期记下的记录</div>`}</div>`;
-    return;
-  }
-  const forDay = rows => rows.filter(row => recordKey(row) === historyOpenDate)
-    .sort((a,b) => String(b.kickoff || "").localeCompare(String(a.kickoff || "")));
-  const visible = forDay(pool);
-  const extra = forDay(others);
-  const dayRate = historyRate(mode, visible);
-  const options = dates.map((day) => `<option value="${day}"${day === historyOpenDate ? " selected" : ""}>${day}</option>`).join("");
-  function historyCard(row, source) {
-    const legs=parlayMode ? row.legs||[] : [row];
-    const state=parlayMode?ticketState(row):resultState(row,mode);
-    const misses=[];
-    const detail=legs.map((leg,i)=>{
-      const game=parlayMode?findListed(source,leg,row.date)||leg:row;
-      const picks=parlayMode?row.picks?.[i]||leg.pick||[]:shownPick(row,mode);
-      const verdict=game.result?(picks.includes(game.result)?"命中":"未中 · 选择未覆盖"+game.result):matchPhase(game);
-      const forecast = matchSearchRows.find(r=>r.date===row.date && r.home===leg.home && r.away===leg.away && r.match_no===leg.match_no);
-      const missed = game.result && !picks.includes(game.result);
-      if (missed && !game.void && picks.length) {
-        const home=picks.includes("主胜"), away=picks.includes("客胜");
-        const name=home!==away ? (home?leg.home:leg.away) : leg.home+" vs "+leg.away;
-        misses.push(`<span class="miss"><b>${name} 未中</b>　预测 ${picks.join("或")} · 实际 ${game.score||""} ${game.result}</span>`);
-      }
-      const review = missed ? postMatch(game,picks)+(forecast?.single_rate ? `<br>赛前单选 ${forecast.pick?.[0]||""} ${forecast.single_rate}%${forecast.reason?" · "+forecast.reason:""}`:""):"";
-      return `<p>${game.kickoff||leg.kickoff||""}　${leg.match_no||""} ${leg.home} vs ${leg.away}　综合分 ${game.confidence??leg.confidence??"—"}　预测 ${picks.join("或")||"—"}　${game.score||""} ${game.result||""}　<b>${verdict}</b>${review}</p>`;
-    }).join("");
-    const names = legs.map(l=>l.home+" vs "+l.away).join(" / ") || (row.api_fixture_ids||[]).join(" / ") || kind;
-    const meta = parlayMode ? "" : `<small class="history-meta">${row.kickoff||""}　${row.match_no||""}　综合分 ${row.confidence??"—"}　预测 ${shownPick(row,mode).join("或")||"—"}　赛果 ${row.score||"—"} ${row.result||""}</small>`;
-    return `<details class="sheet"><summary>${names}　<b>${misses.length && !row.settled && parlayMode?"整票待结算":state}</b>${meta}${misses.join("")}</summary>${detail||"缺少逐场记录"}</details>`;
-  }
-  let table = visible.map(row => historyCard(row, listed)).join("");
-  if (extra.length) {
-    table += `<section id="otherRecords"><h3>其他存档 · ${extra.length} ${parlayMode?"张":"场"} <small>不计入中奖率</small></h3>${extra.map(row => historyCard(row,archive)).join("")}</section>`;
-  }
-  body.innerHTML = `<div class="history-daybar"><label class="date-select">日期<select id="historyDate" aria-label="日期">${options}</select></label><button type="button" class="history-back" data-back="1">返回日期</button><span>${historyRateLine(dayRate)}</span></div>${table}`;
-}
-
 function searchListedPick(row) {
   const single = row.pick || [];
   const dual = row.dual && row.dual.length ? row.dual : single;
@@ -897,15 +835,11 @@ function renderMatchSearch() {
     </article>`;
   }).join("");
 }
-for (const id of ["saleScope"]) {
-  document.getElementById(id).addEventListener("change", renderRate);
-}
-function renderTrackRates() {
-  const scope = document.getElementById("saleScope");
-  const fixtures = new Map();
+function renderRate() {
   const history = storedHistory || {};
+  const fixtures = new Map();
   for (const row of [...saleRows(), ...(history.sale || []), ...(history.draws || [])]) {
-    if (!row.kickoff || !row.match_no) continue;
+    if (!row.kickoff || !row.match_no || !recentDate(issueDate(row),15)) continue;
     const key = issueKey(row);
     const previous = fixtures.get(key) || {};
     fixtures.set(key, {
@@ -913,86 +847,72 @@ function renderTrackRates() {
       result: row.result || previous.result,
       score: row.score || previous.score,
       void: row.void || previous.void,
-      // Only the saved pre-match forecast counts toward accuracy.
       single: typeof row.single === "string" ? row.single : previous.single,
       dual: row.dual || previous.dual
     });
   }
   const all = [...fixtures.values()];
-  const selected = scope.value;
-  const dates = [...new Set(all.map(issueDate).filter(day=>recentDate(day)))].sort().reverse();
-  scope.replaceChildren(new Option("累计统计", "all"), ...dates.map(day=>new Option(day, day)));
-  scope.value = dates.includes(selected) ? selected : "all";
-  const scoped = scope.value === "all" ? all : all.filter(row=>issueDate(row) === scope.value);
-  const settled = scoped.filter(row=>row.result && !row.void);
-  const scored = settled.filter(row=>row.single && row.dual?.length === 2);
-  const hit = (row, dual) => dual ? row.dual?.includes(row.result) : row.single === row.result;
-  const rate = dual => {
-    const hits = scored.filter(row=>hit(row,dual)).length;
-    return scored.length ? `${hits}/${scored.length}（${(hits*100/scored.length).toFixed(1)}%）` : "—";
-  };
-  const voided = scoped.filter(row=>row.void).length;
-  const pending = scoped.length - settled.length - voided;
-  document.getElementById("saleSummary").innerHTML =
-    `体彩开售 ${scoped.length} 场 · 已有赛果 ${settled.length} 场 · 待赛果 ${pending} 场 · 作废 ${voided} 场<br>
-    已有赛果但缺赛前预测 ${settled.length-scored.length} 场<br><b>单选 ${rate(false)}　双向 ${rate(true)}</b>`;
-  const rows = scoped.filter(row=>recentDate(issueDate(row)))
-    .sort((a,b)=>issueKey(b).localeCompare(issueKey(a))).map(row=>{
-      const status = row.void ? "作废" : row.result ? `${row.score || ""} ${row.result}` : "待赛果";
-      const single = row.single || "—", dual = row.dual?.join("或") || "—";
-      return `<tr><td>${issueDate(row)}<br>${row.home} vs ${row.away}</td>
-        <td>${single}${row.result && row.single && !row.void ? (hit(row,false)?" 中":" 未中"):""}</td>
-        <td>${dual}${row.result && row.dual?.length && !row.void ? (hit(row,true)?" 中":" 未中"):""}</td><td>${status}</td></tr>`;
-    }).join("");
-  document.getElementById("saleResults").innerHTML = rows ?
-    `<table class="sim-record"><thead><tr><th>比赛日 / 对阵</th><th>单选</th><th>双向</th><th>赛果</th></tr></thead><tbody>${rows}</tbody></table>`
-    : "最近 10 天暂无逐场记录。";
-}
-function renderRate() {
-  renderTrackRates();
-  renderDiagnostics();
+  const settled = all.filter(row=>row.result && !row.void);
+  const single = settled.filter(row=>row.single);
+  const dual = settled.filter(row=>row.dual?.length===2);
+  const goalCounts=[0,0], lineCounts=[0,0];
+  for (const lock of history.market_locks || []) {
+    const result = fixtures.get(issueKey(lock));
+    if (!result || result.void || result.home!==lock.home || result.away!==lock.away) continue;
+    const score = /^(\d+):(\d+)$/.exec(result.score || "");
+    if (!score) continue;
+    const [, home, away] = score.map(Number);
+    const goal = lock.goal, line = lock.line;
+    if (Number.isInteger(goal?.span)) {
+      goalCounts[1]++;
+      if (home + away === goal.span || home + away === goal.span+1) goalCounts[0]++;
+    }
+    if (Number.isInteger(line?.value) && [0,1,2].includes(line.pick)) {
+      lineCounts[1]++;
+      const adjusted = home+line.value-away;
+      if ((adjusted>0 ? 0 : adjusted===0 ? 1 : 2) === line.pick) lineCounts[0]++;
+    }
+  }
+  const archive = archiveListed();
+  const tickets = archiveParlays().filter(row=>recentDate(recordKey(row),15));
+  const cards = [
+    ["单向",single.filter(row=>row.single===row.result).length,single.length,"场"],
+    ["双向",dual.filter(row=>row.dual.includes(row.result)).length,dual.length,"场"],
+    ["进球数区间",...goalCounts,"场"],
+    ["让球胜平负",...lineCounts,"场"]
+  ];
+  for (const size of [2,3,4]) {
+    const label = size+"串1";
+    const pairs = tickets.filter(row=>(row.kind || "2串1")===label)
+      .map(row=>settleTicket(row,archive)).filter(row=>row.settled);
+    cards.push([label,pairs.filter(row=>row.hit).length,pairs.length,"组"]);
+    const mixed=board.mixed_rates?.[size];
+    cards.push(["混合 "+label,mixed?.[0]||0,mixed?.[1]||0,"组"]);
+  }
+  const voided = all.filter(row=>row.void).length;
+  document.getElementById("saleSummary").textContent =
+    `体彩开售 ${all.length} 场 · 已有赛果 ${settled.length} 场 · 待赛果 ${all.length-settled.length-voided} 场 · 作废 ${voided} 场`;
+  document.getElementById("rateCards").innerHTML = cards.map(([label,hits,count,unit])=>
+    `<article class="rate-card"><span>${label}</span><strong>${count?(100*hits/count).toFixed(1)+"%":"—"}</strong>
+      <small>命中 ${hits} / 已结算 ${count} ${unit}</small></article>`).join("");
+  renderMixedResults();
   renderValidation();
 }
 const matchSearch = document.getElementById("matchSearch");
 if (matchSearch) matchSearch.addEventListener("input", renderMatchSearch);
-const historyRateMode = document.getElementById("historyRateMode");
-if (historyRateMode) historyRateMode.addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-mode]");
-  if (!button) return;
-  historyRateMode.querySelectorAll("button").forEach((item) => item.classList.toggle("active", item === button));
-  renderHistory();
-});
-const historyBody = document.getElementById("historyBody");
-if (historyBody) historyBody.addEventListener("click", (event) => {
-  const back = event.target.closest("[data-back]");
-  if (back) {
-    historyOpenDate = "";
-    renderHistory();
-    return;
-  }
-  const day = event.target.closest("button[data-date]");
-  if (!day) return;
-  historyOpenDate = day.dataset.date;
-  renderHistory();
-});
-if (historyBody) historyBody.addEventListener("change", (event) => {
-  if (event.target.id !== "historyDate") return;
-  historyOpenDate = event.target.value;
-  renderHistory();
-});
 document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll(".nav button").forEach((item) => item.classList.toggle("active", item === btn));
   const page = btn.dataset.page;
   document.querySelectorAll(".nav button").forEach(item=>item===btn?item.setAttribute("aria-current","page"):item.removeAttribute("aria-current"));
   window.scrollTo(0,0);
-  if (page === "goals" || page === "line") { if(marketKind!==page)marketOnly.checked=false;marketKind=page;renderGoals(); }
+  if (page === "goals") renderGoals();
   if (page === "sim") {loadSim();fillSimChoices();renderOrders();}
   if (["history","sim"].includes(page)) refreshResults();
   document.getElementById("homePage").style.display = page === "home" ? "" : "none";
 
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
-  document.getElementById("goalsPage").hidden = page !== "goals" && page !== "line";
+  document.getElementById("goalsPage").hidden = page !== "goals";
 }));
 let simBalance = 1000, simInvested = 0, simCount = 0, simStrategy = "单场模拟";
 let simOrders = [], dailyAutoInvested = 0;
@@ -1121,6 +1041,10 @@ function settleSimOrders() {
       const row = settledOf(leg);
       if (!row) return "";
       if (row.voided || row.result === "无效") return "无效";
+      if (leg.market==="ttg") {
+        const score = /^(\d+):(\d+)$/.exec(row.score || "");
+        return score ? String(Math.min(7,Number(score[1])+Number(score[2]))) : "";
+      }
       if(leg.line!=null){
         const score=/^(\d+):(\d+)$/.exec(row.score||"");
         if(!score)return "";
@@ -1161,6 +1085,9 @@ function settleSimOrders() {
       });
       if (won && sps.length) payout += oneBetPrize(sps) * (order.multiple || 1);
     });
+    if (order.legs.some(leg=>leg.market)) {
+      payout *= order.legs.filter(leg=>leg.voided).reduce((count,leg)=>count*leg.names.length,1);
+    }
     order.payout = officialRound(payout);
     order.status = order.payout > 0 ? "中奖" : "未中";
     order.profit = officialRound(order.payout - order.stake);
@@ -1464,7 +1391,6 @@ function loadBoard() {
     matchSearchRows = history?.search || (Array.isArray(searchRows) ? searchRows : []);
     renderResults();
     renderBoard();
-    renderHistory();
     renderMatchSearch();
     renderRate();
     renderOrders();
@@ -1486,7 +1412,6 @@ async function refreshResults() {
   matchSearchRows = history.search || matchSearchRows;
   renderResults();
   renderHomeFixtures();
-  renderHistory();
   renderMatchSearch();
   renderRate();
   updateSimBook(settleSimOrders);
@@ -1595,7 +1520,7 @@ function rotatePoster(now) {
 }
 function applyDailyTheme() {
   rotatePoster(Date.now());
-  document.documentElement.dataset.theme=Math.floor((Date.now()+28800000)/86400000)%2?"blue":"mint";
+
 }
 applyDailyTheme();
 setInterval(() => {
@@ -1664,13 +1589,15 @@ function analysisDetail(r){
     <p>${r.injury||"暂无伤停信息"}　首发${r.lineup||"待确认"}</p>
   </div>`;
 }
-const deskLink=document.getElementById("deskLink");
-if(location.hostname==="127.0.0.1" || location.hostname==="localhost")deskLink.search="?preview=1";
 const goalDay=document.getElementById("goalDay"),marketOnly=document.getElementById("marketOnly");
 let marketKind="goals";
 goalDay.onchange=marketOnly.onchange=renderGoals;
 function renderGoals(){
   const line=marketKind==="line", title=line?"让球":"进球数";
+  const mixed = marketKind === "mixed";
+  document.getElementById("marketTitle").textContent="玩法分析";
+  document.getElementById("mixedRecommendations").hidden=!mixed;
+  document.getElementById("marketCards").hidden=mixed;
   const stats=board.validation?.markets?.[line?"rank_line":"rank_goal"];
   const fixtures=new Map(saleRows().filter(onHome).map(r=>[issueKey(r),r]));
   for(const r of board.goal_fixtures||[])if(onHome(r))fixtures.set(issueKey(r),{...fixtures.get(issueKey(r)),...r});
@@ -1678,12 +1605,12 @@ function renderGoals(){
   const days=[...new Set(all.map(issueDate))].sort().slice(-10),prev=goalDay.value;
   goalDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
   if(days.includes(prev))goalDay.value=prev;
+  if (mixed) { renderMixedRecommendations(); return; }
   const root=document.getElementById("goalsList");
   const open=new Set([...root.querySelectorAll("[open]")].map(x=>x.dataset.id));
   const group=all.filter(r=>!goalDay.value||issueDate(r)===goalDay.value);
   const ranked=r=>line?r.line_ranked:r.goal_ranked;
   const visible=group.filter(r=>!marketOnly.checked||ranked(r));
-  document.getElementById("marketTitle").textContent=title+"推荐";
   document.getElementById("goalCount").innerHTML=`共 ${group.length} 场　<b>上榜 ${group.filter(ranked).length} 场</b>`;
   document.getElementById("marketRate").textContent=title+"上榜命中率　"+(stats?.[1]?`${stats[0]}/${stats[1]} · ${(100*stats[0]/stats[1]).toFixed(1)}%`:"待结算")+"　·　查看规则";
   document.getElementById("marketRules").textContent=(line?"主队进球加让球数后比较。模型首选至少 45%，领先至少 10 个百分点且与最低赔率方向一致才上榜。":"相邻两档进球数合计概率至少 45%，球队模型与体彩赔率估算的首选区间相同才上榜。3 球及以上包含刚好 3 球。")+"仅按本玩法首次上榜方向统计，常规时间含补时。";
@@ -1702,6 +1629,8 @@ function renderGoals(){
       choices=`<b>${a.span}–${a.span+1} 球 ${a.span_pct}%</b><span>${side} ${Math.max(low,100-low).toFixed(1)}%</span>`;
       detail=`<p>3 球以下（0–2 球）${low.toFixed(1)}%　·　3 球及以上 ${(100-low).toFixed(1)}%</p>
         <div class="goal-chart">${a.totals.map((n,i)=>`<div><small>${n}%</small><i style="height:${n*2}px" class="${i===a.span||i===a.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("")}</div>
+        ${r.lottery_pools?.ttg?.prices ? `<div class="goal-prices">${r.lottery_pools.ttg.prices.map((price,i)=>
+          `<span><strong>${mixedPickName("ttg",i)}</strong><small>${price.toFixed(2)}</small></span>`).join("")}</div>`:""}
         <p>${a.source==="market"?"按体彩八档赔率估算":a.expected?"球队模型 · 预期进球 "+a.expected.join(" / "):"球队模型"}${r.market_span!=null?"　市场 "+r.market_span+"–"+(r.market_span+1)+" 球":""}</p>`;
     }
     return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
@@ -1710,23 +1639,6 @@ function renderGoals(){
   }).join("")||(group.length?"当前没有上榜场次":"暂无待开赛场次");
 }
 
-function renderDiagnostics(){
-  const scores=new Map((storedHistory?.draws||[]).filter(r=>r.result&&!r.void).map(r=>[r.api_fixture_id,r.result]));
-  const all=(storedHistory?.diagnostics||[]).filter(r=>r.analysis?.draw!=null);
-  const done=all.filter(r=>scores.has(r.api_fixture_id));
-  const drawn=r=>scores.get(r.api_fixture_id)==="平";
-  const alert=r=>r.analysis.draw_alert;
-  const draws=done.filter(drawn), flags=done.filter(alert), hits=draws.filter(alert).length;
-  const pct=(n,d)=>d?`${n}/${d}（${(100*n/d).toFixed(1)}%）`:"—";
-  const comparable=done.filter(r=>r.analysis.votes.every(Boolean));
-  const consistent=r=>new Set(r.analysis.votes).size===1;
-  function rate(rows){return pct(rows.filter(r=>r.single_pick[0]===scores.get(r.api_fixture_id)).length,rows.length)}
-  const groups=[comparable.filter(consistent),comparable.filter(r=>!consistent(r))];
-  document.getElementById("diagnostics").innerHTML=`<p>锁定首份赛前预测 ${all.length} 场，已结算 ${done.length} 场。近况与七维实战判断分开统计。</p>
-    <p>实际平局 ${pct(draws.length,done.length)}　提示命中 ${pct(hits,flags.length)}　平局识别 ${pct(hits,draws.length)}</p>
-    <p>双选漏平 ${draws.filter(r=>!r.pick.includes("平")).length} 场　误报 ${flags.length-hits} 场</p>
-    <p>基础、市场、近况一致时单选命中 ${rate(groups[0])}　有分歧时 ${rate(groups[1])}</p>`;
-}
 let swipeStart;
 document.addEventListener("touchstart",e=>{
   const skip=e.target.closest("button,input,select,textarea,.home-poster,.nav,.switcher,#custom,.rate-tabs,table,[contenteditable]");
@@ -1749,26 +1661,10 @@ function safeName(value){
   el.textContent=String(value);
   return el.innerHTML;
 }
-function postMatch(game,picks){
-  const p=(storedHistory?.comparison||[]).find(x=>x.api_fixture_id && x.api_fixture_id===game.api_fixture_id && x.kickoff===game.kickoff);
-  if(!p)return "<br>未保留完整赛前快照，无法核实失误原因。";
-  const i=["主胜","平","客胜"].indexOf(game.result);
-  if(i<0)return "";
-  const facts=[`赛前七维模型给实际赛果方向 ${(100*p.new[i]).toFixed(1)}%`];
-  if(i===1)facts.push(p.tags.includes("防平")||p.analysis?.draw_alert?"赛前已提示防平，所选方向未覆盖":"平局漏报");
-  else if(p.tags.includes("冷门风险"))facts.push("赛前已有冷门预警");
-  if(p.gap<12)facts.push("前两项仅差 "+p.gap+" 个百分点");
-  if(p.missing.length)facts.push("缺少独立数据 · "+p.missing.join("、"));
-  facts.push(...(p.performance?.risks||[]));
-  return "<br>"+facts.map(safeName).join("。");
-}
 function renderValidation(){
   const v=board?.validation;
-  const roi=document.getElementById("returns"),markets=document.getElementById("marketRates");
-  if(!v){roi.textContent=markets.textContent="等待首轮赛前记录";return}
-  const rate=a=>a?.[1]?`${a[0]}/${a[1]} · ${(100*a[0]/a[1]).toFixed(1)}%`:"待结算";
-  const list=(obj,labels)=>Object.entries(labels).map(([k,label])=>`<div class="reading"><span>${label}</span><b>${rate(obj?.[k])}</b></div>`).join("");
-  markets.innerHTML=list(v.markets,{range:"进球区间",rank_goal:"上榜 · 进球数",model:"其中 · 球队模型",market:"其中 · 赔率估算",size:"大小 2.5 球",handicap:"让球首选",rank_line:"上榜 · 让球",firm:"其中 · 非观察场次"})+"<p>首次赛前记录，按常规时间结算。大小概率相等时不计。</p>";
+  const roi=document.getElementById("returns");
+  if(!v){roi.textContent="等待首轮赛前记录";return}
   const strategies = [["single","单场单选"],["dual","单场双向"],["pair","2 串 1"]];
   function replayRows(group) {
     return strategies.map(([kind,label]) => {
@@ -1787,6 +1683,86 @@ function renderValidation(){
     <details><summary>全部赛前样本 · 含上线后</summary>
       <h3>七维模型</h3>${replayRows(v.new)}
     </details>`;
-  document.getElementById("diagnostics").insertAdjacentHTML("beforeend",list(v.review,{home:"七维首选主胜",actual_home:"实际主胜",low:"首选低于 1.50 · 命中",other:"首选 1.50 及以上 · 命中"})+
-    "<p>以下仅统计新版临场锁定样本。冷门按实际结果去水概率低于 25% 计算。</p>"+list(v.review,{warn_draw:"防平提示命中",recall:"实际平局识别",cold:"冷门提示命中",cold_recall:"实际冷门识别",third:"实战独立判断命中",consensus:"三方一致 · 七维命中",split:"三方分歧 · 七维命中",thin:"资料不足 · 命中",rich:"资料较全 · 命中"}));
 }
+
+const mixedMarketNames = {had:"胜平负", hhad:"让球胜平负", ttg:"总进球"};
+let mixedScope = "listed";
+
+function renderMixedResults() {
+  const group = board.mixed_replay?.[mixedScope];
+  document.getElementById("mixedCoverage").textContent =
+    `已记录 ${group?.fixtures || 0} 场 · 有体彩赔率及模型方向 ${group?.priced || 0} 场`;
+  const rows = (group?.entries || []).map(row=>{
+    const name = row.markets.map(m=>mixedMarketNames[m]).join(" + ");
+    return `<tr><th scope="row">${row.size===1?"单场":row.size+"串1"} · ${row.width===1?"单向":"双向"}<small>${name}</small></th>
+      <td>${row.hit}/${row.done}<small>待结算 ${row.count-row.done}</small></td>
+      <td>${money(row.cost)}</td><td>${money(row.gross)}</td>
+      <td>${row.roi==null?"—":row.roi.toFixed(2)+"%"}</td></tr>`;
+  }).join("");
+  document.getElementById("mixedResults").innerHTML = rows ?
+    `<div class="mixed-table"><table class="sim-record"><thead><tr><th>玩法</th><th>命中 / 已结算</th><th>投入</th><th>返奖</th><th>收益率</th></tr></thead><tbody>${rows}</tbody></table></div>` :
+    "<p>暂无可测试组合。当前只纳入已确认开售且有体彩赔率的玩法。</p>";
+}
+
+function mixedPickName(market, index) {
+  if (market === "ttg") return index===7?"7+ 球":index+" 球";
+  return (market==="hhad"?["让胜","让平","让负"]:["主胜","平","客胜"])[index];
+}
+
+function renderMixedRecommendations() {
+  const size = Number(document.getElementById("mixedSize").value);
+  const width = Number(document.getElementById("mixedWidth").value);
+  const tickets = (board.mixed_recommendations || []).filter(row=>
+    row.size===size && row.width===width && (!goalDay.value || row.day===goalDay.value)
+    && row.legs.every(onHome));
+  document.getElementById("mixedSuggestions").innerHTML = tickets.map((ticket,index)=>{
+    const legs = ticket.legs.map(leg=>{
+      const picks = leg.picks.map(i=>`${mixedPickName(leg.market,i)} @ ${leg.prices[i].toFixed(2)}`);
+      const probability = leg.prob.reduce((total,p)=>total+p,0).toFixed(1);
+      return `<div class="mixed-leg"><b>${safeName(leg.home)} vs ${safeName(leg.away)}</b>
+        <small>${mixedMarketNames[leg.market]}${leg.line!=null?" "+(leg.line>0?"+":"")+leg.line:""} · ${picks.join(" / ")} · 模型 ${probability}%</small></div>`;
+    }).join("");
+    const unit = 2 * ticket.legs.reduce((count,leg)=>count*leg.picks.length,1);
+    const amount = Math.max(unit,Math.floor(100/unit)*unit);
+    return `<article class="mixed-ticket"><div class="linehead"><b>${ticket.day} · ${size} 串 1</b><strong>组合分 ${ticket.score.toFixed(1)}</strong></div>
+      ${legs}<button type="button" data-mixed-place="${index}">模拟投入 ${money(amount)}</button></article>`;
+  }).join("") || "<p>暂无可用混合组合。需要至少两种已确认开售的体彩玩法。</p>";
+  document.querySelectorAll("[data-mixed-place]").forEach(button=>button.onclick=()=>{
+    const ticket = tickets[Number(button.dataset.mixedPlace)];
+    if (!ticket?.legs.every(onHome)) {showToast("组合已开赛");return}
+    const legs = ticket.legs.map(leg=>{
+      const names = leg.picks.map(i=>leg.market==="ttg"?String(i):results3[i]);
+      return {...leg,names,sp:Object.fromEntries(names.map((name,i)=>[name,leg.prices[leg.picks[i]]]))};
+    });
+    const unit = ticketCombos(legs).length * 2;
+    const multiple = Math.max(1, Math.floor(100/unit));
+    const amount = multiple * unit;
+    const label = legs.map(leg=>leg.home+" "+leg.picks.map(i=>mixedPickName(leg.market,i)).join("或")).join(" + ");
+    updateSimBook(()=>{
+      if (simBalance < amount) {showToast("模拟余额不足");return}
+      addOrder(`混合 ${size}串1`,label,amount,0,legs.length,legs,multiple);
+      showToast(`已保存模拟投入 ${money(amount)}`);
+    });
+  });
+}
+
+document.querySelectorAll("[data-mixed-scope]").forEach(button=>button.addEventListener("click",()=>{
+  mixedScope=button.dataset.mixedScope;
+  document.querySelectorAll("[data-mixed-scope]").forEach(item=>{
+    const active=item===button;
+    item.classList.toggle("active",active);
+    item.setAttribute("aria-pressed",String(active));
+  });
+  renderMixedResults();
+}));
+document.querySelectorAll("[data-market-view]").forEach(button=>button.addEventListener("click",()=>{
+  marketKind=button.dataset.marketView;
+  marketOnly.checked=false;
+  document.querySelectorAll("[data-market-view]").forEach(item=>{
+    const active=item===button;
+    item.classList.toggle("active",active);
+    item.setAttribute("aria-pressed",String(active));
+  });
+  renderGoals();
+}));
+for (const id of ["mixedSize","mixedWidth"]) document.getElementById(id).onchange=renderMixedRecommendations;

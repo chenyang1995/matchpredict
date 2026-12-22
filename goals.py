@@ -16,7 +16,8 @@ def fixtures(doc, code="ttg"):
             if r.get("poolList") and not any(x.get("poolCode")==code.upper() and x.get("poolStatus")=="Selling"
                                              for x in r["poolList"]):
                 continue
-            yield dict(match_no=r["matchNumStr"],kickoff=r["matchDate"]+" "+r["matchTime"][:5],
+            pool = next((x for x in r.get("poolList") or [] if x.get("poolCode") == code.upper()), {})
+            yield dict(pool_single=pool.get("single") == 1, pool_combo=pool.get("allUp") == 1, match_no=r["matchNumStr"],kickoff=r["matchDate"]+" "+r["matchTime"][:5],
                        home=r["homeTeamAbbName"],away=r["awayTeamAbbName"],league=r["leagueAbbName"],
                        single=any(x.get("single")==1 and x["poolCode"]=="HAD" for x in r.get("poolList") or []),
                        match_id=r.get("matchId"), **{code:r.get(code) or {}})
@@ -109,8 +110,9 @@ def merge(rows,pools):
 def publish(board, pools):
     rows=[r for name in ("primary","secondary","board") for r in board.get(name,[])]
     by={key(r):r for r in rows}
-    totals={key(r):market_totals(r["ttg"]) for r in pools.get("ttg",[])}
-    handicaps={key(r) for r in pools.get("hhad",[])}
+    open_pools = {code:{key(r):r for r in pools.get(code,[])} for code in ("had","hhad","ttg")}
+    totals={k:market_totals(r["ttg"]) for k,r in open_pools["ttg"].items()}
+    handicaps=open_pools["hhad"]
     items=build(rows,pools.get("ttg",[]))
     for item in items:
         k=key(item)
@@ -118,6 +120,16 @@ def publish(board, pools):
         a=r.get("analysis") or {}
         estimate=item.get("estimate")
         market=totals.get(k)
+        item["lottery_pools"] = {}
+        for code, available in open_pools.items():
+            fixture = available.get(k)
+            if not fixture:
+                continue
+            fields = ("h","d","a") if code != "ttg" else tuple(f"s{i}" for i in range(8))
+            prices = [price(fixture[code].get(field)) for field in fields]
+            if all(prices):
+                item["lottery_pools"][code] = dict(prices=prices, single=fixture["pool_single"],
+                    combo=fixture["pool_combo"], line=fixture[code].get("goalLine") if code=="hhad" else None)
         if "ttg" not in pools:
             item["goal_reason"]="进球数开售清单暂未同步"
         elif k not in totals:
