@@ -41,8 +41,10 @@ def score_markets(lh, la, rho, line, correction, outcome=None):
     if outcome is not None and all(base_outcomes):
         weights = [target/base for target,base in zip(outcome,base_outcomes)]
     expected_home = expected_away = 0.
+    score_weights = []
     for i,j,p,result in cells:
         p *= weights[result]
+        score_weights.append((i, j, p))
         expected_home += i*p
         expected_away += j*p
         total[min(i+j,7)] += p
@@ -51,7 +53,10 @@ def score_markets(lh, la, rho, line, correction, outcome=None):
         if line is not None:
             margins[0 if i+line>j else 1 if i+line==j else 2] += p
     span = max(range(6), key=lambda i: total[i]+total[i+1])
-    return dict(totals=percentages(total), low=round(sum(total[:3])*100/sum(total),1),
+    mass = sum(total)
+    top_scores = sorted(score_weights, key=lambda cell: cell[2], reverse=True)[:3]
+    return dict(scores=[[h, a, round(p * 100 / mass, 1)] for h, a, p in top_scores],
+                totals=percentages(total), low=round(sum(total[:3])*100/sum(total),1),
                 span=span, span_pct=round(sum(total[span:span+2])*100/sum(total),1),
                 line=line, handicap=percentages(margins) if line is not None else [],
                 ties=[round(p*100/sum(total),1) for p in ties],

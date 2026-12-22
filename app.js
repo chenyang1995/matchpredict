@@ -900,12 +900,21 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   const page = btn.dataset.page;
   document.querySelectorAll(".nav button").forEach(item=>item===btn?item.setAttribute("aria-current","page"):item.removeAttribute("aria-current"));
   window.scrollTo(0,0);
-  if (page === "goals") renderGoals();
+  if (page === "goals" || page === "scores") {
+    const scorePage = page === "scores";
+    document.getElementById(scorePage ? "scorePageHeader" : "marketHeader").append(goalDay);
+    document.getElementById(scorePage ? "scoresPage" : "goalsPage")
+      .insertBefore(document.getElementById("marketCards"), scorePage ? null : document.getElementById("mixedRecommendations"));
+    goalDay.value = "";
+    marketOnly.checked = false;
+    renderGoals();
+  }
   if (["history","sim"].includes(page)) refreshResults();
   document.getElementById("homePage").style.display = page === "home" ? "" : "none";
 
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
+  document.getElementById("scoresPage").hidden = page !== "scores";
   document.getElementById("goalsPage").hidden = page !== "goals";
 }));
 function officialRound(value) {
@@ -1201,7 +1210,16 @@ function analysisDetail(r){
   </div>`;
 }
 const goalDay=document.getElementById("goalDay"),marketOnly=document.getElementById("marketOnly");
-let marketKind="goals";
+let marketKind="line";
+let scoreView="scores";
+document.querySelectorAll("[data-score-view]").forEach(button => button.addEventListener("click", () => {
+  scoreView = button.dataset.scoreView;
+  document.querySelectorAll("[data-score-view]").forEach(item => {
+    item.classList.toggle("active", item === button);
+    item.setAttribute("aria-pressed", String(item === button));
+  });
+  renderGoals();
+}));
 goalDay.onchange=marketOnly.onchange=renderGoals;
 function marketArchive(history, line, ranked) {
   const key = row => JSON.stringify([row.kickoff, row.match_no, row.home, row.away]);
@@ -1256,9 +1274,12 @@ function renderMarketArchive(line, title) {
 }
 
 function renderGoals(){
-  const line=marketKind==="line", title=line?"让球":"进球数";
-  const mixed = marketKind === "mixed";
-  document.getElementById("marketTitle").textContent="玩法分析";
+  const scorePage = document.querySelector('.nav [data-page="scores"]').classList.contains("active");
+  const view = scorePage ? scoreView : marketKind;
+  const scores = view === "scores";
+  const line = view === "line";
+  const mixed = view === "mixed";
+  const title = line ? "让球" : "进球数";
   document.getElementById("mixedRecommendations").hidden=!mixed;
   document.getElementById("marketCards").hidden=mixed;
 
@@ -1269,17 +1290,20 @@ function renderGoals(){
   goalDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
   if(days.includes(prev))goalDay.value=prev;
   if (mixed) { renderMixedRecommendations(); return; }
-  const stats=renderMarketArchive(line,title);
+  document.getElementById("marketArchive").hidden = scores;
+  document.getElementById("marketRate").parentElement.hidden = scores;
+  marketOnly.parentElement.hidden = scores;
+  const stats = scores ? null : renderMarketArchive(line,title);
   const root=document.getElementById("goalsList");
   const open=new Set([...root.querySelectorAll("[open]")].map(x=>x.dataset.id));
   const group=all.filter(r=>!goalDay.value||issueDate(r)===goalDay.value);
   const ranked=r=>line?r.line_ranked:r.goal_ranked;
-  const visible=group.filter(r=>!marketOnly.checked||ranked(r));
-  document.getElementById("goalCount").innerHTML=`共 ${group.length} 场　<b>上榜 ${group.filter(ranked).length} 场</b>`;
+  const visible=group.filter(r=>scores||!marketOnly.checked||ranked(r));
+  document.getElementById("goalCount").innerHTML=`共 ${group.length} 场${scores ? "" : `　<b>上榜 ${group.filter(ranked).length} 场</b>`}`;
   document.getElementById("marketRate").textContent=title+"上榜命中率　"+(stats?.[1]?`${stats[0]}/${stats[1]} · ${(100*stats[0]/stats[1]).toFixed(1)}%`:"待结算")+"　·　查看规则";
   document.getElementById("marketRules").textContent=(line?"主队进球加让球数后比较。模型首选至少 45%，领先至少 10 个百分点且与最低赔率方向一致才上榜。":"相邻两档进球数合计概率至少 45%，球队模型与体彩赔率估算的首选区间相同才上榜。3 球及以上包含刚好 3 球。")+"仅按本玩法首次上榜方向统计，常规时间含补时。";
   root.innerHTML=visible.map(r=>{
-    const id=marketKind+issueKey(r),a=r.estimate||(!r.goal_reason&&r.analysis),tip=r.line_tip;
+    const id=view+issueKey(r),a=r.estimate||(!r.goal_reason&&r.analysis),tip=r.line_tip;
     const reason=(line?r.line_reason:r.goal_reason)||"资料待补";
     let choices=`<span>${reason}</span>`,detail="",pct="";
     if(line&&tip){
@@ -1296,6 +1320,27 @@ function renderGoals(){
         ${r.lottery_pools?.ttg?.prices ? `<div class="goal-prices">${r.lottery_pools.ttg.prices.map((price,i)=>
           `<span><strong>${mixedPickName("ttg",i)}</strong><small>${price.toFixed(2)}</small></span>`).join("")}</div>`:""}
         <p>${a.source==="market"?"按体彩八档赔率估算":a.expected?"球队模型 · 预期进球 "+a.expected.join(" / "):"球队模型"}${r.market_span!=null?"　市场 "+r.market_span+"–"+(r.market_span+1)+" 球":""}</p>`;
+    }
+    if (scores) {
+      const model = r.analysis?.scores ? r.analysis : a?.source === "model" ? a : r.analysis;
+      const candidates = model?.scores || [];
+      const scoreTiles = candidates.map(([h, away, probability], index) =>
+        `<span class="score-tile"><small>${index === 0 ? "首选比分" : "备选比分"}</small><b>${h}:${away}</b><span>${probability.toFixed(1)}%</span></span>`
+      ).join("");
+      const total = model?.totals ? `<span>总进球 ${model.span}–${model.span + 1} 球 · ${model.span_pct}%</span>` : "";
+      const direction = r.single_pick || "";
+      return `<details class="compact score-card" data-id="${safeName(id)}" ${open.has(id) ? "open" : ""}>
+        <summary>
+          <span class="score-meta"><b>${safeName(r.match_no)}</b> ${safeName(r.league || "")} · ${safeName(r.kickoff)}</span>
+          <span class="score-teams"><strong>${safeName(r.home)}</strong><small>VS</small><strong>${safeName(r.away)}</strong></span>
+          ${scoreTiles ? `<span class="score-tiles">${scoreTiles}</span>` : '<span class="score-meta">暂无赛前比分模型数据</span>'}
+          <span class="score-meta">${direction ? `<span>赛果倾向 ${safeName(direction)}</span>` : ""}${total}<span>展开分析</span></span>
+        </summary>
+        <div class="explanation">
+          ${model?.expected ? `<p>常规时间预期进球　主 ${model.expected[0]} · 客 ${model.expected[1]}</p>` : ""}
+          ${model?.reasons?.length ? `<p>${safeName(model.reasons.join(" · "))}</p>` : ""}
+          ${detail || `<p>${safeName(reason)}</p>`}
+        </div></details>`;
     }
     return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
       ${compactSummary({...r,confidence:null},ranked(r),choices)}

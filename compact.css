@@ -239,7 +239,7 @@ body :is(#saleList,#primary) .featured-footer .resultmark {flex-direction:row;mi
 
 #goalsPage > .rate-tabs {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(5px,1vw,10px);
   margin:10px 0 16px;
 }
@@ -256,3 +256,20 @@ body :is(#saleList,#primary) .featured-footer .resultmark {flex-direction:row;mi
 }
 #goalsPage [data-market-view] svg {width:1.3em;height:1.3em}
 #goalsPage [data-market-view]:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+
+.score-page {padding-block:28px 52px}
+.score-page .linehead {margin-bottom:12px}
+.score-page label {white-space:nowrap}
+
+.score-card summary {display:grid;gap:10px;padding:12px;cursor:pointer;list-style:none}
+.score-card summary::-webkit-details-marker {display:none}
+.score-meta {display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--soft);font-size:12px}
+.score-meta > b {color:var(--gold)}
+.score-meta:last-child > span:last-child {margin-left:auto;color:var(--gold)}
+.score-teams {display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;font-size:clamp(14px,2vw,19px)}
+.score-teams small {color:var(--muted)}
+.score-tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.score-tile {display:grid;gap:3px;text-align:center;padding:8px 4px;border-radius:10px;background:var(--tile);color:var(--soft)}
+.score-tile b {color:var(--white);font-size:clamp(20px,3vw,28px);line-height:1.1}
+.score-tile:first-child {background:var(--marked)}
+.score-tile:first-child b {color:var(--gold)}

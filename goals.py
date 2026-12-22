@@ -48,7 +48,7 @@ def build(rows, official):
         item={k:row.get(k) for k in fields}
         a=row.get("analysis")
         if a and a.get("totals"):
-            item["estimate"]={k:a.get(k) for k in ("totals","span","span_pct","low","expected","approx")}
+            item["estimate"]={k:a.get(k) for k in ("totals","span","span_pct","low","expected","approx","scores")}
             item["estimate"]["source"]="model"
         results[row["kickoff"],row["match_no"]]=item
     for row in official:

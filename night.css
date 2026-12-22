@@ -38,7 +38,7 @@ body :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
  body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  .topbar{position:static;backdrop-filter:none;background:none}
  header{justify-content:space-between;min-height:54px}
- body .nav{position:fixed;inset:auto 10px calc(9px + env(safe-area-inset-bottom));width:auto;display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding:5px;background:color-mix(in srgb,var(--tile) 96%,transparent);box-shadow:0 8px 28px #0009;border-radius:22px;backdrop-filter:blur(20px)}
+ body .nav{position:fixed;inset:auto 10px calc(9px + env(safe-area-inset-bottom));width:auto;display:grid;grid-template-columns:repeat(5,1fr);z-index:30;padding:5px;background:color-mix(in srgb,var(--tile) 96%,transparent);box-shadow:0 8px 28px #0009;border-radius:22px;backdrop-filter:blur(20px)}
  body .nav button{display:flex;flex-direction:column;font-size:12px;gap:4px;padding:8px 0;border-radius:17px}
  .nav svg{width:21px;height:21px}
  .logo{font-size:17px}
