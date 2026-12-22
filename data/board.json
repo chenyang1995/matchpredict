@@ -1,8 +1,8 @@
 {
-  "scan_number": 15,
+  "scan_number": 16,
   "ok": true,
-  "updated_at": "2026-12-23T05:42:55+08:00",
-  "beijing_now": "2026-12-23 05:42",
+  "updated_at": "2026-12-23T06:19:30+08:00",
+  "beijing_now": "2026-12-23 06:19",
   "on_sale_count": 0,
   "listed_count": 0,
   "sale_dates": [
@@ -1423,7 +1423,7 @@
   },
   "history": {
     "primary": {
-      "settled": 23,
+      "settled": 24,
       "hits": 18,
       "rate": 75.0,
       "batches": [
@@ -1442,14 +1442,14 @@
       ],
       "progress": {
         "batch_no": 3,
-        "completed": 3,
+        "completed": 4,
         "size": 10,
         "hits": 3
       }
     },
     "primary_dual": {
-      "settled": 23,
-      "hits": 21,
+      "settled": 24,
+      "hits": 22,
       "rate": 90.0,
       "batches": [
         {
@@ -1467,9 +1467,9 @@
       ],
       "progress": {
         "batch_no": 3,
-        "completed": 3,
+        "completed": 4,
         "size": 10,
-        "hits": 3
+        "hits": 4
       }
     },
     "secondary": {
@@ -1523,9 +1523,9 @@
       }
     },
     "parlay": {
-      "settled": 229,
-      "hits": 100,
-      "rate": 43.7
+      "settled": 230,
+      "hits": 101,
+      "rate": 43.9
     },
     "listed": [
       {
@@ -1570,9 +1570,11 @@
         "confidence": 54,
         "single_rate": 53,
         "api_fixture_id": 1643514,
-        "settled": false,
-        "hit": null,
-        "score": ""
+        "settled": true,
+        "hit": false,
+        "score": "1:2",
+        "result": "客胜",
+        "hit_dual": true
       },
       {
         "id": "2026-12-21-周一001",
@@ -2960,8 +2962,8 @@
             ]
           }
         ],
-        "settled": false,
-        "hit": null
+        "settled": true,
+        "hit": true
       },
       {
         "id": "2026-12-21-3串1-周一001-周一004-周一005",
@@ -16070,7 +16072,9 @@
               "handicap_home": 2.14,
               "handicap_draw": 3.0,
               "handicap_away": 2.95
-            }
+            },
+            "result": "主胜",
+            "score": "3:2"
           },
           {
             "match_no": "周二002",
@@ -16086,13 +16090,15 @@
               "handicap_home": 3.1,
               "handicap_draw": 3.55,
               "handicap_away": 1.87
-            }
+            },
+            "result": "客胜",
+            "score": "1:2"
           }
         ],
         "stake": 50.0,
-        "status": "待结算",
-        "payout": 0,
-        "profit": 0,
+        "status": "未中",
+        "payout": 0.0,
+        "profit": -50.0,
         "time": "2026-12-22T17:11:04+08:00"
       },
       {
@@ -16144,13 +16150,15 @@
               "handicap_home": 2.92,
               "handicap_draw": 3.55,
               "handicap_away": 1.94
-            }
+            },
+            "result": "客胜",
+            "score": "1:2"
           }
         ],
         "stake": 50.0,
-        "status": "待结算",
-        "payout": 0,
-        "profit": 0,
+        "status": "未中",
+        "payout": 0.0,
+        "profit": -50.0,
         "time": "2026-12-22T11:58:23+08:00"
       },
       {
@@ -16172,13 +16180,15 @@
               "handicap_home": 2.92,
               "handicap_draw": 3.55,
               "handicap_away": 1.94
-            }
+            },
+            "result": "客胜",
+            "score": "1:2"
           }
         ],
         "stake": 50.0,
-        "status": "待结算",
-        "payout": 0,
-        "profit": 0,
+        "status": "未中",
+        "payout": 0.0,
+        "profit": -50.0,
         "time": "2026-12-22T11:58:23+08:00"
       },
       {
@@ -18226,15 +18236,15 @@
           ],
           "width": 1,
           "count": 3,
-          "done": 2,
+          "done": 3,
           "hit": 1,
-          "cost": 200,
+          "cost": 300,
           "gross": 169.0,
-          "days": 2,
+          "days": 3,
           "positive": 1,
-          "drawdown": 100.0,
-          "net": -31.0,
-          "roi": -15.5
+          "drawdown": 200.0,
+          "net": -131.0,
+          "roi": -43.67
         },
         {
           "size": 1,
@@ -18243,15 +18253,15 @@
           ],
           "width": 1,
           "count": 3,
-          "done": 1,
-          "hit": 0,
-          "cost": 100,
-          "gross": 0.0,
+          "done": 2,
+          "hit": 1,
+          "cost": 200,
+          "gross": 345.0,
           "days": 1,
-          "positive": 0,
-          "drawdown": 100.0,
-          "net": -100.0,
-          "roi": -100.0
+          "positive": 1,
+          "drawdown": 0,
+          "net": 145.0,
+          "roi": 72.5
         },
         {
           "size": 1,
@@ -18260,14 +18270,14 @@
           ],
           "width": 1,
           "count": 3,
-          "done": 1,
+          "done": 2,
           "hit": 0,
-          "cost": 100,
+          "cost": 200,
           "gross": 0.0,
           "days": 1,
           "positive": 0,
-          "drawdown": 100.0,
-          "net": -100.0,
+          "drawdown": 200.0,
+          "net": -200.0,
           "roi": -100.0
         },
         {
@@ -18277,15 +18287,15 @@
           ],
           "width": 1,
           "count": 153,
-          "done": 152,
+          "done": 153,
           "hit": 44,
-          "cost": 15200,
+          "cost": 15300,
           "gross": 11326.43,
-          "days": 3,
+          "days": 4,
           "positive": 0,
-          "drawdown": 3873.57,
-          "net": -3873.57,
-          "roi": -25.48
+          "drawdown": 3973.57,
+          "net": -3973.57,
+          "roi": -25.97
         },
         {
           "size": 2,
@@ -18294,15 +18304,15 @@
           ],
           "width": 1,
           "count": 13,
-          "done": 10,
+          "done": 11,
           "hit": 3,
-          "cost": 1000,
+          "cost": 1100,
           "gross": 1046.96,
-          "days": 1,
+          "days": 2,
           "positive": 1,
-          "drawdown": 0,
-          "net": 46.96,
-          "roi": 4.7
+          "drawdown": 100.0,
+          "net": -53.04,
+          "roi": -4.82
         },
         {
           "size": 2,
@@ -18312,50 +18322,50 @@
           ],
           "width": 1,
           "count": 20,
-          "done": 16,
-          "hit": 6,
-          "cost": 1600,
-          "gross": 1772.76,
+          "done": 18,
+          "hit": 7,
+          "cost": 1800,
+          "gross": 2015.96,
+          "days": 2,
+          "positive": 2,
+          "drawdown": 0,
+          "net": 215.96,
+          "roi": 12.0
+        },
+        {
+          "size": 2,
+          "markets": [
+            "ttg"
+          ],
+          "width": 1,
+          "count": 3,
+          "done": 1,
+          "hit": 0,
+          "cost": 100,
+          "gross": 0.0,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0,
+          "net": -100.0,
+          "roi": -100.0
+        },
+        {
+          "size": 2,
+          "markets": [
+            "had",
+            "ttg"
+          ],
+          "width": 1,
+          "count": 4,
+          "done": 2,
+          "hit": 1,
+          "cost": 200,
+          "gross": 441.6,
           "days": 1,
           "positive": 1,
           "drawdown": 0,
-          "net": 172.76,
-          "roi": 10.8
-        },
-        {
-          "size": 2,
-          "markets": [
-            "ttg"
-          ],
-          "width": 1,
-          "count": 3,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
-        },
-        {
-          "size": 2,
-          "markets": [
-            "had",
-            "ttg"
-          ],
-          "width": 1,
-          "count": 4,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "net": 241.6,
+          "roi": 120.8
         },
         {
           "size": 2,
@@ -18365,15 +18375,15 @@
           ],
           "width": 1,
           "count": 6,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -18382,15 +18392,15 @@
           ],
           "width": 1,
           "count": 3,
-          "done": 0,
+          "done": 1,
           "hit": 0,
-          "cost": 0,
+          "cost": 100,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 100.0,
+          "net": -100.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -18400,15 +18410,15 @@
           ],
           "width": 1,
           "count": 4,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -18418,15 +18428,15 @@
           ],
           "width": 1,
           "count": 6,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -18436,15 +18446,15 @@
           ],
           "width": 1,
           "count": 6,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 3,
@@ -18809,15 +18819,15 @@
           ],
           "width": 2,
           "count": 3,
-          "done": 2,
-          "hit": 1,
-          "cost": 200,
-          "gross": 84.5,
-          "days": 2,
-          "positive": 0,
+          "done": 3,
+          "hit": 2,
+          "cost": 300,
+          "gross": 272.0,
+          "days": 3,
+          "positive": 1,
           "drawdown": 115.5,
-          "net": -115.5,
-          "roi": -57.75
+          "net": -28.0,
+          "roi": -9.33
         },
         {
           "size": 1,
@@ -18826,18 +18836,140 @@
           ],
           "width": 2,
           "count": 8,
-          "done": 6,
-          "hit": 2,
-          "cost": 600,
-          "gross": 370.0,
+          "done": 7,
+          "hit": 3,
+          "cost": 700,
+          "gross": 542.5,
           "days": 2,
           "positive": 0,
-          "drawdown": 230.0,
-          "net": -230.0,
-          "roi": -38.33
+          "drawdown": 157.5,
+          "net": -157.5,
+          "roi": -22.5
         },
         {
           "size": 1,
+          "markets": [
+            "crs"
+          ],
+          "width": 2,
+          "count": 3,
+          "done": 2,
+          "hit": 0,
+          "cost": 200,
+          "gross": 0.0,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
+        },
+        {
+          "size": 2,
+          "markets": [
+            "had"
+          ],
+          "width": 2,
+          "count": 153,
+          "done": 153,
+          "hit": 91,
+          "cost": 15300,
+          "gross": 10679.76,
+          "days": 4,
+          "positive": 1,
+          "drawdown": 4640.24,
+          "net": -4620.24,
+          "roi": -30.2
+        },
+        {
+          "size": 2,
+          "markets": [
+            "hhad"
+          ],
+          "width": 2,
+          "count": 3,
+          "done": 1,
+          "hit": 0,
+          "cost": 100,
+          "gross": 0.0,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0,
+          "net": -100.0,
+          "roi": -100.0
+        },
+        {
+          "size": 2,
+          "markets": [
+            "had",
+            "hhad"
+          ],
+          "width": 2,
+          "count": 4,
+          "done": 2,
+          "hit": 1,
+          "cost": 200,
+          "gross": 60.8,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 139.2,
+          "net": -139.2,
+          "roi": -69.6
+        },
+        {
+          "size": 2,
+          "markets": [
+            "ttg"
+          ],
+          "width": 2,
+          "count": 13,
+          "done": 11,
+          "hit": 1,
+          "cost": 1100,
+          "gross": 340.0,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 760.0,
+          "net": -760.0,
+          "roi": -69.09
+        },
+        {
+          "size": 2,
+          "markets": [
+            "had",
+            "ttg"
+          ],
+          "width": 2,
+          "count": 20,
+          "done": 18,
+          "hit": 5,
+          "cost": 1800,
+          "gross": 803.8,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 996.2,
+          "net": -996.2,
+          "roi": -55.34
+        },
+        {
+          "size": 2,
+          "markets": [
+            "hhad",
+            "ttg"
+          ],
+          "width": 2,
+          "count": 6,
+          "done": 2,
+          "hit": 0,
+          "cost": 200,
+          "gross": 0.0,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
+        },
+        {
+          "size": 2,
           "markets": [
             "crs"
           ],
@@ -18856,142 +18988,20 @@
         {
           "size": 2,
           "markets": [
-            "had"
-          ],
-          "width": 2,
-          "count": 153,
-          "done": 152,
-          "hit": 90,
-          "cost": 15200,
-          "gross": 10559.76,
-          "days": 3,
-          "positive": 0,
-          "drawdown": 4640.24,
-          "net": -4640.24,
-          "roi": -30.53
-        },
-        {
-          "size": 2,
-          "markets": [
-            "hhad"
-          ],
-          "width": 2,
-          "count": 3,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
-        },
-        {
-          "size": 2,
-          "markets": [
-            "had",
-            "hhad"
-          ],
-          "width": 2,
-          "count": 4,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
-        },
-        {
-          "size": 2,
-          "markets": [
-            "ttg"
-          ],
-          "width": 2,
-          "count": 13,
-          "done": 10,
-          "hit": 1,
-          "cost": 1000,
-          "gross": 340.0,
-          "days": 1,
-          "positive": 0,
-          "drawdown": 660.0,
-          "net": -660.0,
-          "roi": -66.0
-        },
-        {
-          "size": 2,
-          "markets": [
-            "had",
-            "ttg"
-          ],
-          "width": 2,
-          "count": 20,
-          "done": 16,
-          "hit": 4,
-          "cost": 1600,
-          "gross": 693.4,
-          "days": 1,
-          "positive": 0,
-          "drawdown": 906.6,
-          "net": -906.6,
-          "roi": -56.66
-        },
-        {
-          "size": 2,
-          "markets": [
-            "hhad",
-            "ttg"
-          ],
-          "width": 2,
-          "count": 6,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
-        },
-        {
-          "size": 2,
-          "markets": [
-            "crs"
-          ],
-          "width": 2,
-          "count": 3,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
-        },
-        {
-          "size": 2,
-          "markets": [
             "had",
             "crs"
           ],
           "width": 2,
           "count": 4,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -19001,15 +19011,15 @@
           ],
           "width": 2,
           "count": 6,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -19019,15 +19029,15 @@
           ],
           "width": 2,
           "count": 6,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 3,
@@ -19392,14 +19402,14 @@
           ],
           "width": 3,
           "count": 3,
-          "done": 1,
+          "done": 2,
           "hit": 0,
-          "cost": 100,
+          "cost": 200,
           "gross": 0.0,
           "days": 1,
           "positive": 0,
-          "drawdown": 100.0,
-          "net": -100.0,
+          "drawdown": 200.0,
+          "net": -200.0,
           "roi": -100.0
         },
         {
@@ -19409,15 +19419,15 @@
           ],
           "width": 3,
           "count": 3,
-          "done": 0,
+          "done": 1,
           "hit": 0,
-          "cost": 0,
+          "cost": 100,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 100.0,
+          "net": -100.0,
+          "roi": -100.0
         },
         {
           "size": 3,
@@ -19921,15 +19931,15 @@
           ],
           "width": 1,
           "count": 2,
-          "done": 1,
+          "done": 2,
           "hit": 1,
-          "cost": 100,
+          "cost": 200,
           "gross": 169.0,
-          "days": 1,
+          "days": 2,
           "positive": 1,
-          "drawdown": 0,
-          "net": 69.0,
-          "roi": 69.0
+          "drawdown": 100.0,
+          "net": -31.0,
+          "roi": -15.5
         },
         {
           "size": 1,
@@ -19938,15 +19948,15 @@
           ],
           "width": 1,
           "count": 2,
-          "done": 1,
-          "hit": 0,
-          "cost": 100,
-          "gross": 0.0,
+          "done": 2,
+          "hit": 1,
+          "cost": 200,
+          "gross": 345.0,
           "days": 1,
-          "positive": 0,
-          "drawdown": 100.0,
-          "net": -100.0,
-          "roi": -100.0
+          "positive": 1,
+          "drawdown": 0,
+          "net": 145.0,
+          "roi": 72.5
         },
         {
           "size": 1,
@@ -19955,14 +19965,14 @@
           ],
           "width": 1,
           "count": 2,
-          "done": 1,
+          "done": 2,
           "hit": 0,
-          "cost": 100,
+          "cost": 200,
           "gross": 0.0,
           "days": 1,
           "positive": 0,
-          "drawdown": 100.0,
-          "net": -100.0,
+          "drawdown": 200.0,
+          "net": -200.0,
           "roi": -100.0
         },
         {
@@ -19972,15 +19982,15 @@
           ],
           "width": 1,
           "count": 68,
-          "done": 67,
+          "done": 68,
           "hit": 32,
-          "cost": 6700,
+          "cost": 6800,
           "gross": 7879.3,
-          "days": 3,
+          "days": 4,
           "positive": 1,
           "drawdown": 1139.45,
-          "net": 1179.3,
-          "roi": 17.6
+          "net": 1079.3,
+          "roi": 15.87
         },
         {
           "size": 2,
@@ -19989,14 +19999,14 @@
           ],
           "width": 1,
           "count": 4,
-          "done": 3,
+          "done": 4,
           "hit": 0,
-          "cost": 300,
+          "cost": 400,
           "gross": 0.0,
-          "days": 1,
+          "days": 2,
           "positive": 0,
-          "drawdown": 300.0,
-          "net": -300.0,
+          "drawdown": 400.0,
+          "net": -400.0,
           "roi": -100.0
         },
         {
@@ -20007,50 +20017,50 @@
           ],
           "width": 1,
           "count": 8,
-          "done": 6,
-          "hit": 2,
-          "cost": 600,
-          "gross": 635.16,
+          "done": 8,
+          "hit": 3,
+          "cost": 800,
+          "gross": 878.36,
+          "days": 2,
+          "positive": 2,
+          "drawdown": 0,
+          "net": 78.36,
+          "roi": 9.79
+        },
+        {
+          "size": 2,
+          "markets": [
+            "ttg"
+          ],
+          "width": 1,
+          "count": 1,
+          "done": 1,
+          "hit": 0,
+          "cost": 100,
+          "gross": 0.0,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0,
+          "net": -100.0,
+          "roi": -100.0
+        },
+        {
+          "size": 2,
+          "markets": [
+            "had",
+            "ttg"
+          ],
+          "width": 1,
+          "count": 2,
+          "done": 2,
+          "hit": 1,
+          "cost": 200,
+          "gross": 441.6,
           "days": 1,
           "positive": 1,
           "drawdown": 0,
-          "net": 35.16,
-          "roi": 5.86
-        },
-        {
-          "size": 2,
-          "markets": [
-            "ttg"
-          ],
-          "width": 1,
-          "count": 1,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
-        },
-        {
-          "size": 2,
-          "markets": [
-            "had",
-            "ttg"
-          ],
-          "width": 1,
-          "count": 2,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "net": 241.6,
+          "roi": 120.8
         },
         {
           "size": 2,
@@ -20060,15 +20070,15 @@
           ],
           "width": 1,
           "count": 2,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -20077,15 +20087,15 @@
           ],
           "width": 1,
           "count": 1,
-          "done": 0,
+          "done": 1,
           "hit": 0,
-          "cost": 0,
+          "cost": 100,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 100.0,
+          "net": -100.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -20095,15 +20105,15 @@
           ],
           "width": 1,
           "count": 2,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -20113,15 +20123,15 @@
           ],
           "width": 1,
           "count": 2,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -20131,15 +20141,15 @@
           ],
           "width": 1,
           "count": 2,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 3,
@@ -20234,15 +20244,15 @@
           ],
           "width": 2,
           "count": 2,
-          "done": 1,
-          "hit": 1,
-          "cost": 100,
-          "gross": 84.5,
-          "days": 1,
-          "positive": 0,
+          "done": 2,
+          "hit": 2,
+          "cost": 200,
+          "gross": 272.0,
+          "days": 2,
+          "positive": 1,
           "drawdown": 15.5,
-          "net": -15.5,
-          "roi": -15.5
+          "net": 72.0,
+          "roi": 36.0
         },
         {
           "size": 1,
@@ -20251,15 +20261,15 @@
           ],
           "width": 2,
           "count": 5,
-          "done": 4,
-          "hit": 1,
-          "cost": 400,
-          "gross": 170.0,
+          "done": 5,
+          "hit": 2,
+          "cost": 500,
+          "gross": 342.5,
           "days": 2,
           "positive": 0,
-          "drawdown": 230.0,
-          "net": -230.0,
-          "roi": -57.5
+          "drawdown": 157.5,
+          "net": -157.5,
+          "roi": -31.5
         },
         {
           "size": 1,
@@ -20268,6 +20278,40 @@
           ],
           "width": 2,
           "count": 2,
+          "done": 2,
+          "hit": 0,
+          "cost": 200,
+          "gross": 0.0,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
+        },
+        {
+          "size": 2,
+          "markets": [
+            "had"
+          ],
+          "width": 2,
+          "count": 68,
+          "done": 68,
+          "hit": 45,
+          "cost": 6800,
+          "gross": 4398.7,
+          "days": 4,
+          "positive": 1,
+          "drawdown": 2421.3,
+          "net": -2401.3,
+          "roi": -35.31
+        },
+        {
+          "size": 2,
+          "markets": [
+            "hhad"
+          ],
+          "width": 2,
+          "count": 1,
           "done": 1,
           "hit": 0,
           "cost": 100,
@@ -20281,54 +20325,20 @@
         {
           "size": 2,
           "markets": [
-            "had"
-          ],
-          "width": 2,
-          "count": 68,
-          "done": 67,
-          "hit": 44,
-          "cost": 6700,
-          "gross": 4278.7,
-          "days": 3,
-          "positive": 0,
-          "drawdown": 2421.3,
-          "net": -2421.3,
-          "roi": -36.14
-        },
-        {
-          "size": 2,
-          "markets": [
-            "hhad"
-          ],
-          "width": 2,
-          "count": 1,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
-          "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
-        },
-        {
-          "size": 2,
-          "markets": [
             "had",
             "hhad"
           ],
           "width": 2,
           "count": 2,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "days": 0,
+          "done": 2,
+          "hit": 1,
+          "cost": 200,
+          "gross": 60.8,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 139.2,
+          "net": -139.2,
+          "roi": -69.6
         },
         {
           "size": 2,
@@ -20337,14 +20347,14 @@
           ],
           "width": 2,
           "count": 4,
-          "done": 3,
+          "done": 4,
           "hit": 0,
-          "cost": 300,
+          "cost": 400,
           "gross": 0.0,
-          "days": 1,
+          "days": 2,
           "positive": 0,
-          "drawdown": 300.0,
-          "net": -300.0,
+          "drawdown": 400.0,
+          "net": -400.0,
           "roi": -100.0
         },
         {
@@ -20355,15 +20365,15 @@
           ],
           "width": 2,
           "count": 8,
-          "done": 6,
-          "hit": 1,
-          "cost": 600,
-          "gross": 109.65,
-          "days": 1,
+          "done": 8,
+          "hit": 2,
+          "cost": 800,
+          "gross": 220.05,
+          "days": 2,
           "positive": 0,
-          "drawdown": 490.35,
-          "net": -490.35,
-          "roi": -81.73
+          "drawdown": 579.95,
+          "net": -579.95,
+          "roi": -72.49
         },
         {
           "size": 2,
@@ -20373,15 +20383,15 @@
           ],
           "width": 2,
           "count": 2,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -20390,15 +20400,15 @@
           ],
           "width": 2,
           "count": 1,
-          "done": 0,
+          "done": 1,
           "hit": 0,
-          "cost": 0,
+          "cost": 100,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 100.0,
+          "net": -100.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -20408,15 +20418,15 @@
           ],
           "width": 2,
           "count": 2,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -20426,15 +20436,15 @@
           ],
           "width": 2,
           "count": 2,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 2,
@@ -20444,15 +20454,15 @@
           ],
           "width": 2,
           "count": 2,
-          "done": 0,
+          "done": 2,
           "hit": 0,
-          "cost": 0,
+          "cost": 200,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 200.0,
+          "net": -200.0,
+          "roi": -100.0
         },
         {
           "size": 3,
@@ -20547,14 +20557,14 @@
           ],
           "width": 3,
           "count": 2,
-          "done": 1,
+          "done": 2,
           "hit": 0,
-          "cost": 100,
+          "cost": 200,
           "gross": 0.0,
           "days": 1,
           "positive": 0,
-          "drawdown": 100.0,
-          "net": -100.0,
+          "drawdown": 200.0,
+          "net": -200.0,
           "roi": -100.0
         },
         {
@@ -20564,15 +20574,15 @@
           ],
           "width": 3,
           "count": 1,
-          "done": 0,
+          "done": 1,
           "hit": 0,
-          "cost": 0,
+          "cost": 100,
           "gross": 0.0,
-          "days": 0,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0,
-          "net": 0.0,
-          "roi": null
+          "drawdown": 100.0,
+          "net": -100.0,
+          "roi": -100.0
         }
       ],
       "selected": [
@@ -20582,14 +20592,14 @@
           "size": 2,
           "width": 1,
           "count": 1,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "net": 0.0,
-          "roi": null,
-          "days": 0,
-          "positive": 0,
+          "done": 1,
+          "hit": 1,
+          "cost": 100,
+          "gross": 239.36,
+          "net": 139.36,
+          "roi": 139.36,
+          "days": 1,
+          "positive": 1,
           "drawdown": 0
         },
         {
@@ -20598,15 +20608,15 @@
           "size": 2,
           "width": 2,
           "count": 1,
-          "done": 0,
-          "hit": 0,
-          "cost": 0,
-          "gross": 0.0,
-          "net": 0.0,
-          "roi": null,
-          "days": 0,
+          "done": 1,
+          "hit": 1,
+          "cost": 100,
+          "gross": 59.84,
+          "net": -40.16,
+          "roi": -40.16,
+          "days": 1,
           "positive": 0,
-          "drawdown": 0
+          "drawdown": 40.16
         }
       ],
       "routes": {
@@ -20616,7 +20626,7 @@
       }
     },
     "draw_audit": {
-      "samples": 5,
+      "samples": 6,
       "alerts": 3,
       "draws": 0,
       "caught": 0,
@@ -20882,14 +20892,34 @@
           "names": [
             "autoAlt"
           ],
-          "samples": 1,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "autoAlt",
+            "autoAlt"
+          ],
+          "samples": 2,
           "done": 1,
           "hit": 0,
           "gross": 0.0,
           "cost": 100,
           "net": -100.0,
           "roi": -100.0,
-          "loss": 0,
+          "loss": null,
           "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
@@ -20920,12 +20950,12 @@
           "names": [
             "crs1"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 0,
           "gross": 0.0,
-          "cost": 100,
-          "net": -100.0,
+          "cost": 200,
+          "net": -200.0,
           "roi": -100.0,
           "loss": 0,
           "train_roi": -100.0,
@@ -20933,18 +20963,238 @@
           "check_roi": null,
           "days": 1,
           "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "crs1"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
           "drawdown": 100.0
+        },
+        {
+          "names": [
+            "crs1",
+            "crs2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "crs3"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "had1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "had2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "hafu1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
         },
         {
           "names": [
             "crs2"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 0,
           "gross": 0.0,
-          "cost": 100,
-          "net": -100.0,
+          "cost": 200,
+          "net": -200.0,
           "roi": -100.0,
           "loss": 0,
           "train_roi": -100.0,
@@ -20952,20 +21202,240 @@
           "check_roi": null,
           "days": 1,
           "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "crs2"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
           "drawdown": 100.0
+        },
+        {
+          "names": [
+            "crs2",
+            "crs3"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "had1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "had2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "hafu1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
         },
         {
           "names": [
             "crs3"
           ],
-          "samples": 1,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "crs3"
+          ],
+          "samples": 2,
           "done": 1,
           "hit": 0,
           "gross": 0.0,
           "cost": 100,
           "net": -100.0,
           "roi": -100.0,
-          "loss": 0,
+          "loss": null,
           "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
@@ -20975,16 +21445,196 @@
         },
         {
           "names": [
+            "crs3",
+            "had1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "had2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "hafu1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
             "goalAlt"
           ],
-          "samples": 1,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "goalAlt",
+            "goalAlt"
+          ],
+          "samples": 2,
           "done": 1,
           "hit": 0,
           "gross": 0.0,
           "cost": 100,
           "net": -100.0,
           "roi": -100.0,
-          "loss": 0,
+          "loss": null,
           "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
@@ -21015,40 +21665,40 @@
           "names": [
             "had1"
           ],
-          "samples": 2,
-          "done": 2,
+          "samples": 3,
+          "done": 3,
           "hit": 1,
           "gross": 169.0,
-          "cost": 200,
-          "net": -31.0,
-          "roi": -15.5,
+          "cost": 300,
+          "net": -131.0,
+          "roi": -43.67,
           "loss": 0,
-          "train_roi": -15.5,
+          "train_roi": -43.67,
           "check": 0,
           "check_roi": null,
-          "days": 2,
+          "days": 3,
           "positive": 1,
-          "drawdown": 100.0
+          "drawdown": 200.0
         },
         {
           "names": [
             "had1",
             "had1"
           ],
-          "samples": 29,
-          "done": 152,
+          "samples": 31,
+          "done": 153,
           "hit": 44,
           "gross": 11326.43,
-          "cost": 15200,
-          "net": -3873.57,
-          "roi": -25.48,
+          "cost": 15300,
+          "net": -3973.57,
+          "roi": -25.97,
           "loss": null,
-          "train_roi": -25.48,
+          "train_roi": -25.97,
           "check": 0,
           "check_roi": null,
-          "days": 3,
+          "days": 4,
           "positive": 0,
-          "drawdown": 3873.57
+          "drawdown": 3973.57
         },
         {
           "names": [
@@ -21819,19 +22469,19 @@
             "had1",
             "had2"
           ],
-          "samples": 29,
-          "done": 304,
-          "hit": 128,
-          "gross": 23195.85,
-          "cost": 30400,
-          "net": -7204.15,
-          "roi": -23.7,
+          "samples": 31,
+          "done": 306,
+          "hit": 129,
+          "gross": 23435.85,
+          "cost": 30600,
+          "net": -7164.15,
+          "roi": -23.41,
           "loss": null,
-          "train_roi": -23.7,
+          "train_roi": -23.41,
           "check": 0,
           "check_roi": null,
-          "days": 3,
-          "positive": 0,
+          "days": 4,
+          "positive": 1,
           "drawdown": 7204.15
         },
         {
@@ -22262,21 +22912,61 @@
         {
           "names": [
             "had1",
-            "hhad1"
+            "hafu1"
           ],
-          "samples": 5,
-          "done": 16,
-          "hit": 6,
-          "gross": 1772.76,
-          "cost": 1600,
-          "net": 172.76,
-          "roi": 10.8,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
           "loss": null,
-          "train_roi": 10.8,
+          "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
           "days": 1,
-          "positive": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "had1",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "had1",
+            "hhad1"
+          ],
+          "samples": 7,
+          "done": 18,
+          "hit": 7,
+          "gross": 2015.96,
+          "cost": 1800,
+          "net": 215.96,
+          "roi": 12.0,
+          "loss": null,
+          "train_roi": 12.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 2,
           "drawdown": 0
         },
         {
@@ -22482,21 +23172,61 @@
         {
           "names": [
             "had1",
-            "ttg2"
+            "hhad2"
           ],
-          "samples": 5,
-          "done": 16,
-          "hit": 3,
-          "gross": 851.3,
-          "cost": 1600,
-          "net": -748.7,
-          "roi": -46.79,
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 121.6,
+          "cost": 200,
+          "net": -78.4,
+          "roi": -39.2,
           "loss": null,
-          "train_roi": -46.79,
+          "train_roi": -39.2,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
+          "drawdown": 78.4
+        },
+        {
+          "names": [
+            "had1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 441.6,
+          "cost": 200,
+          "net": 241.6,
+          "roi": 120.8,
+          "loss": null,
+          "train_roi": 120.8,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "had1",
+            "ttg2"
+          ],
+          "samples": 7,
+          "done": 18,
+          "hit": 4,
+          "gross": 1072.1,
+          "cost": 1800,
+          "net": -727.9,
+          "roi": -40.44,
+          "loss": null,
+          "train_roi": -40.44,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 1,
           "drawdown": 748.7
         },
         {
@@ -22569,19 +23299,19 @@
           "names": [
             "had2"
           ],
-          "samples": 2,
-          "done": 2,
-          "hit": 1,
-          "gross": 84.5,
-          "cost": 200,
-          "net": -115.5,
-          "roi": -57.75,
+          "samples": 3,
+          "done": 3,
+          "hit": 2,
+          "gross": 272.0,
+          "cost": 300,
+          "net": -28.0,
+          "roi": -9.33,
           "loss": 1,
-          "train_roi": -57.75,
+          "train_roi": -9.33,
           "check": 0,
           "check_roi": null,
-          "days": 2,
-          "positive": 0,
+          "days": 3,
+          "positive": 1,
           "drawdown": 115.5
         },
         {
@@ -22589,19 +23319,19 @@
             "had2",
             "had2"
           ],
-          "samples": 29,
-          "done": 152,
-          "hit": 90,
-          "gross": 10559.76,
-          "cost": 15200,
-          "net": -4640.24,
-          "roi": -30.53,
+          "samples": 31,
+          "done": 153,
+          "hit": 91,
+          "gross": 10679.76,
+          "cost": 15300,
+          "net": -4620.24,
+          "roi": -30.2,
           "loss": null,
-          "train_roi": -30.53,
+          "train_roi": -30.2,
           "check": 0,
           "check_roi": null,
-          "days": 3,
-          "positive": 0,
+          "days": 4,
+          "positive": 1,
           "drawdown": 4640.24
         },
         {
@@ -23032,22 +23762,62 @@
         {
           "names": [
             "had2",
-            "hhad1"
+            "hafu1"
           ],
-          "samples": 5,
-          "done": 16,
-          "hit": 8,
-          "gross": 1499.05,
-          "cost": 1600,
-          "net": -100.95,
-          "roi": -6.31,
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 346.88,
+          "cost": 200,
+          "net": 146.88,
+          "roi": 73.44,
           "loss": null,
-          "train_roi": -6.31,
+          "train_roi": 73.44,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "had2",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 173.44,
+          "cost": 200,
+          "net": -26.56,
+          "roi": -13.28,
+          "loss": null,
+          "train_roi": -13.28,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 100.95
+          "drawdown": 26.56
+        },
+        {
+          "names": [
+            "had2",
+            "hhad1"
+          ],
+          "samples": 7,
+          "done": 18,
+          "hit": 9,
+          "gross": 1620.65,
+          "cost": 1800,
+          "net": -179.35,
+          "roi": -9.96,
+          "loss": null,
+          "train_roi": -9.96,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 179.35
         },
         {
           "names": [
@@ -23252,22 +24022,62 @@
         {
           "names": [
             "had2",
-            "ttg2"
+            "hhad2"
           ],
-          "samples": 5,
-          "done": 16,
-          "hit": 4,
-          "gross": 693.4,
-          "cost": 1600,
-          "net": -906.6,
-          "roi": -56.66,
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 60.8,
+          "cost": 200,
+          "net": -139.2,
+          "roi": -69.6,
           "loss": null,
-          "train_roi": -56.66,
+          "train_roi": -69.6,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 906.6
+          "drawdown": 139.2
+        },
+        {
+          "names": [
+            "had2",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 220.8,
+          "cost": 200,
+          "net": 20.8,
+          "roi": 10.4,
+          "loss": null,
+          "train_roi": 10.4,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "had2",
+            "ttg2"
+          ],
+          "samples": 7,
+          "done": 18,
+          "hit": 5,
+          "gross": 803.8,
+          "cost": 1800,
+          "net": -996.2,
+          "roi": -55.34,
+          "loss": null,
+          "train_roi": -55.34,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 996.2
         },
         {
           "names": [
@@ -23339,15 +24149,135 @@
           "names": [
             "hafu1"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 1,
           "gross": 185.0,
-          "cost": 100,
-          "net": 85.0,
-          "roi": 85.0,
+          "cost": 200,
+          "net": -15.0,
+          "roi": -7.5,
           "loss": 0,
-          "train_roi": 85.0,
+          "train_roi": -7.5,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 15.0
+        },
+        {
+          "names": [
+            "hafu1",
+            "hafu1"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hafu1",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "hafu1",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 351.5,
+          "cost": 200,
+          "net": 151.5,
+          "roi": 75.75,
+          "loss": null,
+          "train_roi": 75.75,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "hafu1",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 175.75,
+          "cost": 200,
+          "net": -24.25,
+          "roi": -12.12,
+          "loss": null,
+          "train_roi": -12.12,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 24.25
+        },
+        {
+          "names": [
+            "hafu1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 638.25,
+          "cost": 200,
+          "net": 438.25,
+          "roi": 219.12,
+          "loss": null,
+          "train_roi": 219.12,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "hafu1",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 319.12,
+          "cost": 200,
+          "net": 119.12,
+          "roi": 59.56,
+          "loss": null,
+          "train_roi": 59.56,
           "check": 0,
           "check_roi": null,
           "days": 1,
@@ -23358,40 +24288,179 @@
           "names": [
             "hafu2"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 1,
           "gross": 92.5,
-          "cost": 100,
-          "net": -7.5,
-          "roi": -7.5,
+          "cost": 200,
+          "net": -107.5,
+          "roi": -53.75,
           "loss": 1,
-          "train_roi": -7.5,
+          "train_roi": -53.75,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 7.5
+          "drawdown": 107.5
+        },
+        {
+          "names": [
+            "hafu2",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hafu2",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 175.75,
+          "cost": 200,
+          "net": -24.25,
+          "roi": -12.12,
+          "loss": null,
+          "train_roi": -12.12,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 24.25
+        },
+        {
+          "names": [
+            "hafu2",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 87.88,
+          "cost": 200,
+          "net": -112.12,
+          "roi": -56.06,
+          "loss": null,
+          "train_roi": -56.06,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 112.12
+        },
+        {
+          "names": [
+            "hafu2",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 319.12,
+          "cost": 200,
+          "net": 119.12,
+          "roi": 59.56,
+          "loss": null,
+          "train_roi": 59.56,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "hafu2",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 159.56,
+          "cost": 200,
+          "net": -40.44,
+          "roi": -20.22,
+          "loss": null,
+          "train_roi": -20.22,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 40.44
+        },
+        {
+          "names": [
+            "hedge"
+          ],
+          "samples": 1,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hedge",
+            "hedge"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
         },
         {
           "names": [
             "hhad1",
             "hhad1"
           ],
-          "samples": 5,
-          "done": 10,
+          "samples": 7,
+          "done": 11,
           "hit": 3,
           "gross": 1046.96,
-          "cost": 1000,
-          "net": 46.96,
-          "roi": 4.7,
+          "cost": 1100,
+          "net": -53.04,
+          "roi": -4.82,
           "loss": null,
-          "train_roi": 4.7,
+          "train_roi": -4.82,
           "check": 0,
           "check_roi": null,
-          "days": 1,
+          "days": 2,
           "positive": 1,
-          "drawdown": 0
+          "drawdown": 100.0
         },
         {
           "names": [
@@ -23596,22 +24665,62 @@
         {
           "names": [
             "hhad1",
-            "ttg2"
+            "hhad2"
           ],
-          "samples": 5,
-          "done": 20,
-          "hit": 5,
-          "gross": 1731.7,
-          "cost": 2000,
-          "net": -268.3,
-          "roi": -13.41,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
           "loss": null,
-          "train_roi": -13.41,
+          "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 268.3
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "hhad1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "hhad1",
+            "ttg2"
+          ],
+          "samples": 7,
+          "done": 22,
+          "hit": 5,
+          "gross": 1731.7,
+          "cost": 2200,
+          "net": -468.3,
+          "roi": -21.29,
+          "loss": null,
+          "train_roi": -21.29,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 468.3
         },
         {
           "names": [
@@ -23681,16 +24790,96 @@
         },
         {
           "names": [
-            "scoreAlt"
+            "hhad2",
+            "hhad2"
           ],
-          "samples": 1,
+          "samples": 2,
           "done": 1,
           "hit": 0,
           "gross": 0.0,
           "cost": 100,
           "net": -100.0,
           "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hhad2",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "hhad2",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "scoreAlt"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
           "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "scoreAlt",
+            "scoreAlt"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
           "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
@@ -23719,7 +24908,7 @@
         },
         {
           "names": [
-            "ttg1"
+            "skip"
           ],
           "samples": 1,
           "done": 1,
@@ -23738,42 +24927,140 @@
         },
         {
           "names": [
+            "switch"
+          ],
+          "samples": 1,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "switch",
+            "switch"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 345.0,
+          "cost": 200,
+          "net": 145.0,
+          "roi": 72.5,
+          "loss": 0,
+          "train_roi": 72.5,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "ttg1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "ttg1",
             "ttg2"
           ],
-          "samples": 6,
-          "done": 6,
-          "hit": 2,
-          "gross": 370.0,
-          "cost": 600,
-          "net": -230.0,
-          "roi": -38.33,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "ttg2"
+          ],
+          "samples": 7,
+          "done": 7,
+          "hit": 3,
+          "gross": 542.5,
+          "cost": 700,
+          "net": -157.5,
+          "roi": -22.5,
           "loss": 0,
-          "train_roi": -38.33,
+          "train_roi": -22.5,
           "check": 0,
           "check_roi": null,
           "days": 2,
           "positive": 0,
-          "drawdown": 230.0
+          "drawdown": 157.5
         },
         {
           "names": [
             "ttg2",
             "ttg2"
           ],
-          "samples": 5,
-          "done": 10,
+          "samples": 7,
+          "done": 11,
           "hit": 1,
           "gross": 340.0,
-          "cost": 1000,
-          "net": -660.0,
-          "roi": -66.0,
+          "cost": 1100,
+          "net": -760.0,
+          "roi": -69.09,
           "loss": null,
-          "train_roi": -66.0,
+          "train_roi": -69.09,
           "check": 0,
           "check_roi": null,
-          "days": 1,
+          "days": 2,
           "positive": 0,
-          "drawdown": 660.0
+          "drawdown": 760.0
         },
         {
           "names": [
@@ -23847,14 +25134,34 @@
           "names": [
             "autoAlt"
           ],
-          "samples": 1,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "autoAlt",
+            "autoAlt"
+          ],
+          "samples": 2,
           "done": 1,
           "hit": 0,
           "gross": 0.0,
           "cost": 100,
           "net": -100.0,
           "roi": -100.0,
-          "loss": 0,
+          "loss": null,
           "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
@@ -23883,14 +25190,54 @@
         },
         {
           "names": [
+            "best1",
+            "best1"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 1,
+          "gross": 239.36,
+          "cost": 100,
+          "net": 139.36,
+          "roi": 139.36,
+          "loss": 0,
+          "train_roi": 139.36,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "best2",
+            "best2"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 1,
+          "gross": 59.84,
+          "cost": 100,
+          "net": -40.16,
+          "roi": -40.16,
+          "loss": 1,
+          "train_roi": -40.16,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 40.16
+        },
+        {
+          "names": [
             "crs1"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 0,
           "gross": 0.0,
-          "cost": 100,
-          "net": -100.0,
+          "cost": 200,
+          "net": -200.0,
           "roi": -100.0,
           "loss": 0,
           "train_roi": -100.0,
@@ -23898,18 +25245,238 @@
           "check_roi": null,
           "days": 1,
           "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "crs1"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
           "drawdown": 100.0
+        },
+        {
+          "names": [
+            "crs1",
+            "crs2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "crs3"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "had1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "had2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "hafu1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs1",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
         },
         {
           "names": [
             "crs2"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 0,
           "gross": 0.0,
-          "cost": 100,
-          "net": -100.0,
+          "cost": 200,
+          "net": -200.0,
           "roi": -100.0,
           "loss": 0,
           "train_roi": -100.0,
@@ -23917,20 +25484,240 @@
           "check_roi": null,
           "days": 1,
           "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "crs2"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
           "drawdown": 100.0
+        },
+        {
+          "names": [
+            "crs2",
+            "crs3"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "had1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "had2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "hafu1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs2",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
         },
         {
           "names": [
             "crs3"
           ],
-          "samples": 1,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "crs3"
+          ],
+          "samples": 2,
           "done": 1,
           "hit": 0,
           "gross": 0.0,
           "cost": 100,
           "net": -100.0,
           "roi": -100.0,
-          "loss": 0,
+          "loss": null,
           "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
@@ -23940,16 +25727,196 @@
         },
         {
           "names": [
+            "crs3",
+            "had1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "had2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "hafu1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "crs3",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
             "goalAlt"
           ],
-          "samples": 1,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "goalAlt",
+            "goalAlt"
+          ],
+          "samples": 2,
           "done": 1,
           "hit": 0,
           "gross": 0.0,
           "cost": 100,
           "net": -100.0,
           "roi": -100.0,
-          "loss": 0,
+          "loss": null,
           "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
@@ -23980,38 +25947,38 @@
           "names": [
             "had1"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 1,
           "gross": 169.0,
-          "cost": 100,
-          "net": 69.0,
-          "roi": 69.0,
+          "cost": 200,
+          "net": -31.0,
+          "roi": -15.5,
           "loss": 0,
-          "train_roi": 69.0,
+          "train_roi": -15.5,
           "check": 0,
           "check_roi": null,
-          "days": 1,
+          "days": 2,
           "positive": 1,
-          "drawdown": 0
+          "drawdown": 100.0
         },
         {
           "names": [
             "had1",
             "had1"
           ],
-          "samples": 20,
-          "done": 67,
+          "samples": 22,
+          "done": 68,
           "hit": 32,
           "gross": 7879.3,
-          "cost": 6700,
-          "net": 1179.3,
-          "roi": 17.6,
+          "cost": 6800,
+          "net": 1079.3,
+          "roi": 15.87,
           "loss": null,
-          "train_roi": 17.6,
+          "train_roi": 15.87,
           "check": 0,
           "check_roi": null,
-          "days": 3,
+          "days": 4,
           "positive": 1,
           "drawdown": 1139.45
         },
@@ -24262,19 +26229,19 @@
             "had1",
             "had2"
           ],
-          "samples": 20,
-          "done": 134,
-          "hit": 76,
-          "gross": 12497.05,
-          "cost": 13400,
-          "net": -902.95,
-          "roi": -6.74,
+          "samples": 22,
+          "done": 136,
+          "hit": 77,
+          "gross": 12737.05,
+          "cost": 13600,
+          "net": -862.95,
+          "roi": -6.35,
           "loss": null,
-          "train_roi": -6.74,
+          "train_roi": -6.35,
           "check": 0,
           "check_roi": null,
-          "days": 3,
-          "positive": 1,
+          "days": 4,
+          "positive": 2,
           "drawdown": 2791.63
         },
         {
@@ -24388,21 +26355,61 @@
         {
           "names": [
             "had1",
-            "hhad1"
+            "hafu1"
           ],
-          "samples": 3,
-          "done": 6,
-          "hit": 2,
-          "gross": 635.16,
-          "cost": 600,
-          "net": 35.16,
-          "roi": 5.86,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
           "loss": null,
-          "train_roi": 5.86,
+          "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
           "days": 1,
-          "positive": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "had1",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "had1",
+            "hhad1"
+          ],
+          "samples": 5,
+          "done": 8,
+          "hit": 3,
+          "gross": 878.36,
+          "cost": 800,
+          "net": 78.36,
+          "roi": 9.79,
+          "loss": null,
+          "train_roi": 9.79,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 2,
           "drawdown": 0
         },
         {
@@ -24450,21 +26457,61 @@
         {
           "names": [
             "had1",
-            "ttg2"
+            "hhad2"
           ],
-          "samples": 3,
-          "done": 6,
+          "samples": 2,
+          "done": 2,
           "hit": 1,
-          "gross": 219.3,
-          "cost": 600,
-          "net": -380.7,
-          "roi": -63.45,
+          "gross": 121.6,
+          "cost": 200,
+          "net": -78.4,
+          "roi": -39.2,
           "loss": null,
-          "train_roi": -63.45,
+          "train_roi": -39.2,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
+          "drawdown": 78.4
+        },
+        {
+          "names": [
+            "had1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 441.6,
+          "cost": 200,
+          "net": 241.6,
+          "roi": 120.8,
+          "loss": null,
+          "train_roi": 120.8,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "had1",
+            "ttg2"
+          ],
+          "samples": 5,
+          "done": 8,
+          "hit": 2,
+          "gross": 440.1,
+          "cost": 800,
+          "net": -359.9,
+          "roi": -44.99,
+          "loss": null,
+          "train_roi": -44.99,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 1,
           "drawdown": 380.7
         },
         {
@@ -24492,19 +26539,19 @@
           "names": [
             "had2"
           ],
-          "samples": 1,
-          "done": 1,
-          "hit": 1,
-          "gross": 84.5,
-          "cost": 100,
-          "net": -15.5,
-          "roi": -15.5,
+          "samples": 2,
+          "done": 2,
+          "hit": 2,
+          "gross": 272.0,
+          "cost": 200,
+          "net": 72.0,
+          "roi": 36.0,
           "loss": 1,
-          "train_roi": -15.5,
+          "train_roi": 36.0,
           "check": 0,
           "check_roi": null,
-          "days": 1,
-          "positive": 0,
+          "days": 2,
+          "positive": 1,
           "drawdown": 15.5
         },
         {
@@ -24512,19 +26559,19 @@
             "had2",
             "had2"
           ],
-          "samples": 20,
-          "done": 67,
-          "hit": 44,
-          "gross": 4278.7,
-          "cost": 6700,
-          "net": -2421.3,
-          "roi": -36.14,
+          "samples": 22,
+          "done": 68,
+          "hit": 45,
+          "gross": 4398.7,
+          "cost": 6800,
+          "net": -2401.3,
+          "roi": -35.31,
           "loss": null,
-          "train_roi": -36.14,
+          "train_roi": -35.31,
           "check": 0,
           "check_roi": null,
-          "days": 3,
-          "positive": 0,
+          "days": 4,
+          "positive": 1,
           "drawdown": 2421.3
         },
         {
@@ -24638,22 +26685,62 @@
         {
           "names": [
             "had2",
-            "hhad1"
+            "hafu1"
           ],
-          "samples": 3,
-          "done": 6,
-          "hit": 2,
-          "gross": 317.58,
-          "cost": 600,
-          "net": -282.42,
-          "roi": -47.07,
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 346.88,
+          "cost": 200,
+          "net": 146.88,
+          "roi": 73.44,
           "loss": null,
-          "train_roi": -47.07,
+          "train_roi": 73.44,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "had2",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 173.44,
+          "cost": 200,
+          "net": -26.56,
+          "roi": -13.28,
+          "loss": null,
+          "train_roi": -13.28,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 282.42
+          "drawdown": 26.56
+        },
+        {
+          "names": [
+            "had2",
+            "hhad1"
+          ],
+          "samples": 5,
+          "done": 8,
+          "hit": 3,
+          "gross": 439.18,
+          "cost": 800,
+          "net": -360.82,
+          "roi": -45.1,
+          "loss": null,
+          "train_roi": -45.1,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 360.82
         },
         {
           "names": [
@@ -24700,22 +26787,62 @@
         {
           "names": [
             "had2",
-            "ttg2"
+            "hhad2"
           ],
-          "samples": 3,
-          "done": 6,
+          "samples": 2,
+          "done": 2,
           "hit": 1,
-          "gross": 109.65,
-          "cost": 600,
-          "net": -490.35,
-          "roi": -81.73,
+          "gross": 60.8,
+          "cost": 200,
+          "net": -139.2,
+          "roi": -69.6,
           "loss": null,
-          "train_roi": -81.72,
+          "train_roi": -69.6,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 490.35
+          "drawdown": 139.2
+        },
+        {
+          "names": [
+            "had2",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 220.8,
+          "cost": 200,
+          "net": 20.8,
+          "roi": 10.4,
+          "loss": null,
+          "train_roi": 10.4,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "had2",
+            "ttg2"
+          ],
+          "samples": 5,
+          "done": 8,
+          "hit": 2,
+          "gross": 220.05,
+          "cost": 800,
+          "net": -579.95,
+          "roi": -72.49,
+          "loss": null,
+          "train_roi": -72.49,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 579.95
         },
         {
           "names": [
@@ -24742,15 +26869,135 @@
           "names": [
             "hafu1"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 1,
           "gross": 185.0,
-          "cost": 100,
-          "net": 85.0,
-          "roi": 85.0,
+          "cost": 200,
+          "net": -15.0,
+          "roi": -7.5,
           "loss": 0,
-          "train_roi": 85.0,
+          "train_roi": -7.5,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 15.0
+        },
+        {
+          "names": [
+            "hafu1",
+            "hafu1"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hafu1",
+            "hafu2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "hafu1",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 351.5,
+          "cost": 200,
+          "net": 151.5,
+          "roi": 75.75,
+          "loss": null,
+          "train_roi": 75.75,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "hafu1",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 175.75,
+          "cost": 200,
+          "net": -24.25,
+          "roi": -12.12,
+          "loss": null,
+          "train_roi": -12.12,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 24.25
+        },
+        {
+          "names": [
+            "hafu1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 638.25,
+          "cost": 200,
+          "net": 438.25,
+          "roi": 219.12,
+          "loss": null,
+          "train_roi": 219.12,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "hafu1",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 319.12,
+          "cost": 200,
+          "net": 119.12,
+          "roi": 59.56,
+          "loss": null,
+          "train_roi": 59.56,
           "check": 0,
           "check_roi": null,
           "days": 1,
@@ -24761,32 +27008,32 @@
           "names": [
             "hafu2"
           ],
-          "samples": 1,
-          "done": 1,
+          "samples": 2,
+          "done": 2,
           "hit": 1,
           "gross": 92.5,
-          "cost": 100,
-          "net": -7.5,
-          "roi": -7.5,
+          "cost": 200,
+          "net": -107.5,
+          "roi": -53.75,
           "loss": 1,
-          "train_roi": -7.5,
+          "train_roi": -53.75,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 7.5
+          "drawdown": 107.5
         },
         {
           "names": [
-            "hhad1",
-            "hhad1"
+            "hafu2",
+            "hafu2"
           ],
-          "samples": 3,
-          "done": 3,
+          "samples": 2,
+          "done": 1,
           "hit": 0,
           "gross": 0.0,
-          "cost": 300,
-          "net": -300.0,
+          "cost": 100,
+          "net": -100.0,
           "roi": -100.0,
           "loss": null,
           "train_roi": -100.0,
@@ -24794,7 +27041,146 @@
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 300.0
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hafu2",
+            "hhad1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 175.75,
+          "cost": 200,
+          "net": -24.25,
+          "roi": -12.12,
+          "loss": null,
+          "train_roi": -12.12,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 24.25
+        },
+        {
+          "names": [
+            "hafu2",
+            "hhad2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 87.88,
+          "cost": 200,
+          "net": -112.12,
+          "roi": -56.06,
+          "loss": null,
+          "train_roi": -56.06,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 112.12
+        },
+        {
+          "names": [
+            "hafu2",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 319.12,
+          "cost": 200,
+          "net": 119.12,
+          "roi": 59.56,
+          "loss": null,
+          "train_roi": 59.56,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "hafu2",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 159.56,
+          "cost": 200,
+          "net": -40.44,
+          "roi": -20.22,
+          "loss": null,
+          "train_roi": -20.22,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 40.44
+        },
+        {
+          "names": [
+            "hedge"
+          ],
+          "samples": 1,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hedge",
+            "hedge"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hhad1",
+            "hhad1"
+          ],
+          "samples": 5,
+          "done": 4,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 400,
+          "net": -400.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 400.0
         },
         {
           "names": [
@@ -24841,22 +27227,62 @@
         {
           "names": [
             "hhad1",
-            "ttg2"
+            "hhad2"
           ],
-          "samples": 3,
-          "done": 6,
-          "hit": 1,
-          "gross": 341.7,
-          "cost": 600,
-          "net": -258.3,
-          "roi": -43.05,
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
           "loss": null,
-          "train_roi": -43.05,
+          "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 258.3
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "hhad1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "hhad1",
+            "ttg2"
+          ],
+          "samples": 5,
+          "done": 8,
+          "hit": 1,
+          "gross": 341.7,
+          "cost": 800,
+          "net": -458.3,
+          "roi": -57.29,
+          "loss": null,
+          "train_roi": -57.29,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 458.3
         },
         {
           "names": [
@@ -24881,16 +27307,96 @@
         },
         {
           "names": [
-            "scoreAlt"
+            "hhad2",
+            "hhad2"
           ],
-          "samples": 1,
+          "samples": 2,
           "done": 1,
           "hit": 0,
           "gross": 0.0,
           "cost": 100,
           "net": -100.0,
           "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "hhad2",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "hhad2",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "scoreAlt"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
           "loss": 0,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "scoreAlt",
+            "scoreAlt"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
           "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
@@ -24919,7 +27425,7 @@
         },
         {
           "names": [
-            "ttg1"
+            "skip"
           ],
           "samples": 1,
           "done": 1,
@@ -24938,34 +27444,34 @@
         },
         {
           "names": [
-            "ttg2"
+            "switch"
           ],
-          "samples": 4,
-          "done": 4,
-          "hit": 1,
-          "gross": 170.0,
-          "cost": 400,
-          "net": -230.0,
-          "roi": -57.5,
+          "samples": 1,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
           "loss": 0,
-          "train_roi": -57.5,
+          "train_roi": -100.0,
           "check": 0,
           "check_roi": null,
-          "days": 2,
+          "days": 1,
           "positive": 0,
-          "drawdown": 230.0
+          "drawdown": 100.0
         },
         {
           "names": [
-            "ttg2",
-            "ttg2"
+            "switch",
+            "switch"
           ],
-          "samples": 3,
-          "done": 3,
+          "samples": 2,
+          "done": 1,
           "hit": 0,
           "gross": 0.0,
-          "cost": 300,
-          "net": -300.0,
+          "cost": 100,
+          "net": -100.0,
           "roi": -100.0,
           "loss": null,
           "train_roi": -100.0,
@@ -24973,7 +27479,105 @@
           "check_roi": null,
           "days": 1,
           "positive": 0,
-          "drawdown": 300.0
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 1,
+          "gross": 345.0,
+          "cost": 200,
+          "net": 145.0,
+          "roi": 72.5,
+          "loss": 0,
+          "train_roi": 72.5,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 1,
+          "drawdown": 0
+        },
+        {
+          "names": [
+            "ttg1",
+            "ttg1"
+          ],
+          "samples": 2,
+          "done": 1,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 100,
+          "net": -100.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 100.0
+        },
+        {
+          "names": [
+            "ttg1",
+            "ttg2"
+          ],
+          "samples": 2,
+          "done": 2,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 200,
+          "net": -200.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 1,
+          "positive": 0,
+          "drawdown": 200.0
+        },
+        {
+          "names": [
+            "ttg2"
+          ],
+          "samples": 5,
+          "done": 5,
+          "hit": 2,
+          "gross": 342.5,
+          "cost": 500,
+          "net": -157.5,
+          "roi": -31.5,
+          "loss": 0,
+          "train_roi": -31.5,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 157.5
+        },
+        {
+          "names": [
+            "ttg2",
+            "ttg2"
+          ],
+          "samples": 5,
+          "done": 4,
+          "hit": 0,
+          "gross": 0.0,
+          "cost": 400,
+          "net": -400.0,
+          "roi": -100.0,
+          "loss": null,
+          "train_roi": -100.0,
+          "check": 0,
+          "check_roi": null,
+          "days": 2,
+          "positive": 0,
+          "drawdown": 400.0
         },
         {
           "names": [
@@ -25002,18 +27606,18 @@
   "score_replay": {
     "1": {
       "hits": 0,
-      "settled": 1,
-      "pending": 2,
-      "simulated": 1,
-      "cost": 100,
+      "settled": 2,
+      "pending": 1,
+      "simulated": 2,
+      "cost": 200,
       "payout": 0
     },
     "3": {
       "hits": 0,
-      "settled": 1,
-      "pending": 2,
-      "simulated": 1,
-      "cost": 100,
+      "settled": 2,
+      "pending": 1,
+      "simulated": 2,
+      "cost": 200,
       "payout": 0
     }
   },
@@ -25038,10 +27642,10 @@
   "quota": {
     "spent": 4,
     "results": 1,
-    "remaining": 6991,
+    "remaining": 6986,
     "limited": false,
     "day": "2026-12-23",
-    "today": 37,
+    "today": 42,
     "budget": 7500,
     "overdue": 1
   },
@@ -25074,24 +27678,24 @@
     },
     "markets": {
       "range": [
-        2,
-        6
+        3,
+        7
       ],
       "size": [
-        3,
-        6
+        4,
+        7
       ],
       "handicap": [
-        3,
-        6
+        4,
+        7
       ],
       "firm": [
-        2,
-        3
+        3,
+        4
       ],
       "model": [
-        2,
-        5
+        3,
+        6
       ],
       "market": [
         0,
@@ -25102,8 +27706,8 @@
         1
       ],
       "rank_line": [
-        0,
-        0
+        1,
+        1
       ]
     },
     "live": {
