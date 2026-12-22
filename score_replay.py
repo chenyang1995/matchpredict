@@ -61,7 +61,7 @@ def report(history, now):
             ticket = row["tickets"].get(str(width))
             if ticket:
                 stats["simulated"] += 1
-                stats["cost"] += STAKE * width
+                stats["cost"] += STAKE
                 if winner is not None:
-                    stats["payout"] += STAKE * ticket["prices"][winner]
+                    stats["payout"] += STAKE / width * ticket["prices"][winner]
     return out

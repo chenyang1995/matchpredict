@@ -24,7 +24,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=130"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=131"></head>
 <body>
 <div class="topbar">
 <header>
@@ -129,21 +129,20 @@
       <button type="button" class="active" data-mixed-scope="listed" aria-pressed="true">上榜模拟投入</button>
       <button type="button" data-mixed-scope="open" aria-pressed="false">开场模拟投入</button>
     </div>
-    <div id="archive130"></div>
     <h4>长期观察 · 每种策略至少 100 场</h4>
     <label>模拟方式 <select id="longSize"><option value="1">单场</option><option value="2">2 串 1</option><option value="3">3 串 1</option><option value="4">4 串 1</option><option value="5">5 串 1</option></select></label>
     <div id="trialRows"></div>
     <details class="rules"><summary>计数和换玩法规则</summary>
-      <p>每种策略去重统计已结算比赛，满 100 场后的下一个比赛日起，再用至少 100 场验证。每注 2 元，自动模拟 1 倍，多选按实际注数累计成本。场次可能重叠，各项盈亏不能相加。</p>
+      <p>每种策略去重统计已结算比赛，满 100 场后的下一个比赛日起，再用至少 100 场验证。每场或每组模拟 100 元，多选均分，按税前赔率计。场次可能重叠，各项盈亏不能相加。</p>
       <p>平警择一按进球数两档与比分前三的赛前覆盖概率选择，缺一用另一项，均不可用则跳过。非平警场只选首选。仅平警组只测触发提醒的比赛。半全场仅按低赔率做对照。</p>
-      <p>资料对照组采用无平警且模型估计双方进球并分胜负概率至少 50% 的比赛，分别模拟 3、4、5、6、7+ 球。澳门初盘 0.75、1、主让 1.25 以及 65 分钟比分缺数据，未纳入。</p>
+      <p>资料对照组采用无平警且模型估计双方进球并分胜负概率至少 50% 的比赛，均分模拟 3、4、5、6、7+ 球。澳门初盘 0.75、1、主让 1.25 以及 65 分钟比分缺数据，未纳入。</p>
     </details>
     <h4>近 15 日 · 分类明细</h4>
     <p id="mixedCoverage"></p>
     <div id="mixedResults"></div>
-    <p class="game-note">只用赛前锁定的体彩赔率。每注 2 元，作废单场退回，串关剔除作废场次。每行独立估算，同期足球奖金合计超过 1 万元按全额 20% 估税。净盈亏扣除税费及已结算成本，待结算金额另列。</p>
+    <p class="game-note">每场或每组等额模拟 100 元，同票选项均分。串关使用同一体彩编号日的不同比赛，按锁定赔率相乘。作废剔除，收益为税前模拟值。各行策略单独核算，投入和收益只计已结算部分。</p>
   </section>
-
+  <section class="sheet" id="directionReference"></section>
 </section>
 <section id="scoresPage" class="score-page" hidden aria-labelledby="scorePageTitle">
   <div class="linehead" id="scorePageHeader"><h2 id="scorePageTitle">比分与进球数</h2></div>
@@ -171,6 +170,6 @@
   </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=130"></script>
+<script src="app.js?v=131"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ class MixedReplayTests(unittest.TestCase):
             "hhad": dict(prices=[3,4,2],picks=[2,1],prob=[52,28],single=True,combo=True,line=-1),
             "ttg": dict(prices=[16,6,3.2,3.6,5,8,12,17],picks=[2,3],prob=[32,25],single=True,combo=True,line=None),
         }
-        rows = [dict(kickoff=f"2026-12-22 2{i}:00",match_no=f"周二00{i+1}",day="2026-12-22",at=now.isoformat(),
+        rows = [dict(kickoff=f"2026-12-22 2{i}:00",match_no=f"周二00{i+1}",day="2026-12-22",
                      home=f"H{i}",away=f"A{i}",markets=markets) for i in range(4)]
         scores=[(1,1),(2,1),(2,0),None]
         history = dict(mixed_replay=[dict(r,scope="open") for r in rows]+
@@ -36,10 +36,10 @@ class MixedReplayTests(unittest.TestCase):
                         if None not in factors:
                             slot[1]+=1
                             slot[2]+=all(factors)
-                            gross=2
+                            gross=100
                             for v in factors:
-                                gross*=v*width
-                            slot[3]+=round(gross,2)
+                                gross*=v
+                            slot[3]+=gross
             entries=report[scope]["entries"]
             self.assertEqual(len(entries),len(expected))
             for entry in entries:
@@ -75,7 +75,7 @@ class MixedReplayTests(unittest.TestCase):
                      at=day+"T12:00",scope="open",markets=dict(had=had))
             history["mixed_replay"].extend([row,row])
             history["draws"].append(dict(row,score="1:0" if i<100 else "0:0"))
-        rows={r["names"]:r for r in replay.summarize(history,datetime(2026,3,1))["long_term"]["open"]}
+        rows={r["names"]:r for r in replay.long_term(history)["open"]}
         single=rows[("had1",)]
         self.assertEqual((single["samples"],single["check"],single["train_roi"],single["check_roi"]),(200,100,60,-100))
         self.assertEqual(rows[("had2",)]["loss"],100)
@@ -83,18 +83,3 @@ class MixedReplayTests(unittest.TestCase):
         self.assertEqual(rows[("had1",)*2]["samples"],200)
         row["at"]=row["kickoff"]
         self.assertFalse(replay.long_day([row],{replay.key(row):(1,0)},{}))
-
-    def test_ticket_cost_and_tax(self):
-        self.assertEqual(replay.tax(1000000),0)
-        self.assertEqual(replay.tax(1000100),200020)
-        self.assertEqual(replay.prize(99999999999999,4),50000000)
-        t=replay.empty()
-        replay.settle_line(t,168*360,6,1,2,1,3)
-        r=replay.report_row([t])
-        self.assertEqual((r["cost"],r["gross"],r["net"]),(12,12.1,.1))
-        t=replay.empty()
-        replay.settle_line(t,168,6,3,1,1,1)
-        self.assertEqual(replay.report_row([t])["net"],-1.92)
-        t=replay.empty()
-        replay.settle_line(t,300000,1,1,1,2,3)
-        self.assertEqual(replay.report_row([t])["net"],9596)

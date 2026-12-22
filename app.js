@@ -1572,13 +1572,13 @@ function longReport(){
   const n=Number(document.getElementById("longSize").value);
   const samples=(board.mixed_replay?.long_term?.[mixedScope]||[]).filter(r=>r.names.length===n);
   const rows=new Map(samples.map(r=>[r.names.join("+"),r]));
-  const keys=Object.keys(strategyNames).filter(k=>n<5||!(/^(trio|crs|hafu|scoreAlt)/.test(k))).filter(k=>n>1?!k.startsWith("trio")||n>=3:!k.startsWith("best")&&!k.startsWith("trio"));
+  const keys=Object.keys(strategyNames).filter(k=>n>1?!k.startsWith("trio")||n>=3:!k.startsWith("best")&&!k.startsWith("trio"));
   const render=(names,r)=>{
     const label=[...new Set(names)].map(k=>strategyNames[k]+(new Set(names).size>1&&names.filter(a=>a===k).length>1?" ×"+names.filter(a=>a===k).length:"")).join(" + ");
     const stage=!r?"0 / 100":r.samples<100?r.samples+" / 100":"已观察 "+(r.samples-r.check)+" 场 · 验证 "+r.check+" 场";
     const status=!r?"等待合格赛果":r.samples<100?"观察中":r.check<100?"继续验证":r.check_roi>0&&r.train_roi>0?"两期为正 · 待复核":"未持续盈利";
-    return `<details class="trial"><summary><span>${label}<small>${stage} · ${status}</small></span><b>${r?.done?signedMoney(r.net):"—"}<small>${r?.done?r.roi+"%":"未结算"}</small></b></summary>
-    ${r?.done?`<p>命中 ${r.hit} / ${r.done}（${(100*r.hit/r.done).toFixed(1)}%）${r.loss==null?"":" · 命中未盈利 "+r.loss+" 次"}<br>已结算 ${r.cost/2} 注 · 投入 ${money(r.cost)} · 待结算 ${money(r.pending)}<br>税前返奖 ${money(r.gross)} · 估税 ${money(r.tax)}<br>盈利 ${r.positive} / ${r.days} 日 · 最大日回撤 ${money(r.drawdown)}<br>观察期收益率 ${r.train_roi??"—"}% · 验证期收益率 ${r.check_roi==null?"—":r.check_roi+"%"}</p>`:r?.pending?`<p>待结算 ${r.pending/2} 注 · ${money(r.pending)}</p>`:"<p>等待赛前预测、可售赔率及完整赛果。</p>"}</details>`;
+    return `<details class="trial"><summary><span>${label}<small>${stage} · ${status}</small></span><b>${r?signedMoney(r.net):"—"}<small>${r?r.roi+"%":"未结算"}</small></b></summary>
+    ${r?`<p>命中 ${r.hit} / ${r.done}（${(100*r.hit/r.done).toFixed(1)}%）${r.loss==null?"":" · 命中未盈利 "+r.loss+" 次"}<br>投入 ${money(r.cost)} · 返奖 ${money(r.gross)}<br>盈利 ${r.positive} / ${r.days} 日 · 最大日回撤 ${money(r.drawdown)}<br>观察期收益率 ${r.train_roi??"—"}% · 验证期收益率 ${r.check_roi==null?"—":r.check_roi+"%"}</p>`:"<p>等待赛前预测、可售赔率及完整赛果。</p>"}</details>`;
   };
   const extra=samples.filter(r=>new Set(r.names).size>1);
   document.getElementById("trialRows").innerHTML=
@@ -1595,9 +1595,9 @@ function simulationTable(entries) {
     const width=r.width===3?"前三":r.strategy==="trio"?(r.width===1?"方向单选":"方向双选"):(r.width===1?"单选":"双选");
     const rate=r.done?(100*r.hit/r.done).toFixed(1)+"%":"—";
     return `<tr><th scope="row">${r.size===1?"单场":r.size+"串1"} · ${width}<small>${name}${r.skip?" · 跳过平警":""}</small></th>
-      <td>${rate}<small>${r.hit}/${r.done} · 待 ${r.count-r.done} 组 ${money(r.pending)}</small></td>
+      <td>${rate}<small>${r.hit}/${r.done} · 待 ${r.count-r.done}</small></td>
       <td>${r.done?signedMoney(r.net):"—"}<small>${r.roi==null?"—":r.roi.toFixed(2)+"%"}</small></td>
-      <td>${money(r.cost)}<small>税前 ${money(r.gross)} · 税 ${money(r.tax)}</small></td>
+      <td>${money(r.cost)}<small>${money(r.gross)}</small></td>
       <td>${r.positive??0}/${r.days??0}<small>${money(r.drawdown||0)}</small></td></tr>`;
   }).join("");
   return `<div class="mixed-table"><table class="sim-record"><thead><tr><th>策略</th><th>命中率<small>命中 / 结算</small></th><th>净盈亏<small>收益率</small></th><th>投入<small>返奖</small></th><th>盈利日 / 结算日<small>最大日回撤</small></th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -1607,14 +1607,8 @@ function renderMixedResults() {
 
   const report=board.mixed_replay||{},group=report[mixedScope]||{};
   const entries=group.entries||[],selected=group.selected||[];
-  const archive=group.archive;
-  document.getElementById("archive130").innerHTML=archive?.count?`<h4>历史复盘 · ${archive.count} 场</h4>
-    <p>每注 2 元，按有赔率的场次做单场假设试算。含未开放单关的比赛，不能视为实际可得收益。</p>
-    <div class="mixed-table"><table class="sim-record"><thead><tr><th>玩法</th><th>全部命中</th><th>有赔率命中</th><th>投入 / 返奖</th><th>试算盈亏</th></tr></thead><tbody>
-    ${Object.entries(archive.rows).map(([name,r])=>`<tr><th>${name}</th><td>${r.hits}/${r.total}<small>${(100*r.hits/r.total).toFixed(1)}%</small></td><td>${r.won}/${r.priced}</td><td>${money(r.cost)}<small>${money(r.gross)}</small></td><td>${r.cost?signedMoney(r.gross-r.cost):"—"}<small>${r.cost?(100*(r.gross/r.cost-1)).toFixed(1)+"%":"—"}</small></td></tr>`).join("")}
-    </tbody></table></div><p>本轮纯模拟 · 进球数区间。只选开放单关的比赛，相邻两档各 2 元，每场 4 元。历史比分、半全场缺赛前赔率，暂不算盈亏。</p>`:"";
   document.getElementById("mixedCoverage").textContent =
-    `记录 ${group.fixtures||0} 场 · 有可模拟玩法 ${group.priced||0} 场 · 每注 2 元 · 1 倍`;
+    `记录 ${group.fixtures||0} 场 · 有可模拟玩法 ${group.priced||0} 场 · 每组 100 元`;
   const section=(title,rows)=>`<details><summary>${title} · ${rows.length} 项</summary>${simulationTable(rows)}</details>`;
   const single=entries.filter(r=>r.size===1);
   const absent=Object.keys(mixedMarketNames).filter(m=>!single.some(r=>r.markets.includes(m))).map(m=>mixedMarketNames[m]);
@@ -1624,6 +1618,12 @@ function renderMixedResults() {
     '<h4>模型选场 · 单独记账</h4>'+simulationTable(selected)+
     '<small>三种玩法混合时，方向选一或两项，进球数选相邻两档，比分选前三。按覆盖概率乘积选不同比赛，每日每种方案锁定一组。</small>'+
     [2,3,4,5].map(n=>section(n+" 串 1 · 全部组合",entries.filter(r=>r.size===n))).join("");
+  const refs=report.reference||[];
+  document.getElementById("directionReference").innerHTML=
+    '<h3>七维方向 · 历史参考试算</h3><p>近 15 日有时间戳和赔率的样本，未核实单关与过关资格。按同日采集、开赛前可同时观察的场次组合。跳过平警仅作对照，不改变推荐。</p>'+
+    simulationTable(refs.filter(r=>r.size===1))+
+    section("方向组合参考",refs.filter(r=>r.size>1))+
+    '<small>同一场会进入多组，样本相互关联。盈利日和回撤按日末已结算盈亏计算，历史盈利不代表稳定收益。</small>';
 }
 
 function mixedPickName(market, index) {

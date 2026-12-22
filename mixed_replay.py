@@ -1,11 +1,11 @@
-"""Pre-match snapshots and per-unit lottery simulations."""
+"""Pre-match snapshots and equal-stake lottery simulations."""
 from collections import defaultdict
 from datetime import date
 from math import isfinite
 
 MARKETS = ("had", "hhad", "ttg", "crs")
 LABELS = ("主胜","平","客胜")
-STAKE = 2
+STAKE = 100
 
 
 def key(row):
@@ -182,6 +182,54 @@ def leg_return(market, leg, score, width):
     return leg["prices"][actual]/n if actual in leg["picks"][:n] else 0
 
 
+def counters():
+    # Eligible (including pending), completed, winning and gross payout per ¥1.
+    return [0,0,0,0.]
+
+
+def add(dst, src):
+    for i in range(4):
+        dst[i] += src[i]
+
+
+def mul(state, factor):
+    eligible, done, won, gross = state
+    return [eligible,0,0,0.] if factor is None else [eligible,done,won if factor>0 else 0,gross*factor]
+
+
+def apply_day(day_rows, outcomes, width, stats):
+    # Generating combinations one match at a time prevents two plays in the same match.
+    combo = {(0,0,""): [1,1,1,1.]}
+    for row in sorted(day_rows,key=key,reverse=True):
+        score = outcomes.get(key(row))
+        if score == "void":
+            continue
+        updates = defaultdict(counters)
+        for market, saved in row["markets"].items():
+            single=saved.get("single_leg",saved)
+            mask=1 << MARKETS.index(market)
+            if (single["single"] and (width!=3 or market=="crs") and len(single["picks"])>=width
+                    and (single.get("at") or row.get("at") or "")[:16].replace("T"," ")<row["kickoff"]):
+                add(stats[(1,mask)],mul([1,1,1,1.],leg_return(market,single,score,width)))
+            leg=saved.get("combo_leg",saved)
+            if width==3 and market!="crs":
+                continue
+            at = (leg.get("at") or row.get("at") or "")[:16].replace("T"," ")
+            if at>=row["kickoff"] or len(leg["picks"]) < width:
+                continue
+            factor = leg_return(market,leg,score,width)
+            mask = 1 << MARKETS.index(market)
+            if leg["combo"]:
+                for (size, existing, last), state in combo.items():
+                    if size < 5 and last < row["kickoff"]:
+                        add(updates[(size+1,existing|mask,max(last,at))],mul(state,factor))
+        for state, values in updates.items():
+            add(combo.setdefault(state,counters()),values)
+    for (size,mask,_), values in combo.items():
+        if size >= 2:
+            add(stats[(size,mask)],values)
+
+
 def risk(profits):
     balance = peak = drawdown = 0
     for amount in profits:
@@ -189,6 +237,50 @@ def risk(profits):
         peak = max(peak,balance)
         drawdown = max(drawdown,peak-balance)
     return dict(days=len(profits),positive=sum(x>0 for x in profits),drawdown=round(drawdown,2))
+
+
+def summarize(history, now):
+    # Imported intervals have no ranked first pick. Keep them for manual replay only.
+    history = {**history, "mixed_replay": [r for r in history.get("mixed_replay", []) if not r.get("imported")]}
+    outcomes = result_index(history)
+    report = {}
+    for scope in ("open","listed"):
+        days = defaultdict(list)
+        for row in history.get("mixed_replay", []):
+            if row["scope"] == scope and 0 <= (now.date()-date.fromisoformat(row["day"])).days < 15:
+                days[row["day"]].append(row)
+        rows = [r for games in days.values() for r in games]
+        entries = []
+        for width in (1,2,3):
+            stats = defaultdict(counters)
+            daily = defaultdict(list)
+            for day in sorted(days):
+                batch = defaultdict(counters)
+                apply_day(days[day],outcomes,width,batch)
+                for k,values in batch.items():
+                    add(stats[k],values)
+                    if values[1]:
+                        daily[k].append(round(STAKE*(values[3]-values[1]),2))
+            for (size,mask), (count,done,hit,gross) in sorted(stats.items()):
+                if not count:
+                    continue
+                gross = round(gross * STAKE, 2)
+                cost = done * STAKE
+                net = round(gross-cost,2)
+                entries.append(dict(size=size,markets=[m for i,m in enumerate(MARKETS) if mask & (1<<i)],
+                                    width=width,count=count,done=done,hit=hit,cost=cost,gross=gross,
+                                    **risk(daily[(size,mask)]),net=net,roi=round(net/cost*100,2) if cost else None))
+        report[scope] = dict(fixtures=len(rows),priced=sum(bool(r["markets"]) for r in rows),entries=entries)
+    for t in ticket_report(history,now):
+        report[t["scope"]].setdefault("selected",[]).append(t)
+    report["draw_audit"]=draw_audit(history,now)
+    report["reference"]=direction_reference(history,now)
+    report["long_term"]=long_term(history)
+    for scope in ("open","listed"):
+        alerts=[r for r in history.get("mixed_replay",[]) if r["scope"]==scope and r.get("warn")]
+        report[scope]["routes"]={(m or "missing"):sum(r.get("switches",{}).get("single",{}).get("autoAlt",{}).get("market")==m for r in alerts)
+                                 for m in ("ttg","crs",None)}
+    return report
 
 
 def recommendations(fixtures, trio=False):
@@ -210,7 +302,7 @@ def recommendations(fixtures, trio=False):
                     probability = sum(leg["prob"][:n_picks])/100
                     for (size,played), (score,legs) in best.items():
                         state = (size+1,played|mask)
-                        if size==5 or (size==4 and (played|mask)&(1<<MARKETS.index("crs"))) or score*probability <= next_best.get(state,(0,[]))[0]:
+                        if size==5 or score*probability <= next_best.get(state,(0,[]))[0]:
                             continue
                         next_best[state]=(score*probability,legs+[{
                             "match_no":row["match_no"],"kickoff":row["kickoff"],"home":row["home"],"away":row["away"],
@@ -272,292 +364,238 @@ def draw_audit(history, now):
     return dict(samples=samples,alerts=alerts,draws=draws,caught=caught,missed_dual=missed_dual)
 
 
-# All money in the accumulator is in cents. One unit per Cartesian outcome.
-def rounded(a,b):
-    q,r=divmod(a,b)
-    return q+int(2*r>b or (2*r==b and q%2))
+def ticket_report(history, now):
+    outcomes = result_index(history)
+    groups = defaultdict(lambda: defaultdict(counters))
+    for ticket in history.get("mixed_recommendations", []):
+        day = ticket["day"]
+        if not 0 <= (now.date()-date.fromisoformat(day)).days < 15:
+            continue
+        legs=ticket["legs"]
+        scores=[outcomes.get(key(leg)) for leg in legs]
+        if "void" in scores or any(ticket["at"][:16].replace("T"," ")>=leg["kickoff"] for leg in legs):
+            continue
+        group=(ticket.get("scope","open"),ticket.get("strategy","best"),ticket["size"],ticket["width"])
+        values=groups[group][day]
+        values[0]+=1
+        if None in scores:
+            continue
+        gross=STAKE
+        for leg,score in zip(legs,scores):
+            gross*=leg_return(leg["market"],leg,score,None)
+        values[1]+=1
+        values[2]+=gross>0
+        values[3]+=gross
+    entries=[]
+    for (scope,strategy,size,width),days in sorted(groups.items()):
+        count,done,hit,gross=map(sum,zip(*days.values()))
+        cost=done*STAKE
+        net=round(gross-cost,2)
+        profits=[v[3]-STAKE*v[1] for day,v in sorted(days.items()) if v[1]]
+        entries.append(dict(scope=scope,strategy=strategy,size=size,width=width,count=count,done=done,
+                            hit=hit,cost=cost,gross=round(gross,2),net=net,
+                            roi=round(100*net/cost,2) if cost else None,**risk(profits)))
+    return entries
 
 
-def prize(product,n):
-    cents=rounded(200*product,100**n)
-    return min(cents,20000000 if n<=3 else 50000000)
-
-
-def tax(gross):
-    return rounded(gross,5) if gross>1000000 else 0
+def direction_reference(history, now):
+    """Historic comparison snapshots lack sale flags. Never count them as confirmed tickets."""
+    from datetime import datetime
+    groups = defaultdict(list)
+    scores = {}
+    seen = set()
+    for r in sorted(history.get("comparison", []),key=lambda x:x.get("at","")):
+        if not r.get("at") or not r.get("kickoff") or r.get("void") or r.get("result") not in LABELS:
+            continue
+        stamp = datetime.fromisoformat(r["at"])
+        if not stamp.tzinfo or stamp >= datetime.fromisoformat(r["kickoff"]).replace(tzinfo=stamp.tzinfo):
+            continue
+        if not 0 <= (now.date()-stamp.date()).days < 15:
+            continue
+        prices = [(r.get("odds") or {}).get(n) for n in ("home","draw","away")]
+        probs = r.get("new") or []
+        if not all(isinstance(v,(int,float)) and isfinite(v) and v>1 for v in prices) or len(probs)!=3:
+            continue
+        fid=r.get("api_fixture_id")
+        if not fid or fid in seen:
+            continue
+        seen.add(fid)
+        row=dict(kickoff=r["kickoff"],match_no=str(fid),home=r["home"],away=r["away"],at=r["at"])
+        order=sorted(range(3),key=lambda i:-probs[i])
+        row["markets"]={"had":dict(prices=prices,picks=order[:2],single=True,combo=True)}
+        row["warn"]="防平" in r.get("tags",[]) or probs[1]>=.25 or 1 in order[:2] or bool((r.get("analysis") or {}).get("draw_alert"))
+        scores[key(row)]=[(1,0),(0,0),(0,1)][LABELS.index(r["result"])]
+        groups[stamp.date().isoformat()].append(row)
+    entries=[]
+    for width in (1,2):
+        for skip in (False,True):
+            days=defaultdict(list)
+            for day in sorted(groups):
+                stats=defaultdict(counters)
+                apply_day([r for r in groups[day] if not (skip and r["warn"])],scores,width,stats)
+                for (size,_),values in stats.items():
+                    days[size].append(values)
+            for size,values in sorted(days.items()):
+                count,done,hit,gross=map(sum,zip(*values))
+                cost=done*STAKE
+                net=round(STAKE*gross-cost,2)
+                entries.append(dict(width=width,size=size,skip=skip,count=count,done=done,hit=hit,
+                    markets=["had"],cost=cost,gross=round(STAKE*gross,2),net=net,roi=round(100*net/cost,2),
+                    **risk([round(STAKE*(v[3]-v[1]),2) for v in values])))
+    return entries
 
 
 def variants(row, score, half, mode):
-    # Raw price, number of selections, lock time, maximum pass size.
-    final=score if isinstance(score,tuple) else (0,0)
-    def offer(name,market,leg,picks,when):
-        at=(when or "")[:16].replace("T"," ")
-        if not at or at>=row["kickoff"] or not picks:
-            return
-        prices=leg["prices"]
-        if not all(i<len(prices) and prices[i] and prices[i]>1 for i in picks):
-            return
-        sp=leg_return(market,dict(leg,picks=picks),final,None)*len(picks)
-        yield name,round(100*sp),len(picks),at,4 if market in ("crs","hafu") else 5
-    for market,saved in row["markets"].items():
+    """Yield one virtual return per eligible way to play this fixture."""
+    for market, saved in row["markets"].items():
         leg=saved.get(mode+"_leg",saved)
         if not leg.get(mode):
             continue
-        at=leg.get("at") or row.get("at")
-        picks=leg["picks"]
-        for w in range(leg.get("min_width",1),len(picks)+1):
-            yield from offer(market+str(w),market,leg,picks[:w],at)
-        if market=="ttg" and row.get("warn") is False and row.get("both",0)>=50:
-            yield from offer("both3",market,leg,list(range(3,8)),at)
-        if market=="had" and "warn" in row and picks:
-            first=picks[:1]
-            policies={"skip":first,"switch":first,"hedge":first}
-            if row["warn"]:
-                policies={"alertDraw":[1],"switch":[1],"hedge":list(dict.fromkeys(first+[1]))}
-            if first==[1]:
-                policies["firstDraw"]=first
-            for name,ids in policies.items():
-                yield from offer(name,market,leg,ids,at)
-    for name,chosen in row.get("switches",{}).get(mode,{}).items():
-        for label in ([name,name+"Only"] if row.get("warn") else [name]):
-            yield from offer(label,chosen["market"],chosen["leg"],chosen["leg"]["picks"],chosen["at"])
+        at=(leg.get("at") or row.get("at",""))[:16].replace("T"," ")
+        if not at or at>=row["kickoff"]:
+            continue
+        for width in range(1,len(leg["picks"])+1):
+            yield market+str(width),leg_return(market,leg,score,width),at
+        if market=="ttg" and row.get("warn") is False and row.get("both",0)>=50 and all(leg["prices"][3:]):
+            yield "both3",leg_return(market,dict(leg,picks=list(range(3,8))),score,5),at
+        if market!="had" or "warn" not in row:
+            continue
+        first=leg["picks"][0]
+        actual=0 if score[0]>score[1] else 1 if score[0]==score[1] else 2
+        def paid(picks):
+            return leg["prices"][actual]/len(picks) if actual in picks else 0
+        if row["warn"]:
+            yield "alertDraw",paid([1]),at
+            yield "hedge",paid(list(dict.fromkeys([first,1]))),at
+            yield "switch",paid([1]),at
+        else:
+            yield "skip",paid([first]),at
+            yield "hedge",paid([first]),at
+            yield "switch",paid([first]),at
+        if first==1:
+            yield "firstDraw",paid([first]),at
+    for policy,chosen in row.get("switches",{}).get(mode,{}).items():
+        at=chosen["at"][:16].replace("T"," ")
+        if at<row["kickoff"]:
+            factor=leg_return(chosen["market"],chosen["leg"],score,None)
+            yield policy,factor,at
+            if row.get("warn"):
+                yield policy+"Only",factor,at
+    # Half/full has no seven-dimensional forecast. Track only a labelled odds baseline.
     pool=row.get("offers",{}).get("hafu",{})
-    if pool.get(mode) and pool["at"][:16].replace("T"," ")<row["kickoff"]:
+    if pool.get(mode) and half and pool["at"][:16].replace("T"," ")<row["kickoff"]:
         try:
-            h,a=map(int,(half or "").split(":"))
+            h,a=map(int,half.split(":"))
         except ValueError:
-            if score not in (None,"void"):
-                return
-            h=a=0
+            return
         def side(x,y):
             return 0 if x>y else 1 if x==y else 2
-        actual=side(h,a)*3+side(*final)
+        actual=side(h,a)*3+side(*score)
         prices=pool["prices"]
         order=sorted((i for i,v in enumerate(prices) if v and v>1),key=prices.__getitem__)
         for n in (1,2):
             if len(order)>=n:
-                yield "hafu"+str(n),round(100*prices[actual]) if actual in order[:n] else 0,n,pool["at"][:16].replace("T"," "),4
+                yield "hafu"+str(n),prices[actual]/n if actual in order[:n] else 0,pool["at"][:16].replace("T"," ")
+
+
+def long_day(games, outcomes, halves):
+    # Each state retains the union of contributing fixtures, not a count of legs.
+    totals=defaultdict(lambda:[0,0,0.,0,0])
+    combo={((),""):[1,1,1.,0]}
+    for pos,r in enumerate(sorted(games,key=key,reverse=True)):
+        score=outcomes.get(key(r))
+        if score in (None,"void"):
+            continue
+        bit=1<<pos
+        for name,factor,_ in variants(r,score,halves.get(key(r)),"single"):
+            s=totals[(name,)]
+            s[0]+=1
+            s[1]+=factor>0
+            s[2]+=factor
+            s[3]|=bit
+            s[4]+=0<factor<=1
+        next_states={}
+        for name,factor,at in variants(r,score,halves.get(key(r)),"combo"):
+            for (names,last),(count,hits,gross,bits) in combo.items():
+                if last>=r["kickoff"]:
+                    continue
+                # Draw policies are separate controlled experiments.
+                if names and (name in POLICIES or names[0] in POLICIES) and names[0]!=name:
+                    continue
+                group=tuple(sorted((*names,name)))
+                state=(group,max(at,last))
+                n=count
+                h=hits if factor>0 else 0
+                g=gross*factor
+                if len(group)>1:
+                    t=totals[group]
+                    t[0]+=n
+                    t[1]+=h
+                    t[2]+=g
+                    t[3]|=bits|bit
+                if len(group)<5:
+                    s=next_states.setdefault(state,[0,0,0.,0])
+                    s[0]+=n
+                    s[1]+=h
+                    s[2]+=g
+                    s[3]|=bits|bit
+        for state,(n,h,g,b) in next_states.items():
+            s=combo.setdefault(state,[0,0,0.,0])
+            s[0]+=n
+            s[1]+=h
+            s[2]+=g
+            s[3]|=b
+    return totals
 
 
 POLICIES=("both3","alertDraw","firstDraw","skip","hedge","switch","autoAlt","scoreAlt","goalAlt","autoAltOnly","scoreAltOnly","goalAltOnly")
 
 
-def empty():
-    return dict(count=0,done=0,hit=0,cents=0,bits=0,loss=0,units=0,pending=0)
-
-
-def settle_line(t,sp,units,copies,n,count,bits):
-    if sp is None:
-        t["count"]+=count
-        t["pending"]+=units*count
-    elif n:
-        gross=prize(sp,n)*copies
-        t["count"]+=count
-        t["done"]+=count
-        t["hit"]+=count*int(gross>0)
-        t["cents"]+=gross*count
-        t["bits"]|=bits
-        t["loss"]+=count*int(0<gross<=200*units)
-        t["units"]+=units*count
-
-
-def long_day(games,outcomes,halves):
-    totals=defaultdict(empty)
-    # Merge equal price products only. Round and cap each winning unit before summing.
-    states={((),"",1,1,1,0,5):[1,0]}
-    for pos,r in enumerate(sorted(games,key=key,reverse=True)):
-        score=outcomes.get(key(r))
-        void=score=="void"
-        bit=0 if void else 1<<pos
-        half=halves.get(key(r))
-        if not void:
-            for name,sp,w,at,limit in variants(r,score,half,"single"):
-                settle_line(totals[(name,)],None if score is None else sp,w,1,1,1,bit)
-        updates=defaultdict(lambda:[0,0])
-        for name,sp,w,at,limit in variants(r,score,half,"combo"):
-            for (names,last,raw,units,copies,n,cap),(count,bits) in states.items():
-                if last>=r["kickoff"] or len(names)>=limit:
-                    continue
-                if names and (name in POLICIES or names[0] in POLICIES) and names[0]!=name:
-                    continue
-                group=tuple(sorted((*names,name)))
-                product=None if score is None or raw is None else raw*(1 if void else sp)
-                args=(product,units*w,copies*(w if void else 1),n+int(not void))
-                if names:
-                    settle_line(totals[group],*args,count,bits|bit)
-                if len(group)<min(cap,limit):
-                    entry=updates[group,max(last,at),*args,min(cap,limit)]
-                    entry[0]+=count
-                    entry[1]|=bits|bit
-        for state,(count,bits) in updates.items():
-            entry=states.setdefault(state,[0,0])
-            entry[0]+=count
-            entry[1]|=bits
-    return totals
-
-
-def report_row(values):
-    done=hits=loss=samples=check=check_cost=check_net=cost=gross=fees=count=pending=0
-    profits=[]
-    for v in values:
-        count+=v["count"]
-        pending+=v["pending"]*2
-        if not v["done"]:
-            continue
-        done+=v["done"]
-        hits+=v["hit"]
-        loss+=v["loss"]
-        stake=v["units"]*200
-        charge=tax(v["cents"])
-        profit=v["cents"]-charge-stake
-        profits.append(profit/100)
-        gross+=v["cents"]
-        fees+=charge
-        cost+=stake
-        games=v["bits"].bit_count()
-        if samples>=100:
-            check+=games
-            check_cost+=stake
-            check_net+=profit
-        samples+=games
-    net=gross-fees-cost
-    return dict(count=count,done=done,hit=hits,loss=loss,samples=samples,check=check,pending=pending,
-        cost=cost/100,gross=gross/100,tax=fees/100,net=net/100,roi=round(100*net/cost,2) if cost else None,
-        train_roi=round(100*(net-check_net)/(cost-check_cost),2) if cost else None,
-        check_roi=round(100*check_net/check_cost,2) if check_cost else None,**risk(profits))
-
-
-def ticket_report(history,now):
-    return [t for scope in ("open","listed") for t in model_rows(history,scope,result_index(history),now)[1]]
-
-
-def model_rows(history,scope,outcomes,now):
-    tickets=defaultdict(dict)
-    for t in history.get("mixed_recommendations",[]):
-        if t.get("scope","open")!=scope:
-            continue
-        legs=t["legs"]
-        if len(set(map(key,legs)))!=len(legs) or any(t["at"][:16].replace("T"," ")>=l["kickoff"] for l in legs):
-            continue
-        raw=units=copies=1
-        n=0
-        for leg in legs:
-            if len(legs)>4 and leg["market"] in ("crs","hafu"):
-                break
-            w=len(leg["picks"])
-            if not w or not all((leg["prices"][i] or 0)>1 for i in leg["picks"]):
-                break
-            units*=w
-            score=outcomes.get(key(leg))
-            if score=="void":
-                copies*=w
-            elif score is None:
-                raw=None
-            elif raw is not None:
-                raw*=round(100*w*leg_return(leg["market"],leg,score,None))
-                n+=1
-        else:
-            entry=empty()
-            settle_line(entry,raw,units,copies,n,1,(1<<n)-1)
-            if entry["count"]:
-                tickets[t.get("strategy","best"),len(legs),t["width"]].setdefault(t["day"],entry)
-    long,short=[],[]
-    for (strategy,size,width),days in sorted(tickets.items()):
-        long.append(dict(names=(strategy+str(width),)*size,**report_row([days[d] for d in sorted(days)])))
-        recent=[days[d] for d in sorted(days) if 0<=(now.date()-date.fromisoformat(d)).days<15]
-        if recent:
-            short.append(dict(scope=scope,strategy=strategy,size=size,width=width,**report_row(recent)))
-    return long,short
-
-
-def summarize(history,now):
+def long_term(history):
     outcomes=result_index(history)
     halves={key(r):r.get("half") for r in history.get("draws",[]) if r.get("kickoff") and r.get("match_no")}
-    report=dict(long_term={},draw_audit=draw_audit(history,now))
+    report={}
     for scope in ("open","listed"):
         days=defaultdict(dict)
-        seen=set()
         for r in history.get("mixed_replay",[]):
-            if r["scope"]==scope and key(r) not in seen:
-                days[r["day"]][key(r)]=r
-                seen.add(key(r))
+            if r["scope"]==scope:
+                days[r["day"]].setdefault(key(r),r)
         grouped=defaultdict(list)
-        recent=defaultdict(lambda:defaultdict(empty))
-        rows=[]
         for day in sorted(days):
-            games=days[day].values()
-            active=0<=(now.date()-date.fromisoformat(day)).days<15
-            if active:
-                rows.extend(games)
-            for names,v in long_day(games,outcomes,halves).items():
-                if not v["count"]:
-                    continue
-                grouped[names].append(v)
-                if active and all(name[:-1] in MARKETS for name in names) and len({name[-1] for name in names})==1:
-                    markets=tuple(m for m in MARKETS if any(name[:-1]==m for name in names))
-                    target=recent[len(names),markets,int(names[0][-1])][day]
-                    for k,value in v.items():
-                        if k=="bits":
-                            target[k]|=value
-                        else:
-                            target[k]+=value
-        long,selected=model_rows(history,scope,outcomes,now)
-        report["long_term"][scope]=long+[dict(names=names,**report_row(values)) for names,values in sorted(grouped.items())]
-        entries=[dict(size=size,markets=list(markets),width=width,**report_row(list(data.values())))
-                 for (size,markets,width),data in sorted(recent.items())]
-        alerts=[r for r in history.get("mixed_replay",[]) if r["scope"]==scope and r.get("warn")]
-        routes={(m or "missing"):sum(r.get("switches",{}).get("single",{}).get("autoAlt",{}).get("market")==m for r in alerts)
-                for m in ("ttg","crs",None)}
-        report[scope]=dict(fixtures=len(rows),priced=sum(bool(r["markets"]) for r in rows),entries=entries,selected=selected,routes=routes,archive=archive_report(history,scope))
+            for names,(n,h,g,bits,loss) in long_day(days[day].values(),outcomes,halves).items():
+                grouped[names].append((n,h,round(STAKE*g,2),bits.bit_count(),loss))
+        tickets=defaultdict(dict)
+        for t in history.get("mixed_recommendations",[]):
+            if t.get("scope","open")!=scope:
+                continue
+            legs=t["legs"]
+            scores=[outcomes.get(key(leg)) for leg in legs]
+            if any(s in (None,"void") for s in scores) or any(t["at"][:16].replace("T"," ")>=l["kickoff"] for l in legs):
+                continue
+            gross=STAKE
+            for leg,score in zip(legs,scores):
+                gross*=leg_return(leg["market"],leg,score,None)
+            names=(t.get("strategy","best")+str(t["width"]),)*len(legs)
+            tickets[names][t["day"]]=(1,int(gross>0),round(gross,2),len(set(map(key,legs))),int(0<gross<=STAKE))
+        for names,by_day in tickets.items():
+            grouped[names]=[by_day[d] for d in sorted(by_day)]
+        results=[]
+        for names,values in sorted(grouped.items()):
+            done,hits,gross,samples,loss=map(sum,zip(*values))
+            cost=done*STAKE
+            profits=[round(v[2]-v[0]*STAKE,2) for v in values]
+            # The confirmation period starts on the next issue day after 100 matches.
+            observed=0
+            check=check_cost=check_net=0
+            for v,profit in zip(values,profits):
+                if observed>=100:
+                    check+=v[3]
+                    check_cost+=v[0]*STAKE
+                    check_net+=profit
+                observed+=v[3]
+            results.append(dict(names=names,samples=samples,done=done,hit=hits,gross=round(gross,2),cost=cost,
+                net=round(gross-cost,2),roi=round((gross/cost-1)*100,2),loss=loss if len(names)==1 or names[0].startswith(("trio","best")) else None,
+                train_roi=round(100*(gross-cost-check_net)/(cost-check_cost),2),
+                check=check,check_roi=round(100*check_net/check_cost,2) if check_cost else None,**risk(profits)))
+        report[scope]=results
     return report
-
-
-def archive_report(history,scope):
-    """Imported predictions lack some timestamps. Keep them out of prospective trials."""
-    sale={key(r):r for r in history.get("sale",[])}
-    listed={key(r) for r in history.get("listed",[])}
-    locks={key(r):r for r in history.get("market_locks",[])}
-    results=result_index(history)
-    seen=set()
-    rows=defaultdict(lambda:dict(total=0,hits=0,priced=0,won=0,cost=0,gross=0))
-    def record(name,picks,actual,prices):
-        item=rows[name]
-        item["total"]+=1
-        item["hits"]+=int(actual in picks)
-        if all(i<len(prices) and (prices[i] or 0)>1 for i in picks):
-            item["priced"]+=1
-            item["cost"]+=2*len(picks)
-            if actual in picks:
-                item["won"]+=1
-                item["gross"]=round(item["gross"]+prices[actual]*2,2)
-    for r in history.get("draws",[]):
-        if not r.get("archived"):
-            continue
-        k=key(r)
-        if k in seen or results.get(k) in (None,"void") or (scope=="listed" and k not in listed):
-            continue
-        seen.add(k)
-        h,a=results[k]
-        pools=r.get("lottery_pools",{})
-        odds=r.get("odds") or {}
-        def prices(code,prefix):
-            return pools.get(code,{}).get("prices") or [odds.get(prefix+s) for s in ("home","draw","away")]
-        s=sale.get(k,{})
-        dual=s.get("dual") or []
-        if s.get("single") in LABELS and len(dual)==2 and all(x in LABELS for x in dual):
-            actual=0 if h>a else 1 if h==a else 2
-            for name,picks in [("单向",[s["single"]]),("双向",dual)]:
-                record(name,[LABELS.index(x) for x in picks],actual,prices("had",""))
-            if "平" not in dual:
-                record("双向无平时单选",[LABELS.index(s["single"])],actual,prices("had",""))
-        lock=locks.get(k,{})
-        goal=lock.get("goal",{})
-        line=lock.get("line",{})
-        if goal.get("at") and goal["at"][:16].replace("T"," ")<r["kickoff"] and goal.get("source")=="model":
-            record("进球数区间",[goal["span"],goal["span"]+1],min(h+a,7),pools.get("ttg",{}).get("prices",[]))
-        if line.get("at") and line["at"][:16].replace("T"," ")<r["kickoff"]:
-            diff=h-a+line["value"]
-            available=pools.get("hhad",{}).get("line",r.get("handicap"))
-            record("让球",[line["pick"]],0 if diff>0 else 1 if diff==0 else 2,
-                   prices("hhad","handicap_") if str(available).lstrip("+")==str(line["value"]) else [])
-    return dict(count=len(seen),rows=rows)
