@@ -23,15 +23,15 @@ class Tests(unittest.TestCase):
     def test_replay(self):
         rows=[self.row,dict(self.row,api_fixture_id=2,result="主胜"),dict(self.row,api_fixture_id=3,odds={}),
               dict(self.row,api_fixture_id=4,at=self.row["kickoff"]+"+08:00"),self.row]
-        r=v.replay(rows,"new")
+        r=v.replay(rows)
         self.assertEqual(r["eligible"],2)
         self.assertEqual((r["single"]["net"],r["single"]["cost"],r["single"]["roi"]),(-50,200,-25))
         self.assertEqual((r["dual"]["net"],r["dual"]["cost"],r["dual"]["roi"]),(50,200,25))
         self.assertEqual(r["pair"]["net"],-100)
         rows[1]["result"]=None
-        self.assertEqual(v.replay(rows,"new")["pair"]["pending"],1)
+        self.assertEqual(v.replay(rows)["pair"]["pending"],1)
         rows[1]["void"]=True
-        self.assertEqual(v.replay(rows,"new")["dual"]["cost"],100)
+        self.assertEqual(v.replay(rows)["dual"]["cost"],100)
 
     def test_goals(self):
         r=dict(self.row,analysis=dict(line=-1,handicap=[55,20,25]),estimate=dict(span=2,low=49,source="model"))
@@ -58,15 +58,14 @@ class Tests(unittest.TestCase):
             stack.enter_context(patch.dict(os.environ,{"API_FOOTBALL_KEY":"mock","SETTLE_ONLY":""}))
             for name,value in dict(now_cst=self.now,fetch_lottery=([r],{"ok":True}),fetch_fixtures=([f],[]),
                 choose_fixture=f,api_get={"response":[]},http_get=(500,{},b""),weather_for=(None,""),
-                league_table=[],prematch_adjust=dict(lam_h=1.,lam_a=1.8),squad_roles={},strength_text="",elo_compare=("",0),
-                direction_candidates=[]).items():
+                league_table=[],prematch_adjust=dict(lam_h=1.,lam_a=1.8),squad_roles={},strength_text="",elo_compare=("",0)).items():
                 stack.enter_context(patch.object(p,name,return_value=value))
             stack.enter_context(patch.object(p.RatingBook,"rates",return_value=rates))
             p.main()
             pair=p.load("history.json",{})["comparison"][0]
             b=p.load("board.json",{})
             item=(b["primary"]+b["board"])[0]
-            self.assertNotEqual(pair["old_pick"][0],item["pick"][0])
+            self.assertNotIn("old_pick",pair)
             self.assertEqual(item["points"],p.to_points(pair["new"]))
             self.assertEqual(item["pick"],p.rank_triple(pair["new"])[:2])
             self.assertEqual(b["validation"]["live"]["dual"]["pending"],1)

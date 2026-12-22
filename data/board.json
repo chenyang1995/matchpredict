@@ -456,69 +456,6 @@
     }
   ],
   "comparison": {
-    "count": 19,
-    "old": {
-      "bias": {
-        "主胜": {
-          "n": 18,
-          "hits": 8,
-          "actual": 8
-        },
-        "客胜": {
-          "n": 1,
-          "hits": 1,
-          "actual": 5
-        },
-        "平": {
-          "n": 0,
-          "hits": 0,
-          "actual": 6
-        }
-      },
-      "dual_cost": 380,
-      "dual_return": 373.7,
-      "dual_net": -6.3,
-      "single": 9,
-      "dual": 15,
-      "draws": 6,
-      "draw_hits": 0,
-      "surprises": 5,
-      "caught": 0,
-      "stakes": 19,
-      "profit": -49.7,
-      "brier": 0.6186
-    },
-    "new": {
-      "bias": {
-        "主胜": {
-          "n": 15,
-          "hits": 8,
-          "actual": 8
-        },
-        "客胜": {
-          "n": 4,
-          "hits": 3,
-          "actual": 5
-        },
-        "平": {
-          "n": 0,
-          "hits": 0,
-          "actual": 6
-        }
-      },
-      "dual_cost": 380,
-      "dual_return": 416.3,
-      "dual_net": 36.3,
-      "single": 11,
-      "dual": 16,
-      "draws": 6,
-      "draw_hits": 0,
-      "surprises": 5,
-      "caught": 0,
-      "stakes": 19,
-      "profit": 13.2,
-      "brier": 0.6292
-    },
     "recent": [
       {
         "api_fixture_id": 1593725,
@@ -17444,9 +17381,158 @@
       "away": "维塞乌",
       "league": "葡超",
       "started": false,
-      "lottery_pools": {},
-      "goal_reason": "进球数开售清单暂未同步",
-      "line_open": null,
+      "estimate": {
+        "totals": [
+          4.7,
+          12.8,
+          21.5,
+          24.9,
+          16.8,
+          9.6,
+          5.9,
+          3.8
+        ],
+        "span": 2,
+        "span_pct": 46.5,
+        "low": 39.0,
+        "source": "market"
+      },
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.28,
+            4.45,
+            7.5
+          ],
+          "single": false,
+          "combo": true,
+          "line": null
+        },
+        "hhad": {
+          "prices": [
+            2.06,
+            3.17,
+            2.95
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1"
+        },
+        "ttg": {
+          "prices": [
+            17.0,
+            6.25,
+            3.7,
+            3.2,
+            4.75,
+            8.3,
+            13.5,
+            21.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null
+        },
+        "crs": {
+          "prices": [
+            17.0,
+            19.0,
+            52.0,
+            150.0,
+            550.0,
+            800.0,
+            6.5,
+            7.75,
+            19.0,
+            75.0,
+            250.0,
+            800.0,
+            6.25,
+            6.4,
+            16.0,
+            65.0,
+            250.0,
+            800.0,
+            7.75,
+            9.5,
+            21.0,
+            80.0,
+            14.0,
+            18.0,
+            42.0,
+            30.0,
+            42.0,
+            80.0,
+            23.0,
+            400.0,
+            200.0
+          ],
+          "labels": [
+            "0:0",
+            "0:1",
+            "0:2",
+            "0:3",
+            "0:4",
+            "0:5",
+            "1:0",
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5",
+            "2:0",
+            "2:1",
+            "2:2",
+            "2:3",
+            "2:4",
+            "2:5",
+            "3:0",
+            "3:1",
+            "3:2",
+            "3:3",
+            "4:0",
+            "4:1",
+            "4:2",
+            "5:0",
+            "5:1",
+            "5:2",
+            "胜其他",
+            "平其他",
+            "负其他"
+          ],
+          "single": true,
+          "combo": true
+        },
+        "hafu": {
+          "prices": [
+            1.85,
+            18.0,
+            46.0,
+            3.75,
+            7.5,
+            16.0,
+            21.0,
+            18.0,
+            14.0
+          ],
+          "labels": [
+            "胜/胜",
+            "胜/平",
+            "胜/负",
+            "平/胜",
+            "平/平",
+            "平/负",
+            "负/胜",
+            "负/平",
+            "负/负"
+          ],
+          "single": true,
+          "combo": true
+        }
+      },
+      "goal_reason": "仅有市场估算",
+      "market_span": 2,
+      "line_open": true,
       "line_reason": "让球数或球队资料待补"
     },
     {
@@ -17494,9 +17580,142 @@
         ],
         "source": "model"
       },
-      "lottery_pools": {},
-      "goal_reason": "进球数开售清单暂未同步",
-      "line_open": null,
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.68,
+            3.6,
+            3.75
+          ],
+          "single": true,
+          "combo": true,
+          "line": null
+        },
+        "hhad": {
+          "prices": [
+            3.02,
+            3.55,
+            1.9
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1"
+        },
+        "ttg": {
+          "prices": [
+            21.0,
+            7.25,
+            4.3,
+            3.45,
+            4.4,
+            6.9,
+            11.0,
+            12.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null
+        },
+        "crs": {
+          "prices": [
+            21.0,
+            14.0,
+            25.0,
+            65.0,
+            150.0,
+            500.0,
+            9.5,
+            7.25,
+            11.0,
+            30.0,
+            80.0,
+            250.0,
+            9.25,
+            7.0,
+            11.0,
+            25.0,
+            70.0,
+            200.0,
+            14.5,
+            11.0,
+            15.0,
+            30.0,
+            30.0,
+            21.0,
+            32.0,
+            70.0,
+            55.0,
+            80.0,
+            24.0,
+            80.0,
+            50.0
+          ],
+          "labels": [
+            "0:0",
+            "0:1",
+            "0:2",
+            "0:3",
+            "0:4",
+            "0:5",
+            "1:0",
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5",
+            "2:0",
+            "2:1",
+            "2:2",
+            "2:3",
+            "2:4",
+            "2:5",
+            "3:0",
+            "3:1",
+            "3:2",
+            "3:3",
+            "4:0",
+            "4:1",
+            "4:2",
+            "5:0",
+            "5:1",
+            "5:2",
+            "胜其他",
+            "平其他",
+            "负其他"
+          ],
+          "single": true,
+          "combo": true
+        },
+        "hafu": {
+          "prices": [
+            2.55,
+            14.5,
+            29.0,
+            4.6,
+            6.3,
+            9.5,
+            19.0,
+            14.5,
+            6.4
+          ],
+          "labels": [
+            "胜/胜",
+            "胜/平",
+            "胜/负",
+            "平/胜",
+            "平/平",
+            "平/负",
+            "负/胜",
+            "负/平",
+            "负/负"
+          ],
+          "single": true,
+          "combo": true
+        }
+      },
+      "goal_reason": "区间概率低于 45%",
+      "market_span": 2,
+      "line_open": true,
       "line_tip": {
         "value": -1,
         "prob": [
@@ -17512,7 +17731,8 @@
         ],
         "gap": 14.0
       },
-      "line_reason": "让球开售清单暂未同步"
+      "line_ranked": true,
+      "line_reason": "模型与赔率同向，首选至少 45% 且领先至少 10 个百分点"
     },
     {
       "match_no": "周二003",
@@ -17521,13 +17741,158 @@
       "away": "埃斯托里",
       "league": "葡超",
       "started": false,
-      "lottery_pools": {},
-      "goal_reason": "进球数开售清单暂未同步",
-      "line_open": null,
+      "estimate": {
+        "totals": [
+          2.7,
+          8.9,
+          15.3,
+          22.5,
+          19.4,
+          13.7,
+          9.1,
+          8.4
+        ],
+        "span": 3,
+        "span_pct": 41.9,
+        "low": 26.8,
+        "source": "market"
+      },
+      "lottery_pools": {
+        "hhad": {
+          "prices": [
+            2.1,
+            3.6,
+            2.6
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-2"
+        },
+        "ttg": {
+          "prices": [
+            30.0,
+            9.0,
+            5.2,
+            3.55,
+            4.1,
+            5.8,
+            8.75,
+            9.5
+          ],
+          "single": true,
+          "combo": true,
+          "line": null
+        },
+        "crs": {
+          "prices": [
+            30.0,
+            32.0,
+            100.0,
+            400.0,
+            650.0,
+            800.0,
+            9.25,
+            11.5,
+            28.0,
+            100.0,
+            450.0,
+            800.0,
+            6.5,
+            7.5,
+            22.0,
+            75.0,
+            300.0,
+            800.0,
+            6.9,
+            8.2,
+            21.0,
+            90.0,
+            9.5,
+            12.0,
+            32.0,
+            16.0,
+            21.0,
+            55.0,
+            9.5,
+            450.0,
+            300.0
+          ],
+          "labels": [
+            "0:0",
+            "0:1",
+            "0:2",
+            "0:3",
+            "0:4",
+            "0:5",
+            "1:0",
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5",
+            "2:0",
+            "2:1",
+            "2:2",
+            "2:3",
+            "2:4",
+            "2:5",
+            "3:0",
+            "3:1",
+            "3:2",
+            "3:3",
+            "4:0",
+            "4:1",
+            "4:2",
+            "5:0",
+            "5:1",
+            "5:2",
+            "胜其他",
+            "平其他",
+            "负其他"
+          ],
+          "single": true,
+          "combo": true
+        },
+        "hafu": {
+          "prices": [
+            1.4,
+            25.0,
+            90.0,
+            3.95,
+            13.0,
+            31.0,
+            20.0,
+            25.0,
+            27.0
+          ],
+          "labels": [
+            "胜/胜",
+            "胜/平",
+            "胜/负",
+            "平/胜",
+            "平/平",
+            "平/负",
+            "负/胜",
+            "负/平",
+            "负/负"
+          ],
+          "single": true,
+          "combo": true
+        }
+      },
+      "goal_reason": "仅有市场估算",
+      "market_span": 3,
+      "line_open": true,
       "line_reason": "让球数或球队资料待补"
     }
   ],
-  "market_sources": {},
+  "market_sources": {
+    "ttg": 3,
+    "hhad": 3,
+    "had": 2,
+    "crs": 3,
+    "hafu": 3
+  },
   "mixed_fixtures": [
     {
       "kickoff": "2026-12-23 02:45",
@@ -17543,7 +17908,152 @@
       "home": "国际米兰",
       "away": "拉齐奥",
       "listed": true,
-      "markets": {}
+      "markets": {
+        "had": {
+          "prices": [
+            1.68,
+            3.6,
+            3.75
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "picks": [
+            0,
+            2
+          ],
+          "prob": [
+            53,
+            26
+          ],
+          "at": "2026-12-22T16:10:00.114510+08:00"
+        },
+        "hhad": {
+          "prices": [
+            3.02,
+            3.55,
+            1.9
+          ],
+          "single": false,
+          "combo": true,
+          "line": -1,
+          "picks": [
+            2,
+            0
+          ],
+          "prob": [
+            46.3,
+            32.3
+          ],
+          "at": "2026-12-22T16:10:00.114510+08:00"
+        },
+        "ttg": {
+          "prices": [
+            21.0,
+            7.25,
+            4.3,
+            3.45,
+            4.4,
+            6.9,
+            11.0,
+            12.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "picks": [
+            3,
+            4
+          ],
+          "prob": [
+            21.0,
+            19.3
+          ],
+          "at": "2026-12-22T16:10:00.114510+08:00"
+        },
+        "crs": {
+          "prices": [
+            21.0,
+            14.0,
+            25.0,
+            65.0,
+            150.0,
+            500.0,
+            9.5,
+            7.25,
+            11.0,
+            30.0,
+            80.0,
+            250.0,
+            9.25,
+            7.0,
+            11.0,
+            25.0,
+            70.0,
+            200.0,
+            14.5,
+            11.0,
+            15.0,
+            30.0,
+            30.0,
+            21.0,
+            32.0,
+            70.0,
+            55.0,
+            80.0,
+            24.0,
+            80.0,
+            50.0
+          ],
+          "labels": [
+            "0:0",
+            "0:1",
+            "0:2",
+            "0:3",
+            "0:4",
+            "0:5",
+            "1:0",
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5",
+            "2:0",
+            "2:1",
+            "2:2",
+            "2:3",
+            "2:4",
+            "2:5",
+            "3:0",
+            "3:1",
+            "3:2",
+            "3:3",
+            "4:0",
+            "4:1",
+            "4:2",
+            "5:0",
+            "5:1",
+            "5:2",
+            "胜其他",
+            "平其他",
+            "负其他"
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "picks": [
+            13,
+            7,
+            14
+          ],
+          "prob": [
+            9.1,
+            8.4,
+            6.9
+          ],
+          "at": "2026-12-22T16:10:00.114510+08:00"
+        }
+      }
     },
     {
       "kickoff": "2026-12-23 04:45",
@@ -17563,20 +18073,535 @@
   "mixed_replay": {
     "open": {
       "fixtures": 3,
-      "priced": 0,
-      "entries": []
+      "priced": 1,
+      "entries": [
+        {
+          "size": 1,
+          "markets": [
+            "had"
+          ],
+          "width": 1,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "ttg"
+          ],
+          "width": 1,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "crs"
+          ],
+          "width": 1,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "had"
+          ],
+          "width": 2,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "ttg"
+          ],
+          "width": 2,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "crs"
+          ],
+          "width": 2,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "crs"
+          ],
+          "width": 3,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        }
+      ],
+      "routes": {
+        "ttg": 0,
+        "crs": 0,
+        "missing": 0
+      }
     },
     "listed": {
       "fixtures": 1,
-      "priced": 0,
-      "entries": []
+      "priced": 1,
+      "entries": [
+        {
+          "size": 1,
+          "markets": [
+            "had"
+          ],
+          "width": 1,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "ttg"
+          ],
+          "width": 1,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "crs"
+          ],
+          "width": 1,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "had"
+          ],
+          "width": 2,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "ttg"
+          ],
+          "width": 2,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "crs"
+          ],
+          "width": 2,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        },
+        {
+          "size": 1,
+          "markets": [
+            "crs"
+          ],
+          "width": 3,
+          "count": 1,
+          "done": 0,
+          "hit": 0,
+          "cost": 0,
+          "gross": 0.0,
+          "days": 0,
+          "positive": 0,
+          "drawdown": 0,
+          "net": 0.0,
+          "roi": null
+        }
+      ],
+      "routes": {
+        "ttg": 0,
+        "crs": 0,
+        "missing": 0
+      }
+    },
+    "draw_audit": {
+      "samples": 4,
+      "alerts": 2,
+      "draws": 0,
+      "caught": 0,
+      "missed_dual": 0
+    },
+    "reference": [
+      {
+        "width": 1,
+        "size": 1,
+        "skip": false,
+        "count": 19,
+        "done": 19,
+        "hit": 11,
+        "markets": [
+          "had"
+        ],
+        "cost": 1900,
+        "gross": 2032.0,
+        "net": 132.0,
+        "roi": 6.95,
+        "days": 3,
+        "positive": 1,
+        "drawdown": 305.0
+      },
+      {
+        "width": 1,
+        "size": 2,
+        "skip": false,
+        "count": 28,
+        "done": 28,
+        "hit": 9,
+        "markets": [
+          "had"
+        ],
+        "cost": 2800,
+        "gross": 3623.61,
+        "net": 823.61,
+        "roi": 29.41,
+        "days": 2,
+        "positive": 1,
+        "drawdown": 925.28
+      },
+      {
+        "width": 1,
+        "size": 3,
+        "skip": false,
+        "count": 30,
+        "done": 30,
+        "hit": 4,
+        "markets": [
+          "had"
+        ],
+        "cost": 3000,
+        "gross": 3724.39,
+        "net": 724.39,
+        "roi": 24.15,
+        "days": 2,
+        "positive": 1,
+        "drawdown": 1000.0
+      },
+      {
+        "width": 1,
+        "size": 4,
+        "skip": false,
+        "count": 20,
+        "done": 20,
+        "hit": 1,
+        "markets": [
+          "had"
+        ],
+        "cost": 2000,
+        "gross": 1913.0,
+        "net": -87.0,
+        "roi": -4.35,
+        "days": 2,
+        "positive": 1,
+        "drawdown": 500.0
+      },
+      {
+        "width": 1,
+        "size": 5,
+        "skip": false,
+        "count": 7,
+        "done": 7,
+        "hit": 0,
+        "markets": [
+          "had"
+        ],
+        "cost": 700,
+        "gross": 0.0,
+        "net": -700.0,
+        "roi": -100.0,
+        "days": 2,
+        "positive": 0,
+        "drawdown": 700.0
+      },
+      {
+        "width": 1,
+        "size": 1,
+        "skip": true,
+        "count": 5,
+        "done": 5,
+        "hit": 3,
+        "markets": [
+          "had"
+        ],
+        "cost": 500,
+        "gross": 583.0,
+        "net": 83.0,
+        "roi": 16.6,
+        "days": 2,
+        "positive": 1,
+        "drawdown": 73.0
+      },
+      {
+        "width": 1,
+        "size": 2,
+        "skip": true,
+        "count": 1,
+        "done": 1,
+        "hit": 1,
+        "markets": [
+          "had"
+        ],
+        "cost": 100,
+        "gross": 486.2,
+        "net": 386.2,
+        "roi": 386.2,
+        "days": 1,
+        "positive": 1,
+        "drawdown": 0
+      },
+      {
+        "width": 2,
+        "size": 1,
+        "skip": false,
+        "count": 19,
+        "done": 19,
+        "hit": 16,
+        "markets": [
+          "had"
+        ],
+        "cost": 1900,
+        "gross": 2081.5,
+        "net": 181.5,
+        "roi": 9.55,
+        "days": 3,
+        "positive": 2,
+        "drawdown": 40.0
+      },
+      {
+        "width": 2,
+        "size": 2,
+        "skip": false,
+        "count": 28,
+        "done": 28,
+        "hit": 23,
+        "markets": [
+          "had"
+        ],
+        "cost": 2800,
+        "gross": 4068.31,
+        "net": 1268.31,
+        "roi": 45.3,
+        "days": 2,
+        "positive": 2,
+        "drawdown": 0
+      },
+      {
+        "width": 2,
+        "size": 3,
+        "skip": false,
+        "count": 30,
+        "done": 30,
+        "hit": 24,
+        "markets": [
+          "had"
+        ],
+        "cost": 3000,
+        "gross": 5484.1,
+        "net": 2484.1,
+        "roi": 82.8,
+        "days": 2,
+        "positive": 1,
+        "drawdown": 84.93
+      },
+      {
+        "width": 2,
+        "size": 4,
+        "skip": false,
+        "count": 20,
+        "done": 20,
+        "hit": 16,
+        "markets": [
+          "had"
+        ],
+        "cost": 2000,
+        "gross": 4502.45,
+        "net": 2502.45,
+        "roi": 125.12,
+        "days": 2,
+        "positive": 1,
+        "drawdown": 267.57
+      },
+      {
+        "width": 2,
+        "size": 5,
+        "skip": false,
+        "count": 7,
+        "done": 7,
+        "hit": 6,
+        "markets": [
+          "had"
+        ],
+        "cost": 700,
+        "gross": 2082.62,
+        "net": 1382.62,
+        "roi": 197.52,
+        "days": 2,
+        "positive": 1,
+        "drawdown": 100.0
+      },
+      {
+        "width": 2,
+        "size": 1,
+        "skip": true,
+        "count": 5,
+        "done": 5,
+        "hit": 3,
+        "markets": [
+          "had"
+        ],
+        "cost": 500,
+        "gross": 291.5,
+        "net": -208.5,
+        "roi": -41.7,
+        "days": 2,
+        "positive": 0,
+        "drawdown": 208.5
+      },
+      {
+        "width": 2,
+        "size": 2,
+        "skip": true,
+        "count": 1,
+        "done": 1,
+        "hit": 1,
+        "markets": [
+          "had"
+        ],
+        "cost": 100,
+        "gross": 121.55,
+        "net": 21.55,
+        "roi": 21.55,
+        "days": 1,
+        "positive": 1,
+        "drawdown": 0
+      }
+    ],
+    "long_term": {
+      "open": [],
+      "listed": []
     }
   },
   "score_replay": {
     "1": {
       "hits": 0,
       "settled": 0,
-      "pending": 0,
+      "pending": 1,
       "simulated": 0,
       "cost": 0,
       "payout": 0
@@ -17584,7 +18609,7 @@
     "3": {
       "hits": 0,
       "settled": 0,
-      "pending": 0,
+      "pending": 1,
       "simulated": 0,
       "cost": 0,
       "payout": 0
@@ -17600,6 +18625,10 @@
       0
     ],
     "4": [
+      0,
+      0
+    ],
+    "5": [
       0,
       0
     ]
@@ -17674,134 +18703,6 @@
         0,
         0
       ]
-    },
-    "old": {
-      "eligible": 19,
-      "excluded": 0,
-      "single": {
-        "count": 19,
-        "pending": 0,
-        "cost": 1900,
-        "net": -497.0,
-        "roi": -26.16,
-        "drawdown": 634.0,
-        "loss_run": 3,
-        "months": {
-          "2026-12": {
-            "count": 19,
-            "pending": 0,
-            "cost": 1900,
-            "net": -497.0,
-            "roi": -26.16,
-            "drawdown": 634.0,
-            "loss_run": 3
-          }
-        }
-      },
-      "dual": {
-        "count": 19,
-        "pending": 0,
-        "cost": 1900,
-        "net": -31.5,
-        "roi": -1.66,
-        "drawdown": 197.5,
-        "loss_run": 4,
-        "months": {
-          "2026-12": {
-            "count": 19,
-            "pending": 0,
-            "cost": 1900,
-            "net": -31.5,
-            "roi": -1.66,
-            "drawdown": 197.5,
-            "loss_run": 4
-          }
-        }
-      },
-      "pair": {
-        "count": 6,
-        "pending": 0,
-        "cost": 600,
-        "net": -275.3,
-        "roi": -45.88,
-        "drawdown": 500.0,
-        "loss_run": 5,
-        "months": {
-          "2026-12": {
-            "count": 6,
-            "pending": 0,
-            "cost": 600,
-            "net": -275.3,
-            "roi": -45.88,
-            "drawdown": 500.0,
-            "loss_run": 5
-          }
-        }
-      }
-    },
-    "new": {
-      "eligible": 19,
-      "excluded": 0,
-      "single": {
-        "count": 19,
-        "pending": 0,
-        "cost": 1900,
-        "net": 132.0,
-        "roi": 6.95,
-        "drawdown": 405.0,
-        "loss_run": 3,
-        "months": {
-          "2026-12": {
-            "count": 19,
-            "pending": 0,
-            "cost": 1900,
-            "net": 132.0,
-            "roi": 6.95,
-            "drawdown": 405.0,
-            "loss_run": 3
-          }
-        }
-      },
-      "dual": {
-        "count": 19,
-        "pending": 0,
-        "cost": 1900,
-        "net": 181.5,
-        "roi": 9.55,
-        "drawdown": 197.5,
-        "loss_run": 4,
-        "months": {
-          "2026-12": {
-            "count": 19,
-            "pending": 0,
-            "cost": 1900,
-            "net": 181.5,
-            "roi": 9.55,
-            "drawdown": 197.5,
-            "loss_run": 4
-          }
-        }
-      },
-      "pair": {
-        "count": 6,
-        "pending": 0,
-        "cost": 600,
-        "net": 313.86,
-        "roi": 52.31,
-        "drawdown": 400.0,
-        "loss_run": 4,
-        "months": {
-          "2026-12": {
-            "count": 6,
-            "pending": 0,
-            "cost": 600,
-            "net": 313.86,
-            "roi": 52.31,
-            "drawdown": 400.0,
-            "loss_run": 4
-          }
-        }
-      }
     },
     "live": {
       "eligible": 1,

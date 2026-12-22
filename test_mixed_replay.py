@@ -27,7 +27,7 @@ class MixedReplayTests(unittest.TestCase):
             expected=defaultdict(lambda:[0,0,0,0.])
             for width,size in product((1,2),(1,2,3,4)):
                 for group in combinations(games,size):
-                    for variants in product(replay.MARKETS,repeat=size):
+                    for variants in product(markets,repeat=size):
                         key=(size,tuple(x for x in replay.MARKETS if x in variants),width)
                         slot=expected[key]
                         slot[0]+=1
@@ -52,3 +52,34 @@ class MixedReplayTests(unittest.TestCase):
         for rec in recs:
             self.assertEqual(len({replay.key(r) for r in rec["legs"]}),rec["size"])
             self.assertGreaterEqual(len({r["market"] for r in rec["legs"]}),2)
+
+    def test_warning_and_score(self):
+        now=datetime.fromisoformat("2026-12-22T10:00:00+08:00")
+        crs=dict(labels=["1:0","2:1","1:1"],prices=[6,10,12],picks=[0,1,2],prob=[11,10,9],combo=True,single=True)
+        ttg=dict(prices=[5]*8,picks=[2,3],prob=[25,24],combo=True,single=True)
+        r=dict(warn=True)
+        replay.lock_switch(r,dict(crs=crs,ttg=ttg),now)
+        self.assertEqual(r["switches"]["single"]["autoAlt"]["market"],"ttg")
+        self.assertEqual(replay.leg_return("crs",crs,(1,1),3),4)
+        self.assertEqual(replay.leg_return("crs",crs,(1,1),2),0)
+        replay.lock_switch(r,dict(crs=crs),now)
+        self.assertEqual(r["switches"]["combo"]["autoAlt"]["market"],"ttg")
+
+    def test_holdout_and_ticket_counts(self):
+        from datetime import timedelta
+        history=dict(draws=[],mixed_replay=[])
+        for i in range(200):
+            day=(datetime(2026,1,1)+timedelta(days=i//5)).date().isoformat()
+            had=dict(single=True,combo=True,prices=[1.6,3,4],picks=[0,1])
+            row=dict(match_no=str(i),home="a",away="b",day=day,kickoff=day+" 20:00",
+                     at=day+"T12:00",scope="open",markets=dict(had=had))
+            history["mixed_replay"].extend([row,row])
+            history["draws"].append(dict(row,score="1:0" if i<100 else "0:0"))
+        rows={r["names"]:r for r in replay.long_term(history)["open"]}
+        single=rows[("had1",)]
+        self.assertEqual((single["samples"],single["check"],single["train_roi"],single["check_roi"]),(200,100,60,-100))
+        self.assertEqual(rows[("had2",)]["loss"],100)
+        self.assertEqual(rows[("had1",)*5]["done"],40)
+        self.assertEqual(rows[("had1",)*2]["samples"],200)
+        row["at"]=row["kickoff"]
+        self.assertFalse(replay.long_day([row],{replay.key(row):(1,0)},{}))

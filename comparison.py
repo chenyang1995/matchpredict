@@ -258,13 +258,12 @@ def performance(profiles):
 def make_pair(row, profiles, now):
     base = normalized([row["model_points"][k] for k in LABELS])
     test = forecast(base, row, profiles)
-    old = normalized([row["points"][k] for k in LABELS])
     analysis=dict(row.get("analysis") or {})
     if analysis:
         analysis["draw"]=round(100*test["prob"][1],1)
-        analysis["draw_alert"]="防平" in test["tags"] or (analysis["draw"]>=25 and len(analysis.get("reasons",[]))>=2)
+        analysis["draw_alert"]="防平" in test["tags"] or analysis["draw"]>=25
     return {**{k: row.get(k) for k in ("api_fixture_id","home","away","kickoff","league","odds","analysis","handicap")},
-            "analysis":analysis, "at": now.isoformat(timespec="seconds"), "old": old, "old_pick": row.get("pick"),
+            "analysis":analysis, "at": now.isoformat(timespec="seconds"),
             "new": test.pop("prob"), "profiles": profiles, "performance":performance(profiles),
             "model_pick":LABELS[base.index(max(base))],
             "market_pick":max(row["market_points"],key=row["market_points"].get) if row.get("market_points") else None,
@@ -332,48 +331,6 @@ def capture(rows, history, fixtures, now, request, clock):
             print("comparison skipped", fid, type(exc).__name__)
 
 
-def summary(rows):
-    finished = [p for p in rows if p.get("result") in LABELS]
-    output = {"count": len(finished)}
-    for key in ("old", "new"):
-        single = dual = draws = draw_hits = surprises = caught = stakes = 0
-        profit = error = dual_cost = dual_return = 0
-        buckets = {}
-        for p in finished:
-            y = LABELS.index(p["result"])
-            probs = p[key]
-            ranks = sorted(range(3), key=probs.__getitem__, reverse=True)
-            if key == "old" and p.get("old_pick"):
-                ranks = [LABELS.index(label) for label in p["old_pick"]]
-            single += ranks[0] == y
-            dual += y in ranks[:2]
-            error += sum((prob - int(i == y))**2 for i, prob in enumerate(probs))
-            if y == 1:
-                draws += 1
-                draw_hits += ranks[0] == y
-            prices = market(p.get("odds"))
-            if prices:
-                if prices[y] < .25:
-                    surprises += 1
-                    caught += ranks[0] == y
-                if len(ranks)>=2:
-                    dual_cost += 20
-                    if y in ranks[:2]:
-                        dual_return += 10*p["odds"][PRICES[y]]
-                bucket=buckets.setdefault(LABELS[ranks[0]],dict(n=0,hits=0,actual=0))
-                bucket["n"]+=1
-                bucket["hits"]+=int(ranks[0]==y)
-                stakes += 1
-                profit += 10 * ((p["odds"][PRICES[y]] if ranks[0] == y else 0) - 1)
-        for label in LABELS:
-            buckets.setdefault(label,dict(n=0,hits=0))["actual"]=sum(p["result"]==label and bool(market(p.get("odds"))) for p in finished)
-        output[key] = dict(bias=buckets,dual_cost=dual_cost,dual_return=round(dual_return,2),
-                           dual_net=round(dual_return-dual_cost,2),single=single, dual=dual, draws=draws, draw_hits=draw_hits,
-                           surprises=surprises, caught=caught, stakes=stakes,
-                           profit=round(profit, 2), brier=round(error/len(finished), 4) if finished else None)
-    return output
-
-
 def publish(history):
     rows = history.get("comparison") or []
-    return {**summary(rows), "recent": rows[-30:][::-1]}
+    return {"recent": rows[-30:][::-1]}

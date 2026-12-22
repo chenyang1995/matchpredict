@@ -1,6 +1,8 @@
 """Independent goal recommendations for the full lottery slate."""
 import json
 import math
+import subprocess
+import ssl
 from match_analysis import percentages
 
 URL = "https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=ttg&channel=c"
@@ -60,15 +62,27 @@ def build(rows, official):
 
 
 
-def fetch_pools(request):
+def fetch_pools(request, *, use_system_certs=False):
     pools={}
     for code in ("ttg","hhad","had","crs","hafu"):
-        try:
-            status,_,raw=request(URL.replace("=ttg","="+code),headers={"User-Agent":"Mozilla/5.0","Referer":"https://www.sporttery.cn/"},timeout=8)
-            if status==200:
+        url=URL.replace("=ttg","="+code)
+        for fallback in ((False,True) if use_system_certs else (False,)):
+            try:
+                if fallback:
+                    # Use the platform trust store if Python cannot reach the feed.
+                    raw=subprocess.check_output(["curl","-q","-fsS","--max-time","8","--referer",
+                        "https://www.sporttery.cn/",url],timeout=10)
+                else:
+                    status,_,raw=request(url,headers={"User-Agent":"Mozilla/5.0","Referer":"https://www.sporttery.cn/"},timeout=8)
+                    if status!=200:
+                        break
                 pools[code]=list(fixtures(json.loads(raw),code))
-        except (ValueError,KeyError,TypeError,OSError,AttributeError):
-            continue
+                break
+            except (ValueError,KeyError,TypeError,AttributeError):
+                break
+            except (OSError,subprocess.SubprocessError) as exc:
+                if not isinstance(getattr(exc,"reason",exc),ssl.SSLCertVerificationError):
+                    break
     return pools
 
 
@@ -137,10 +151,12 @@ def publish(board, pools):
             fixture = available.get(k)
             if not fixture:
                 continue
+            if (fixture["home"],fixture["away"]) != (item["home"],item["away"]):
+                continue
             if code in EXTRA_OUTCOMES:
                 outcomes = EXTRA_OUTCOMES[code]
                 raw = fixture[code]
-                enabled = [price(raw.get(field)) if str(raw.get(field + "f", "1")) != "0" else None
+                enabled = [price(raw.get(field))
                            for field, _ in outcomes]
                 if any(enabled):
                     item["lottery_pools"][code] = dict(

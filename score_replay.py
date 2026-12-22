@@ -10,7 +10,7 @@ def lock(history, board, pools, now):
     recorded = {key(row): row for row in records}
     offers = {key(row): row for row in pools.get("crs", []) if row["pool_single"]}
     stamp = now.strftime("%Y-%m-%d %H:%M")
-    for row in board.get("board", []):
+    for row in [*board.get("primary", []), *board.get("secondary", []), *board.get("board", [])]:
         picks = (row.get("analysis") or {}).get("scores")
         if not picks or row.get("started") or row.get("void") or row.get("result") or row["kickoff"] <= stamp:
             continue
@@ -21,12 +21,15 @@ def lock(history, board, pools, now):
             record.update(picks=picks, at=now.isoformat(), tickets={})
             records.append(record)
             recorded[match] = record
+        if (record["home"],record["away"]) != (row["home"],row["away"]):
+            continue
         offer = offers.get(match)
         if not offer or (offer["home"], offer["away"]) != (row["home"], row["away"]):
             continue
         for width in (1, 3):
             picks = record["picks"][:width]
-            prices = [price(offer["crs"].get(f"s{home:02d}s{away:02d}")) for home, away, _ in picks]
+            fields = [f"s{home:02d}s{away:02d}" for home, away, _ in picks]
+            prices = [price(offer["crs"].get(f)) for f in fields]
             if len(picks) == width and all(prices):
                 record["tickets"].setdefault(str(width), dict(prices=prices, at=now.isoformat()))
 

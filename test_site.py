@@ -36,17 +36,6 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(board["on_sale_count"], 1)
             self.assertEqual(board["health"]["status"], "超时")
 
-    def test_directions(self):
-        now = mp.now_cst()
-        rows = [dict(api_fixture_id=i, kickoff=(now+timedelta(hours=2)).strftime("%Y-%m-%d %H:%M"),
-                     single_pick=["主胜"], pick=["主胜","平"], confidence=60+i) for i in range(1,21)]
-        history = {}
-        self.assertEqual(len(mp.select_directions(history, rows, now)), 15)
-        self.assertEqual(history["direction"][0]["api_fixture_id"], 20)
-        self.assertFalse(mp.select_directions(history, rows, now))
-        self.assertTrue({98,292}.issubset(mp.DIRECTION_LEAGUES))
-        self.assertFalse({40,99,141}.intersection(mp.DIRECTION_LEAGUES))
-
     def test_health(self):
         for message, state in (("HTTP 429","限流"),("timed out","超时"),("HTTP 500","异常")):
             board = {"beijing_now":"2026-12-19 18:00"}

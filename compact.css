@@ -487,3 +487,17 @@ body .nav button.active::before {
   .slip-grid.crs {grid-template-columns:repeat(4,minmax(0,1fr))}
   #mixedBuilder .slip-grid button {font-size:12px}
 }
+#directionReference {margin-block:12px}
+#mixedResults details,#directionReference details {padding:10px 0;border-top:1px solid var(--line);margin-top:10px}
+#mixedResults summary,#directionReference summary {cursor:pointer;font-size:14px;color:var(--gold)}
+#mixedResults h4 {margin:14px 0 5px}
+#mixedResults small,#directionReference small,#directionReference p {color:var(--soft);font-size:12px}
+.mixed-table .sim-record {min-width:610px;font-variant-numeric:tabular-nums}
+.mixed-table .sim-record td:nth-child(3) {font-weight:700;color:var(--gold)}
+#rateDashboard #drawSummary {border-left:3px solid var(--gold);padding-left:10px;line-height:1.65}
+#trialRows {margin:10px 0}
+#trialRows .trial {border-bottom:1px solid var(--line);padding:8px 1px}
+#trialRows .trial summary {display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:14px}
+#trialRows .trial b {text-align:right;color:var(--gold)}
+#trialRows .trial summary small {display:block;font-size:12px;color:var(--soft);font-weight:450}
+#trialRows p,#mixedSimulation .rules p {font-size:13px;line-height:1.65;color:var(--soft)}

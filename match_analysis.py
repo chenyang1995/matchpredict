@@ -55,7 +55,8 @@ def score_markets(lh, la, rho, line, correction, outcome=None):
     span = max(range(6), key=lambda i: total[i]+total[i+1])
     mass = sum(total)
     top_scores = sorted(score_weights, key=lambda cell: cell[2], reverse=True)[:3]
-    return dict(scores=[[h, a, round(p * 100 / mass, 1)] for h, a, p in top_scores],
+    both_no_draw = sum(p for h,a,p in score_weights if h and a and h!=a)/mass
+    return dict(both_no_draw=round(100*both_no_draw,1),scores=[[h, a, round(p * 100 / mass, 1)] for h, a, p in top_scores],
                 totals=percentages(total), low=round(sum(total[:3])*100/sum(total),1),
                 span=span, span_pct=round(sum(total[span:span+2])*100/sum(total),1),
                 line=line, handicap=percentages(margins) if line is not None else [],
@@ -96,7 +97,7 @@ def diagnostic(markets, row, form, games):
     flags=(row.get("seven") or {}).get("tags",[])
     if "防平" in flags:
         reasons.append("七维模型提示防平")
-    warning = "防平" in flags or draw is not None and (draw >= 30 or (draw >= 25 and len(reasons) >= 2))
+    warning = "防平" in flags or "平" in (row.get("pick") or []) or (draw is not None and draw >= 25)
     return dict(**markets, form=form, votes=votes, draw=draw, draw_alert=warning,
                 reasons=reasons, sample=len(unique), freq=freq)
 

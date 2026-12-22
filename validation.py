@@ -8,7 +8,7 @@ from comparison import LABELS, PRICES
 STAKE = 100
 
 
-def replay(rows, model):
+def replay(rows):
     seen, games, pending = set(), [], {}
     books = {"single": [], "dual": [], "pair": []}
     def add(kind, legs):
@@ -31,13 +31,12 @@ def replay(rows, model):
             when = datetime.fromisoformat(p["at"])
             kickoff = datetime.fromisoformat(p["kickoff"]).replace(tzinfo=when.tzinfo)
             odds = [p["odds"][k] for k in PRICES]
-            probs = p[model]
+            probs = p["new"]
             if not when.tzinfo or when >= kickoff or not p.get("api_fixture_id") or len(probs)!=3:
                 continue
             if not all(isfinite(v) and v>1 for v in odds):
                 continue
-            ranked = p.get("old_pick") if model=="old" else None
-            ranked = ranked or sorted(LABELS,key=lambda k:-probs[LABELS.index(k)])
+            ranked = sorted(LABELS,key=lambda k:-probs[LABELS.index(k)])
             if len(set(ranked[:2]))==2 and set(ranked[:2])<=set(LABELS):
                 games.append((when,p,ranked,kickoff))
         except (KeyError,ValueError,TypeError):
@@ -157,8 +156,8 @@ def monitor(board, history, api, now):
     rows=history.get("comparison",[])
     board["quota"]["overdue"]=sum(1 for x in history.get("draws",[]) if not x.get("result") and not x.get("void")
         and x.get("kickoff") and x["kickoff"]<(now-timedelta(hours=3)).strftime("%Y-%m-%d %H:%M"))
-    board["validation"]={"review":review(rows),"markets":report(history),"old":replay(rows,"old"),"new":replay(rows,"new"),
-                         "live":replay([x for x in rows if x.get("version")==91],"new")}
+    board["validation"]={"review":review(rows),"markets":report(history),
+                         "live":replay([x for x in rows if x.get("version")==91])}
 
 
 def review(rows):
