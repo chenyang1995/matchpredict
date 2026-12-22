@@ -906,7 +906,6 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   window.scrollTo(0,0);
   const marketPages = {
     scores: ["scoresPage", "scorePageHeader"],
-    totals: ["totalsPage", "totalsHeader"],
     goals: ["goalsPage", "marketHeader"],
   };
   if (marketPages[page]) {
@@ -924,7 +923,6 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
   document.getElementById("scoresPage").hidden = page !== "scores";
-  document.getElementById("totalsPage").hidden = page !== "totals";
   document.getElementById("goalsPage").hidden = page !== "goals";
 }));
 function officialRound(value) {
@@ -1221,6 +1219,16 @@ function analysisDetail(r){
 }
 const goalDay=document.getElementById("goalDay"),marketOnly=document.getElementById("marketOnly");
 let marketKind="line";
+let predictionView = "scores";
+document.querySelectorAll("[data-prediction-view]").forEach(button => button.addEventListener("click", () => {
+  predictionView = button.dataset.predictionView;
+  marketOnly.checked = false;
+  document.querySelectorAll("[data-prediction-view]").forEach(item => {
+    item.classList.toggle("active", item === button);
+    item.setAttribute("aria-pressed", String(item === button));
+  });
+  renderGoals();
+}));
 goalDay.onchange=marketOnly.onchange=renderGoals;
 function marketArchive(history, line, ranked) {
   const key = row => JSON.stringify([row.kickoff, row.match_no, row.home, row.away]);
@@ -1291,7 +1299,7 @@ function listedGoalDetail(row) {
 
 function renderGoals(){
   const page = document.querySelector(".nav button.active")?.dataset.page;
-  const view = page === "scores" ? "scores" : page === "totals" ? "goals" : marketKind;
+  const view = page === "scores" ? predictionView : marketKind;
   const scores = view === "scores";
   const line = view === "line";
   const mixed = view === "mixed";
@@ -1328,16 +1336,23 @@ function renderGoals(){
       const tiles = (model?.scores || []).slice(0, 3).map(([home, away, probability], index) =>
         `<span class="score-tile" aria-label="${index === 0 ? "首选比分" : "备选比分"} ${home} 比 ${away}，概率 ${probability.toFixed(1)}%"><b>${home}:${away}</b><span>${probability.toFixed(1)}%</span></span>`
       ).join("");
-      const goals = model?.totals ? model : a;
       return `<article class="score-card">
         ${teams}
         ${tiles ? `<div class="score-tiles">${tiles}</div>` : '<div class="score-reference">暂无比分预测</div>'}
-        ${goals?.totals ? `<div class="score-reference">参考进球数 <b>${goals.span}–${goals.span + 1} 球</b> · ${goals.span_pct}%</div>` : ""}
       </article>`;
     }
     if (!line) {
-      const recommendation = a?.totals ? `<b>${a.span}–${a.span + 1} 球</b> · ${a.span_pct}%` : "暂无进球数推荐";
-      return `<article class="score-card">${teams}<div class="score-reference">${recommendation}</div></article>`;
+      const estimate = a?.totals ? a : r.analysis;
+      const low = Number(estimate?.low);
+      const hasEstimate = estimate?.totals && Number.isFinite(low) && low >= 0 && low <= 100;
+      return `<article class="score-card totals-card">
+        ${teams}
+        <div class="score-reference">${hasEstimate ? `<b>${estimate.span}–${estimate.span + 1} 球</b> · ${estimate.span_pct}%` : "暂无进球数推荐"}</div>
+        ${hasEstimate ? `<div class="totals-tendency">
+          <div><span>0–2 球 · ${low.toFixed(1)}%</span><span>3 球及以上 · ${(100-low).toFixed(1)}%</span></div>
+          <span class="totals-meter" aria-hidden="true" style="--under-three:${low}%"></span>
+        </div>` : ""}
+      </article>`;
     }
     const reason = r.line_reason || "资料待补";
     let choices = `<span>${reason}</span>`, detail = "";

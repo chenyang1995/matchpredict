@@ -361,3 +361,12 @@ body .nav button.active::before {
 @media (max-width:360px) {
   body .nav button {width:38px;min-height:38px}
 }
+
+.totals-card {padding:10px 14px}
+.totals-tendency {color:var(--soft);font-size:12px}
+.totals-tendency > div {display:flex;justify-content:space-between;gap:6px}
+.totals-meter {display:block;height:4px;margin-top:5px;border-radius:999px;background:linear-gradient(90deg,var(--gold) var(--under-three),var(--green) var(--under-three))}
+@media(min-width:680px) {
+  .totals-card {grid-template-columns:minmax(0,2fr) minmax(100px,1fr) minmax(0,1.5fr);align-items:center;gap:14px}
+  .totals-card .score-teams {justify-content:flex-start;flex-wrap:wrap}
+}
