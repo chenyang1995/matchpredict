@@ -1447,8 +1447,67 @@ function mixedPickName(market, index) {
   return (market==="hhad"?["让胜","让平","让负"]:["主胜","平","客胜"])[index];
 }
 
+const mixedBuilderMarkets = {
+  had: "胜平负", hhad: "让球胜平负", crs: "比分", ttg: "总进球", hafu: "半全场",
+};
+const mixedDraft = [];
+
+function renderMixedBuilder(size) {
+  const slate = (board.goal_fixtures || []).filter(row =>
+    onHome(row) && (!goalDay.value || issueDate(row) === goalDay.value));
+  const fields = document.getElementById("mixedLegFields");
+  const options = (values, selected) => values.map(([value,label,disabled]) =>
+    `<option value="${safeName(value).replaceAll('"', "&quot;")}"${value === selected ? " selected" : ""}${disabled ? " disabled" : ""}>${safeName(label)}</option>`
+  ).join("");
+  const selected = [];
+  fields.innerHTML = Array.from({length:size}, (_, index) => {
+    const draft = mixedDraft[index] ||= {match:"",market:"",pick:""};
+    const row = slate.find(item => issueKey(item) === draft.match);
+    const pool = row?.lottery_pools?.[draft.market];
+    const available = pool?.combo === true && pool.prices.some(price => Number.isFinite(price) && price > 1);
+    const price = draft.pick !== "" && available ? pool.prices[Number(draft.pick)] : null;
+    if (row && price > 1) selected.push({row,price});
+    const games = slate.map(item => [issueKey(item), `${item.match_no} · ${item.home} vs ${item.away}`,
+      mixedDraft.slice(0,size).some((leg, i) => i !== index && leg?.match === issueKey(item))]);
+    const markets = Object.entries(mixedBuilderMarkets).map(([code, label]) => {
+      const offer = row?.lottery_pools?.[code];
+      const valid = offer?.combo === true && offer.prices.some(price => price > 1);
+      return [code, valid ? label : label + " · 暂不可串", !valid];
+    });
+    const picks = available ? pool.prices.flatMap((sp,i) => sp > 1 ? [[String(i),
+      `${pool.labels?.[i] || mixedPickName(draft.market,i)}　@${sp.toFixed(2)}`]] : []) : [];
+    return `<fieldset class="mixed-leg-fields" data-leg="${index}">
+      <legend>第 ${index + 1} 场</legend>
+      <label>比赛 <select data-field="match">${options([["","选择比赛"],...games],row ? draft.match : "")}</select></label>
+      <label>玩法 <select data-field="market">${options([["","选择玩法"],...markets],available ? draft.market : "")}</select></label>
+      <label>选项 <select data-field="pick">${options([["","选择选项"],...picks],price > 1 ? draft.pick : "")}</select></label>
+    </fieldset>`;
+  }).join("");
+  const quote = document.getElementById("mixedQuote");
+  if (!slate.length) {
+    quote.textContent = "暂无待开赛场次";
+  } else if (selected.length !== size || new Set(selected.map(leg => issueKey(leg.row))).size !== size) {
+    quote.textContent = `为 ${size} 场不同比赛各选一项，按当前体彩赔率试算。`;
+  } else {
+    const prices = selected.map(leg => leg.price);
+    quote.textContent = `${size} 串 1 · 组合赔率 ${priceText(prices.reduce((a,b) => a*b,1))} · 模拟投入 ¥2.00 · 命中参考返奖 ${money(oneBetPrize(prices))}`;
+  }
+}
+
+document.getElementById("mixedLegFields").addEventListener("change", event => {
+  const input = event.target.closest("select[data-field]");
+  if (!input) return;
+  const draft = mixedDraft[Number(input.closest("[data-leg]").dataset.leg)];
+  const field = input.dataset.field;
+  draft[field] = input.value;
+  if (field === "match") draft.market = "";
+  if (field !== "pick") draft.pick = "";
+  renderMixedBuilder(Number(document.getElementById("mixedSize").value));
+});
+
 function renderMixedRecommendations() {
   const size = Number(document.getElementById("mixedSize").value);
+  renderMixedBuilder(size);
   const width = Number(document.getElementById("mixedWidth").value);
   const tickets = (board.mixed_recommendations || []).filter(row=>
     row.size===size && row.width===width && (!goalDay.value || row.day===goalDay.value)

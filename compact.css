@@ -370,3 +370,14 @@ body .nav button.active::before {
   .totals-card {grid-template-columns:minmax(0,2fr) minmax(100px,1fr) minmax(0,1.5fr);align-items:center;gap:14px}
   .totals-card .score-teams {justify-content:flex-start;flex-wrap:wrap}
 }
+
+#mixedBuilder {margin-block:12px;padding:12px}
+#mixedBuilder summary {cursor:pointer;font-weight:650}
+.mixed-leg-fields {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:8px;border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:8px}
+.mixed-leg-fields label {display:grid;gap:3px;min-width:0;font-size:12px;color:var(--soft)}
+.mixed-leg-fields select {min-width:0;width:100%;text-overflow:ellipsis}
+#mixedQuote {color:var(--gold);font-size:13px;margin:8px 0 0}
+@media(max-width:540px) {
+  .mixed-leg-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mixed-leg-fields label:first-of-type {grid-column:1/-1}
+}

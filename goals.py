@@ -62,7 +62,7 @@ def build(rows, official):
 
 def fetch_pools(request):
     pools={}
-    for code in ("ttg","hhad","had","crs"):
+    for code in ("ttg","hhad","had","crs","hafu"):
         try:
             status,_,raw=request(URL.replace("=ttg","="+code),headers={"User-Agent":"Mozilla/5.0","Referer":"https://www.sporttery.cn/"},timeout=8)
             if status==200:
@@ -94,7 +94,7 @@ def merge(rows,pools):
                     "single":False,"cutoff":"","fixture_id":"jc-"+str(game["match_id"] or key(game)),
                     "handicap":"","odds":dict.fromkeys(("home","draw","away","handicap_home","handicap_draw","handicap_away"))}
             r=by[key(game)]
-            if code in ("ttg","crs"):
+            if code in ("ttg","crs","hafu"):
                 continue
             raw=game[code]
             prefix="handicap_" if code=="hhad" else ""
@@ -107,10 +107,22 @@ def merge(rows,pools):
     return list(by.values())
 
 
+SCORE_OUTCOMES = [
+    (home, away) for home in range(6) for away in range(6)
+    if home == away <= 3 or (home != away and min(home, away) <= 2)
+]
+EXTRA_OUTCOMES = {
+    "crs": [(f"s{home:02d}s{away:02d}", f"{home}:{away}") for home, away in SCORE_OUTCOMES]
+           + [("s1sh", "胜其他"), ("s1sd", "平其他"), ("s1sa", "负其他")],
+    "hafu": [(half + full, a + "/" + b) for half, a in zip("hda", "胜平负")
+             for full, b in zip("hda", "胜平负")],
+}
+
+
 def publish(board, pools):
     rows=[r for name in ("primary","secondary","board") for r in board.get(name,[])]
     by={key(r):r for r in rows}
-    open_pools = {code:{key(r):r for r in pools.get(code,[])} for code in ("had","hhad","ttg")}
+    open_pools = {code:{key(r):r for r in pools.get(code,[])} for code in ("had","hhad","ttg","crs","hafu")}
     totals={k:market_totals(r["ttg"]) for k,r in open_pools["ttg"].items()}
     handicaps=open_pools["hhad"]
     items=build(rows,pools.get("ttg",[]))
@@ -124,6 +136,16 @@ def publish(board, pools):
         for code, available in open_pools.items():
             fixture = available.get(k)
             if not fixture:
+                continue
+            if code in EXTRA_OUTCOMES:
+                outcomes = EXTRA_OUTCOMES[code]
+                raw = fixture[code]
+                enabled = [price(raw.get(field)) if str(raw.get(field + "f", "1")) != "0" else None
+                           for field, _ in outcomes]
+                if any(enabled):
+                    item["lottery_pools"][code] = dict(
+                        prices=enabled, labels=[label for _, label in outcomes],
+                        single=fixture["pool_single"], combo=fixture["pool_combo"])
                 continue
             fields = ("h","d","a") if code != "ttg" else tuple(f"s{i}" for i in range(8))
             prices = [price(fixture[code].get(field)) for field in fields]
