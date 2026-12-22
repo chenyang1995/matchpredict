@@ -113,6 +113,10 @@
     <p id="saleSummary"></p>
     <div id="rateCards"></div>
     <p>体彩开售场次全部计数。命中率按各玩法有赛前预测且已有赛果的记录计算。</p>
+    <details class="rules" id="marketHistory">
+      <summary>进球数与让球历史命中明细 · 2026-12-18 起</summary>
+      <div id="marketHistoryRows"></div>
+    </details>
   </section>
 </section>
 <section id="simulationPage" class="sim-page">
@@ -140,7 +144,6 @@
     <button type="button" data-prediction-view="scores" class="active" aria-pressed="true">比分</button>
     <button type="button" data-prediction-view="totals" aria-pressed="false">进球数</button>
   </div>
-  <div id="scoreOverview" class="sheet"></div>
 </section>
 <section id="goalsPage" hidden>
   <div class="linehead" id="marketHeader"><h2>玩法分析</h2><select id="goalDay" aria-label="场次日期"></select></div>
@@ -150,12 +153,6 @@
   </div>
   <div id="marketCards">
   <div class="linehead"><span id="goalCount"></span><label><input id="marketOnly" type="checkbox"> 只看上榜</label></div>
-  <details class="sheet" id="marketArchive">
-    <summary id="archiveRate"></summary>
-    <p id="archiveCoverage"></p>
-    <div id="archiveRows" style="max-height:55vh;overflow:auto"></div>
-  </details>
-  <details class="rules"><summary id="marketRate"></summary><p id="marketRules"></p></details>
   <div id="goalsList"></div>
   </div>
   <section id="mixedRecommendations" class="sheet" hidden aria-label="混合组合推荐">
@@ -168,6 +165,6 @@
   </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=118"></script>
+<script src="app.js?v=119"></script>
 </body>
 </html>

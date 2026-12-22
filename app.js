@@ -894,6 +894,7 @@ function renderRate() {
   document.getElementById("rateCards").innerHTML = cards.map(([label,hits,count,unit])=>
     `<article class="rate-card"><span>${label}</span><strong>${count?(100*hits/count).toFixed(1)+"%":"—"}</strong>
       <small>命中 ${hits} / 已结算 ${count} ${unit}</small></article>`).join("");
+  renderMarketArchive();
   renderMixedResults();
   renderValidation();
 }
@@ -1265,21 +1266,27 @@ function marketArchive(history, line, ranked) {
   return {entries, hits: entries.filter(entry => entry.hit).length, total: draws.size};
 }
 
-function renderMarketArchive(line, title) {
-  const ranked = marketArchive(storedHistory, line, true);
-  const {entries, hits, total} = marketOnly.checked ? ranked : marketArchive(storedHistory, line, false);
-  const rate = entries.length ? hits + "/" + entries.length + " · " + (100 * hits / entries.length).toFixed(1) + "%" : "暂无已结算预测";
-  document.getElementById("archiveRate").textContent =
-    title + (marketOnly.checked ? "上榜" : "全场") + "命中率　" + rate + "　·　历史记录";
-  document.getElementById("archiveCoverage").textContent =
-    "2026-12-18 起 · 全部日期 · 有效赛果 " + total + " 场 · 可核对赛前预测 " + entries.length + " 场";
-  document.getElementById("archiveRows").innerHTML = entries.map(({row,label,hit}) =>
-    `<div style="padding:10px 0;border-top:1px solid var(--line)">
-      <small>${safeName(issueDate(row))} · ${safeName(row.match_no)}</small>
-      <div>${safeName(row.home)}　<b>${row.score}</b>　${safeName(row.away)}</div>
-      ${safeName(label)}　<strong>${hit ? "命中" : "未中"}</strong>
-    </div>`).join("");
-  return [ranked.hits, ranked.entries.length];
+function renderMarketArchive() {
+  const root = document.getElementById("marketHistoryRows");
+  const open = new Set([...root.querySelectorAll("details[open]")].map(element => element.dataset.key));
+  root.innerHTML = [false, true].flatMap(line => [false, true].map(ranked => {
+    const title = (line ? "让球" : "进球数") + (ranked ? "上榜" : "全场");
+    const {entries, hits, total} = marketArchive(storedHistory, line, ranked);
+    const rate = entries.length
+      ? `${hits}/${entries.length} · ${(100 * hits / entries.length).toFixed(1)}%`
+      : "暂无已结算预测";
+    const rows = entries.map(({row, label, hit}) =>
+      `<div style="padding:8px 0;border-top:1px solid var(--line)">
+        <small>${safeName(issueDate(row))} · ${safeName(row.match_no)}</small>
+        <div>${safeName(row.home)}　<b>${row.score}</b>　${safeName(row.away)}</div>
+        ${safeName(label)}　<strong>${hit ? "命中" : "未中"}</strong>
+      </div>`).join("");
+    return `<details data-key="${title}" ${open.has(title) ? "open" : ""}>
+      <summary>${title}命中率　${rate}</summary>
+      <p>有效赛果 ${total} 场 · 可核对赛前预测 ${entries.length} 场</p>
+      <div style="max-height:55vh;overflow:auto">${rows}</div>
+    </details>`;
+  })).join("");
 }
 
 function listedGoalDetail(row) {
@@ -1303,9 +1310,6 @@ function renderGoals(){
   const scores = view === "scores";
   const line = view === "line";
   const mixed = view === "mixed";
-  const title = line ? "让球" : "进球数";
-  document.getElementById("scoreOverview").hidden = !scores;
-  if (scores) document.getElementById("scoreOverview").innerHTML = scoreReplaySummary(false);
   document.getElementById("mixedRecommendations").hidden=!mixed;
   document.getElementById("marketCards").hidden=mixed;
 
@@ -1316,18 +1320,13 @@ function renderGoals(){
   goalDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
   if(days.includes(prev))goalDay.value=prev;
   if (mixed) { renderMixedRecommendations(); return; }
-  document.getElementById("marketArchive").hidden = scores;
-  document.getElementById("marketRate").parentElement.hidden = scores;
   marketOnly.parentElement.hidden = scores;
-  const stats = scores ? null : renderMarketArchive(line,title);
   const root=document.getElementById("goalsList");
   const open=new Set([...root.querySelectorAll("[open]")].map(x=>x.dataset.id));
   const group=all.filter(r=>!goalDay.value||issueDate(r)===goalDay.value);
   const ranked=r=>line?r.line_ranked:r.goal_ranked;
   const visible=group.filter(r=>scores||!marketOnly.checked||ranked(r));
   document.getElementById("goalCount").innerHTML=`共 ${group.length} 场${scores ? "" : `　<b>上榜 ${group.filter(ranked).length} 场</b>`}`;
-  document.getElementById("marketRate").textContent=title+"上榜命中率　"+(stats?.[1]?`${stats[0]}/${stats[1]} · ${(100*stats[0]/stats[1]).toFixed(1)}%`:"待结算")+"　·　查看规则";
-  document.getElementById("marketRules").textContent=(line?"主队进球加让球数后比较。模型首选至少 45%，领先至少 10 个百分点且与最低赔率方向一致才上榜。":"相邻两档进球数合计概率至少 45%，球队模型与体彩赔率估算的首选区间相同才上榜。3 球及以上包含刚好 3 球。")+"仅按本玩法首次上榜方向统计，常规时间含补时。";
   root.innerHTML=visible.map(r=>{
     const id=view+issueKey(r),a=r.estimate||(!r.goal_reason&&r.analysis),tip=r.line_tip;
     const teams = `<div class="score-teams"><small>${safeName(r.match_no)}</small><strong>${safeName(r.home)}</strong><small>VS</small><strong>${safeName(r.away)}</strong></div>`;
@@ -1417,21 +1416,17 @@ function renderValidation(){
 const mixedMarketNames = {had:"胜平负", hhad:"让球胜平负", ttg:"总进球"};
 let mixedScope = "listed";
 
-function scoreReplaySummary(simulate) {
+function scoreReplaySummary() {
   const items = [["1", "首选比分"], ["3", "前三比分"]];
-  return `<h3>${simulate ? "比分自动模拟" : "比分命中率"} · 近 15 日</h3>` + items.map(([width, label]) => {
+  return `<h3>比分自动模拟 · 近 15 日</h3>` + items.map(([width, label]) => {
     const row = board.score_replay?.[width];
-    if (!simulate) {
-      const rate = row?.settled ? `${row.hits}/${row.settled} · ${(100 * row.hits / row.settled).toFixed(1)}%` : "暂无已结算预测";
-      return `<p>${label}　<b>${rate}</b>　待赛果 ${row?.pending || 0} 场</p>`;
-    }
     if (!row?.simulated) return `<p>${label}　暂无已结算模拟</p>`;
     const profit = row.payout - row.cost;
     return `<p>${label}　已结算 ${row.simulated} 场 · 投入 ${money(row.cost)} · 返奖 ${money(row.payout)} · 净盈亏 ${signedMoney(profit)} · 收益率 ${(100 * profit / row.cost).toFixed(1)}%</p>`;
-  }).join("") + (simulate ? "<small>各策略每场模拟 100 元，前三项均分。使用赛前保存的体彩单关赔率，税前结算。</small>" : "");
+  }).join("") + "<small>各策略每场模拟 100 元，前三项均分。使用赛前保存的体彩单关赔率，税前结算。</small>";
 }
 function renderMixedResults() {
-  document.getElementById("scoreSimulation").innerHTML = scoreReplaySummary(true);
+  document.getElementById("scoreSimulation").innerHTML = scoreReplaySummary();
   const group = board.mixed_replay?.[mixedScope];
   document.getElementById("mixedCoverage").textContent =
     `已记录 ${group?.fixtures || 0} 场 · 有体彩赔率及模型方向 ${group?.priced || 0} 场`;
