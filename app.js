@@ -202,18 +202,18 @@ function rankedSummary(row, pick, drawBadge, singleBadge="") {
     <span class="featured-meta">
       <span><b>${row.match_no}</b><span>${row.league || ""}</span><span>${matchPhase(row)}</span>${singleBadge}</span>
       <time>${kick}</time>
-      <span class="rank-score"><span>★ 上榜</span><b>${row.confidence ?? "—"}<small> 分</small></b></span>
     </span>
     <span class="featured-teams"><strong>${row.home}</strong><em>VS</em><strong>${row.away}</strong></span>
+    <span class="featured-direction">
+      <span class="rank-score"><span>★ 上榜</span><b>${row.confidence ?? "—"}<small> 分</small></b></span>
+      <span class="rank-pair">双向<b>${row.pick?.length===2 ? row.pick.join(" / ") : "—"}</b>${row.dual_rate!=null ? row.dual_rate+"%" : ""}</span>
+      <span class="rank-pick"><span>单向 · ${pick || "待定"}</span><b>${row.single_rate!=null ? row.single_rate+"%" : "—"}</b></span>
+    </span>
+    ${drawBadge}
     <span class="featured-odds">${labels.map(([label,key])=>`<span>${label}<b>${price(odds[key])}</b></span>`).join("")}</span>
     ${handicap ? `<span class="featured-handicap"><b>让球 ${Number(row.handicap)>0?"+":""}${Number(row.handicap)}</b>
         <span>${labels.map(([label,key])=>`<span>${{主:"让胜",平:"让平",客:"让负"}[label]} <b>${price(odds["handicap_"+key])}</b></span>`).join("")}</span></span>` : ""}
     ${handicap ? `<small class="line-notice">${handicapNotice(row)}</small>` : ""}
-    ${drawBadge}
-    <span class="featured-footer">
-      <span class="rank-pair">双向<b>${row.pick?.length===2 ? row.pick.join(" / ") : "—"}</b>${row.dual_rate!=null ? row.dual_rate+"%" : ""}</span>
-      <span class="rank-pick"><span>单向 · ${pick || "待定"}</span><b>${row.single_rate!=null ? row.single_rate+"%" : "—"}</b></span>
-    </span>
   </summary>`;
 }
 function compactSummary(r,on,choices,state="",singleBadge="",drawBadge=""){
@@ -1591,6 +1591,22 @@ function mixedPickName(market, index) {
 const mixedBuilderMarkets = {had:"方向", ttg:"进球数", crs:"比分"};
 const mixedDraft = [];
 
+// Keep the same score indices as goals.py when a price feed arrives after selection.
+const mixedScores = [];
+for (let h=0;h<=5;h++) for (let a=0;a<=5;a++) {
+  if (h===a ? h<=3 : Math.min(h,a)<=2) mixedScores.push(h+":"+a);
+}
+mixedScores.push("胜其他","平其他","负其他");
+
+function mixedChoices(row,code) {
+  const pool=row.lottery_pools?.[code];
+  const labels=code==="crs" ? mixedScores : Array.from({length:code==="had"?3:8},(_,i)=>mixedPickName(code,i));
+  return labels.map((label,i)=>{
+    const price=pool?.prices?.[pool.labels ? pool.labels.indexOf(label) : i];
+    return {label,price:pool?.combo===true && Number.isFinite(price) && price>1 ? price : null};
+  });
+}
+
 function renderMixedBuilder(size) {
   const slate = (board.goal_fixtures || []).filter(row =>
     openListed(row) && (!goalDay.value || issueDate(row) === goalDay.value));
@@ -1602,33 +1618,27 @@ function renderMixedBuilder(size) {
   fields.innerHTML = Array.from({length:size}, (_, index) => {
     const draft = mixedDraft[index] ||= {match:"",market:"",picks:[]};
     const row = slate.find(item => issueKey(item) === draft.match);
-    const pool = row?.lottery_pools?.[draft.market];
-    const choices = pool?.combo === true ? pool.prices.flatMap((price,index) => Number.isFinite(price) && price > 1
-      ? [{index,price,label:pool.labels?.[index] || mixedPickName(draft.market,index)}] : []) : [];
-    const checked = choices.filter(choice => draft.picks.includes(choice.index));
-    if (checked.length) selected.push({key:issueKey(row), names:checked.map(choice => choice.label), prices:checked.map(choice => choice.price)});
+    const checked = row && draft.market ? mixedChoices(row,draft.market).filter((_,i)=>draft.picks.includes(i)) : [];
+    if (checked.length) selected.push({key:issueKey(row), names:checked.map(choice=>choice.label), prices:checked.map(choice=>choice.price)});
     const games = slate.map(item => [issueKey(item), `${item.match_no} · ${item.home} vs ${item.away}`,
       mixedDraft.slice(0,size).some((leg, i) => i !== index && leg?.match === issueKey(item))]);
-    const markets = Object.entries(mixedBuilderMarkets).map(([code, label]) => {
-      const offer = row?.lottery_pools?.[code];
-      const valid = offer?.combo === true && offer.prices.some(price => price > 1);
-      return [code, label + (row && !valid ? " · 暂不可串" : ""), false];
-    });
-    const limit = draft.market === "had" ? 2 : Infinity;
-    const buttons = choices.map(({index,price,label}) => {
-      const pressed = draft.picks.includes(index);
-      return `<button type="button" data-mixed-pick="${index}" aria-pressed="${pressed}" ${!pressed && checked.length >= limit ? "disabled" : ""}>
-        <b>${safeName(label)}</b><small>${price.toFixed(2)}</small>
-      </button>`;
-    }).join("");
+    const grids = row ? Object.entries(mixedBuilderMarkets).map(([code,label])=>{
+      const active=draft.market===code;
+      const buttons=mixedChoices(row,code).map(({label,price},i)=>{
+        const pressed=active && draft.picks.includes(i);
+        const disabled=code==="had" && active && !pressed && checked.length>=2;
+        return `<button type="button" data-market="${code}" data-mixed-pick="${i}" aria-pressed="${pressed}" ${disabled?"disabled":""}>
+          <b>${label}</b><small>${price?.toFixed(2) ?? "—"}</small></button>`;
+      }).join("");
+      const hint=code==="had" ? (active && checked.length ? checked.length===2?"双向":"单向" : "选 1–2 项") :
+        active && checked.length ? "已选 "+checked.length+" 项" : "可多选";
+      return `<div class="mixed-choice-area" role="group" aria-label="${label}"><b>${label}</b> <small>${hint}</small>
+        <div class="mixed-choice-grid" data-grid="${code}">${buttons}</div></div>`;
+    }).join("") : "";
     return `<fieldset class="mixed-leg-fields" data-leg="${index}">
       <legend>第 ${index + 1} 场</legend>
-      <label>比赛 <select data-field="match">${options([["","选择比赛"],...games],row ? draft.match : "")}</select></label>
-      <label>玩法 <select data-field="market" ${row ? "" : "disabled"}>${options([["","选择玩法"],...markets],draft.market)}</select></label>
-      ${draft.market && row ? `<div class="mixed-choice-area">
-        ${choices.length ? `<small>${draft.market === "had" ? "选 1 项为单向，选 2 项为双向" : "可多选"} · 已选 ${checked.length} 项</small>
-          <div class="mixed-choice-grid">${buttons}</div>` : '<small>本场暂无可串的体彩赔率</small>'}
-      </div>` : ""}
+      <select aria-label="第 ${index+1} 场比赛" data-field="match">${options([["","选择比赛"],...games],row ? draft.match : "")}</select>
+      ${row ? `<details ${draft.folded?"":"open"}><summary>${checked.length ? mixedBuilderMarkets[draft.market]+" · "+checked.map(c=>c.label).join(" / ") : "选择玩法"}</summary>${grids}</details>` : ""}
     </fieldset>`;
   }).join("");
   const quote = document.getElementById("mixedQuote");
@@ -1637,6 +1647,11 @@ function renderMixedBuilder(size) {
   } else if (selected.length !== size || new Set(selected.map(leg => leg.key)).size !== size) {
     quote.textContent = `选择 ${size} 场不同比赛，每场至少选一项。`;
   } else {
+    if (selected.some(leg=>leg.prices.includes(null))) {
+      const count=selected.reduce((n,leg)=>n*leg.names.length,1);
+      quote.textContent = `${size} 串 1 · 草稿 ${count} 注 · 部分选项未确认可串赔率，暂不计返奖`;
+      return;
+    }
     const result = quoteLegs(selected,1);
     const payout = money(result.lowest) + (result.lowest === result.highest ? "" : "–" + money(result.highest));
     quote.textContent = `${size} 串 1 · ${result.count} 注 · 模拟投入 ${money(result.cost)} · 命中参考返奖 ${payout}`;
@@ -1649,23 +1664,26 @@ mixedLegFields.addEventListener("change", event => {
   if (!input) return;
   const index = Number(input.closest("[data-leg]").dataset.leg);
   const draft = mixedDraft[index];
-  const field = input.dataset.field;
-  draft[field] = input.value;
-  if (field === "match") draft.market = "";
-  draft.picks = [];
+  Object.assign(draft,{match:input.value,market:"",picks:[],folded:false});
   renderMixedBuilder(Number(document.getElementById("mixedSize").value));
-  mixedLegFields.querySelector(`[data-leg="${index}"] [data-field="${field}"]`)?.focus({preventScroll:true});
+  mixedLegFields.querySelector(`[data-leg="${index}"] select`)?.focus({preventScroll:true});
 });
+mixedLegFields.addEventListener("toggle",event=>{
+  if (event.target.matches("details")) mixedDraft[event.target.closest("[data-leg]").dataset.leg].folded=!event.target.open;
+},true);
 mixedLegFields.addEventListener("click", event => {
   const button = event.target.closest("button[data-mixed-pick]");
   if (!button) return;
   const index = Number(button.closest("[data-leg]").dataset.leg);
   const draft = mixedDraft[index];
+  if (button.disabled) return;
+  const market=button.dataset.market;
+  if (draft.market!==market) Object.assign(draft,{market,picks:[]});
   const pick = Number(button.dataset.mixedPick);
   if (draft.picks.includes(pick)) draft.picks = draft.picks.filter(value => value !== pick);
   else if (draft.market !== "had" || draft.picks.length < 2) draft.picks.push(pick);
   renderMixedBuilder(Number(document.getElementById("mixedSize").value));
-  mixedLegFields.querySelector(`[data-leg="${index}"] [data-mixed-pick="${pick}"]`)?.focus({preventScroll:true});
+  mixedLegFields.querySelector(`[data-leg="${index}"] [data-market="${market}"][data-mixed-pick="${pick}"]`)?.focus({preventScroll:true});
 });
 
 function renderMixedRecommendations() {
