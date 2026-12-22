@@ -1734,16 +1734,6 @@ def place_order(ledger, order):
     ledger.setdefault("orders", []).insert(0, order)
 
 
-def leg_from(match):
-    return {
-        "match_no": match["match_no"],
-        "label": f"{match['home']} VS {match['away']}",
-        "api_fixture_id": match.get("api_fixture_id"),
-        "pick": match["pick"],
-        "odds": match["odds"],
-    }
-
-
 def backfill_dual_hits(history):
     for track in ("primary", "secondary"):
         for row in history.get(track) or []:
@@ -2236,14 +2226,6 @@ def main():
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
-        placed = dict(item)
-        placed["pick"] = item.get("single_pick") or item["pick"][:1]
-        place_order(ledger, {
-            "id": f"primary-{item['kickoff'][:10]}-{item['match_no']}",
-            "type": "首推单场",
-            "label": f"{item['match_no']} {item['home']} VS {item['away']} 单选{'/'.join(placed['pick'])} 双选{'/'.join(item['pick'])}",
-            "legs": [leg_from(placed)],
-        })
     for item in secondary:
         if item.get("started"):
             continue
@@ -2288,31 +2270,6 @@ def main():
                 "legs": [{"match_no": leg["match_no"], "home": leg["home"], "away": leg["away"], "kickoff": leg["kickoff"], "pick": ticket_picks[legs.index(leg)]} for leg in ordered],
                 "settled": False, "hit": None,
             })
-    two = combo(2)
-    if two and len(primary) >= 2:
-        legs = primary[:2]
-        singles_only = []
-        for leg in legs:
-            copied = dict(leg)
-            copied["pick"] = leg.get("single_pick") or leg["pick"][:1]
-            singles_only.append(copied)
-        place_order(ledger, {
-            "id": "order-parlay2-" + "-".join(f"{leg['kickoff'][:10]}-{leg['match_no']}" for leg in legs),
-            "type": "2串1",
-            "label": " + ".join(f"{leg['match_no']} {'/'.join(leg['pick'])}" for leg in singles_only),
-            "legs": [leg_from(leg) for leg in singles_only],
-        })
-    for item in scored:
-        if not item["single"] or not item.get("qualified") or not item.get("api_fixture_id") or item.get("started"):
-            continue
-        placed = dict(item)
-        placed["pick"] = item.get("single_pick") or item["pick"][:1]
-        place_order(ledger, {
-            "id": f"single-{item['kickoff'][:10]}-{item['match_no']}",
-            "type": "体彩单场",
-            "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(placed['pick'])}",
-            "legs": [leg_from(placed)],
-        })
     result_source = {"ok": True}
     if key:
         try:
@@ -2341,7 +2298,7 @@ def main():
     }
     if not lottery and previous_board and not sources["lottery"].get("ok"):
         # A clean runner has no local lottery fallback. Keep the published fixtures
-        # while still updating completed games .
+        # while still updating completed games.
         for field in ("primary", "secondary", "board", "singles", "combos",
                       "on_sale_count", "listed_count", "sale_dates"):
             if field in previous_board:
@@ -2353,6 +2310,13 @@ def main():
             mixed_replay.capture(board_doc,history,now_cst())
             validation.lock_markets(history,board_doc,now_cst())
             score_replay.lock(history, board_doc, pools, now_cst())
+        # Retain the last pre-match quote for display only after a feed outage.
+        # Never use this fallback to create a new bet or override a successful feed.
+        saved={mixed_replay.key(r):r for r in history.get("mixed_replay",[]) if r["scope"]=="open"}
+        for item in board_doc.get("goal_fixtures",[]):
+            for market,offer in saved.get(mixed_replay.key(item),{}).get("offers",{}).items():
+                if market not in pools:
+                    item.setdefault("lottery_pools",{}).setdefault(market,dict(offer,snapshot=True))
     elif previous_board.get("goal_fixtures"):
         board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})

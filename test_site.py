@@ -28,7 +28,7 @@ class SiteTests(unittest.TestCase):
         with TemporaryDirectory() as tmp, patch.object(mp, "DATA", Path(tmp)), \
                 patch.object(build_search, "OUT", Path(tmp) / "match-search.json"), \
                 patch.dict(os.environ, {"API_FOOTBALL_KEY":"", "SETTLE_ONLY":""}), \
-                patch.object(mp, "fetch_lottery", side_effect=TimeoutError("timed out")):
+                patch.object(mp.goals, "fetch_pools", return_value={}), patch.object(mp, "fetch_lottery", side_effect=TimeoutError("timed out")):
             mp.save("board.json", {"primary": rows, "on_sale_count": 1})
             mp.main()
             board = mp.load("board.json", {})

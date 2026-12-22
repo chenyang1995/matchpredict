@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elyar Putbul · 足球赛事预测</title>
+<title>AI预测 · 足球赛事预测</title>
 <link rel="stylesheet" href="styles.css?v=113">
 <meta name="theme-color" content="#09111d">
 <script>
@@ -24,11 +24,11 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=129"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=130"></head>
 <body>
 <div class="topbar">
 <header>
-  <button type="button" class="logo" title="显示或收起足球海报" aria-label="显示或收起足球海报" aria-expanded="false" aria-controls="posterBox"><svg class="brand-ball" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.15" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.8 3.5-1.8 5.6H9l-1.8-5.6Z" fill="currentColor" stroke="none"/><path d="M12 7V2.3m4.8 8.2 4.5-1.6M15 16l2.8 3.9M9 16l-2.8 3.9m1-9.4L2.7 8.9" stroke-width="1.6"/></svg>Elyar <i>Putbul</i></button>
+  <button type="button" class="logo" title="显示或收起足球海报" aria-label="显示或收起足球海报" aria-expanded="false" aria-controls="posterBox"><svg class="brand-ball" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.15" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.8 3.5-1.8 5.6H9l-1.8-5.6Z" fill="currentColor" stroke="none"/><path d="M12 7V2.3m4.8 8.2 4.5-1.6M15 16l2.8 3.9M9 16l-2.8 3.9m1-9.4L2.7 8.9" stroke-width="1.6"/></svg>AI<i>预测</i></button>
   <nav class="nav" aria-label="赛事导航"><button class="active" data-page="home" title="主页" aria-label="主页"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button data-page="history" title="赛程统计" aria-label="赛程统计"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v17H3zM3 9h18M7 2v4m10-4v4M7 15l3 2 6-5"/></svg></button><button data-page="scores" title="比分与进球数" aria-label="比分与进球数"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 4-2 6H9l-2-6zM12 7V2M7 11 2.5 9M17 11l4.5-2M9 17l-3 3m9-3 3 3"/></svg></button><button data-page="goals" title="玩法分析" aria-label="玩法分析"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10m6 10V4m6 16v-7m6 7V7"/></svg></button><button data-page="sim" title="模拟投入" aria-label="模拟投入"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8H3V5l14-2v5M3 8v13h18V8m0 5h-6v4h6"/></svg></button></nav>
   <div class="tools"><button type="button" id="searchToggle" aria-label="搜索与刷新" aria-expanded="false" aria-controls="refreshBar"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"/></svg></button>
   </div>
@@ -129,20 +129,21 @@
       <button type="button" class="active" data-mixed-scope="listed" aria-pressed="true">上榜模拟投入</button>
       <button type="button" data-mixed-scope="open" aria-pressed="false">开场模拟投入</button>
     </div>
+    <div id="archive130"></div>
     <h4>长期观察 · 每种策略至少 100 场</h4>
     <label>模拟方式 <select id="longSize"><option value="1">单场</option><option value="2">2 串 1</option><option value="3">3 串 1</option><option value="4">4 串 1</option><option value="5">5 串 1</option></select></label>
     <div id="trialRows"></div>
     <details class="rules"><summary>计数和换玩法规则</summary>
-      <p>每种策略去重统计已结算比赛，满 100 场后的下一个比赛日起，再用至少 100 场验证。每场或每组模拟 100 元，多选均分，按税前赔率计。场次可能重叠，各项盈亏不能相加。</p>
+      <p>每种策略去重统计已结算比赛，满 100 场后的下一个比赛日起，再用至少 100 场验证。每注 2 元，自动模拟 1 倍，多选按实际注数累计成本。场次可能重叠，各项盈亏不能相加。</p>
       <p>平警择一按进球数两档与比分前三的赛前覆盖概率选择，缺一用另一项，均不可用则跳过。非平警场只选首选。仅平警组只测触发提醒的比赛。半全场仅按低赔率做对照。</p>
-      <p>资料对照组采用无平警且模型估计双方进球并分胜负概率至少 50% 的比赛，均分模拟 3、4、5、6、7+ 球。澳门初盘 0.75、1、主让 1.25 以及 65 分钟比分缺数据，未纳入。</p>
+      <p>资料对照组采用无平警且模型估计双方进球并分胜负概率至少 50% 的比赛，分别模拟 3、4、5、6、7+ 球。澳门初盘 0.75、1、主让 1.25 以及 65 分钟比分缺数据，未纳入。</p>
     </details>
     <h4>近 15 日 · 分类明细</h4>
     <p id="mixedCoverage"></p>
     <div id="mixedResults"></div>
-    <p class="game-note">每场或每组等额模拟 100 元，同票选项均分。串关使用同一体彩编号日的不同比赛，按锁定赔率相乘。作废剔除，收益为税前模拟值。各行策略单独核算，投入和收益只计已结算部分。</p>
+    <p class="game-note">只用赛前锁定的体彩赔率。每注 2 元，作废单场退回，串关剔除作废场次。每行独立估算，同期足球奖金合计超过 1 万元按全额 20% 估税。净盈亏扣除税费及已结算成本，待结算金额另列。</p>
   </section>
-  <section class="sheet" id="directionReference"></section>
+
 </section>
 <section id="scoresPage" class="score-page" hidden aria-labelledby="scorePageTitle">
   <div class="linehead" id="scorePageHeader"><h2 id="scorePageTitle">比分与进球数</h2></div>
@@ -170,6 +171,6 @@
   </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=129"></script>
+<script src="app.js?v=130"></script>
 </body>
 </html>

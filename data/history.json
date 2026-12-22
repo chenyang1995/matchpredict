@@ -19618,7 +19618,8 @@
       "result": "主胜",
       "score": "2:1",
       "half": "0:0",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true
     },
     {
       "kickoff": "2026-12-19 01:00",
@@ -19630,7 +19631,8 @@
       "result": "主胜",
       "score": "3:1",
       "half": "1:0",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true
     },
     {
       "kickoff": "2026-12-19 01:30",
@@ -19642,7 +19644,8 @@
       "result": "平",
       "score": "2:2",
       "half": "1:0",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true
     },
     {
       "kickoff": "2026-12-19 01:30",
@@ -19654,7 +19657,8 @@
       "result": "客胜",
       "score": "2:6",
       "half": "0:2",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true
     },
     {
       "kickoff": "2026-12-19 03:00",
@@ -19666,7 +19670,8 @@
       "result": "客胜",
       "score": "0:3",
       "half": "0:1",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true
     },
     {
       "kickoff": "2026-12-19 03:30",
@@ -19678,7 +19683,8 @@
       "result": "主胜",
       "score": "2:0",
       "half": "1:0",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true
     },
     {
       "kickoff": "2026-12-19 04:00",
@@ -19698,7 +19704,8 @@
       "result": "主胜",
       "score": "1:0",
       "half": "0:0",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true
     },
     {
       "kickoff": "2026-12-19 13:00",
@@ -19710,7 +19717,19 @@
       "result": "平",
       "score": "0:0",
       "half": "0:0",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true,
+      "odds": {
+        "home": 8.0,
+        "draw": 4.4,
+        "away": 1.27,
+        "handicap_home": 2.93,
+        "handicap_draw": 3.15,
+        "handicap_away": 2.08
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164"
     },
     {
       "kickoff": "2026-12-19 13:30",
@@ -19722,7 +19741,19 @@
       "result": "平",
       "score": "1:1",
       "half": "0:1",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true,
+      "odds": {
+        "home": 4.1,
+        "draw": 3.75,
+        "away": 1.59,
+        "handicap_home": 2.0,
+        "handicap_draw": 3.4,
+        "handicap_away": 2.9
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164"
     },
     {
       "kickoff": "2026-12-19 14:00",
@@ -19734,7 +19765,19 @@
       "result": "主胜",
       "score": "2:1",
       "half": "1:1",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.81,
+        "draw": 3.5,
+        "away": 3.32,
+        "handicap_home": 3.5,
+        "handicap_draw": 3.6,
+        "handicap_away": 1.74
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164"
     },
     {
       "kickoff": "2026-12-19 15:00",
@@ -19746,7 +19789,19 @@
       "result": "主胜",
       "score": "4:0",
       "half": "0:0",
-      "settled_at": "2026-12-19T17:58:19+08:00"
+      "settled_at": "2026-12-19T17:58:19+08:00",
+      "archived": true,
+      "odds": {
+        "home": 2.75,
+        "draw": 3.6,
+        "away": 2.01,
+        "handicap_home": 1.58,
+        "handicap_draw": 4.0,
+        "handicap_away": 3.9
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164"
     },
     {
       "kickoff": "2026-12-19 16:40",
@@ -19758,7 +19813,19 @@
       "result": "平",
       "score": "0:0",
       "half": "0:0",
-      "settled_at": "2026-12-19T18:45:05+08:00"
+      "settled_at": "2026-12-19T18:45:05+08:00",
+      "archived": true,
+      "odds": {
+        "home": 2.57,
+        "draw": 3.17,
+        "away": 2.3,
+        "handicap_home": 1.45,
+        "handicap_draw": 3.95,
+        "handicap_away": 5.1
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164"
     },
     {
       "kickoff": "2026-12-19 20:30",
@@ -19770,7 +19837,45 @@
       "result": "客胜",
       "score": "1:4",
       "half": "1:1",
-      "settled_at": "2026-12-19T22:45:16+08:00"
+      "settled_at": "2026-12-19T22:45:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.75,
+        "draw": 3.6,
+        "away": 3.45,
+        "handicap_home": 3.2,
+        "handicap_draw": 3.7,
+        "handicap_away": 1.8
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.74,
+            3.6,
+            3.48
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.26,
+            3.65,
+            1.79
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-19 21:00",
@@ -19782,7 +19887,19 @@
       "result": "主胜",
       "score": "4:0",
       "half": "2:0",
-      "settled_at": "2026-12-19T23:34:09+08:00"
+      "settled_at": "2026-12-19T23:34:09+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.38,
+        "draw": 4.5,
+        "away": 5.2,
+        "handicap_home": 2.18,
+        "handicap_draw": 3.6,
+        "handicap_away": 2.48
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164"
     },
     {
       "kickoff": "2026-12-19 22:30",
@@ -19794,7 +19911,45 @@
       "result": "平",
       "score": "2:2",
       "half": "2:1",
-      "settled_at": "2026-12-20T00:48:16+08:00"
+      "settled_at": "2026-12-20T00:48:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.68,
+        "draw": 3.7,
+        "away": 3.65,
+        "handicap_home": 3.0,
+        "handicap_draw": 3.68,
+        "handicap_away": 1.87
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.83,
+            3.45,
+            3.3
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.52,
+            3.75,
+            1.7
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-19 22:30",
@@ -19806,7 +19961,19 @@
       "result": "平",
       "score": "1:1",
       "half": "0:0",
-      "settled_at": "2026-12-20T00:48:16+08:00"
+      "settled_at": "2026-12-20T00:48:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.64,
+        "draw": 3.8,
+        "away": 3.75,
+        "handicap_home": 2.9,
+        "handicap_draw": 3.65,
+        "handicap_away": 1.92
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164"
     },
     {
       "kickoff": "2026-12-19 23:00",
@@ -19818,7 +19985,45 @@
       "result": "平",
       "score": "1:1",
       "half": "1:0",
-      "settled_at": "2026-12-20T00:57:47+08:00"
+      "settled_at": "2026-12-20T00:57:47+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.26,
+        "draw": 4.75,
+        "away": 7.4,
+        "handicap_home": 1.87,
+        "handicap_draw": 3.65,
+        "handicap_away": 3.02
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.24,
+            4.95,
+            7.65
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.84,
+            3.71,
+            3.06
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-19 23:00",
@@ -19830,7 +20035,45 @@
       "result": "主胜",
       "score": "3:0",
       "half": "0:0",
-      "settled_at": "2026-12-20T01:30:00+08:00"
+      "settled_at": "2026-12-20T01:30:00+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.65,
+        "draw": 3.35,
+        "away": 4.25,
+        "handicap_home": 3.15,
+        "handicap_draw": 3.3,
+        "handicap_away": 1.93
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.63,
+            3.38,
+            4.35
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.35,
+            3.02,
+            1.96
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-19 23:00",
@@ -19842,7 +20085,45 @@
       "result": "主胜",
       "score": "2:1",
       "half": "1:0",
-      "settled_at": "2026-12-20T01:30:00+08:00"
+      "settled_at": "2026-12-20T01:30:00+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.12,
+        "draw": 6.75,
+        "away": 10.2,
+        "handicap_home": 2.46,
+        "handicap_draw": 3.9,
+        "handicap_away": 2.1
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-2",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.12,
+            6.75,
+            10.2
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            2.5,
+            3.65,
+            2.15
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-2",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-19 23:30",
@@ -19854,7 +20135,45 @@
       "result": "客胜",
       "score": "1:3",
       "half": "1:1",
-      "settled_at": "2026-12-20T01:30:00+08:00"
+      "settled_at": "2026-12-20T01:30:00+08:00",
+      "archived": true,
+      "odds": {
+        "home": 4.3,
+        "draw": 3.9,
+        "away": 1.54,
+        "handicap_home": 2.07,
+        "handicap_draw": 3.45,
+        "handicap_away": 2.73
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            4.45,
+            3.9,
+            1.52
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            2.11,
+            3.25,
+            2.8
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 01:00",
@@ -19866,7 +20185,45 @@
       "result": "平",
       "score": "1:1",
       "half": "1:0",
-      "settled_at": "2026-12-20T03:03:06+08:00"
+      "settled_at": "2026-12-20T03:03:06+08:00",
+      "archived": true,
+      "odds": {
+        "home": 2.42,
+        "draw": 3.3,
+        "away": 2.37,
+        "handicap_home": 1.41,
+        "handicap_draw": 4.1,
+        "handicap_away": 5.4
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            2.38,
+            3.0,
+            2.59
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.35,
+            4.3,
+            6.05
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 01:30",
@@ -19878,7 +20235,45 @@
       "result": "主胜",
       "score": "2:1",
       "half": "1:0",
-      "settled_at": "2026-12-20T03:38:18+08:00"
+      "settled_at": "2026-12-20T03:38:18+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.63,
+        "draw": 3.75,
+        "away": 3.85,
+        "handicap_home": 2.9,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.95
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.69,
+            3.57,
+            3.73
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            2.97,
+            3.69,
+            1.88
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 01:30",
@@ -19890,7 +20285,45 @@
       "result": "主胜",
       "score": "2:0",
       "half": "1:0",
-      "settled_at": "2026-12-20T03:38:18+08:00"
+      "settled_at": "2026-12-20T03:38:18+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.95,
+        "draw": 3.9,
+        "away": 2.7,
+        "handicap_home": 3.6,
+        "handicap_draw": 4.15,
+        "handicap_away": 1.61
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.75,
+            4.0,
+            3.15
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.05,
+            4.0,
+            1.78
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 01:30",
@@ -19902,7 +20335,45 @@
       "result": "客胜",
       "score": "1:3",
       "half": "1:3",
-      "settled_at": "2026-12-20T03:38:18+08:00"
+      "settled_at": "2026-12-20T03:38:18+08:00",
+      "archived": true,
+      "odds": {
+        "home": 3.0,
+        "draw": 3.35,
+        "away": 1.97,
+        "handicap_home": 1.61,
+        "handicap_draw": 3.75,
+        "handicap_away": 3.98
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            3.22,
+            3.28,
+            1.91
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.67,
+            3.5,
+            3.93
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 03:45",
@@ -19914,7 +20385,45 @@
       "result": "客胜",
       "score": "0:3",
       "half": "0:2",
-      "settled_at": "2026-12-20T05:42:26+08:00"
+      "settled_at": "2026-12-20T05:42:26+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.72,
+        "draw": 3.45,
+        "away": 3.73,
+        "handicap_home": 3.28,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.81
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.75,
+            3.4,
+            3.65
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.47,
+            3.45,
+            1.78
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 16:00",
@@ -19926,7 +20435,45 @@
       "result": "平",
       "score": "1:1",
       "half": "0:0",
-      "settled_at": "2026-12-20T17:56:31+08:00"
+      "settled_at": "2026-12-20T17:56:31+08:00",
+      "archived": true,
+      "odds": {
+        "home": 2.14,
+        "draw": 3.81,
+        "away": 2.44,
+        "handicap_home": 4.08,
+        "handicap_draw": 4.3,
+        "handicap_away": 1.51
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            2.14,
+            3.7,
+            2.49
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            4.08,
+            4.3,
+            1.51
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 19:15",
@@ -19938,7 +20485,45 @@
       "result": "主胜",
       "score": "3:0",
       "half": "1:0",
-      "settled_at": "2026-12-20T21:52:50+08:00"
+      "settled_at": "2026-12-20T21:52:50+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.34,
+        "draw": 4.65,
+        "away": 5.6,
+        "handicap_home": 2.05,
+        "handicap_draw": 3.7,
+        "handicap_away": 2.62
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.34,
+            4.65,
+            5.6
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            2.05,
+            3.7,
+            2.62
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 19:30",
@@ -19950,7 +20535,45 @@
       "result": "客胜",
       "score": "1:3",
       "half": "1:0",
-      "settled_at": "2026-12-20T21:52:50+08:00"
+      "settled_at": "2026-12-20T21:52:50+08:00",
+      "archived": true,
+      "odds": {
+        "home": 2.01,
+        "draw": 3.2,
+        "away": 3.05,
+        "handicap_home": 4.4,
+        "handicap_draw": 3.65,
+        "handicap_away": 1.57
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            2.01,
+            3.2,
+            3.05
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            4.4,
+            3.65,
+            1.57
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 21:00",
@@ -19962,7 +20585,45 @@
       "result": "主胜",
       "score": "3:2",
       "half": "1:1",
-      "settled_at": "2026-12-20T22:56:30+08:00"
+      "settled_at": "2026-12-20T22:56:30+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.4,
+        "draw": 4.15,
+        "away": 5.45,
+        "handicap_home": 2.3,
+        "handicap_draw": 3.48,
+        "handicap_away": 2.4
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.4,
+            4.15,
+            5.45
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            2.3,
+            3.48,
+            2.4
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 21:45",
@@ -19974,7 +20635,45 @@
       "result": "平",
       "score": "2:2",
       "half": "2:1",
-      "settled_at": "2026-12-21T00:35:16+08:00"
+      "settled_at": "2026-12-21T00:35:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.25,
+        "draw": 4.85,
+        "away": 7.5,
+        "handicap_home": 1.85,
+        "handicap_draw": 3.6,
+        "handicap_away": 3.12
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.25,
+            4.85,
+            7.5
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.85,
+            3.6,
+            3.12
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 22:00",
@@ -19986,7 +20685,45 @@
       "result": "平",
       "score": "2:2",
       "half": "0:2",
-      "settled_at": "2026-12-21T00:35:16+08:00"
+      "settled_at": "2026-12-21T00:35:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 2.23,
+        "draw": 3.0,
+        "away": 2.8,
+        "handicap_home": 5.15,
+        "handicap_draw": 3.85,
+        "handicap_away": 1.46
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            2.23,
+            3.0,
+            2.8
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            5.15,
+            3.85,
+            1.46
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 22:00",
@@ -19998,7 +20735,45 @@
       "result": "客胜",
       "score": "1:2",
       "half": "1:1",
-      "settled_at": "2026-12-21T00:35:16+08:00"
+      "settled_at": "2026-12-21T00:35:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.99,
+        "draw": 3.25,
+        "away": 3.05,
+        "handicap_home": 4.17,
+        "handicap_draw": 3.7,
+        "handicap_away": 1.59
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.99,
+            3.25,
+            3.05
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            4.17,
+            3.7,
+            1.59
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 22:00",
@@ -20010,7 +20785,45 @@
       "result": "主胜",
       "score": "1:0",
       "half": "1:0",
-      "settled_at": "2026-12-21T00:35:16+08:00"
+      "settled_at": "2026-12-21T00:35:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.84,
+        "draw": 3.1,
+        "away": 3.66,
+        "handicap_home": 3.8,
+        "handicap_draw": 3.45,
+        "handicap_away": 1.71
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.84,
+            3.1,
+            3.66
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.8,
+            3.45,
+            1.71
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 23:15",
@@ -20022,7 +20835,45 @@
       "result": "客胜",
       "score": "0:2",
       "half": "0:1",
-      "settled_at": "2026-12-21T01:35:19+08:00"
+      "settled_at": "2026-12-21T01:35:19+08:00",
+      "archived": true,
+      "odds": {
+        "home": 3.65,
+        "draw": 3.3,
+        "away": 1.78,
+        "handicap_home": 1.76,
+        "handicap_draw": 3.4,
+        "handicap_away": 3.62
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            3.65,
+            3.3,
+            1.78
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.79,
+            3.28,
+            3.62
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-21 00:30",
@@ -20034,7 +20885,45 @@
       "result": "主胜",
       "score": "3:2",
       "half": "2:1",
-      "settled_at": "2026-12-21T02:26:42+08:00"
+      "settled_at": "2026-12-21T02:26:42+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.24,
+        "draw": 5.0,
+        "away": 7.5,
+        "handicap_home": 1.8,
+        "handicap_draw": 3.75,
+        "handicap_away": 3.15
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.24,
+            5.0,
+            7.5
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.8,
+            3.75,
+            3.15
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-21 00:30",
@@ -20046,7 +20935,45 @@
       "result": "客胜",
       "score": "1:5",
       "half": "0:3",
-      "settled_at": "2026-12-21T02:26:42+08:00"
+      "settled_at": "2026-12-21T02:26:42+08:00",
+      "archived": true,
+      "odds": {
+        "home": 3.75,
+        "draw": 3.8,
+        "away": 1.64,
+        "handicap_home": 1.95,
+        "handicap_draw": 3.71,
+        "handicap_away": 2.8
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "+1",
+      "origin": "43aab164",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            3.75,
+            3.8,
+            1.64
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.95,
+            3.71,
+            2.8
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-21 02:30",
@@ -20058,7 +20985,19 @@
       "result": "主胜",
       "score": "2:1",
       "half": "1:0",
-      "settled_at": "2026-12-21T05:02:24+08:00"
+      "settled_at": "2026-12-21T05:02:24+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.97,
+        "draw": 3.48,
+        "away": 2.9,
+        "handicap_home": 3.82,
+        "handicap_draw": 3.95,
+        "handicap_away": 1.6
+      },
+      "odds_at": "2026-12-19 09:07",
+      "handicap": "-1",
+      "origin": "43aab164"
     },
     {
       "kickoff": "2026-12-19 20:30",
@@ -20070,7 +21009,45 @@
       "result": "客胜",
       "score": "0:2",
       "half": "0:1",
-      "settled_at": "2026-12-21T14:36:46+08:00"
+      "settled_at": "2026-12-21T14:36:46+08:00",
+      "archived": true,
+      "odds": {
+        "home": 2.78,
+        "draw": 3.2,
+        "away": 2.14,
+        "handicap_home": 1.52,
+        "handicap_draw": 3.9,
+        "handicap_away": 4.45
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "+1",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            2.7,
+            3.1,
+            2.24
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.48,
+            4.0,
+            4.7
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 22:00",
@@ -20082,7 +21059,45 @@
       "result": "主胜",
       "score": "2:1",
       "half": "1:0",
-      "settled_at": "2026-12-21T00:35:16+08:00"
+      "settled_at": "2026-12-21T00:35:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.88,
+        "draw": 3.12,
+        "away": 3.48,
+        "handicap_home": 3.78,
+        "handicap_draw": 3.49,
+        "handicap_away": 1.7
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "-1",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.88,
+            3.12,
+            3.48
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.78,
+            3.49,
+            1.7
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-20 22:30",
@@ -20094,7 +21109,45 @@
       "result": "主胜",
       "score": "2:1",
       "half": "1:0",
-      "settled_at": "2026-12-21T00:35:16+08:00"
+      "settled_at": "2026-12-21T00:35:16+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.77,
+        "draw": 3.68,
+        "away": 3.3,
+        "handicap_home": 3.25,
+        "handicap_draw": 3.75,
+        "handicap_away": 1.77
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "-1",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.77,
+            3.68,
+            3.3
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.25,
+            3.75,
+            1.77
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-21 03:45",
@@ -20106,7 +21159,45 @@
       "result": "平",
       "score": "2:2",
       "half": "1:2",
-      "settled_at": "2026-12-21T05:55:11+08:00"
+      "settled_at": "2026-12-21T05:55:11+08:00",
+      "archived": true,
+      "odds": {
+        "home": 2.4,
+        "draw": 3.48,
+        "away": 2.3,
+        "handicap_home": 1.44,
+        "handicap_draw": 4.25,
+        "handicap_away": 4.8
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "+1",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            2.33,
+            3.48,
+            2.37
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            1.42,
+            4.32,
+            4.9
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-21 16:00",
@@ -20118,7 +21209,62 @@
       "result": "客胜",
       "score": "2:3",
       "half": "2:1",
-      "settled_at": "2026-12-21T18:12:57+08:00"
+      "settled_at": "2026-12-21T18:12:57+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.6,
+        "draw": 3.78,
+        "away": 4.0,
+        "handicap_home": 2.81,
+        "handicap_draw": 3.5,
+        "handicap_away": 2.01
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "-1",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.6,
+            3.78,
+            4.0
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            2.81,
+            3.5,
+            2.01
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "ttg": {
+          "prices": [
+            17.0,
+            6.5,
+            4.15,
+            3.75,
+            4.65,
+            6.5,
+            11.0,
+            13.5
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-22 02:45",
@@ -20130,7 +21276,50 @@
       "result": "客胜",
       "score": "2:5",
       "half": "1:2",
-      "settled_at": "2026-12-22T04:41:30+08:00"
+      "settled_at": "2026-12-22T04:41:30+08:00",
+      "archived": true,
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "handicap_home": 2.8,
+        "handicap_draw": 4.24,
+        "handicap_away": 1.83
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "+2",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "ttg": {
+          "prices": [
+            38.0,
+            10.0,
+            5.5,
+            4.0,
+            4.15,
+            5.3,
+            7.75,
+            7.25
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            2.95,
+            3.75,
+            1.88
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+2",
+          "at": "2026-12-21 14:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-22 04:00",
@@ -20142,7 +21331,62 @@
       "result": "客胜",
       "score": "0:2",
       "half": "0:2",
-      "settled_at": "2026-12-22T06:03:15+08:00"
+      "settled_at": "2026-12-22T06:03:15+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.84,
+        "draw": 3.6,
+        "away": 3.15,
+        "handicap_home": 3.35,
+        "handicap_draw": 3.85,
+        "handicap_away": 1.72
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "-1",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.84,
+            3.6,
+            3.15
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.35,
+            3.85,
+            1.72
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "ttg": {
+          "prices": [
+            23.0,
+            7.75,
+            4.0,
+            3.65,
+            4.15,
+            6.65,
+            10.5,
+            14.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-22 04:00",
@@ -20154,7 +21398,62 @@
       "result": "主胜",
       "score": "2:1",
       "half": "0:1",
-      "settled_at": "2026-12-22T06:03:15+08:00"
+      "settled_at": "2026-12-22T06:03:15+08:00",
+      "archived": true,
+      "odds": {
+        "home": 1.87,
+        "draw": 3.3,
+        "away": 3.32,
+        "handicap_home": 3.65,
+        "handicap_draw": 3.61,
+        "handicap_away": 1.7
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "-1",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            1.87,
+            3.3,
+            3.32
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            3.65,
+            3.61,
+            1.7
+          ],
+          "single": false,
+          "combo": true,
+          "line": "-1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "ttg": {
+          "prices": [
+            16.0,
+            6.05,
+            3.5,
+            3.4,
+            4.75,
+            8.5,
+            14.0,
+            21.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-22 04:45",
@@ -20166,7 +21465,62 @@
       "result": "客胜",
       "score": "3:4",
       "half": "1:3",
-      "settled_at": "2026-12-22T06:43:55+08:00"
+      "settled_at": "2026-12-22T06:43:55+08:00",
+      "archived": true,
+      "odds": {
+        "home": 7.3,
+        "draw": 4.4,
+        "away": 1.29,
+        "handicap_home": 2.8,
+        "handicap_draw": 3.45,
+        "handicap_away": 2.03
+      },
+      "odds_at": "2026-12-19 11:51",
+      "handicap": "+1",
+      "origin": "25c25850",
+      "lottery_pools": {
+        "had": {
+          "prices": [
+            7.3,
+            4.4,
+            1.29
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "hhad": {
+          "prices": [
+            2.8,
+            3.45,
+            2.03
+          ],
+          "single": false,
+          "combo": true,
+          "line": "+1",
+          "at": "2026-12-19 17:39",
+          "source": "sporttery"
+        },
+        "ttg": {
+          "prices": [
+            14.0,
+            5.2,
+            3.65,
+            3.4,
+            5.0,
+            8.5,
+            16.0,
+            25.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery"
+        }
+      }
     },
     {
       "kickoff": "2026-12-23 02:45",
@@ -21870,7 +23224,8 @@
           "combo": true,
           "at": "2026-12-22T16:10:00.114510+08:00"
         }
-      }
+      },
+      "both": 49.3
     },
     {
       "scope": "listed",
@@ -22326,7 +23681,8 @@
           "combo": true,
           "at": "2026-12-22T16:10:00.114510+08:00"
         }
-      }
+      },
+      "both": 49.3
     },
     {
       "scope": "open",
@@ -22464,6 +23820,278 @@
           "at": "2026-12-22T16:10:00.114510+08:00"
         }
       }
+    },
+    {
+      "kickoff": "2026-12-21 16:00",
+      "match_no": "周一001",
+      "home": "麦克阿瑟",
+      "away": "中央海岸",
+      "scope": "open",
+      "day": "2026-12-21",
+      "at": "2026-12-21 14:39",
+      "markets": {
+        "ttg": {
+          "prices": [
+            17.0,
+            6.5,
+            4.15,
+            3.75,
+            4.65,
+            6.5,
+            11.0,
+            13.5
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            3
+          ],
+          "min_width": 2
+        }
+      },
+      "imported": true
+    },
+    {
+      "kickoff": "2026-12-21 16:00",
+      "match_no": "周一001",
+      "home": "麦克阿瑟",
+      "away": "中央海岸",
+      "scope": "listed",
+      "day": "2026-12-21",
+      "at": "2026-12-21 14:39",
+      "markets": {
+        "ttg": {
+          "prices": [
+            17.0,
+            6.5,
+            4.15,
+            3.75,
+            4.65,
+            6.5,
+            11.0,
+            13.5
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            3
+          ],
+          "min_width": 2
+        }
+      },
+      "imported": true
+    },
+    {
+      "kickoff": "2026-12-22 02:45",
+      "match_no": "周一002",
+      "home": "里奥阿维",
+      "away": "本菲卡",
+      "scope": "open",
+      "day": "2026-12-21",
+      "at": "2026-12-21 14:39",
+      "markets": {
+        "ttg": {
+          "prices": [
+            38.0,
+            10.0,
+            5.5,
+            4.0,
+            4.15,
+            5.3,
+            7.75,
+            7.25
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            3,
+            4
+          ],
+          "min_width": 2
+        }
+      },
+      "imported": true
+    },
+    {
+      "kickoff": "2026-12-22 04:00",
+      "match_no": "周一003",
+      "home": "切尔西",
+      "away": "维拉",
+      "scope": "open",
+      "day": "2026-12-21",
+      "at": "2026-12-21 14:39",
+      "markets": {
+        "ttg": {
+          "prices": [
+            23.0,
+            7.75,
+            4.0,
+            3.65,
+            4.15,
+            6.65,
+            10.5,
+            14.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            3
+          ],
+          "min_width": 2
+        }
+      },
+      "imported": true
+    },
+    {
+      "kickoff": "2026-12-22 04:00",
+      "match_no": "周一004",
+      "home": "毕尔巴鄂",
+      "away": "贝蒂斯",
+      "scope": "open",
+      "day": "2026-12-21",
+      "at": "2026-12-21 14:39",
+      "markets": {
+        "ttg": {
+          "prices": [
+            16.0,
+            6.05,
+            3.5,
+            3.4,
+            4.75,
+            8.5,
+            14.0,
+            21.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            3
+          ],
+          "min_width": 2
+        }
+      },
+      "imported": true
+    },
+    {
+      "kickoff": "2026-12-22 04:00",
+      "match_no": "周一004",
+      "home": "毕尔巴鄂",
+      "away": "贝蒂斯",
+      "scope": "listed",
+      "day": "2026-12-21",
+      "at": "2026-12-21 14:39",
+      "markets": {
+        "ttg": {
+          "prices": [
+            16.0,
+            6.05,
+            3.5,
+            3.4,
+            4.75,
+            8.5,
+            14.0,
+            21.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            3
+          ],
+          "min_width": 2
+        }
+      },
+      "imported": true
+    },
+    {
+      "kickoff": "2026-12-22 04:45",
+      "match_no": "周一005",
+      "home": "法马利康",
+      "away": "波尔图",
+      "scope": "open",
+      "day": "2026-12-21",
+      "at": "2026-12-21 14:39",
+      "markets": {
+        "ttg": {
+          "prices": [
+            14.0,
+            5.2,
+            3.65,
+            3.4,
+            5.0,
+            8.5,
+            16.0,
+            25.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            1,
+            2
+          ],
+          "min_width": 2
+        }
+      },
+      "imported": true
+    },
+    {
+      "kickoff": "2026-12-22 04:45",
+      "match_no": "周一005",
+      "home": "法马利康",
+      "away": "波尔图",
+      "scope": "listed",
+      "day": "2026-12-21",
+      "at": "2026-12-21 14:39",
+      "markets": {
+        "ttg": {
+          "prices": [
+            14.0,
+            5.2,
+            3.65,
+            3.4,
+            5.0,
+            8.5,
+            16.0,
+            25.0
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            1,
+            2
+          ],
+          "min_width": 2
+        }
+      },
+      "imported": true
     }
   ],
   "score_locks": [
