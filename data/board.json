@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-22T12:59:36+08:00",
-  "beijing_now": "2026-12-22 12:59",
+  "updated_at": "2026-12-22T13:50:01+08:00",
+  "beijing_now": "2026-12-22 13:50",
   "on_sale_count": 3,
   "listed_count": 1,
   "sale_dates": [
@@ -17505,8 +17505,8 @@
   ],
   "health": {
     "status": "正常",
-    "count": 3,
-    "last_success": "2026-12-22 12:59"
+    "count": 0,
+    "last_success": "2026-12-22 13:50"
   },
   "mixed_recommendations": [],
   "mixed_replay": {
@@ -17536,12 +17536,12 @@
     ]
   },
   "quota": {
-    "spent": 22,
+    "spent": 0,
     "results": 1,
-    "remaining": 7437,
+    "remaining": 7436,
     "limited": false,
     "day": "2026-12-22",
-    "today": 231,
+    "today": 232,
     "budget": 7500,
     "overdue": 1
   },
