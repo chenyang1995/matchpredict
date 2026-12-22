@@ -236,3 +236,23 @@ body :is(#saleList,#primary) .featured-footer .resultmark {flex-direction:row;mi
 .goal-prices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
 .goal-prices span {background:var(--tile);border:1px solid var(--line);padding:5px;text-align:center;border-radius:5px}
 .goal-prices small {display:block;color:var(--soft)}
+
+#goalsPage > .rate-tabs {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(5px,1vw,10px);
+  margin:10px 0 16px;
+}
+#goalsPage [data-market-view] {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(4px,1vw,9px);
+  min-height:44px;
+  padding:8px 2px;
+  font-size:clamp(12px,2vw,14px);
+  border-radius:12px;
+  white-space:nowrap;
+}
+#goalsPage [data-market-view] svg {width:1.3em;height:1.3em}
+#goalsPage [data-market-view]:focus-visible {outline:2px solid var(--gold);outline-offset:2px}

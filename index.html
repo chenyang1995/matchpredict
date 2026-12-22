@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elyar Putbul · 足球赛事预测</title>
-<link rel="stylesheet" href="styles.css?v=90">
+<link rel="stylesheet" href="styles.css?v=107">
 <meta name="theme-color" content="#09111d">
 <script>
   (() => {
@@ -18,8 +18,8 @@
     document.addEventListener("visibilitychange", applyTheme);
   })();
 </script>
-<link rel="stylesheet" href="layout.css?v=92">
-<link rel="stylesheet" href="night.css?v=91"><link rel="stylesheet" href="compact.css?v=106"></head>
+<link rel="stylesheet" href="layout.css?v=107">
+<link rel="stylesheet" href="night.css?v=107"><link rel="stylesheet" href="compact.css?v=107"></head>
 <body>
 <div class="topbar">
 <header>
@@ -182,9 +182,9 @@
 <section id="goalsPage" hidden>
   <div class="linehead"><h2 id="marketTitle">玩法分析</h2><select id="goalDay" aria-label="场次日期"></select></div>
   <div class="rate-tabs" role="group" aria-label="分析玩法">
-    <button type="button" data-market-view="goals" class="active" aria-pressed="true">进球数</button>
-    <button type="button" data-market-view="line" aria-pressed="false">让球</button>
-    <button type="button" data-market-view="mixed" aria-pressed="false">混合组合</button>
+    <button type="button" data-market-view="goals" class="active" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 4-2 6H9l-2-6zM12 7V2M7 11 2.5 9M17 11l4.5-2M9 17l-3 3m9-3 3 3"/></svg>进球数</button>
+    <button type="button" data-market-view="line" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M8 3v8m-4 10L20 3m-8 14h8"/></svg>让球</button>
+    <button type="button" data-market-view="mixed" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>混合组合</button>
   </div>
   <div id="marketCards">
   <div class="linehead"><span id="goalCount"></span><label><input id="marketOnly" type="checkbox"> 只看上榜</label></div>
@@ -201,6 +201,6 @@
   </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=106"></script><script src="book.js?v=90"></script>
+<script src="app.js?v=107"></script><script src="book.js?v=107"></script>
 </body>
 </html>
