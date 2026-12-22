@@ -1,5 +1,4 @@
 :root{color-scheme:dark;--bg:#090f19;--panel:#101c2b;--tile:#142236;--line:#253953;--gold:#72b8ff;--green:#47ebba;--muted:#98aac3;--white:#f1f7ff;--soft:#b6c6db;--glow:#103565;--corner:16px}
-:root[data-theme=mint]{--bg:#090f10;--panel:#101c1e;--tile:#152426;--line:#28403f;--gold:#39efb4;--green:#87caff;--muted:#98b5b2;--soft:#bad2cd;--glow:#064137;--corner:23px}
 body{min-height:100vh;background:radial-gradient(ellipse 85% 520px at 15% 0,color-mix(in srgb,var(--glow) 55%,transparent),transparent),var(--bg);font-size:15px}
 .topbar,header{background:transparent}
 .topbar{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(22px);border-color:var(--line)}
@@ -27,8 +26,6 @@ body .fixture .grading small span,.featured{padding:3px 8px;border-radius:10px}
 body .fixture.ranked .grading small span,.featured{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
 body .fixture .subline{color:var(--soft)}
 body .fixture .subline span:last-child{color:#ffcd83}
-[data-theme=mint] .fixture .pickline{border:1px solid #245048;background:#0d3028}
-[data-theme=mint] .switcher{border-radius:24px}
 .reading{justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
 .reading b{white-space:nowrap}
 #returns p,#marketRates p,#diagnostics p,#comparePanel p{color:var(--soft);line-height:1.7;font-size:14px}
