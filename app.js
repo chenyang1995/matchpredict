@@ -59,14 +59,9 @@ showMatchView();
 let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
 let recoveredParlays = [];
 let storedHistory = null;
-let simOpenDate = "";
 let matchSearchRows = [];
 function renderBoard() {
-  if (!simOrders.length) loadSim();
   renderHomeFixtures();
-  fillSimChoices();
-  updateSimBook(settleSimOrders);
-  renderOrders();
 }
 // Match numbers repeat each week. Only remove confirmed results for the same issue.
 function issueKey(row) {
@@ -906,7 +901,6 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   document.querySelectorAll(".nav button").forEach(item=>item===btn?item.setAttribute("aria-current","page"):item.removeAttribute("aria-current"));
   window.scrollTo(0,0);
   if (page === "goals") renderGoals();
-  if (page === "sim") {loadSim();fillSimChoices();renderOrders();}
   if (["history","sim"].includes(page)) refreshResults();
   document.getElementById("homePage").style.display = page === "home" ? "" : "none";
 
@@ -914,89 +908,6 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
   document.getElementById("goalsPage").hidden = page !== "goals";
 }));
-let simBalance = 1000, simInvested = 0, simCount = 0, simStrategy = "单场模拟";
-let simOrders = [], dailyAutoInvested = 0;
-const SIM_KEY = "mp-sim-book";
-const SIM_BACKUP_KEY = SIM_KEY+"-backup";
-function readSimBook() {
-  for (const [name,key] of [["localStorage",SIM_KEY],["sessionStorage",SIM_KEY],["localStorage",SIM_BACKUP_KEY]]) {
-    try {
-      const saved = JSON.parse(window[name].getItem(key) || "null");
-      if (Array.isArray(saved?.simOrders) && saved.simOrders.length) return saved;
-    } catch {}
-  }
-  return null;
-}
-function applySimBook(saved) {
-  if (!saved) return;
-  simBalance = Number(saved.simBalance);
-  if (!Number.isFinite(simBalance)) simBalance = 1000;
-  simInvested = Number(saved.simInvested) || 0;
-  simCount = Number(saved.simCount) || 0;
-  simOrders = Array.isArray(saved.simOrders) ? saved.simOrders : [];
-  dailyAutoInvested = saved.dailyAutoInvested || 0;
-}
-function loadSim() {
-  const saved=readSimBook();
-  if (saved) {
-    applySimBook(saved);
-    try {
-      if (!localStorage.getItem(SIM_BACKUP_KEY)) localStorage.setItem(SIM_BACKUP_KEY,simSnapshot());
-    } catch {}
-  }
-}
-function simSnapshot() {
-  return JSON.stringify({ simBalance, simInvested, simCount, simOrders, dailyAutoInvested });
-}
-function updateSimBook(change, success) {
-  function commit() {
-    loadSim();
-    const before = simSnapshot();
-    change();
-    const after = simSnapshot();
-    if (before === after) {
-      renderOrders();
-      return;
-    }
-    try {
-      localStorage.setItem(SIM_KEY, after);
-      if (localStorage.getItem(SIM_KEY) !== after) throw new Error("写入未确认");
-    } catch {
-      applySimBook(JSON.parse(before));
-      renderOrders();
-      showToast("账本保存失败，本次操作未完成，请检查浏览器存储空间和权限");
-      return;
-    }
-    try { sessionStorage.setItem(SIM_KEY, after); } catch {}
-    try { localStorage.setItem(SIM_BACKUP_KEY, after); } catch {}
-    if (success) {
-      simOpenDate = orderDay(simOrders[0]);
-      showToast(success);
-    }
-    renderOrders();
-  }
-  if (navigator.locks) return navigator.locks.request(SIM_KEY, commit);
-  commit();
-}
-window.addEventListener("storage", (event) => {
-  if (event.key !== SIM_KEY || !event.newValue) return;
-  loadSim();
-  renderOrders();
-});
-loadSim();
-function settledOf(leg) {
-  if (leg.directionId) {
-    const row = (storedHistory?.draws||[]).find(r => r.api_fixture_id === leg.directionId);
-    return row?.void ? {voided:true} : row;
-  }
-  const recent = [...(storedHistory?.draws || []), ...(storedHistory?.sale || []), ...(storedHistory?.listed || []),
-    ...(storedHistory?.primary || []), ...(storedHistory?.secondary || []), ...(board.history?.recent || [])];
-  const exact = recent.find(item => item.kickoff === leg.kickoff && item.home === leg.home &&
-    item.away === leg.away && (item.result || item.void));
-  if (exact) return exact.void ? {voided:true} : exact;
-  return recent.find((item) => item.settled && item.match_no && item.match_no === leg.match_no && item.kickoff === leg.kickoff)
-    || null;
-}
 function officialRound(value) {
   const negative = value < 0;
   const text = (Math.abs(Number(value) || 0) + 1e-10).toFixed(8);
@@ -1034,308 +945,15 @@ function ticketCombos(legs) {
     return next;
   }, [[]]);
 }
-function settleSimOrders() {
-  simOrders.forEach((order) => {
-    if (order.status !== "待结算" || !order.legs || !order.legs.length) return;
-    const marks = order.legs.map((leg) => {
-      const row = settledOf(leg);
-      if (!row) return "";
-      if (row.voided || row.result === "无效") return "无效";
-      if (leg.market==="ttg") {
-        const score = /^(\d+):(\d+)$/.exec(row.score || "");
-        return score ? String(Math.min(7,Number(score[1])+Number(score[2]))) : "";
-      }
-      if(leg.line!=null){
-        const score=/^(\d+):(\d+)$/.exec(row.score||"");
-        if(!score)return "";
-        const d=Number(score[1])+leg.line-Number(score[2]);
-        return d>0?"主胜":d===0?"平":"客胜";
-      }
-      return row.result || "";
-    });
-    if (marks.some((item) => !item)) return;
-    order.legs.forEach((leg, index) => { leg.voided = marks[index] === "无效"; });
-    const live = order.legs.filter((leg) => !leg.voided);
-    const hits = order.legs.map((leg, index) => leg.voided || (leg.names || []).includes(marks[index]));
-    order.hitPicks = order.legs.filter((leg, index) => !leg.voided && (leg.names || []).includes(marks[index])).length;
-    if (!live.length) {
-      order.status = "退票";
-      order.payout = order.stake;
-      order.profit = 0;
-      simBalance = Math.round((simBalance + order.payout) * 100) / 100;
-      return;
-    }
-    if (order.legs[0].directionId) {
-      order.payout = order.hitPicks ? officialRound(order.stake * order.odds) : 0;
-      order.status = order.hitPicks ? "中奖" : "未中";
-      order.profit = officialRound(order.payout - order.stake);
-      simBalance = officialRound(simBalance + order.payout);
-      return;
-    }
-    let payout = 0;
-    ticketCombos(order.legs).forEach((choice) => {
-      const sps = [];
-      let won = true;
-      order.legs.forEach((leg, index) => {
-        if (leg.voided) return;
-        if (choice[index] !== marks[index]) won = false;
-        const sp = Number((leg.sp || {})[choice[index]]) || 0;
-        if (!sp) won = false;
-        sps.push(sp);
-      });
-      if (won && sps.length) payout += oneBetPrize(sps) * (order.multiple || 1);
-    });
-    if (order.legs.some(leg=>leg.market)) {
-      payout *= order.legs.filter(leg=>leg.voided).reduce((count,leg)=>count*leg.names.length,1);
-    }
-    order.payout = officialRound(payout);
-    order.status = order.payout > 0 ? "中奖" : "未中";
-    order.profit = officialRound(order.payout - order.stake);
-    if (order.payout) simBalance = officialRound(simBalance + order.payout);
-  });
-}
 function showToast(msg) {
   const toast = document.getElementById("toast");
   toast.textContent = msg;
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 1600);
 }
-function orderDay(order) {
-  if (order && order.date) return order.date;
-  const hit = String((order && order.time) || "").match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);
-  if (!hit) return "";
-  return `${hit[1]}-${String(hit[2]).padStart(2, "0")}-${String(hit[3]).padStart(2, "0")}`;
-}
-function simDayStats(orders) {
-  const settled = orders.filter((order) => order.status !== "待结算");
-  const won = settled.filter((order) => order.status === "中奖").length;
-  const profit = orders.reduce((sum, order) => sum + (Number(order.profit) || 0), 0);
-  const stake = orders.reduce((sum, order) => sum + (Number(order.stake) || 0), 0);
-  const rate = settled.length ? `命中 ${won}　未中 ${settled.length - won}　中奖率 ${(won / settled.length * 100).toFixed(1)}%` : "还没有完场记录";
-  return { settled: settled.length, won, profit, stake, rate, count: orders.length };
-}
-function simRecentOrders() {
-  const end = beijingToday();
-  const start = shiftDay(end, -9);
-  return simOrders.filter((order) => {
-    const day = orderDay(order);
-    return day && day >= start && day <= end;
-  });
-}
-function updateSimSummary() {
-  document.getElementById("simBalance").textContent = money(simBalance);
-  document.getElementById("saveBook").disabled = !simOrders.length;
-  document.getElementById("bookInfo").textContent = location.host+" · "+(simOrders.length?simOrders.length+" 笔本机记录":"当前地址未读取到个人记录");
-  const pending = simOrders.filter(order => order.status === "待结算");
-  document.getElementById("simPending").textContent = money(simDayStats(pending).stake);
-  document.getElementById("simNet").textContent = signedMoney(simDayStats(simOrders).profit);
-  document.getElementById("simAmount").max = String(simBalance);
-  document.getElementById("simInvested").textContent = money(simInvested);
-  document.getElementById("simCount").textContent = simCount + " 笔";
-  const scoped = simOpenDate ? simOrders.filter((order) => orderDay(order) === simOpenDate) : simRecentOrders();
-  const stats = simDayStats(scoped);
-  const picks = scoped.filter((order) => order.status !== "待结算").reduce((sum, order) => sum + (order.totalPicks || 0), 0);
-  const hits = scoped.filter((order) => order.status !== "待结算").reduce((sum, order) => sum + (order.hitPicks || 0), 0);
-  const payout = scoped.reduce((sum, order) => sum + (Number(order.payout) || 0), 0);
-  document.getElementById("settledCount").textContent = stats.settled;
-  document.getElementById("ticketWinRate").textContent = stats.settled ? (stats.won / stats.settled * 100).toFixed(1) + "%" : "—";
-  document.getElementById("pickHitRate").textContent = picks ? (hits / picks * 100).toFixed(1) + "%" : "—";
-  document.getElementById("totalPayout").textContent = money(payout);
-  document.getElementById("totalProfit").textContent = (stats.profit >= 0 ? "+" : "") + money(stats.profit);
-  const title = document.getElementById("simLedgerTitle");
-  if (title) title.textContent = simOpenDate ? `${simOpenDate} 统计与账本` : "近 10 日统计与账本";
-}
-function renderOrders() {
-  const body = document.getElementById("ledgerRows");
-  const brief = document.getElementById("simRows");
-  simOrders.forEach((order) => {
-    if (!order.date) order.date = orderDay(order);
-  });
-  const dates = [...new Set(simOrders.map(orderDay).filter(day=>recentDate(day)))].sort((a, b) => b.localeCompare(a));
-  if (simOpenDate && !dates.includes(simOpenDate)) simOpenDate = "";
-  if (!simOrders.length) {
-    if (brief) brief.innerHTML = '<div class="history-empty">暂无记录，选择策略并进行模拟投入</div>';
-    if (body) body.innerHTML = '<div class="history-empty">暂无记录</div>';
-    updateSimSummary();
-    return;
-  }
-  if (!simOpenDate) {
-    const buttons = dates.map((day) => {
-      const stats = simDayStats(simOrders.filter((order) => orderDay(order) === day));
-      return `<button type="button" data-sim-date="${day}"><b>${day}</b><span>${stats.count} 笔<br>${stats.rate}</span></button>`;
-    }).join("");
-    const list = `<div class="history-days">${buttons}</div>`;
-    if (brief) brief.innerHTML = list;
-    if (body) body.innerHTML = `<div class="history-daybar"><span>近15日按日期查看</span></div>${list}`;
-    updateSimSummary();
-    return;
-  }
-  const visible = simOrders.filter((order) => orderDay(order) === simOpenDate);
-  const stats = simDayStats(visible);
-  const options = dates.map((day) => `<option value="${day}"${day === simOpenDate ? " selected" : ""}>${day}</option>`).join("");
-  const bar = `<div class="history-daybar"><label class="date-select">日期<select class="sim-date" aria-label="日期">${options}</select></label><button type="button" class="history-back" data-sim-back="1">返回日期</button><span>${stats.count} 笔　${stats.rate}</span></div>`;
-  const briefRows = visible.map((order) => `<tr><td>${order.strategy}<br><small>${order.label}</small></td><td>${money(order.stake)}</td><td>${order.status}</td></tr>`).join("");
-  const ledgerRows = visible.map((order) => `<tr><td class="history-day">${order.time}</td><td>${order.strategy}<br><small>${order.label}</small></td><td>${money(order.stake)}</td><td class="history-state">${order.status}</td><td>${order.status === "待结算" ? "—" : money(order.payout)}</td><td>${order.status === "待结算" ? "—" : signedMoney(order.profit)}</td></tr>`).join("");
-  if (brief) brief.innerHTML = bar + `<table class="sim-record"><tbody>${briefRows}</tbody></table>`;
-  if (body) body.innerHTML = `${bar}<div style="overflow-x:auto"><table class="sim-record history-record"><thead><tr><th class="history-day">时间</th><th>策略 / 推荐内容</th><th>投入</th><th class="history-state">状态</th><th>派彩</th><th>净盈亏</th></tr></thead><tbody>${ledgerRows}</tbody></table></div>`;
-  updateSimSummary();
-}
-function lockSp(row) {
-  return Object.fromEntries(results3.map(n=>[n,legOdds(row,[n])[0]]));
-}
-function addOrder(strategy, label, stake, odds, totalPicks, legs, multiple) {
-  simOrders.unshift({ id: Date.now() + Math.random(), date: beijingToday(), time: new Date().toLocaleString("zh-CN", { hour12: false }), strategy, label, stake, odds, totalPicks, legs: legs || [], multiple: multiple || 1, hitPicks: 0, status: "待结算", payout: 0, profit: 0 });
-  simBalance = Math.round((simBalance - stake) * 100) / 100;
-  simInvested = Math.round((simInvested + stake) * 100) / 100;
-  simCount += 1;
-}
-document.querySelectorAll(".sim-option").forEach((btn) => btn.addEventListener("click", () => {
-  document.querySelectorAll(".sim-option").forEach((item) => item.classList.toggle("active", item === btn));
-  simStrategy = btn.dataset.strategy;
-}));
-function fillSimChoices() {
-  const select = document.getElementById("simMatch");
-  if (!select) return;
-  if(simStrategy==="自选"){
-    const group=selectedGames();
-    select.replaceChildren(new Option(validGroup(group)?group.map(r=>r.home).join(" + "):"请先在主页组合推荐中选择 2–8 场","custom"));
-    syncSimAmount();return;
-  }
-  const previous=select.selectedOptions[0]?.text;
-  function restore() {
-    const option=[...select.options].find(item=>item.text===previous);
-    if(option) select.value=option.value;
-    syncSimAmount();
-  }
-  const listed = bettableListed().slice().sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
-  if (simStrategy === "2串1" || simStrategy === "3串1" || simStrategy === "4串一") {
-    const size = simStrategy === "3串1" ? 3 : simStrategy === "4串一" ? 4 : 2;
-    const groups = listed.length >= size ? combinations(listed, size) : [];
-    select.innerHTML = groups.map((group, index) => {
-      const label = group.map((row) => `${kickDate(row)} ${row.home}`).join(" + ");
-      return `<option value="${index}">组合${index + 1} ${label}</option>`;
-    }).join("");
-    restore();
-    return;
-  }
-  select.innerHTML = listed.map((row) => `<option value="${row.match_no || ""}">${kickDate(row)} ${row.league} · ${row.home} VS ${row.away}</option>`).join("");
-  restore();
-}
 function signedMoney(value) {
   return (value > 0 ? "+" : "") + money(value);
 }
-function selectedTicket() {
-  const listed = bettableListed().slice().sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
-  const value = document.getElementById("simMatch").value;
-  const size = Number.parseInt(simStrategy, 10) || 1;
-  const rows = simStrategy==="自选"?selectedGames():size === 1 ? listed.filter(row => row.match_no === value).slice(0, 1)
-    : value === "" ? [] : combinations(listed, size)[Number(value)];
-  if (!rows?.length || (simStrategy==="自选"&&!validGroup(rows))) return null;
-  const legs = rows.map(row => ({
-    match_no: row.match_no, home: row.home, away: row.away, kickoff: row.kickoff,
-    names: [...legChoice(row).names], sp: lockSp(row), line:row.useLine?Number(row.handicap):null
-  }));
-  if (legs.some(leg => !leg.names.length || leg.names.some(name => !(leg.sp[name] > 0)))) return null;
-  const bets = ticketCombos(legs);
-  return { legs, bets, unit: bets.length * 2 };
-}
-function showQuote() {
-  const target = document.getElementById("simQuote");
-  const ticket = selectedTicket();
-  if (!ticket) {
-    target.textContent = "暂无可用的体彩赔率";
-    return;
-  }
-  const { legs, bets, unit } = ticket;
-  const amount = Number(document.getElementById("simAmount").value);
-  const odds = legs.map(leg => leg.home + (leg.line==null?" ":" 让球 "+leg.line+" ") + leg.names.map(name => name + " " + leg.sp[name].toFixed(2)).join(" / ")).join(" × ");
-  target.textContent = "本站采集赔率（非实时） · " + odds;
-  const line = document.createElement("div");
-  if (amount < unit || amount % unit !== 0 || !Number.isFinite(amount)) {
-    line.textContent = "请输入 " + unit + " 元的整数倍";
-  } else {
-    const payouts = bets.map(choice => oneBetPrize(choice.map((name, i) => legs[i].sp[name])) * (amount / unit));
-    const low = Math.min(...payouts);
-    const high = Math.max(...payouts);
-    const range = (offset, format) => low === high ? format(low - offset) : format(low - offset) + " 至 " + format(high - offset);
-    line.textContent = bets.length + " 注 × " + amount / unit + " 倍 · 命中派彩 " + range(0, money) + " · 净盈亏 " + range(amount, signedMoney);
-  }
-  target.append(line);
-}
-document.getElementById("simAmount").addEventListener("input", showQuote);
-function syncSimAmount() {
-  const input = document.getElementById("simAmount");
-  if (!input) return;
-  const unit = selectedTicket()?.unit || 2;
-  const amount = Number(input.value);
-  input.step = String(unit);
-  input.min = String(unit);
-  if (!Number.isFinite(amount) || amount < unit || amount % unit !== 0) input.value = String(unit);
-  showQuote();
-}
-document.getElementById("simMatch").addEventListener("change", syncSimAmount);
-document.querySelectorAll(".sim-option").forEach((btn) => btn.addEventListener("click", () => fillSimChoices()));
-document.getElementById("placeSim").addEventListener("click", () => {
-  const amount = Number(document.getElementById("simAmount").value);
-  if (!Number.isFinite(amount) || amount <= 0) { showToast("请输入有效的模拟金额"); return; }
-  const ticket = selectedTicket();
-  if (!ticket) { showToast("请选择有体彩赔率的未开赛场次"); return; }
-  const { legs, unit } = ticket;
-  const strategy = legs.length === 1 ? "单场" : simStrategy;
-  const bets = ticket.bets.length;
-  if (amount % unit !== 0) { showToast(`这张票 ${bets} 注，金额要是 ${unit} 的整数倍`); return; }
-  const multiple = amount / unit;
-  const label = legs.map((leg) => `${kickDate(leg)} ${leg.home} VS ${leg.away} ${leg.line==null?"":"让球 "+leg.line+" "}${leg.names.map(name => name + "@" + leg.sp[name].toFixed(2)).join("或")}`).join(" + ");
-  updateSimBook(() => {
-    if (amount > simBalance) {
-      showToast("模拟余额不足");
-      return;
-    }
-    addOrder(strategy, label, amount, 0, legs.length, legs, multiple);
-  }, "模拟投入已保存");
-
-});
-function bindSimDates(root) {
-  if (!root) return;
-  root.addEventListener("click", (event) => {
-    if (event.target.closest("[data-sim-back]")) {
-      simOpenDate = "";
-      renderOrders();
-      return;
-    }
-    const day = event.target.closest("button[data-sim-date]");
-    if (!day) return;
-    simOpenDate = day.dataset.simDate;
-    renderOrders();
-  });
-  root.addEventListener("change", (event) => {
-    if (!event.target.matches(".sim-date")) return;
-    simOpenDate = event.target.value;
-    renderOrders();
-  });
-}
-bindSimDates(document.getElementById("simRows"));
-bindSimDates(document.getElementById("ledgerRows"));
-document.getElementById("ledgerRows").addEventListener("click", (event) => {
-  const btn = event.target.closest("[data-settle]");
-  if (!btn) return;
-  updateSimBook(() => {
-    const order = simOrders.find((item) => String(item.id) === btn.dataset.settle);
-    if (!order || order.status !== "待结算") return;
-    if (btn.dataset.result === "中奖") {
-      order.status = "中奖";
-      order.hitPicks = order.totalPicks;
-      order.payout = Math.round(order.stake * order.odds * 100) / 100;
-    } else {
-      order.status = "未中";
-      order.hitPicks = Math.max(0, order.totalPicks - 1);
-      order.payout = 0;
-    }
-    order.profit = Math.round((order.payout - order.stake) * 100) / 100;
-    simBalance = Math.round((simBalance + order.payout) * 100) / 100;
-  }, "赛果已结算，账户账目已更新");
-});
-
 function beijingParts(raw) {
   const date = raw ? new Date(String(raw).replace(" ", "T") + "+08:00") : null;
   if (!date || Number.isNaN(date.getTime())) return null;
@@ -1393,7 +1011,6 @@ function loadBoard() {
     renderBoard();
     renderMatchSearch();
     renderRate();
-    renderOrders();
     renderRefresh(data.beijing_now);
   });
 }
@@ -1414,7 +1031,6 @@ async function refreshResults() {
   renderHomeFixtures();
   renderMatchSearch();
   renderRate();
-  updateSimBook(settleSimOrders);
 }
 setInterval(() => {
   if (!document.hidden) refreshResults();
@@ -1530,11 +1146,6 @@ setInterval(() => {
     renderBoard();
   }
 }, 60000);
-renderOrders();
-window.addEventListener("pageshow", () => {
-  loadSim();
-  renderOrders();
-});
 loadBoard().catch(() => {
   document.getElementById("saleList").innerHTML = `<div class="analysis">没有读到数据。</div>`;
 });
@@ -1715,35 +1326,17 @@ function renderMixedRecommendations() {
   const tickets = (board.mixed_recommendations || []).filter(row=>
     row.size===size && row.width===width && (!goalDay.value || row.day===goalDay.value)
     && row.legs.every(onHome));
-  document.getElementById("mixedSuggestions").innerHTML = tickets.map((ticket,index)=>{
+  document.getElementById("mixedSuggestions").innerHTML = tickets.map(ticket=>{
     const legs = ticket.legs.map(leg=>{
       const picks = leg.picks.map(i=>`${mixedPickName(leg.market,i)} @ ${leg.prices[i].toFixed(2)}`);
       const probability = leg.prob.reduce((total,p)=>total+p,0).toFixed(1);
       return `<div class="mixed-leg"><b>${safeName(leg.home)} vs ${safeName(leg.away)}</b>
         <small>${mixedMarketNames[leg.market]}${leg.line!=null?" "+(leg.line>0?"+":"")+leg.line:""} · ${picks.join(" / ")} · 模型 ${probability}%</small></div>`;
     }).join("");
-    const unit = 2 * ticket.legs.reduce((count,leg)=>count*leg.picks.length,1);
-    const amount = Math.max(unit,Math.floor(100/unit)*unit);
     return `<article class="mixed-ticket"><div class="linehead"><b>${ticket.day} · ${size} 串 1</b><strong>组合分 ${ticket.score.toFixed(1)}</strong></div>
-      ${legs}<button type="button" data-mixed-place="${index}">模拟投入 ${money(amount)}</button></article>`;
+      ${legs}</article>`;
   }).join("") || "<p>暂无可用混合组合。需要至少两种已确认开售的体彩玩法。</p>";
-  document.querySelectorAll("[data-mixed-place]").forEach(button=>button.onclick=()=>{
-    const ticket = tickets[Number(button.dataset.mixedPlace)];
-    if (!ticket?.legs.every(onHome)) {showToast("组合已开赛");return}
-    const legs = ticket.legs.map(leg=>{
-      const names = leg.picks.map(i=>leg.market==="ttg"?String(i):results3[i]);
-      return {...leg,names,sp:Object.fromEntries(names.map((name,i)=>[name,leg.prices[leg.picks[i]]]))};
-    });
-    const unit = ticketCombos(legs).length * 2;
-    const multiple = Math.max(1, Math.floor(100/unit));
-    const amount = multiple * unit;
-    const label = legs.map(leg=>leg.home+" "+leg.picks.map(i=>mixedPickName(leg.market,i)).join("或")).join(" + ");
-    updateSimBook(()=>{
-      if (simBalance < amount) {showToast("模拟余额不足");return}
-      addOrder(`混合 ${size}串1`,label,amount,0,legs.length,legs,multiple);
-      showToast(`已保存模拟投入 ${money(amount)}`);
-    });
-  });
+
 }
 
 document.querySelectorAll("[data-mixed-scope]").forEach(button=>button.addEventListener("click",()=>{

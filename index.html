@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elyar Putbul · 足球赛事预测</title>
-<link rel="stylesheet" href="styles.css?v=107">
+<link rel="stylesheet" href="styles.css?v=108">
 <meta name="theme-color" content="#09111d">
 <script>
   (() => {
@@ -18,8 +18,8 @@
     document.addEventListener("visibilitychange", applyTheme);
   })();
 </script>
-<link rel="stylesheet" href="layout.css?v=107">
-<link rel="stylesheet" href="night.css?v=107"><link rel="stylesheet" href="compact.css?v=107"></head>
+<link rel="stylesheet" href="layout.css?v=108">
+<link rel="stylesheet" href="night.css?v=108"><link rel="stylesheet" href="compact.css?v=108"></head>
 <body>
 <div class="topbar">
 <header>
@@ -111,7 +111,7 @@
   </details>
 </section>
 <section id="simulationPage" class="sim-page">
-  <div class="linehead"><h2>模拟投入</h2><span id="bookInfo"></span></div>
+  <div class="linehead"><h2>模拟投入</h2></div>
   <section class="sheet" id="mixedSimulation" aria-labelledby="mixedSimulationTitle">
     <h3 id="mixedSimulationTitle">体彩模拟测试 · 近 15 日</h3>
     <div class="rate-tabs" role="group" aria-label="测试范围">
@@ -125,59 +125,8 @@
   <details class="sheet" id="autoReplay">
     <summary>模拟盈亏 · 每场 100 元</summary>
     <div id="returns"></div>
-    <small>单选 100 元，双向各 50 元，命中按对应赛前赔率返奖。2 串 1 每组 100 元。仅统计已结算记录，独立于手动账本。</small>
+    <small>单选 100 元，双向各 50 元，命中按对应赛前赔率返奖。2 串 1 每组 100 元。仅统计已结算记录。</small>
   </details>
-  <details class="sheet" id="backupBox">
-    <summary>账本备份与恢复</summary>
-    <p>记录保存在当前浏览器和网址。换地址前，请先下载备份，再到新地址导入。导入只补充缺少的订单，不覆盖原记录。</p>
-    <button id="saveBook">下载账本</button>
-    <button id="chooseBook">导入备份</button><input hidden type="file" id="loadBook" accept=".json,application/json">
-    <p id="bookMsg" role="status"></p>
-  </details>
-  <div class="sim-shell">
-    <div class="sim-balance">
-      <div><small>模拟账户余额（虚拟资金）</small><strong id="simBalance">¥1,000.00</strong><small>初始模拟资金 ¥1,000.00 · 仅用于策略演练，不涉及真实交易</small></div>
-      <div class="sim-metrics">
-        <div>累计模拟投入<b id="simInvested">¥0.00</b></div>
-        <div>待结算金额<b id="simPending">¥0.00</b></div>
-        <div>已结算净盈亏<b id="simNet">¥0.00</b></div>
-        <div>模拟订单<b id="simCount">0 笔</b></div>
-      </div>
-    </div>
-    <div class="sim-grid">
-      <div class="sim-box">
-        <h3>选择模拟策略</h3>
-        <div class="sim-options" id="simOptions">
-          <button class="sim-option active" data-strategy="单场模拟"><b>单场模拟</b><small>单场选择 · 独立记录</small></button>
-          <button class="sim-option" data-strategy="2串1"><b>2串1</b><small>两场组合演练</small></button>
-          <button class="sim-option" data-strategy="3串1"><b>3串1</b><small>三场组合演练</small></button>
-          <button class="sim-option" data-strategy="自选"><b>自选组合</b><small>沿用主页所选玩法</small></button>
-          <button class="sim-option" data-strategy="4串一"><b>4串一</b><small>四场组合演练</small></button>
-        </div>
-        <div class="sim-form">
-          <div><label for="simMatch">模拟赛事</label><select id="simMatch"></select></div>
-          <div><label for="simAmount">模拟投入金额（¥）</label><input id="simAmount" type="number" min="1" max="1000" step="1" value="10"></div>
-        </div>
-        <div id="simQuote" aria-live="polite" style="line-height:1.8;margin:10px 0;font-size:13px"></div>
-        <button class="sim-action" id="placeSim">确认模拟投入</button>
-      </div>
-      <div class="sim-box">
-        <h3>模拟投入记录</h3>
-        <div id="simRows"><div class="history-empty">暂无记录，选择策略并进行模拟投入</div></div>
-      </div>
-    </div>
-    <div class="sim-box" style="margin-top:14px">
-      <h3 id="simLedgerTitle">近15日统计与账本</h3>
-      <div class="sim-metrics" style="flex-wrap:wrap;margin-bottom:12px">
-        <div>已结算单数<b id="settledCount">0</b></div>
-        <div>中奖率（票）<b id="ticketWinRate">—</b></div>
-        <div>命中率（选项）<b id="pickHitRate">—</b></div>
-        <div>累计派彩<b id="totalPayout">¥0.00</b></div>
-        <div>累计盈亏<b id="totalProfit">¥0.00</b></div>
-      </div>
-      <div id="ledgerRows"><div class="history-empty">暂无记录</div></div>
-    </div>
-  </div>
 </section>
 <section id="goalsPage" hidden>
   <div class="linehead"><h2 id="marketTitle">玩法分析</h2><select id="goalDay" aria-label="场次日期"></select></div>
@@ -201,6 +150,6 @@
   </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=107"></script><script src="book.js?v=107"></script>
+<script src="app.js?v=108"></script>
 </body>
 </html>
