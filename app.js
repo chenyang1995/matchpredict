@@ -187,7 +187,9 @@ function handicapNotice(row) {
   const market = (board.goal_fixtures || []).find(item =>
     item.kickoff === row.kickoff && item.match_no === row.match_no);
   const tip = market?.line_tip;
-  const skip = reason => "让球暂不投入 · " + reason;
+  const direction = tip && tip.value === Number(row.handicap) && Number.isFinite(tip.prob?.[tip.pick])
+    ? `${["让胜","让平","让负"][tip.pick]} ${tip.prob[tip.pick]}%` : "让球";
+  const skip = reason => `${direction} · 暂不投入 · ${reason}`;
   if (!market?.line_open) return skip(market?.line_open === false ? "未开售" : "开售清单待同步");
   if (!tip || tip.value !== Number(row.handicap)) return skip("盘口待核对");
   const index = tip.pick;
@@ -1052,14 +1054,14 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   const page = btn.dataset.page;
   document.querySelectorAll(".nav button").forEach(item=>item===btn?item.setAttribute("aria-current","page"):item.removeAttribute("aria-current"));
   window.scrollTo(0,0);
-  if (page === "goals" || page === "line") { if(marketKind!==page)marketOnly.checked=false;marketKind=page;renderGoals(); }
+  if (page === "goals") renderGoals();
   if (page === "sim") {loadSim();fillSimChoices();renderOrders();}
   if (["history","sim"].includes(page)) refreshResults();
   document.getElementById("homePage").style.display = page === "home" ? "" : "none";
 
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
-  document.getElementById("goalsPage").hidden = page !== "goals" && page !== "line";
+  document.getElementById("goalsPage").hidden = page !== "goals";
 }));
 let simBalance = 1000, simInvested = 0, simCount = 0, simStrategy = "单场模拟";
 let simOrders = [], dailyAutoInvested = 0;
@@ -1689,22 +1691,8 @@ if (location.hash === "#combos") {
 }
 
 // Supplementary markets use the same pre-match goal distribution as the main model.
-function handicapHint(row){
-  const a=row.analysis, p=a?.handicap;
-  if(!p?.length || a.line!==Number(row.handicap))return "";
-  const prices=legOdds({...row,useLine:true},results3);
-  const order=[0,1,2].sort((i,j)=>p[j]-p[i]);
-  const [top,second]=order;
-  const leader=["让胜","让平","让负"][top];
-  if(prices.some(n=>n<=1))return `让球 ${row.handicap} · 赔率待补`;
-  const gap=p[top]-p[second];
-  const agrees=prices[top]===Math.min(...prices);
-  const unclear=gap<10||!agrees||p[top]<45;
-  return `让球 ${row.handicap} · ${leader} ${p[top]}%　${unclear?"分歧或优势小 · 观察":"模型与盘口同向"}`;
-}
 function riskLine(r){
   const pair=r.seven?.tags?r.seven:board.comparison?.recent?.find(x=>x.api_fixture_id===r.api_fixture_id);
-  const hint=handicapHint(r);
   const risks=[];
   if(r.analysis?.draw_alert||pair?.tags?.includes("防平")) risks.push("留意平局");
   if(pair?.tags?.includes("报价分歧"))risks.push("报价分歧");
@@ -1716,8 +1704,8 @@ function riskLine(r){
     risks.push(defenders>=2?`后场缺阵 ${defenders} 人`:"有伤停");
   }else if(/未取到|不完整|暂未核实/.test(r.injury||""))risks.push("伤停待核");
   if(!r.lineup_confirmed && r.lineup!=="已确认")risks.push("首发待定");
-  if(!risks.length && !hint)return "";
-  return `<span class="subline"><span>${hint}</span><span>${risks.join(" · ")}</span></span>`;
+  if(!risks.length)return "";
+  return `<span class="subline"><span></span><span>${risks.join(" · ")}</span></span>`;
 }
 function analysisDetail(r){
   const a=r.analysis;
@@ -1737,11 +1725,10 @@ function analysisDetail(r){
 const deskLink=document.getElementById("deskLink");
 if(location.hostname==="127.0.0.1" || location.hostname==="localhost")deskLink.search="?preview=1";
 const goalDay=document.getElementById("goalDay"),marketOnly=document.getElementById("marketOnly");
-let marketKind="goals";
 goalDay.onchange=marketOnly.onchange=renderGoals;
 function renderGoals(){
-  const line=marketKind==="line", title=line?"让球":"进球数";
-  const stats=board.validation?.markets?.[line?"rank_line":"rank_goal"];
+  const title="进球数";
+  const stats=board.validation?.markets?.rank_goal;
   const fixtures=new Map(saleRows().filter(onHome).map(r=>[issueKey(r),r]));
   for(const r of board.goal_fixtures||[])if(onHome(r))fixtures.set(issueKey(r),{...fixtures.get(issueKey(r)),...r});
   const all=Array.from(fixtures.values()).sort((a,b)=>issueKey(a).localeCompare(issueKey(b)));
@@ -1749,49 +1736,38 @@ function renderGoals(){
   goalDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
   if(days.includes(prev))goalDay.value=prev;
   const root=document.getElementById("goalsList");
-  root.classList.toggle("goal-cards", !line);
   const open=new Set([...root.querySelectorAll("[open]")].map(x=>x.dataset.id));
   const group=all.filter(r=>!goalDay.value||issueDate(r)===goalDay.value);
-  const ranked=r=>line?r.line_ranked:r.goal_ranked;
+  const ranked=r=>r.goal_ranked;
   const visible=group.filter(r=>!marketOnly.checked||ranked(r));
   document.getElementById("marketTitle").textContent=title+"推荐";
   document.getElementById("goalCount").innerHTML=`共 ${group.length} 场　<b>上榜 ${group.filter(ranked).length} 场</b>`;
   document.getElementById("marketRate").textContent=title+"上榜命中率　"+(stats?.[1]?`${stats[0]}/${stats[1]} · ${(100*stats[0]/stats[1]).toFixed(1)}%`:"待结算")+"　·　查看规则";
-  document.getElementById("marketRules").textContent=(line?"主队进球加让球数后比较。模型首选至少 45%，领先至少 10 个百分点且与最低赔率方向一致才上榜。":"相邻两档进球数合计概率至少 45%，球队模型与体彩赔率估算的首选区间相同才上榜。3 球及以上包含刚好 3 球。")+"仅按本玩法首次上榜方向统计，常规时间含补时。";
+  document.getElementById("marketRules").textContent=("相邻两档进球数合计概率至少 45%，球队模型与体彩赔率估算的首选区间相同才上榜。3 球及以上包含刚好 3 球。")+"仅按本玩法首次上榜方向统计，常规时间含补时。";
   root.innerHTML=visible.map(r=>{
-    const id=marketKind+issueKey(r),a=r.estimate||(!r.goal_reason&&r.analysis),tip=r.line_tip;
-    const reason=(line?r.line_reason:r.goal_reason)||"资料待补";
-    let choices=`<span>${reason}</span>`,detail="",pct="";
-    if(line&&tip){
-      const names=["让胜","让平","让负"],signed=tip.value>0?"+"+tip.value:tip.value;
-      choices=`<b>主 ${signed} · ${names[tip.pick]} ${tip.prob[tip.pick]}%</b><span>领先 ${tip.gap} 个百分点</span>`;
-      choices += `<small class="line-notice">${handicapNotice(r)}</small>`;
-      detail=`<div class="linePrices">${names.map((n,i)=>`<span>${n}　${tip.prob[i]}%<br>赔率 ${tip.prices[i]??"—"}</span>`).join("")}</div>`;
-    } else if (!line) {
-      const label = `<span><small>${r.match_no}　${r.league}　${r.kickoff.slice(5)}</small>
-        <b>${r.home} <em>vs</em> ${r.away}</b></span>`;
-      if (!a?.totals) return `<div class="goal-row sheet">${label}<small>${reason}</small></div>`;
-      const low = Number(a.low);
-      const goalSide = (name, pct) => `<span class="${pct>50?"favored":""}">${name}
-        <strong>${pct>50?"倾向 · ":pct===50?"持平 · ":""}${pct.toFixed(1)}%</strong></span>`;
-      const chart = a.totals.map((n,i)=>`<div><small>${n}%</small>
-        <i style="height:${n*2}px" class="${i===a.span||i===a.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("");
-      const source = a.source==="market" ? "体彩赔率估算" : "球队模型";
-      const expected = a.expected ? `预期进球　主 ${a.expected[0]} · 客 ${a.expected[1]}` : source;
-      return `<details class="sheet ${ranked(r)?"goal-listed":""}" data-id="${id}" ${open.has(id)?"open":""}>
-        <summary class="goal-row">${label}
-          <span class="goal-range">${a.span}–${a.span+1} 球　${a.span_pct}%
-            <small>${source}${ranked(r)?" · ★ 上榜":""}</small></span>
-          <span class="goal-pct">${goalSide("3 球以下（0–2 球）",low)}${goalSide("3 球及以上",100-low)}
-            <i style="--low:${low}%"></i></span>
-        </summary>
-        <div class="goal-chart">${chart}</div>
-        <p class="goal-note">${expected}　${reason}${r.market_span!=null?"　市场 "+r.market_span+"–"+(r.market_span+1)+" 球":""}</p>
-      </details>`;
-    }
-    return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
-      ${compactSummary({...r,confidence:null},ranked(r),choices)}
-      <div class="explanation">${r.kickoff}　${r.league||""}　${reason}${detail}</div></details>`;
+    const id = "goals"+issueKey(r);
+    const a = r.estimate || (!r.goal_reason && r.analysis);
+    const reason = r.goal_reason || "资料待补";
+    const label = `<span><small>${r.match_no}　${r.league}　${r.kickoff.slice(5)}</small>
+      <b>${r.home} <em>vs</em> ${r.away}</b></span>`;
+    if (!a?.totals) return `<div class="goal-row sheet">${label}<small>${reason}</small></div>`;
+    const low = Number(a.low);
+    const goalSide = (name, pct) => `<span class="${pct>50?"favored":""}">${name}
+      <strong>${pct>50?"倾向 · ":pct===50?"持平 · ":""}${pct.toFixed(1)}%</strong></span>`;
+    const chart = a.totals.map((n,i)=>`<div><small>${n}%</small>
+      <i style="height:${n*2}px" class="${i===a.span||i===a.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("");
+    const source = a.source==="market" ? "体彩赔率估算" : "球队模型";
+    const expected = a.expected ? `预期进球　主 ${a.expected[0]} · 客 ${a.expected[1]}` : source;
+    return `<details class="sheet ${ranked(r)?"goal-listed":""}" data-id="${id}" ${open.has(id)?"open":""}>
+      <summary class="goal-row">${label}
+        <span class="goal-range">${a.span}–${a.span+1} 球　${a.span_pct}%
+          <small>${source}${ranked(r)?" · ★ 上榜":""}</small></span>
+        <span class="goal-pct">${goalSide("3 球以下（0–2 球）",low)}${goalSide("3 球及以上",100-low)}
+          <i style="--low:${low}%"></i></span>
+      </summary>
+      <div class="goal-chart">${chart}</div>
+      <p class="goal-note">${expected}　${reason}${r.market_span!=null?"　市场 "+r.market_span+"–"+(r.market_span+1)+" 球":""}</p>
+    </details>`;
   }).join("")||(group.length?"当前没有上榜场次":"暂无待开赛场次");
 }
 
