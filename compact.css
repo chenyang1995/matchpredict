@@ -402,3 +402,12 @@ body .nav button.active::before {
 .handicap-outcomes > div {display:grid;gap:3px;padding:9px;background:var(--tile);border-radius:12px}
 .handicap-outcomes small {color:var(--soft)}
 .handicap-analysis > p {margin:6px 0}
+
+#mixedLegFields .mixed-leg-fields {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#mixedLegFields .mixed-leg-fields label:first-of-type {grid-column:auto}
+.mixed-choice-area {grid-column:1/-1}
+.mixed-choice-area > small {color:var(--soft)}
+.mixed-choice-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px;margin-top:5px}
+.mixed-choice-grid button {display:grid;gap:2px;padding:5px 4px;border:1px solid var(--line);border-radius:9px;color:var(--soft);background:var(--tile);cursor:pointer}
+.mixed-choice-grid button[aria-pressed="true"] {border-color:var(--gold);color:var(--gold);background:var(--marked)}
+.mixed-choice-grid button:disabled {opacity:.55;cursor:default}

@@ -24,7 +24,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=122"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=123"></head>
 <body>
 <div class="topbar">
 <header>
@@ -157,20 +157,20 @@
   </div>
   <section id="mixedRecommendations" class="sheet" hidden aria-label="混合组合推荐">
     <div class="linehead">
-      <label>串关 <select id="mixedSize"><option value="2">2 串 1</option><option value="3">3 串 1</option><option value="4">4 串 1</option></select></label>
-      <label>选项 <select id="mixedWidth"><option value="1">单向</option><option value="2">双向</option></select></label>
+      <label>串关 <select id="mixedSize"><option value="2">2 串 1</option><option value="3" selected>3 串 1</option><option value="4">4 串 1</option><option value="5">5 串 1</option></select></label>
     </div>
     <details class="sheet" id="mixedBuilder" open>
       <summary>自选混合组合</summary>
       <div id="mixedLegFields"></div>
       <p id="mixedQuote" role="status"></p>
     </details>
-    <h3>模型推荐组合</h3>
-    <div id="mixedSuggestions"></div>
-    <p class="game-note">组合分为各比赛模型覆盖概率相乘后的参考分。模拟票按锁定的体彩赔率计算。</p>
+    <details class="rules">
+      <summary>查看模型推荐组合</summary>
+      <div id="mixedSuggestions"></div>
+    </details>
   </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=122"></script>
+<script src="app.js?v=123"></script>
 </body>
 </html>
