@@ -1214,16 +1214,7 @@ function analysisDetail(r){
   </div>`;
 }
 const goalDay=document.getElementById("goalDay"),marketOnly=document.getElementById("marketOnly");
-let marketKind="line";
-let scoreView="scores";
-document.querySelectorAll("[data-score-view]").forEach(button => button.addEventListener("click", () => {
-  scoreView = button.dataset.scoreView;
-  document.querySelectorAll("[data-score-view]").forEach(item => {
-    item.classList.toggle("active", item === button);
-    item.setAttribute("aria-pressed", String(item === button));
-  });
-  renderGoals();
-}));
+let marketKind="goals";
 goalDay.onchange=marketOnly.onchange=renderGoals;
 function marketArchive(history, line, ranked) {
   const key = row => JSON.stringify([row.kickoff, row.match_no, row.home, row.away]);
@@ -1279,7 +1270,7 @@ function renderMarketArchive(line, title) {
 
 function renderGoals(){
   const scorePage = document.querySelector('.nav [data-page="scores"]').classList.contains("active");
-  const view = scorePage ? scoreView : marketKind;
+  const view = scorePage ? "scores" : marketKind;
   const scores = view === "scores";
   const line = view === "line";
   const mixed = view === "mixed";
