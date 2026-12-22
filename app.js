@@ -1203,13 +1203,65 @@ function analysisDetail(r){
 const goalDay=document.getElementById("goalDay"),marketOnly=document.getElementById("marketOnly");
 let marketKind="goals";
 goalDay.onchange=marketOnly.onchange=renderGoals;
+function marketArchive(history, line, ranked) {
+  const key = row => JSON.stringify([row.kickoff, row.match_no, row.home, row.away]);
+  const field = (ranked ? "rank_" : "") + (line ? "line" : "goal");
+  const picks = new Map();
+  for (const row of history?.market_locks || []) {
+    const pick = row[field];
+    const kickoff = Date.parse(row.kickoff.replace(" ", "T") + ":00+08:00");
+    if (Date.parse(pick?.at) < kickoff && !picks.has(key(row))) picks.set(key(row), pick);
+  }
+  const draws = new Map();
+  for (const row of history?.draws || []) {
+    if (issueDate(row) >= "2026-12-18" && !row.void && /^\d+:\d+$/.test(row.score)) {
+      draws.set(key(row), row);
+    }
+  }
+  const entries = [];
+  for (const [id, row] of draws) {
+    const pick = picks.get(id);
+    if (!pick) continue;
+    const [home, away] = row.score.split(":").map(Number);
+    let label, hit;
+    if (line) {
+      const diff = home + Number(pick.value) - away;
+      label = "主 " + (pick.value > 0 ? "+" : "") + pick.value + " · " + ["让胜","让平","让负"][pick.pick];
+      hit = pick.pick === (diff > 0 ? 0 : diff === 0 ? 1 : 2);
+    } else {
+      label = pick.span + "–" + (pick.span + 1) + " 球";
+      hit = home + away >= pick.span && home + away <= pick.span + 1;
+    }
+    entries.push({row, label, hit});
+  }
+  entries.sort((a,b) => b.row.kickoff.localeCompare(a.row.kickoff));
+  return {entries, hits: entries.filter(entry => entry.hit).length, total: draws.size};
+}
+
+function renderMarketArchive(line, title) {
+  const ranked = marketArchive(storedHistory, line, true);
+  const {entries, hits, total} = marketOnly.checked ? ranked : marketArchive(storedHistory, line, false);
+  const rate = entries.length ? hits + "/" + entries.length + " · " + (100 * hits / entries.length).toFixed(1) + "%" : "暂无已结算预测";
+  document.getElementById("archiveRate").textContent =
+    title + (marketOnly.checked ? "上榜" : "全场") + "命中率　" + rate + "　·　历史记录";
+  document.getElementById("archiveCoverage").textContent =
+    "2026-12-18 起 · 全部日期 · 有效赛果 " + total + " 场 · 可核对赛前预测 " + entries.length + " 场";
+  document.getElementById("archiveRows").innerHTML = entries.map(({row,label,hit}) =>
+    `<div style="padding:10px 0;border-top:1px solid var(--line)">
+      <small>${safeName(issueDate(row))} · ${safeName(row.match_no)}</small>
+      <div>${safeName(row.home)}　<b>${row.score}</b>　${safeName(row.away)}</div>
+      ${safeName(label)}　<strong>${hit ? "命中" : "未中"}</strong>
+    </div>`).join("");
+  return [ranked.hits, ranked.entries.length];
+}
+
 function renderGoals(){
   const line=marketKind==="line", title=line?"让球":"进球数";
   const mixed = marketKind === "mixed";
   document.getElementById("marketTitle").textContent="玩法分析";
   document.getElementById("mixedRecommendations").hidden=!mixed;
   document.getElementById("marketCards").hidden=mixed;
-  const stats=board.validation?.markets?.[line?"rank_line":"rank_goal"];
+
   const fixtures=new Map(saleRows().filter(onHome).map(r=>[issueKey(r),r]));
   for(const r of board.goal_fixtures||[])if(onHome(r))fixtures.set(issueKey(r),{...fixtures.get(issueKey(r)),...r});
   const all=Array.from(fixtures.values()).sort((a,b)=>issueKey(a).localeCompare(issueKey(b)));
@@ -1217,6 +1269,7 @@ function renderGoals(){
   goalDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
   if(days.includes(prev))goalDay.value=prev;
   if (mixed) { renderMixedRecommendations(); return; }
+  const stats=renderMarketArchive(line,title);
   const root=document.getElementById("goalsList");
   const open=new Set([...root.querySelectorAll("[open]")].map(x=>x.dataset.id));
   const group=all.filter(r=>!goalDay.value||issueDate(r)===goalDay.value);
