@@ -1384,6 +1384,14 @@ function renderMarketArchive() {
   })).join("");
 }
 
+function goalSplit(low) {
+  if (!Number.isFinite(low) || low<0 || low>100) return "";
+  return `<div class="totals-tendency" aria-label="全场总进球概率">
+    <span class="${low>50?"likely":""}">0–2 球 <b>${low.toFixed(1)}%</b></span>
+    <span class="${low<50?"likely":""}">至少 3 球 <b>${(100-low).toFixed(1)}%</b></span>
+  </div>`;
+}
+
 function listedGoalDetail(row) {
   const market = (board.goal_fixtures || []).find(item => issueKey(item) === issueKey(row));
   const estimate = market?.estimate || row.analysis;
@@ -1392,7 +1400,7 @@ function listedGoalDetail(row) {
   const scores = row.analysis?.scores || estimate.scores || [];
   return `<p><b>比分参考</b>　${scores.length ? scores.map(([home, away, p]) => `${home}:${away} · ${p.toFixed(1)}%`).join("　") : "暂无预测"}</p>
     <p><b>进球数分析</b>　${estimate.span}–${estimate.span + 1} 球 · ${estimate.span_pct}%</p>
-    <p>0–2 球 ${low.toFixed(1)}%　·　3 球及以上 ${(100-low).toFixed(1)}%</p>
+    ${goalSplit(low)}
     <div class="goal-chart">${estimate.totals.map((n,i)=>`<div><small>${n}%</small><i style="height:${n*2}px" class="${i===estimate.span||i===estimate.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("")}</div>
     ${market?.lottery_pools?.ttg?.prices ? `<div class="goal-prices">${market.lottery_pools.ttg.prices.map((price,i) =>
       `<span><strong>${mixedPickName("ttg",i)}</strong><small>${price.toFixed(2)}</small></span>`).join("")}</div>` : ""}
@@ -1488,11 +1496,8 @@ function renderGoals(){
       const hasEstimate = estimate?.totals && Number.isFinite(low) && low >= 0 && low <= 100;
       return `<article class="score-card totals-card">
         ${teams}
-        <div class="score-reference">${hasEstimate ? `<b>${estimate.span}–${estimate.span + 1} 球</b> · ${estimate.span_pct}%` : "暂无进球数推荐"}</div>
-        ${hasEstimate ? `<div class="totals-tendency">
-          <div><span>0–2 球 · ${low.toFixed(1)}%</span><span>3 球及以上 · ${(100-low).toFixed(1)}%</span></div>
-          <span class="totals-meter" aria-hidden="true" style="--under-three:${low}%"></span>
-        </div>` : ""}
+        <div class="score-reference">${hasEstimate ? `推荐区间 <b>${estimate.span}–${estimate.span + 1} 球</b> · ${estimate.span_pct}%` : "暂无进球数推荐"}</div>
+        ${hasEstimate ? goalSplit(low) : ""}
       </article>`;
     }
     const reason = r.line_reason || "资料待补";
