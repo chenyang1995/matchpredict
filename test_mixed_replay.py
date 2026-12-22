@@ -83,3 +83,20 @@ class MixedReplayTests(unittest.TestCase):
         self.assertEqual(rows[("had1",)*2]["samples"],200)
         row["at"]=row["kickoff"]
         self.assertFalse(replay.long_day([row],{replay.key(row):(1,0)},{}))
+
+    def test_imported_interval_and_duplicate(self):
+        now=datetime.fromisoformat("2026-12-22T23:00:00+08:00")
+        r=dict(home="H",away="A",kickoff="2026-12-22 20:00",match_no="周二001",day="2026-12-22",
+               at="2026-12-22 13:00",scope="open",imported=True,
+               markets=dict(ttg=dict(picks=[2,3],min_width=2,prices=[4]*8,single=True,combo=True)))
+        draw=dict(r,score="1:1",result="平",archived=True,odds=dict(home=2,draw=3,away=4),odds_at=r["at"])
+        h=dict(draws=[draw,draw],sale=[dict(r,single="主胜",dual=["主胜","平"])],mixed_replay=[r,r])
+        report=replay.summarize(h,now)
+        self.assertEqual(report,replay.summarize(h,now))
+        self.assertEqual([(e["width"],e["cost"],e["gross"]) for e in report["open"]["entries"]],[(2,100,200)])
+        self.assertEqual([v["names"] for v in report["long_term"]["open"]],[("ttg2",)])
+        a=report["open"]["accounts"]
+        self.assertEqual((a["one"]["net"],a["two"]["net"]),(-100,50))
+        self.assertEqual(report["listed"]["accounts"]["count"],0)
+        draw["odds_at"]=r["kickoff"]
+        self.assertEqual(replay.historical_accounts(h,"open")["rows"],[])

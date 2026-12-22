@@ -208,14 +208,14 @@ def apply_day(day_rows, outcomes, width, stats):
         for market, saved in row["markets"].items():
             single=saved.get("single_leg",saved)
             mask=1 << MARKETS.index(market)
-            if (single["single"] and (width!=3 or market=="crs") and len(single["picks"])>=width
+            if (single["single"] and width>=single.get("min_width",1) and (width!=3 or market=="crs") and len(single["picks"])>=width
                     and (single.get("at") or row.get("at") or "")[:16].replace("T"," ")<row["kickoff"]):
                 add(stats[(1,mask)],mul([1,1,1,1.],leg_return(market,single,score,width)))
             leg=saved.get("combo_leg",saved)
             if width==3 and market!="crs":
                 continue
             at = (leg.get("at") or row.get("at") or "")[:16].replace("T"," ")
-            if at>=row["kickoff"] or len(leg["picks"]) < width:
+            if width<leg.get("min_width",1) or at>=row["kickoff"] or len(leg["picks"]) < width:
                 continue
             factor = leg_return(market,leg,score,width)
             mask = 1 << MARKETS.index(market)
@@ -240,8 +240,13 @@ def risk(profits):
 
 
 def summarize(history, now):
-    # Imported intervals have no ranked first pick. Keep them for manual replay only.
-    history = {**history, "mixed_replay": [r for r in history.get("mixed_replay", []) if not r.get("imported")]}
+    # Merge imported legs once per match, preferring the original live lock.
+    unique={}
+    for r in sorted(history.get("mixed_replay",[]),key=lambda r:bool(r.get("imported"))):
+        row=unique.setdefault((r["scope"],key(r)),dict(r,markets={}))
+        for name,leg in r["markets"].items():
+            row["markets"].setdefault(name,leg)
+    history={**history,"mixed_replay":list(unique.values())}
     outcomes = result_index(history)
     report = {}
     for scope in ("open","listed"):
@@ -270,7 +275,7 @@ def summarize(history, now):
                 entries.append(dict(size=size,markets=[m for i,m in enumerate(MARKETS) if mask & (1<<i)],
                                     width=width,count=count,done=done,hit=hit,cost=cost,gross=gross,
                                     **risk(daily[(size,mask)]),net=net,roi=round(net/cost*100,2) if cost else None))
-        report[scope] = dict(fixtures=len(rows),priced=sum(bool(r["markets"]) for r in rows),entries=entries)
+        report[scope] = dict(accounts=historical_accounts(history,scope),fixtures=len(rows),priced=sum(bool(r["markets"]) for r in rows),entries=entries)
     for t in ticket_report(history,now):
         report[t["scope"]].setdefault("selected",[]).append(t)
     report["draw_audit"]=draw_audit(history,now)
@@ -454,7 +459,7 @@ def variants(row, score, half, mode):
         at=(leg.get("at") or row.get("at",""))[:16].replace("T"," ")
         if not at or at>=row["kickoff"]:
             continue
-        for width in range(1,len(leg["picks"])+1):
+        for width in range(leg.get("min_width",1),len(leg["picks"])+1):
             yield market+str(width),leg_return(market,leg,score,width),at
         if market=="ttg" and row.get("warn") is False and row.get("both",0)>=50 and all(leg["prices"][3:]):
             yield "both3",leg_return(market,dict(leg,picks=list(range(3,8))),score,5),at
@@ -599,3 +604,34 @@ def long_term(history):
                 check=check,check_roi=round(100*check_net/check_cost,2) if check_cost else None,**risk(profits)))
         report[scope]=results
     return report
+
+
+def historical_accounts(history,scope):
+    """Flat-stake comparison only. Older forecasts may lack single-sale eligibility."""
+    sale={key(r):r for r in history.get("sale",[])}
+    listed={key(r) for r in history.get("listed",[])}
+    draws={key(r):r for r in history.get("draws",[]) if r.get("archived") and not r.get("void")
+           and r.get("result") in LABELS and (scope=="open" or key(r) in listed)}
+    rows=[]
+    for k,r in sorted(draws.items()):
+        s=sale.get(k,{})
+        single=s.get("single")
+        dual=s.get("dual") or []
+        if single not in LABELS or len(dual)!=2 or len(set(dual))!=2 or not set(dual)<=set(LABELS):
+            continue
+        pool=r.get("lottery_pools",{}).get("had") or {}
+        prices=pool.get("prices") or [(r.get("odds") or {}).get(n) for n in ("home","draw","away")]
+        at=(pool.get("at") or r.get("odds_at") or "")[:16].replace("T"," ")
+        if not at or at>=k[0] or len(prices)!=3 or not all(isinstance(p,(int,float)) and isfinite(p) and p>1 for p in prices):
+            continue
+        result=r["result"]
+        sp=prices[LABELS.index(result)]
+        rows.append(dict(game=f"{k[1]} {k[2]} vs {k[3]}",result=result,single=single,dual=dual,
+                         one=round(STAKE*sp,2) if single==result else 0,
+                         two=round(STAKE*sp/2,2) if result in dual else 0))
+    cost=len(rows)*STAKE
+    accounts={}
+    for name in ("one","two"):
+        gross=round(sum(r[name] for r in rows),2)
+        accounts[name]=dict(hit=sum(r[name]>0 for r in rows),cost=cost,gross=gross,net=round(gross-cost,2))
+    return dict(count=len(draws),rows=rows,**accounts)

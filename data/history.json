@@ -19619,7 +19619,17 @@
       "score": "2:1",
       "half": "0:0",
       "settled_at": "2026-12-19T17:58:19+08:00",
-      "archived": true
+      "archived": true,
+      "odds": {
+        "home": 1.58,
+        "draw": 3.65,
+        "away": 4.3,
+        "handicap_home": 2.84,
+        "handicap_draw": 3.4,
+        "handicap_away": 2.03
+      },
+      "odds_at": "2026-12-18T11:03:26+08:00",
+      "origin": "prematch-order"
     },
     {
       "kickoff": "2026-12-19 01:00",
@@ -19632,7 +19642,17 @@
       "score": "3:1",
       "half": "1:0",
       "settled_at": "2026-12-19T17:58:19+08:00",
-      "archived": true
+      "archived": true,
+      "odds": {
+        "home": 1.95,
+        "draw": 3.45,
+        "away": 2.97,
+        "handicap_home": 3.75,
+        "handicap_draw": 3.85,
+        "handicap_away": 1.63
+      },
+      "odds_at": "2026-12-18T11:06:37+08:00",
+      "origin": "prematch-order"
     },
     {
       "kickoff": "2026-12-19 01:30",
@@ -19645,7 +19665,17 @@
       "score": "2:2",
       "half": "1:0",
       "settled_at": "2026-12-19T17:58:19+08:00",
-      "archived": true
+      "archived": true,
+      "odds": {
+        "home": 1.62,
+        "draw": 3.72,
+        "away": 3.95,
+        "handicap_home": 2.9,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.95
+      },
+      "odds_at": "2026-12-18T11:06:37+08:00",
+      "origin": "prematch-order"
     },
     {
       "kickoff": "2026-12-19 01:30",
@@ -19658,7 +19688,17 @@
       "score": "2:6",
       "half": "0:2",
       "settled_at": "2026-12-19T17:58:19+08:00",
-      "archived": true
+      "archived": true,
+      "odds": {
+        "home": 2.71,
+        "draw": 3.85,
+        "away": 1.96,
+        "handicap_home": 1.61,
+        "handicap_draw": 4.1,
+        "handicap_away": 3.65
+      },
+      "odds_at": "2026-12-18T11:03:26+08:00",
+      "origin": "prematch-order"
     },
     {
       "kickoff": "2026-12-19 03:00",
@@ -19671,7 +19711,17 @@
       "score": "0:3",
       "half": "0:1",
       "settled_at": "2026-12-19T17:58:19+08:00",
-      "archived": true
+      "archived": true,
+      "odds": {
+        "home": 4.18,
+        "draw": 4.2,
+        "away": 1.51,
+        "handicap_home": 2.17,
+        "handicap_draw": 3.7,
+        "handicap_away": 2.45
+      },
+      "odds_at": "2026-12-18T11:03:26+08:00",
+      "origin": "prematch-order"
     },
     {
       "kickoff": "2026-12-19 03:30",
@@ -19684,7 +19734,17 @@
       "score": "2:0",
       "half": "1:0",
       "settled_at": "2026-12-19T17:58:19+08:00",
-      "archived": true
+      "archived": true,
+      "odds": {
+        "home": 1.25,
+        "draw": 5.35,
+        "away": 6.55,
+        "handicap_home": 1.74,
+        "handicap_draw": 4.1,
+        "handicap_away": 3.12
+      },
+      "odds_at": "2026-12-18T11:06:37+08:00",
+      "origin": "prematch-order"
     },
     {
       "kickoff": "2026-12-19 04:00",
@@ -19705,7 +19765,17 @@
       "score": "1:0",
       "half": "0:0",
       "settled_at": "2026-12-19T17:58:19+08:00",
-      "archived": true
+      "archived": true,
+      "odds": {
+        "home": 1.43,
+        "draw": 3.75,
+        "away": 5.75,
+        "handicap_home": 2.38,
+        "handicap_draw": 3.36,
+        "handicap_away": 2.37
+      },
+      "odds_at": "2026-12-18T11:03:26+08:00",
+      "origin": "prematch-order"
     },
     {
       "kickoff": "2026-12-19 13:00",
@@ -23828,7 +23898,7 @@
       "away": "中央海岸",
       "scope": "open",
       "day": "2026-12-21",
-      "at": "2026-12-21 14:39",
+      "at": "2026-12-21 14:14",
       "markets": {
         "ttg": {
           "prices": [
@@ -23851,6 +23921,38 @@
             3
           ],
           "min_width": 2
+        },
+        "had": {
+          "prices": [
+            1.6,
+            3.78,
+            4.0
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:14",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "f864f03d"
+        },
+        "hhad": {
+          "prices": [
+            2.81,
+            3.5,
+            2.01
+          ],
+          "single": false,
+          "combo": true,
+          "line": -1,
+          "at": "2026-12-21 14:34",
+          "source": "sporttery",
+          "picks": [
+            2
+          ]
         }
       },
       "imported": true
@@ -23862,7 +23964,7 @@
       "away": "中央海岸",
       "scope": "listed",
       "day": "2026-12-21",
-      "at": "2026-12-21 14:39",
+      "at": "2026-12-21 14:14",
       "markets": {
         "ttg": {
           "prices": [
@@ -23885,6 +23987,38 @@
             3
           ],
           "min_width": 2
+        },
+        "had": {
+          "prices": [
+            1.6,
+            3.78,
+            4.0
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:14",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "f864f03d"
+        },
+        "hhad": {
+          "prices": [
+            2.81,
+            3.5,
+            2.01
+          ],
+          "single": false,
+          "combo": true,
+          "line": -1,
+          "at": "2026-12-21 14:34",
+          "source": "sporttery",
+          "picks": [
+            2
+          ]
         }
       },
       "imported": true
@@ -23919,6 +24053,21 @@
             4
           ],
           "min_width": 2
+        },
+        "hhad": {
+          "prices": [
+            2.95,
+            3.75,
+            1.88
+          ],
+          "single": false,
+          "combo": true,
+          "line": 2,
+          "at": "2026-12-21 14:39",
+          "source": "sporttery",
+          "picks": [
+            2
+          ]
         }
       },
       "imported": true
@@ -23930,7 +24079,7 @@
       "away": "维拉",
       "scope": "open",
       "day": "2026-12-21",
-      "at": "2026-12-21 14:39",
+      "at": "2026-12-19 17:39",
       "markets": {
         "ttg": {
           "prices": [
@@ -23953,6 +24102,38 @@
             3
           ],
           "min_width": 2
+        },
+        "had": {
+          "prices": [
+            1.84,
+            3.6,
+            3.15
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "25c25850"
+        },
+        "hhad": {
+          "prices": [
+            3.35,
+            3.85,
+            1.72
+          ],
+          "single": false,
+          "combo": true,
+          "line": -1,
+          "at": "2026-12-21 14:34",
+          "source": "sporttery",
+          "picks": [
+            2
+          ]
         }
       },
       "imported": true
@@ -23964,7 +24145,7 @@
       "away": "贝蒂斯",
       "scope": "open",
       "day": "2026-12-21",
-      "at": "2026-12-21 14:39",
+      "at": "2026-12-19 17:39",
       "markets": {
         "ttg": {
           "prices": [
@@ -23987,6 +24168,38 @@
             3
           ],
           "min_width": 2
+        },
+        "had": {
+          "prices": [
+            1.87,
+            3.3,
+            3.32
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "25c25850"
+        },
+        "hhad": {
+          "prices": [
+            3.65,
+            3.61,
+            1.7
+          ],
+          "single": false,
+          "combo": true,
+          "line": -1,
+          "at": "2026-12-21 14:34",
+          "source": "sporttery",
+          "picks": [
+            2
+          ]
         }
       },
       "imported": true
@@ -23998,7 +24211,7 @@
       "away": "贝蒂斯",
       "scope": "listed",
       "day": "2026-12-21",
-      "at": "2026-12-21 14:39",
+      "at": "2026-12-19 17:39",
       "markets": {
         "ttg": {
           "prices": [
@@ -24021,6 +24234,38 @@
             3
           ],
           "min_width": 2
+        },
+        "had": {
+          "prices": [
+            1.87,
+            3.3,
+            3.32
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "25c25850"
+        },
+        "hhad": {
+          "prices": [
+            3.65,
+            3.61,
+            1.7
+          ],
+          "single": false,
+          "combo": true,
+          "line": -1,
+          "at": "2026-12-21 14:34",
+          "source": "sporttery",
+          "picks": [
+            2
+          ]
         }
       },
       "imported": true
@@ -24032,7 +24277,7 @@
       "away": "波尔图",
       "scope": "open",
       "day": "2026-12-21",
-      "at": "2026-12-21 14:39",
+      "at": "2026-12-21 14:14",
       "markets": {
         "ttg": {
           "prices": [
@@ -24055,6 +24300,38 @@
             2
           ],
           "min_width": 2
+        },
+        "had": {
+          "prices": [
+            7.3,
+            4.4,
+            1.29
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:14",
+          "source": "sporttery",
+          "picks": [
+            2,
+            1
+          ],
+          "source_commit": "f864f03d"
+        },
+        "hhad": {
+          "prices": [
+            2.8,
+            3.45,
+            2.03
+          ],
+          "single": false,
+          "combo": true,
+          "line": 1,
+          "at": "2026-12-21 14:34",
+          "source": "sporttery",
+          "picks": [
+            0
+          ]
         }
       },
       "imported": true
@@ -24066,7 +24343,7 @@
       "away": "波尔图",
       "scope": "listed",
       "day": "2026-12-21",
-      "at": "2026-12-21 14:39",
+      "at": "2026-12-21 14:14",
       "markets": {
         "ttg": {
           "prices": [
@@ -24089,9 +24366,1259 @@
             2
           ],
           "min_width": 2
+        },
+        "had": {
+          "prices": [
+            7.3,
+            4.4,
+            1.29
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-21 14:14",
+          "source": "sporttery",
+          "picks": [
+            2,
+            1
+          ],
+          "source_commit": "f864f03d"
+        },
+        "hhad": {
+          "prices": [
+            2.8,
+            3.45,
+            2.03
+          ],
+          "single": false,
+          "combo": true,
+          "line": 1,
+          "at": "2026-12-21 14:34",
+          "source": "sporttery",
+          "picks": [
+            0
+          ]
         }
       },
       "imported": true
+    },
+    {
+      "kickoff": "2026-12-19 20:30",
+      "match_no": "周六006",
+      "home": "布伦特",
+      "away": "纽卡斯尔",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.74,
+            3.6,
+            3.48
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 20:30",
+      "match_no": "周六006",
+      "home": "布伦特",
+      "away": "纽卡斯尔",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.74,
+            3.6,
+            3.48
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 22:30",
+      "match_no": "周六009",
+      "home": "美因茨",
+      "away": "科隆",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.83,
+            3.45,
+            3.3
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 22:30",
+      "match_no": "周六009",
+      "home": "美因茨",
+      "away": "科隆",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.83,
+            3.45,
+            3.3
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 23:00",
+      "match_no": "周六011",
+      "home": "伯恩茅斯",
+      "away": "考文垂",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.24,
+            4.95,
+            7.65
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 23:00",
+      "match_no": "周六011",
+      "home": "伯恩茅斯",
+      "away": "考文垂",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.24,
+            4.95,
+            7.65
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 23:00",
+      "match_no": "周六012",
+      "home": "利兹联",
+      "away": "富勒姆",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.63,
+            3.38,
+            4.35
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 23:00",
+      "match_no": "周六012",
+      "home": "利兹联",
+      "away": "富勒姆",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.63,
+            3.38,
+            4.35
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 23:00",
+      "match_no": "周六013",
+      "home": "曼城",
+      "away": "赫尔城",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.12,
+            6.75,
+            10.2
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 23:00",
+      "match_no": "周六013",
+      "home": "曼城",
+      "away": "赫尔城",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.12,
+            6.75,
+            10.2
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 23:30",
+      "match_no": "周六014",
+      "home": "SBV精英",
+      "away": "阿尔克马",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            4.45,
+            3.9,
+            1.52
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-19 23:30",
+      "match_no": "周六014",
+      "home": "SBV精英",
+      "away": "阿尔克马",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            4.45,
+            3.9,
+            1.52
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 01:00",
+      "match_no": "周六015",
+      "home": "AC米兰",
+      "away": "科莫",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            2.38,
+            3.0,
+            2.59
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            0
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 01:30",
+      "match_no": "周六016",
+      "home": "利物浦",
+      "away": "热刺",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.69,
+            3.57,
+            3.73
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 01:30",
+      "match_no": "周六016",
+      "home": "利物浦",
+      "away": "热刺",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.69,
+            3.57,
+            3.73
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 01:30",
+      "match_no": "周六017",
+      "home": "莱红牛",
+      "away": "多特蒙德",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.75,
+            4.0,
+            3.15
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 01:30",
+      "match_no": "周六018",
+      "home": "奥萨苏纳",
+      "away": "比利亚雷",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            3.22,
+            3.28,
+            1.91
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            0
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 01:30",
+      "match_no": "周六018",
+      "home": "奥萨苏纳",
+      "away": "比利亚雷",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            3.22,
+            3.28,
+            1.91
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            0
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 03:45",
+      "match_no": "周六019",
+      "home": "罗马",
+      "away": "尤文图斯",
+      "scope": "open",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.75,
+            3.4,
+            3.65
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 03:45",
+      "match_no": "周六019",
+      "home": "罗马",
+      "away": "尤文图斯",
+      "scope": "listed",
+      "day": "2026-12-19",
+      "markets": {
+        "had": {
+          "prices": [
+            1.75,
+            3.4,
+            3.65
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 16:00",
+      "match_no": "周日001",
+      "home": "阿德莱德",
+      "away": "纽喷气机",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            2.14,
+            3.7,
+            2.49
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 19:15",
+      "match_no": "周日002",
+      "home": "奈梅亨",
+      "away": "海牙",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.34,
+            4.65,
+            5.6
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 19:15",
+      "match_no": "周日002",
+      "home": "奈梅亨",
+      "away": "海牙",
+      "scope": "listed",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.34,
+            4.65,
+            5.6
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 19:30",
+      "match_no": "周日003",
+      "home": "佛罗伦萨",
+      "away": "博洛尼亚",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            2.01,
+            3.2,
+            3.05
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 21:00",
+      "match_no": "周日004",
+      "home": "巴列卡诺",
+      "away": "马拉加",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.4,
+            4.15,
+            5.45
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 21:00",
+      "match_no": "周日004",
+      "home": "巴列卡诺",
+      "away": "马拉加",
+      "scope": "listed",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.4,
+            4.15,
+            5.45
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 21:45",
+      "match_no": "周日005",
+      "home": "里昂",
+      "away": "南锡",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.25,
+            4.85,
+            7.5
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 21:45",
+      "match_no": "周日005",
+      "home": "里昂",
+      "away": "南锡",
+      "scope": "listed",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.25,
+            4.85,
+            7.5
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "3669faae"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 22:00",
+      "match_no": "周日006",
+      "home": "桑德兰",
+      "away": "水晶宫",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            2.23,
+            3.0,
+            2.8
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 22:00",
+      "match_no": "周日008",
+      "home": "威尼斯",
+      "away": "蒙扎",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.99,
+            3.25,
+            3.05
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 22:00",
+      "match_no": "周日009",
+      "home": "都灵",
+      "away": "卡利亚里",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.84,
+            3.1,
+            3.66
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 22:00",
+      "match_no": "周日009",
+      "home": "都灵",
+      "away": "卡利亚里",
+      "scope": "listed",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.84,
+            3.1,
+            3.66
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 23:15",
+      "match_no": "周日011",
+      "home": "塞尔塔",
+      "away": "马竞",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            3.65,
+            3.3,
+            1.78
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 23:15",
+      "match_no": "周日011",
+      "home": "塞尔塔",
+      "away": "马竞",
+      "scope": "listed",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            3.65,
+            3.3,
+            1.78
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-21 00:30",
+      "match_no": "周日012",
+      "home": "阿森纳",
+      "away": "曼联",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.24,
+            5.0,
+            7.5
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-21 00:30",
+      "match_no": "周日012",
+      "home": "阿森纳",
+      "away": "曼联",
+      "scope": "listed",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.24,
+            5.0,
+            7.5
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-21 00:30",
+      "match_no": "周日013",
+      "home": "柏林联合",
+      "away": "霍芬海姆",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            3.75,
+            3.8,
+            1.64
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-21 00:30",
+      "match_no": "周日013",
+      "home": "柏林联合",
+      "away": "霍芬海姆",
+      "scope": "listed",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            3.75,
+            3.8,
+            1.64
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            1
+          ],
+          "source_commit": "43aab164"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 22:00",
+      "match_no": "周日007",
+      "home": "诺丁汉",
+      "away": "埃弗顿",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.88,
+            3.12,
+            3.48
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            1
+          ],
+          "source_commit": "25c25850"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 22:30",
+      "match_no": "周日010",
+      "home": "弗赖堡",
+      "away": "斯图加特",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.77,
+            3.68,
+            3.3
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "25c25850"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-20 22:30",
+      "match_no": "周日010",
+      "home": "弗赖堡",
+      "away": "斯图加特",
+      "scope": "listed",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            1.77,
+            3.68,
+            3.3
+          ],
+          "single": false,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            0,
+            2
+          ],
+          "source_commit": "25c25850"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
+    },
+    {
+      "kickoff": "2026-12-21 03:45",
+      "match_no": "周日015",
+      "home": "亚特兰大",
+      "away": "那不勒斯",
+      "scope": "open",
+      "day": "2026-12-20",
+      "markets": {
+        "had": {
+          "prices": [
+            2.33,
+            3.48,
+            2.37
+          ],
+          "single": true,
+          "combo": true,
+          "line": null,
+          "at": "2026-12-19 17:39",
+          "source": "sporttery",
+          "picks": [
+            2,
+            0
+          ],
+          "source_commit": "25c25850"
+        }
+      },
+      "imported": true,
+      "at": "2026-12-19 17:39"
     }
   ],
   "score_locks": [

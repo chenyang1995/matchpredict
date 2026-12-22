@@ -1602,10 +1602,26 @@ function simulationTable(entries) {
   }).join("");
   return `<div class="mixed-table"><table class="sim-record"><thead><tr><th>策略</th><th>命中率<small>命中 / 结算</small></th><th>净盈亏<small>收益率</small></th><th>投入<small>返奖</small></th><th>盈利日 / 结算日<small>最大日回撤</small></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
+function renderAccountReview(group){
+  const box=document.getElementById("accountReview");
+  const a=group.accounts;
+  if(!a?.rows?.length){box.innerHTML="";return}
+  const n=a.rows.length;
+  const summary=(title,item)=>`<div><small>${title} · 命中 ${item.hit}/${n}</small>
+    <strong>${signedMoney(item.net)}</strong><small>投入 ${money(item.cost)} · 返奖 ${money(item.gross)}</small></div>`;
+  const ledger=board.ledger;
+  const pending=ledger?.orders?.filter(o=>o.status==="待结算").reduce((s,o)=>s+o.stake,0)||0;
+  box.innerHTML=`<h4>模拟账户 · 历史补算</h4>
+    <div class="account-pair">${summary("单向",a.one)}${summary("双向",a.two)}</div>
+    <p>${a.count} 场赛果 · 已试算 ${n} 场 · 缺方向或赔率 ${a.count-n} 场。每场 100 元，双向各 50 元。含未开放单关的比赛，仅供对照，不重复入账。百场验证只计有赛前记录和开售资格的玩法。</p>
+    <details><summary>查看逐场盈亏</summary>${a.rows.map(r=>`<p><b>${safeName(r.game)}</b> · ${r.result}<br>单向 ${r.single} ${signedMoney(r.one-100)}　双向 ${r.dual.join("/")} ${signedMoney(r.two-100)}</p>`).join("")}</details>
+    ${ledger?`<details><summary>原模拟账本 · 余额 ${money(ledger.balance)}</summary><p>全站共 ${ledger.orders.length} 笔 · 初始 ${money(ledger.initial)} · 累计投入 ${money(ledger.invested)} · 待结算 ${money(pending)} · 返奖 ${money(ledger.payout)} · 已结算盈亏 ${signedMoney(ledger.payout-ledger.invested+pending)}</p></details>`:""}`;
+}
 function renderMixedResults() {
   longReport();
 
   const report=board.mixed_replay||{},group=report[mixedScope]||{};
+  renderAccountReview(group);
   const entries=group.entries||[],selected=group.selected||[];
   document.getElementById("mixedCoverage").textContent =
     `记录 ${group.fixtures||0} 场 · 有可模拟玩法 ${group.priced||0} 场 · 每组 100 元`;
