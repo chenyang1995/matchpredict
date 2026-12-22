@@ -234,18 +234,25 @@ body :is(#saleList,#primary) .featured-footer .resultmark {flex-direction:row;mi
 .score-page .linehead {margin-bottom:12px}
 .score-page label {white-space:nowrap}
 
-.score-card summary {display:grid;gap:10px;padding:12px;cursor:pointer;list-style:none}
-.score-card summary::-webkit-details-marker {display:none}
-.score-meta {display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--soft);font-size:12px}
-.score-meta > b {color:var(--gold)}
-.score-meta:last-child > span:last-child {margin-left:auto;color:var(--gold)}
-.score-teams {display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;font-size:clamp(14px,2vw,19px)}
-.score-teams small {color:var(--muted)}
-.score-tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.score-tile {display:grid;gap:3px;text-align:center;padding:8px 4px;border-radius:10px;background:var(--tile);color:var(--soft)}
-.score-tile b {color:var(--white);font-size:clamp(20px,3vw,28px);line-height:1.1}
+.score-card {
+  display:grid;
+  gap:6px;
+  margin:0;
+  padding:9px 4px;
+  border-bottom:1px solid var(--line);
+}
+.score-teams {display:flex;align-items:baseline;justify-content:center;gap:9px;text-align:center;font-size:15px}
+.score-teams small,.score-reference {color:var(--soft);font-size:12px}
+.score-tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:min(100%,410px);margin-inline:auto}
+.score-tile {display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:1px 6px;padding:4px 3px;border-radius:7px;background:var(--tile);color:var(--soft);font-size:11px}
+.score-tile b {color:var(--white);font-size:17px;font-variant-numeric:tabular-nums}
 .score-tile:first-child {background:var(--marked)}
 .score-tile:first-child b {color:var(--gold)}
+.score-reference {text-align:center}
+.score-reference b {color:var(--white)}
+.score-page {padding-block:28px 52px}
+.score-page .linehead {margin-bottom:12px}
+.score-page label {white-space:nowrap}
 
 /* Hourly palettes share the same components and spacing. */
 :root[data-theme="amber"] {

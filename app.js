@@ -1311,6 +1311,18 @@ function renderGoals(){
   root.innerHTML=visible.map(r=>{
     const id=view+issueKey(r),a=r.estimate||(!r.goal_reason&&r.analysis),tip=r.line_tip;
     const reason=(line?r.line_reason:r.goal_reason)||"资料待补";
+    if (scores) {
+      const model = r.analysis?.scores ? r.analysis : a?.source === "model" ? a : r.analysis;
+      const tiles = (model?.scores || []).slice(0, 3).map(([home, away, probability], index) =>
+        `<span class="score-tile" aria-label="${index === 0 ? "首选比分" : "备选比分"} ${home} 比 ${away}，概率 ${probability.toFixed(1)}%"><b>${home}:${away}</b><span>${probability.toFixed(1)}%</span></span>`
+      ).join("");
+      const goals = model?.totals ? model : a;
+      return `<article class="score-card">
+        <div class="score-teams"><strong>${safeName(r.home)}</strong><small>VS</small><strong>${safeName(r.away)}</strong></div>
+        ${tiles ? `<div class="score-tiles">${tiles}</div>` : '<div class="score-reference">暂无比分预测</div>'}
+        ${goals?.totals ? `<div class="score-reference">参考进球数 <b>${goals.span}–${goals.span + 1} 球</b> · ${goals.span_pct}%</div>` : ""}
+      </article>`;
+    }
     let choices=`<span>${reason}</span>`,detail="",pct="";
     if(line&&tip){
       const names=["让胜","让平","让负"],signed=tip.value>0?"+"+tip.value:tip.value;
@@ -1326,27 +1338,6 @@ function renderGoals(){
         ${r.lottery_pools?.ttg?.prices ? `<div class="goal-prices">${r.lottery_pools.ttg.prices.map((price,i)=>
           `<span><strong>${mixedPickName("ttg",i)}</strong><small>${price.toFixed(2)}</small></span>`).join("")}</div>`:""}
         <p>${a.source==="market"?"按体彩八档赔率估算":a.expected?"球队模型 · 预期进球 "+a.expected.join(" / "):"球队模型"}${r.market_span!=null?"　市场 "+r.market_span+"–"+(r.market_span+1)+" 球":""}</p>`;
-    }
-    if (scores) {
-      const model = r.analysis?.scores ? r.analysis : a?.source === "model" ? a : r.analysis;
-      const candidates = model?.scores || [];
-      const scoreTiles = candidates.map(([h, away, probability], index) =>
-        `<span class="score-tile"><small>${index === 0 ? "首选比分" : "备选比分"}</small><b>${h}:${away}</b><span>${probability.toFixed(1)}%</span></span>`
-      ).join("");
-      const total = model?.totals ? `<span>总进球 ${model.span}–${model.span + 1} 球 · ${model.span_pct}%</span>` : "";
-      const direction = r.single_pick || "";
-      return `<details class="compact score-card" data-id="${safeName(id)}" ${open.has(id) ? "open" : ""}>
-        <summary>
-          <span class="score-meta"><b>${safeName(r.match_no)}</b> ${safeName(r.league || "")} · ${safeName(r.kickoff)}</span>
-          <span class="score-teams"><strong>${safeName(r.home)}</strong><small>VS</small><strong>${safeName(r.away)}</strong></span>
-          ${scoreTiles ? `<span class="score-tiles">${scoreTiles}</span>` : '<span class="score-meta">暂无赛前比分模型数据</span>'}
-          <span class="score-meta">${direction ? `<span>赛果倾向 ${safeName(direction)}</span>` : ""}${total}<span>展开分析</span></span>
-        </summary>
-        <div class="explanation">
-          ${model?.expected ? `<p>常规时间预期进球　主 ${model.expected[0]} · 客 ${model.expected[1]}</p>` : ""}
-          ${model?.reasons?.length ? `<p>${safeName(model.reasons.join(" · "))}</p>` : ""}
-          ${detail || `<p>${safeName(reason)}</p>`}
-        </div></details>`;
     }
     return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
       ${compactSummary({...r,confidence:null},ranked(r),choices)}
