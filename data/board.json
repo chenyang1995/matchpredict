@@ -1,8 +1,8 @@
 {
-  "scan_number": 3,
+  "scan_number": 4,
   "ok": true,
-  "updated_at": "2026-12-22T18:11:43+08:00",
-  "beijing_now": "2026-12-22 18:11",
+  "updated_at": "2026-12-22T18:51:39+08:00",
+  "beijing_now": "2026-12-22 18:51",
   "on_sale_count": 3,
   "listed_count": 2,
   "sale_dates": [
@@ -11,19 +11,19 @@
   ],
   "sources": {
     "lottery": {
-      "ok": true,
-      "message": "读取开售名单 3 场",
-      "count": 3,
+      "ok": false,
+      "message": "体彩页 HTTP 418",
+      "count": 0,
       "cached": false
     },
     "api_football": {
       "ok": true,
       "message": "赛程已读取",
-      "fixtures": 384
+      "fixtures": 383
     },
     "weather": {
-      "ok": true,
-      "message": "已取 3 场开赛时段天气"
+      "ok": false,
+      "message": "没有可用的球场坐标或预报"
     }
   },
   "primary": [
@@ -18718,55 +18718,8 @@
       "line_reason": "让球开售清单暂未同步"
     }
   ],
-  "market_sources": {},
-  "mixed_fixtures": [
-    {
-      "kickoff": "2026-12-23 02:45",
-      "match_no": "周二001",
-      "home": "布拉加",
-      "away": "维塞乌",
-      "listed": true,
-      "markets": {}
-    },
-    {
-      "kickoff": "2026-12-23 04:00",
-      "match_no": "周二002",
-      "home": "国际米兰",
-      "away": "拉齐奥",
-      "listed": true,
-      "markets": {
-        "had": {
-          "prices": [
-            1.7,
-            3.52,
-            3.75
-          ],
-          "single": true,
-          "combo": false,
-          "line": null,
-          "picks": [
-            0,
-            2
-          ],
-          "prob": [
-            53,
-            26
-          ],
-          "at": "2026-12-22T17:54:29.570723+08:00"
-        }
-      }
-    },
-    {
-      "kickoff": "2026-12-23 04:45",
-      "match_no": "周二003",
-      "home": "里斯本",
-      "away": "埃斯托里",
-      "listed": false,
-      "markets": {}
-    }
-  ],
   "health": {
-    "status": "正常",
+    "status": "异常",
     "count": 0,
     "last_success": "2026-12-22 18:11"
   },
@@ -26285,12 +26238,12 @@
     ]
   },
   "quota": {
-    "spent": 0,
+    "spent": 4,
     "results": 1,
-    "remaining": 7140,
+    "remaining": 7135,
     "limited": false,
     "day": "2026-12-22",
-    "today": 528,
+    "today": 533,
     "budget": 7500,
     "overdue": 1
   },
