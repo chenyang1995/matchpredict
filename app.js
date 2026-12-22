@@ -202,6 +202,7 @@ function rankedSummary(row, pick, drawBadge, singleBadge="") {
     <span class="featured-meta">
       <span><b>${row.match_no}</b><span>${row.league || ""}</span><span>${matchPhase(row)}</span>${singleBadge}</span>
       <time>${kick}</time>
+      <span class="rank-score"><span>★ 上榜</span><b>${row.confidence ?? "—"}<small> 分</small></b></span>
     </span>
     <span class="featured-teams"><strong>${row.home}</strong><em>VS</em><strong>${row.away}</strong></span>
     <span class="featured-odds">${labels.map(([label,key])=>`<span>${label}<b>${price(odds[key])}</b></span>`).join("")}</span>
@@ -210,7 +211,6 @@ function rankedSummary(row, pick, drawBadge, singleBadge="") {
     ${handicap ? `<small class="line-notice">${handicapNotice(row)}</small>` : ""}
     ${drawBadge}
     <span class="featured-footer">
-      <span class="rank-score"><span>★ 上榜</span><b>${row.confidence ?? "—"}<small> 分</small></b></span>
       <span class="rank-pair">双向<b>${row.pick?.length===2 ? row.pick.join(" / ") : "—"}</b>${row.dual_rate!=null ? row.dual_rate+"%" : ""}</span>
       <span class="rank-pick"><span>单向 · ${pick || "待定"}</span><b>${row.single_rate!=null ? row.single_rate+"%" : "—"}</b></span>
     </span>
