@@ -1,9 +1,81 @@
 {
   "initial": 1000,
-  "balance": 945.99,
-  "invested": 1350.0,
+  "balance": 845.99,
+  "invested": 1450.0,
   "payout": 1295.99,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-23-周二001-2026-12-23-周二002",
+      "type": "2串1",
+      "label": "周二001 主胜 + 周二002 主胜",
+      "legs": [
+        {
+          "match_no": "周二001",
+          "label": "布拉加 VS 维塞乌",
+          "api_fixture_id": 1575574,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.28,
+            "draw": 4.45,
+            "away": 7.5,
+            "handicap_home": 2.14,
+            "handicap_draw": 3.0,
+            "handicap_away": 2.95
+          }
+        },
+        {
+          "match_no": "周二002",
+          "label": "国际米兰 VS 拉齐奥",
+          "api_fixture_id": 1643514,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.7,
+            "draw": 3.52,
+            "away": 3.75,
+            "handicap_home": 3.1,
+            "handicap_draw": 3.55,
+            "handicap_away": 1.87
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-22T17:11:04+08:00"
+    },
+    {
+      "id": "primary-2026-12-23-周二001",
+      "type": "首推单场",
+      "label": "周二001 布拉加 VS 维塞乌 单选主胜 双选主胜/平",
+      "legs": [
+        {
+          "match_no": "周二001",
+          "label": "布拉加 VS 维塞乌",
+          "api_fixture_id": 1575574,
+          "pick": [
+            "主胜"
+          ],
+          "odds": {
+            "home": 1.28,
+            "draw": 4.45,
+            "away": 7.5,
+            "handicap_home": 2.14,
+            "handicap_draw": 3.0,
+            "handicap_away": 2.95
+          }
+        }
+      ],
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-22T17:11:04+08:00"
+    },
     {
       "id": "single-2026-12-23-周二002",
       "type": "体彩单场",
