@@ -24,7 +24,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=127"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=128"></head>
 <body>
 <div class="topbar">
 <header>
@@ -157,15 +157,7 @@
   <div id="goalsList"></div>
   </div>
   <section id="mixedRecommendations" class="sheet" hidden aria-label="混合组合推荐">
-    <div class="linehead">
-      <label>串关 <select id="mixedSize"><option value="2">2 串 1</option><option value="3" selected>3 串 1</option><option value="4">4 串 1</option><option value="5">5 串 1</option></select></label>
-    </div>
-    <details class="sheet" id="mixedBuilder" open>
-      <summary>自选混合组合</summary>
-      <small>每场限一种玩法，切换会替换原选择。赔率为「—」时仅供草稿。</small>
-      <div id="mixedLegFields"></div>
-      <p id="mixedQuote" role="status"></p>
-    </details>
+    <div id="mixedBuilder"></div>
     <details class="rules">
       <summary>查看模型推荐组合</summary>
       <div id="mixedSuggestions"></div>
@@ -173,6 +165,6 @@
   </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=127"></script>
+<script src="app.js?v=128"></script>
 </body>
 </html>

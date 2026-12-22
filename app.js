@@ -1142,6 +1142,7 @@ async function refreshResults() {
   matchSearchRows = history.search || matchSearchRows;
   renderResults();
   renderHomeFixtures();
+  if(document.querySelector(".nav button.active")?.dataset.page==="goals" && marketKind==="mixed")renderGoals();
   renderMatchSearch();
   renderRate();
 }
@@ -1468,7 +1469,12 @@ function renderGoals(){
   const all=Array.from(fixtures.values()).sort((a,b)=>issueKey(a).localeCompare(issueKey(b)));
   const days=[...new Set(all.map(issueDate))].sort().slice(-10),prev=goalDay.value;
   goalDay.replaceChildren(new Option("全部日期",""),...days.map(d=>new Option(d,d)));
-  if(days.includes(prev))goalDay.value=prev;
+  if(mixed){
+    goalDay.options[0].textContent="全部待开赛";
+    const past=[...new Set(mixedArchive().map(issueDate))].sort().reverse();
+    for(const d of past.slice(0,10-days.length)) goalDay.add(new Option("复盘 "+d,"history:"+d));
+  }
+  if([...goalDay.options].some(o=>o.value===prev))goalDay.value=prev;
   if (mixed) { renderMixedRecommendations(); return; }
   marketOnly.parentElement.hidden = scores;
   const root=document.getElementById("goalsList");
@@ -1593,107 +1599,181 @@ function mixedPickName(market, index) {
   return (market==="hhad"?["让胜","让平","让负"]:["主胜","平","客胜"])[index];
 }
 
-const mixedBuilderMarkets = {had:"方向", ttg:"进球数", crs:"比分"};
-const mixedDraft = [];
-
-// Keep the same score indices as goals.py when a price feed arrives after selection.
+const mixedBuilderMarkets = {had:"方向",hhad:"让球",hafu:"半全场",ttg:"进球数",crs:"比分"};
 const mixedScores = [];
-for (let h=0;h<=5;h++) for (let a=0;a<=5;a++) {
-  if (h===a ? h<=3 : Math.min(h,a)<=2) mixedScores.push(h+":"+a);
+for(let h=0;h<=5;h++) for(let a=0;a<=5;a++){
+  if(h===a ? h<=3 : Math.min(h,a)<=2) mixedScores.push(h+":"+a);
 }
 mixedScores.push("胜其他","平其他","负其他");
-
-function mixedChoices(row,code) {
-  const pool=row.lottery_pools?.[code];
-  const labels=code==="crs" ? mixedScores : Array.from({length:code==="had"?3:8},(_,i)=>mixedPickName(code,i));
-  return labels.map((label,i)=>{
-    const price=pool?.prices?.[pool.labels ? pool.labels.indexOf(label) : i];
-    return {label,price:pool?.combo===true && Number.isFinite(price) && price>1 ? price : null};
+const mixedLabels = {
+  had:["主胜","平","客胜"], hhad:["让胜","让平","让负"],
+  hafu:["胜/胜","胜/平","胜/负","平/胜","平/平","平/负","负/胜","负/平","负/负"],
+  ttg:Array.from({length:8},(_,i)=>mixedPickName("ttg",i)), crs:mixedScores
+};
+const mixedBuilder=document.getElementById("mixedBuilder");
+const mixedSlip=new Map();
+let mixedEditing=false, mixedSlate=[], mixedFilter="", mixedMultiple=1;
+function mixedArchive(){
+  const rows=new Map();
+  const h=storedHistory||{};
+  for(const r of [...(h.market_locks||[]),...(h.sale||[]),...(h.listed||[]),...(h.draws||[])]){
+    if(!r.kickoff || !r.match_no || !recentDate(issueDate(r)))continue;
+    const key=issueKey(r);
+    const old=rows.get(key)||{};
+    if(old.home && (old.home!==r.home || old.away!==r.away))continue;
+    rows.set(key,{...old,...r,score:r.score||old.score,handicap:r.handicap??r.line?.value??old.handicap,void:r.void||old.void});
+  }
+  return [...rows.values()].filter(r=>!r.void && /^\d+:\d+$/.test(r.score||"")).map(r=>({...r,replay:true}));
+}
+function mixedOptions(r,m){
+  const pool=r.lottery_pools?.[m];
+  const line=pool?.line??r.handicap;
+  return mixedLabels[m].map((label,i)=>{
+    let price=pool?.prices?.[pool.labels ? pool.labels.indexOf(label) : i];
+    if(!pool && (m==="had"||m==="hhad")){
+      const key=(m==="had"?"":"handicap_")+["home","draw","away"][i];
+      if(m==="had"||Number(line)===Number(r.handicap)) price=r.odds?.[key];
+    }
+    const blocked=pool?.combo===false || (m==="hhad" && (line==null||line==="")) ||
+      (r.replay && m==="hafu" && !/^\d+:\d+$/.test(r.half||""));
+    return {label,price:!blocked && Number.isFinite(price)&&price>1?price:null,blocked};
   });
 }
-
-function renderMixedBuilder(size) {
-  const slate = (board.goal_fixtures || []).filter(row =>
-    openListed(row) && (!goalDay.value || issueDate(row) === goalDay.value));
-  const fields = document.getElementById("mixedLegFields");
-  const options = (values, selected) => values.map(([value,label,disabled]) =>
-    `<option value="${safeName(value).replaceAll('"', "&quot;")}"${value === selected ? " selected" : ""}${disabled ? " disabled" : ""}>${safeName(label)}</option>`
-  ).join("");
-  const selected = [];
-  fields.innerHTML = Array.from({length:size}, (_, index) => {
-    const draft = mixedDraft[index] ||= {match:"",market:"",picks:[]};
-    const row = slate.find(item => issueKey(item) === draft.match);
-    const checked = row && draft.market ? mixedChoices(row,draft.market).filter((_,i)=>draft.picks.includes(i)) : [];
-    if (checked.length) selected.push({key:issueKey(row), names:checked.map(choice=>choice.label), prices:checked.map(choice=>choice.price)});
-    const games = slate.map(item => [issueKey(item), `${item.match_no} · ${item.home} vs ${item.away}`,
-      mixedDraft.slice(0,size).some((leg, i) => i !== index && leg?.match === issueKey(item))]);
-    const grids = row ? Object.entries(mixedBuilderMarkets).map(([code,label])=>{
-      const active=draft.market===code;
-      const buttons=mixedChoices(row,code).map(({label,price},i)=>{
-        const pressed=active && draft.picks.includes(i);
-        const disabled=code==="had" && active && !pressed && checked.length>=2;
-        return `<button type="button" data-market="${code}" data-mixed-pick="${i}" aria-pressed="${pressed}" ${disabled?"disabled":""}>
-          <b>${label}</b><small>${price?.toFixed(2) ?? "—"}</small></button>`;
-      }).join("");
-      const hint=code==="had" ? (active && checked.length ? checked.length===2?"双向":"单向" : "选 1–2 项") :
-        active && checked.length ? "已选 "+checked.length+" 项" : "可多选";
-      return `<div class="mixed-choice-area" role="group" aria-label="${label}"><b>${label}</b> <small>${hint}</small>
-        <div class="mixed-choice-grid" data-grid="${code}">${buttons}</div></div>`;
-    }).join("") : "";
-    return `<fieldset class="mixed-leg-fields" data-leg="${index}">
-      <legend>第 ${index + 1} 场</legend>
-      <select aria-label="第 ${index+1} 场比赛" data-field="match">${options([["","选择比赛"],...games],row ? draft.match : "")}</select>
-      ${row ? `<details ${draft.folded?"":"open"}><summary>${checked.length ? mixedBuilderMarkets[draft.market]+" · "+checked.map(c=>c.label).join(" / ") : "选择玩法"}</summary>${grids}</details>` : ""}
-    </fieldset>`;
-  }).join("");
-  const quote = document.getElementById("mixedQuote");
-  if (!slate.length) {
-    quote.textContent = "暂无待开赛场次";
-  } else if (selected.length !== size || new Set(selected.map(leg => leg.key)).size !== size) {
-    quote.textContent = `选择 ${size} 场不同比赛，每场至少选一项。`;
-  } else {
-    if (selected.some(leg=>leg.prices.includes(null))) {
-      const count=selected.reduce((n,leg)=>n*leg.names.length,1);
-      quote.textContent = `${size} 串 1 · 草稿 ${count} 注 · 部分选项未确认可串赔率，暂不计返奖`;
-      return;
-    }
-    const result = quoteLegs(selected,1);
-    const payout = money(result.lowest) + (result.lowest === result.highest ? "" : "–" + money(result.highest));
-    quote.textContent = `${size} 串 1 · ${result.count} 注 · 模拟投入 ${money(result.cost)} · 命中参考返奖 ${payout}`;
+function mixedActual(r,m){
+  const [h,a]=r.score.split(":").map(Number);
+  const result=d=>d>0?0:d===0?1:2;
+  if(m==="ttg")return Math.min(7,h+a);
+  if(m==="crs"){
+    const exact=mixedScores.indexOf(r.score);
+    return exact<0?mixedScores.length-3+result(h-a):exact;
+  }
+  if(m==="hafu"){
+    const [x,y]=r.half.split(":").map(Number);
+    return 3*result(x-y)+result(h-a);
+  }
+  return result(h-a+(m==="hhad"?Number(r.lottery_pools?.hhad?.line??r.handicap):0));
+}
+function mixedGrid(r,m,leg){
+  const line=r.lottery_pools?.hhad?.line??r.handicap;
+  const dir=m==="had"||m==="hhad";
+  const buttons=mixedOptions(r,m).map(({label,price,blocked},i)=>{
+    const active=leg.m===m && leg.picks.includes(i);
+    const limit=dir && leg.m===m && leg.picks.length===2 && !active;
+    return `<button type="button" data-play="${m}" data-choice="${i}" aria-pressed="${active}" ${blocked||limit?"disabled":""}>${label}<small>${price?.toFixed(2)??"—"}</small></button>`;
+  });
+  const tag=m==="had"?"0":line==null?"—":Number(line)>0?"+"+Number(line):line;
+  return `<div class="slip-grid ${m}">${dir?`<span>[${safeName(tag)}]</span>`:""}${buttons.join("")}</div>`;
+}
+function mixedRow(r,index){
+  const leg=mixedSlip.get(issueKey(r));
+  const meta=`<span class="slip-meta">${safeName(r.match_no)}<small>${safeName(r.kickoff.slice(5))}</small></span>`;
+  const teams=`<b>${safeName(r.home)} <em>VS</em> ${safeName(r.away)}</b>`;
+  if(!mixedEditing)return `<button class="slip-row" data-game="${index}" aria-pressed="${!!leg}" ${!leg&&mixedSlip.size>=5?"disabled":""}>
+    <span>${leg?"☑":"☐"}</span>${meta}${teams}<small>${safeName(r.league||"")}</small></button>`;
+  if(!leg)return "";
+  const extra=["hafu","ttg","crs"].map(m=>`<h4>${mixedBuilderMarkets[m]}</h4>${mixedGrid(r,m,leg)}`).join("");
+  return `<article class="slip-match" data-match-index="${index}">
+    <div class="slip-table"><small>${safeName(r.league||"")}</small>${teams}${meta}
+    <div>${mixedGrid(r,"had",leg)}${mixedGrid(r,"hhad",leg)}</div></div>
+    <div class="slip-bar"><small>${leg.picks.length?mixedBuilderMarkets[leg.m]+" · "+leg.picks.map(i=>mixedLabels[leg.m][i]).join(" / "):"待选"}</small>
+    <button data-more="${index}" aria-expanded="${leg.open}">${leg.open?"收起 ▴":"更多游戏 ▾"}</button></div>
+    ${leg.open?extra:""}</article>`;
+}
+function mixedQuote(){
+  const legs=[];
+  for(const r of mixedSlate){
+    const leg=mixedSlip.get(issueKey(r));
+    if(!leg?.picks.length)continue;
+    const options=mixedOptions(r,leg.m);
+    if(leg.picks.some(i=>options[i].blocked))continue;
+    legs.push({names:leg.picks.map(i=>options[i].label),prices:leg.picks.map(i=>options[i].price),
+      hit:r.replay?leg.picks.includes(actual):null,score:r.score,match_no:r.match_no});
+  }
+  const out=document.getElementById("mixedQuote");
+  if(legs.length!==mixedSlip.size || legs.length<2){
+    out.textContent="已选玩法 "+legs.length+" / "+mixedSlip.size+" 场";
+    return;
+  }
+  const count=legs.reduce((n,leg)=>n*leg.names.length,1);
+  const missing=legs.some(leg=>leg.prices.includes(null));
+  let text=legs.length+" 串 1 · "+count+" 注 · 模拟投入 "+money(count*2*mixedMultiple);
+  if(!missing && legs[0].hit!==null){
+    const gross=legs.every(l=>l.hit)?officialRound(oneBetPrize(legs.map(l=>l.winningPrice))*mixedMultiple):0;
+    text+=" · 模拟返奖 "+money(gross)+" · 盈亏 "+money(gross-count*2*mixedMultiple);
+  }else if(!missing){
+    const q=quoteLegs(legs,mixedMultiple);
+    text+=" · 命中参考返奖 "+money(q.lowest)+(q.lowest===q.highest?"":"–"+money(q.highest));
+  }else text+=" · 缺赔率，暂不算返奖";
+  out.textContent=text;
+  if(legs[0].hit!==null){
+    const result=document.createElement("p");
+    result.textContent="历史复盘 · "+legs.filter(l=>l.hit).length+"/"+legs.length+" 场命中 · "+(legs.every(l=>l.hit)?"组合命中":"组合未中")+"　"+legs.map(l=>l.match_no+" "+l.score+(l.hit?" ✓":" ×")).join("　");
+    out.append(result);
   }
 }
+function renderMixedBuilder(){
+  const day=goalDay.value;
+  if(day!==mixedFilter){mixedSlip.clear();mixedEditing=false;mixedFilter=day}
+  const live=new Map(saleRows().filter(openListed).map(r=>[issueKey(r),r]));
+  for(const r of board.goal_fixtures||[])if(openListed(r))live.set(issueKey(r),{...live.get(issueKey(r)),...r});
+  const replay=day.startsWith("history:");
+  mixedSlate=(replay?mixedArchive():[...live.values()]).filter(r=>!day||issueDate(r)===day.replace("history:",""))
+    .sort((a,b)=>issueKey(a).localeCompare(issueKey(b)));
+  for(const [key,leg] of mixedSlip){
+    if(!mixedSlate.some(r=>issueKey(r)===key && r.home===leg.home && r.away===leg.away && r.kickoff===leg.kickoff)){
+      mixedSlip.delete(key);mixedEditing=false;
+    }
+  }
+  const n=mixedSlip.size;
+  mixedBuilder.innerHTML=`<div class="slip-bar"><b>${replay?"历史复盘 · ":""}${mixedEditing?"② 选择玩法":"① 选择比赛"}</b>
+    <button data-action="clear">清空</button></div>
+    <div>${mixedSlate.map(mixedRow).join("")||"暂无可选比赛"}</div>
+    <div class="slip-bar slip-controls">${mixedEditing?`<button data-action="back">‹ 重选比赛</button>
+    <label>倍数 <input id="mixedTimes" type="number" min="1" max="999" value="${mixedMultiple}"></label>`:`<span>已选 ${n} 场 · 选 2–5 场</span>
+    <button data-action="next" ${n<2?"disabled":""}>下一步 · 选择玩法</button>`}</div>
+    ${mixedEditing?`<div id="mixedQuote" role="status"></div><small>每场限一种玩法，方向最多两项。按采集赔率模拟，— 表示缺赔率。</small>`:""}`;
+  if(mixedEditing)mixedQuote();
 
-const mixedLegFields = document.getElementById("mixedLegFields");
-mixedLegFields.addEventListener("change", event => {
-  const input = event.target.closest("select[data-field]");
-  if (!input) return;
-  const index = Number(input.closest("[data-leg]").dataset.leg);
-  const draft = mixedDraft[index];
-  Object.assign(draft,{match:input.value,market:"",picks:[],folded:false});
-  renderMixedBuilder(Number(document.getElementById("mixedSize").value));
-  mixedLegFields.querySelector(`[data-leg="${index}"] select`)?.focus({preventScroll:true});
+}
+mixedBuilder.addEventListener("input",e=>{
+  if(e.target.id!=="mixedTimes")return;
+  mixedMultiple=Math.max(1,Math.min(999,Math.floor(Number(e.target.value)||1)));
+  mixedQuote();
 });
-mixedLegFields.addEventListener("toggle",event=>{
-  if (event.target.matches("details")) mixedDraft[event.target.closest("[data-leg]").dataset.leg].folded=!event.target.open;
-},true);
-mixedLegFields.addEventListener("click", event => {
-  const button = event.target.closest("button[data-mixed-pick]");
-  if (!button) return;
-  const index = Number(button.closest("[data-leg]").dataset.leg);
-  const draft = mixedDraft[index];
-  if (button.disabled) return;
-  const market=button.dataset.market;
-  if (draft.market!==market) Object.assign(draft,{market,picks:[]});
-  const pick = Number(button.dataset.mixedPick);
-  if (draft.picks.includes(pick)) draft.picks = draft.picks.filter(value => value !== pick);
-  else if (draft.market !== "had" || draft.picks.length < 2) draft.picks.push(pick);
-  renderMixedBuilder(Number(document.getElementById("mixedSize").value));
-  mixedLegFields.querySelector(`[data-leg="${index}"] [data-market="${market}"][data-mixed-pick="${pick}"]`)?.focus({preventScroll:true});
+mixedBuilder.addEventListener("change",e=>{if(e.target.id==="mixedTimes")e.target.value=mixedMultiple});
+mixedBuilder.addEventListener("click",e=>{
+  const button=e.target.closest("button");
+  if(!button||button.disabled)return;
+  const d=button.dataset;
+  if(d.action==="next" && mixedSlip.size>=2)mixedEditing=true;
+  if(d.action==="back")mixedEditing=false;
+  if(d.action==="clear"){mixedSlip.clear();mixedEditing=false;mixedMultiple=1}
+  if(d.game!=null){
+    const r=mixedSlate[d.game], key=issueKey(r);
+    if(mixedSlip.has(key))mixedSlip.delete(key);
+    else if(mixedSlip.size<5)mixedSlip.set(key,{home:r.home,away:r.away,kickoff:r.kickoff,m:"",picks:[],open:false});
+  }
+  const index=button.closest("[data-match-index]")?.dataset.matchIndex;
+  if(index!=null){
+    const leg=mixedSlip.get(issueKey(mixedSlate[index]));
+    if(d.more!=null)leg.open=!leg.open;
+    if(d.play){
+      if(leg.m!==d.play){leg.m=d.play;leg.picks=[]}
+      const i=Number(d.choice);
+      if(leg.picks.includes(i))leg.picks=leg.picks.filter(x=>x!==i);
+      else if(!["had","hhad"].includes(leg.m)||leg.picks.length<2)leg.picks.push(i);
+    }
+  }
+  renderMixedRecommendations();
+  if(d.action)mixedBuilder.scrollIntoView({block:"start"});
+  const target=d.play?`[data-match-index="${index}"] [data-play="${d.play}"][data-choice="${d.choice}"]`:d.more!=null?`[data-more="${index}"]`:d.game!=null?`[data-game="${d.game}"]`:null;
+  if(target)mixedBuilder.querySelector(target)?.focus({preventScroll:true});
 });
 
 function renderMixedRecommendations() {
-  const size = Number(document.getElementById("mixedSize").value);
-  renderMixedBuilder(size);
+  renderMixedBuilder();
+  const size=Math.max(2,mixedSlip.size);
+  document.getElementById("mixedSuggestions").parentElement.hidden=goalDay.value.startsWith("history:");
   const tickets = (board.mixed_recommendations || []).filter(row=>
     row.size===size && (!goalDay.value || row.day===goalDay.value)
     && row.legs.every(onHome));
@@ -1729,4 +1809,3 @@ document.querySelectorAll("[data-market-view]").forEach(button=>button.addEventL
   });
   renderGoals();
 }));
-document.getElementById("mixedSize").onchange = renderMixedRecommendations;

@@ -1823,6 +1823,30 @@ def record_draws(history, rows):
             by_key[key]["api_fixture_id"] = row["api_fixture_id"]
 
 
+def capture_slip_prices(history, board, now):
+    """Keep the first available pre-kickoff quotes for manual replay."""
+    def identity(row):
+        return tuple(row.get(k) for k in ("kickoff", "match_no", "home", "away"))
+
+    draws = {identity(r): r for r in history.get("draws", [])}
+    for group in ("board", "primary", "secondary", "goal_fixtures"):
+        for row in board.get(group) or []:
+            record = draws.get(identity(row))
+            if not record or record.get("result") or record.get("void") or row.get("started"):
+                continue
+            if not kickoff_at(row) or match_started(row, now):
+                continue
+            if row.get("league") and not record.get("league"):
+                record["league"] = row["league"]
+            if row.get("odds") and not record.get("odds"):
+                record["odds"] = dict(row["odds"])
+                record["handicap"] = row.get("handicap")
+                record["odds_at"] = now.isoformat()
+            for code, pool in (row.get("lottery_pools") or {}).items():
+                if pool.get("combo") and pool.get("prices"):
+                    record.setdefault("lottery_pools", {}).setdefault(code, dict(pool, at=now.isoformat()))
+
+
 def update_health(board, old, count, sources):
     failures = [str(v.get("message", "")) for v in sources.values() if not v.get("ok")]
     message = " ".join(failures).lower()
@@ -2586,6 +2610,7 @@ def main():
     if lottery:
         goals.publish(board_doc,pools)
         if not sources["lottery"].get("cached"):
+            capture_slip_prices(history, board_doc, now_cst())
             mixed_replay.capture(board_doc,history,now_cst())
         if not sources["lottery"].get("cached"):
             validation.lock_markets(history,board_doc,now_cst())
