@@ -884,6 +884,10 @@ function renderRate() {
     const mixed=board.mixed_rates?.[size];
     cards.push(["混合 "+label,mixed?.[0]||0,mixed?.[1]||0,"组"]);
   }
+  for (const [width, label] of [["1","比分首选"],["3","比分前三"]]) {
+    const row = board.score_replay?.[width];
+    cards.push([label,row?.hits || 0,row?.settled || 0,"场"]);
+  }
   const voided = all.filter(row=>row.void).length;
   document.getElementById("saleSummary").textContent =
     `体彩开售 ${all.length} 场 · 已有赛果 ${settled.length} 场 · 待赛果 ${all.length-settled.length-voided} 场 · 作废 ${voided} 场`;
@@ -1280,6 +1284,8 @@ function renderGoals(){
   const line = view === "line";
   const mixed = view === "mixed";
   const title = line ? "让球" : "进球数";
+  document.getElementById("scoreOverview").hidden = !scores;
+  if (scores) document.getElementById("scoreOverview").innerHTML = scoreReplaySummary(false);
   document.getElementById("mixedRecommendations").hidden=!mixed;
   document.getElementById("marketCards").hidden=mixed;
 
@@ -1397,7 +1403,21 @@ function renderValidation(){
 const mixedMarketNames = {had:"胜平负", hhad:"让球胜平负", ttg:"总进球"};
 let mixedScope = "listed";
 
+function scoreReplaySummary(simulate) {
+  const items = [["1", "首选比分"], ["3", "前三比分"]];
+  return `<h3>${simulate ? "比分自动模拟" : "比分命中率"} · 近 15 日</h3>` + items.map(([width, label]) => {
+    const row = board.score_replay?.[width];
+    if (!simulate) {
+      const rate = row?.settled ? `${row.hits}/${row.settled} · ${(100 * row.hits / row.settled).toFixed(1)}%` : "暂无已结算预测";
+      return `<p>${label}　<b>${rate}</b>　待赛果 ${row?.pending || 0} 场</p>`;
+    }
+    if (!row?.simulated) return `<p>${label}　暂无已结算模拟</p>`;
+    const profit = row.payout - row.cost;
+    return `<p>${label}　已结算 ${row.simulated} 场 · 投入 ${money(row.cost)} · 返奖 ${money(row.payout)} · 净盈亏 ${signedMoney(profit)} · 收益率 ${(100 * profit / row.cost).toFixed(1)}%</p>`;
+  }).join("") + (simulate ? "<small>各策略每场模拟 100 元，前三项均分。使用赛前保存的体彩单关赔率，税前结算。</small>" : "");
+}
 function renderMixedResults() {
+  document.getElementById("scoreSimulation").innerHTML = scoreReplaySummary(true);
   const group = board.mixed_replay?.[mixedScope];
   document.getElementById("mixedCoverage").textContent =
     `已记录 ${group?.fixtures || 0} 场 · 有体彩赔率及模型方向 ${group?.priced || 0} 场`;

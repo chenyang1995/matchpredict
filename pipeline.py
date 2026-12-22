@@ -12,6 +12,7 @@ import comparison
 import validation
 from statistics import mean
 import match_analysis
+import score_replay
 import mixed_replay
 import goals
 import math
@@ -2052,6 +2053,7 @@ def settle_only():
     history["search"] = build_search.record_current(board_doc, history)
     mixed_replay.lock_recommendations(board_doc,history,now_cst())
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
+    board_doc["score_replay"] = score_replay.report(history, now_cst())
     board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
@@ -2587,6 +2589,7 @@ def main():
             mixed_replay.capture(board_doc,history,now_cst())
         if not sources["lottery"].get("cached"):
             validation.lock_markets(history,board_doc,now_cst())
+            score_replay.lock(history, board_doc, pools, now_cst())
     elif previous_board.get("goal_fixtures"):
         board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
@@ -2594,6 +2597,7 @@ def main():
     history["search"] = build_search.record_current(board_doc, history)
     mixed_replay.lock_recommendations(board_doc,history,now_cst())
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
+    board_doc["score_replay"] = score_replay.report(history, now_cst())
     board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)

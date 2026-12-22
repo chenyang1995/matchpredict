@@ -62,7 +62,7 @@ def build(rows, official):
 
 def fetch_pools(request):
     pools={}
-    for code in ("ttg","hhad","had"):
+    for code in ("ttg","hhad","had","crs"):
         try:
             status,_,raw=request(URL.replace("=ttg","="+code),headers={"User-Agent":"Mozilla/5.0","Referer":"https://www.sporttery.cn/"},timeout=8)
             if status==200:
@@ -94,7 +94,7 @@ def merge(rows,pools):
                     "single":False,"cutoff":"","fixture_id":"jc-"+str(game["match_id"] or key(game)),
                     "handicap":"","odds":dict.fromkeys(("home","draw","away","handicap_home","handicap_draw","handicap_away"))}
             r=by[key(game)]
-            if code=="ttg":
+            if code in ("ttg","crs"):
                 continue
             raw=game[code]
             prefix="handicap_" if code=="hhad" else ""
