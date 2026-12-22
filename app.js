@@ -911,30 +911,45 @@ function renderRate() {
   }
   const archive = archiveListed();
   const tickets = archiveParlays().filter(row=>recentDate(recordKey(row),15));
-  const cards = [
-    ["单向",single.filter(row=>row.single===row.result).length,single.length,"场"],
-    ["双向",dual.filter(row=>row.dual.includes(row.result)).length,dual.length,"场"],
-    ["进球数区间",...goalCounts,"场"],
-    ["让球胜平负",...lineCounts,"场"]
+  const matchRates = [
+    ["单向",single.filter(row=>row.single===row.result).length,single.length],
+    ["双向",dual.filter(row=>row.dual.includes(row.result)).length,dual.length],
+    ["进球数区间",...goalCounts],
   ];
+  for (const [width, label] of [["1","比分首选"],["3","比分前三"]]) {
+    const row = board.score_replay?.[width];
+    matchRates.push([label,row?.hits || 0,row?.settled || 0]);
+  }
+  matchRates.push(["让球胜平负",...lineCounts]);
+  const comboRates = [];
   for (const size of [2,3,4]) {
     const label = size+"串1";
     const pairs = tickets.filter(row=>(row.kind || "2串1")===label)
       .map(row=>settleTicket(row,archive)).filter(row=>row.settled);
-    cards.push([label,pairs.filter(row=>row.hit).length,pairs.length,"组"]);
-    const mixed=board.mixed_rates?.[size];
-    cards.push(["混合 "+label,mixed?.[0]||0,mixed?.[1]||0,"组"]);
-  }
-  for (const [width, label] of [["1","比分首选"],["3","比分前三"]]) {
-    const row = board.score_replay?.[width];
-    cards.push([label,row?.hits || 0,row?.settled || 0,"场"]);
+    comboRates.push([label,pairs.filter(row=>row.hit).length,pairs.length]);
+    const mixed = board.mixed_rates?.[size];
+    comboRates.push(["混合 "+label,mixed?.[0] || 0,mixed?.[1] || 0]);
   }
   const voided = all.filter(row=>row.void).length;
-  document.getElementById("saleSummary").textContent =
-    `体彩开售 ${all.length} 场 · 已有赛果 ${settled.length} 场 · 待赛果 ${all.length-settled.length-voided} 场 · 作废 ${voided} 场`;
-  document.getElementById("rateCards").innerHTML = cards.map(([label,hits,count,unit])=>
-    `<article class="rate-card"><span>${label}</span><strong>${count?(100*hits/count).toFixed(1)+"%":"—"}</strong>
-      <small>命中 ${hits} / 已结算 ${count} ${unit}</small></article>`).join("");
+  const summary = [
+    ["体彩开售", all.length],
+    ["已有赛果", settled.length],
+    ["待赛果", all.length - settled.length - voided],
+    ["作废", voided],
+  ];
+  document.getElementById("saleSummary").innerHTML = summary.map(([label, value]) =>
+    `<div><dt>${label}</dt><dd>${value}<small> 场</small></dd></div>`).join("");
+  const rateGroup = (title, rows, unit) => `<section class="rate-group">
+    <h4>${title}</h4><div class="rate-grid">${rows.map(([label,hits,count]) => {
+      const rate = count ? (100 * hits / count).toFixed(1) : null;
+      return `<article class="rate-card">
+        <span>${label}</span><strong>${rate === null ? "—" : rate + "%"}</strong>
+        <span class="rate-meter" aria-hidden="true"><i style="width:${rate || 0}%"></i></span>
+        <small>命中 ${hits} / 已结算 ${count} ${unit}</small>
+      </article>`;
+    }).join("")}</div></section>`;
+  document.getElementById("rateCards").innerHTML =
+    rateGroup("单场预测", matchRates, "场") + rateGroup("串关组合", comboRates, "组");
   renderMarketArchive();
   renderMixedResults();
   renderValidation();

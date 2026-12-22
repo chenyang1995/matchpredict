@@ -188,9 +188,21 @@ body :is(#saleList,#primary) .featured-footer .resultmark {flex-direction:row;mi
 
 #rateDashboard {margin:14px 0}
 #rateDashboard p {color:var(--soft);font-size:13px}
-#rateCards {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.rate-card {padding:12px;border:1px solid var(--line);border-radius:10px;display:grid;gap:4px;background:var(--tile)}
-.rate-card strong {font-size:24px;color:var(--gold)}
+#saleSummary {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+#saleSummary > div {padding:8px 9px;border:1px solid var(--line);border-radius:13px;background:var(--tile)}
+#saleSummary dt {color:var(--soft);font-size:11px}
+#saleSummary dd {margin:0;font-size:20px;font-weight:700;line-height:1.25}
+#saleSummary dd small {font-size:11px;font-weight:400;color:var(--soft)}
+#rateCards {display:grid;grid-template-columns:1fr;gap:10px}
+.rate-group {min-width:0;padding:9px;border:1px solid var(--line);border-radius:17px}
+.rate-group h4 {margin:0 0 7px;font-size:14px}
+.rate-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.rate-meter {display:block;height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.rate-meter i {display:block;height:100%;border-radius:inherit;background:var(--gold)}
+@media(min-width:760px) {#rateCards {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1120px) {.rate-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rate-card {padding:9px;border:1px solid var(--line);border-radius:12px;display:grid;gap:4px;background:var(--tile)}
+.rate-card strong {font-size:21px;line-height:1.15;color:var(--gold)}
 .rate-card small {color:var(--soft)}
 .draw-badge {width:fit-content;max-width:100%;margin-block:3px}
 
@@ -316,7 +328,7 @@ body h2,body h3,.score-teams strong {
   letter-spacing:-.013em;
   line-height:1.3;
 }
-body :is(.sheet,.schedule,#todayPage,#goalsList,.mixed-ticket,.rate-card) {
+body :is(.sheet,.schedule,#todayPage,#goalsList,.mixed-ticket) {
   border-radius:22px;
 }
 body :is(#saleList,#primary) .compact.featured-fixture {
