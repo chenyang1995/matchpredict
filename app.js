@@ -361,6 +361,11 @@ function legChoice(row) {
   return { names: [single, cover], dual: true };
 }
 function legOdds(row, names) {
+  if (row.extraPlay) {
+    const offer = row.lottery_pools?.[row.extraPlay];
+    const labels = extraPlayLabels(row, row.extraPlay);
+    return names.map(name => offer?.combo ? offer.prices[labels.indexOf(name)] || 0 : 0);
+  }
   const map = { "主胜": "home", "平": "draw", "客胜": "away" };
   return names.map((name) => Number((row.odds || {})[(row.useLine?"handicap_":"")+map[name]]) || 0);
 }
@@ -407,7 +412,7 @@ function comboGroupCard(group){
   const q=quoteCombination(group,multiple);
   const lines=q.legs.map(({row,names,prices})=>{
     const options=names.map((name,i)=>name+" "+(prices[i]?prices[i].toFixed(2):"—")).join(" / ");
-    return `<div class="combo-leg"><span><small>${row.match_no} · ${row.league} · ${row.kickoff.slice(5)}</small><b>${row.home} vs ${row.away}</b></span><strong>${row.useLine?"让球 "+row.handicap+" · ":""}${options}</strong></div>`;
+    return `<div class="combo-leg"><span><small>${row.match_no} · ${row.league} · ${row.kickoff.slice(5)}</small><b>${row.home} vs ${row.away}</b></span><strong>${row.extraPlay ? (row.extraPlay === "crs" ? "比分 · " : "总进球 · ") : row.useLine ? "让球 "+row.handicap+" · " : ""}${options}</strong></div>`;
   }).join("");
   const range=(lo,hi,format)=>format(lo)+(lo===hi?"":" 至 "+format(hi));
   let summary="缺少对应玩法赔率，暂无法计算。";
@@ -436,8 +441,10 @@ const choicesByGame=new Map();
 function gameState(row){
   const key=comboKey(row);
   if(!choicesByGame.has(key)){
-    const useLine=!(row.odds?.home>1);
-    choicesByGame.set(key,{useLine,choices:useLine?[]:[...legChoice(row).names]});
+    const useLine = !(row.odds?.home > 1) && row.odds?.handicap_home > 1;
+    const extraPlay = !(row.odds?.home > 1) && !useLine
+      ? ["crs","ttg"].find(code => row.lottery_pools?.[code]?.combo) : null;
+    choicesByGame.set(key,{useLine,extraPlay,choices:useLine || extraPlay ? [] : [...legChoice(row).names]});
   }
   return choicesByGame.get(key);
 }
@@ -447,39 +454,64 @@ function selectedGames() {
     return {...r,...gameState(r)};
   });
 }
-function showChoices(input){
-  const row=comboPool[input.value], state=gameState(row);
-  const root=input.closest(".selection");
-  const editor=root.querySelector(".choice-editor");
-  editor.hidden=!input.checked;
-  const plain=legOdds(row,results3), line=legOdds({...row,useLine:true},results3);
-  const available=line.every(n=>n>1) && /^[+-]?\d+$/.test(row.handicap);
-  const prices=state.useLine?line:plain;
-  root.querySelector("label b").textContent=(state.useLine?"让 "+row.handicap+" ":"")+(state.choices.join("或")||"待选");
-  root.querySelector(".small-sp").textContent=(state.useLine?"让球":"胜平负")+"　"+prices.map(x=>x||"—").join(" / ");
-  if(editor.hidden)return;
-  editor.innerHTML=`<div><button type="button" data-play="0" aria-pressed="${!state.useLine}" ${plain.every(x=>x>1)?"":"disabled"}>胜平负</button>
-    <button type="button" data-play="1" aria-pressed="${state.useLine}" ${available?"":"disabled"}>让球 ${available?row.handicap:"暂缺"}</button></div>
-    <div>${results3.map((name,i)=>`<button type="button" data-pick="${i}" aria-pressed="${state.choices.includes(name)}" ${prices[i]>1?"":"disabled"}>${state.useLine?["让胜","让平","让负"][i]:name} <small>${prices[i]||"—"}</small></button>`).join("")}</div>`;
+function extraPlayLabels(row, market) {
+  const offer = row.lottery_pools?.[market];
+  return offer?.labels || (market === "ttg" ? Array.from({length:8}, (_, i) => i === 7 ? "7+ 球" : i + " 球") : []);
 }
-comboList.addEventListener("click",e=>{
-  const b=e.target.closest("button");
-  if(!b)return;
-  const input=b.closest(".selection").querySelector("input");
-  const row=comboPool[input.value], state=gameState(row);
-  if(b.dataset.play!=null){
-    const useLine=b.dataset.play==="1";
-    if(state.useLine!==useLine){
-      state.useLine=useLine;
-      state.choices=useLine?[]:[...legChoice(row).names];
+function comboPlayOptions(row, play) {
+  if (play === "crs" || play === "ttg") {
+    const names = extraPlayLabels(row, play);
+    return {names, prices:legOdds({...row,extraPlay:play},names)};
+  }
+  return {
+    names:results3,
+    prices:legOdds({...row,useLine:play === "1"},results3),
+  };
+}
+function showChoices(input) {
+  const row = comboPool[input.value], state = gameState(row);
+  const root = input.closest(".selection");
+  const editor = root.querySelector(".choice-editor");
+  editor.hidden = !input.checked;
+  const play = state.extraPlay || (state.useLine ? "1" : "0");
+  const {names, prices} = comboPlayOptions(row, play);
+  const labels = {"0":"胜平负", "1": "让球 " + (row.handicap || "暂缺"), crs:"比分", ttg:"总进球"};
+  root.querySelector("label b").textContent = (state.useLine || state.extraPlay ? labels[play] + " · " : "") + (state.choices.join("或") || "待选");
+  root.querySelector(".small-sp").textContent = labels[play] + "　" +
+    (state.extraPlay ? state.choices.map(name => name + " @" + legOdds({...row,...state}, [name])[0]).join(" / ") : prices.map(price => price || "—").join(" / "));
+  if (editor.hidden) return;
+  const buttons = Object.entries(labels).map(([key, label]) => {
+    const published = comboPlayOptions(row,key).prices;
+    const valid = ["crs","ttg"].includes(key) ? published.some(price => price > 1)
+      : published.every(price => price > 1) && (key !== "1" || /^[+-]?\d+$/.test(row.handicap));
+    return `<button type="button" data-play="${key}" aria-pressed="${key === play}" ${valid ? "" : "disabled"}>${safeName(label)}</button>`;
+  }).join("");
+  const picks = names.map((name,i) => `<button type="button" data-pick="${i}" aria-pressed="${state.choices.includes(name)}" ${prices[i]>1 ? "" : "disabled"}>${safeName(state.useLine ? ["让胜","让平","让负"][i] : name)} <small>${prices[i] || "—"}</small></button>`).join("");
+  editor.innerHTML = `<div class="choice-markets">${buttons}</div><div class="${state.extraPlay ? "choice-extra" : ""}">${picks}</div>`;
+}
+comboList.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const root = button.closest(".selection");
+  const input = root.querySelector("input");
+  const row = comboPool[input.value], state = gameState(row);
+  const previous = state.extraPlay || (state.useLine ? "1" : "0");
+  if (button.dataset.play != null) {
+    const play = button.dataset.play;
+    if (previous !== play) {
+      state.useLine = play === "1";
+      state.extraPlay = ["crs","ttg"].includes(play) ? play : null;
+      state.choices = play === "0" ? [...legChoice(row).names] : [];
     }
-  }else{
-    const name=results3[Number(b.dataset.pick)];
-    state.choices=state.choices.includes(name)?state.choices.filter(x=>x!==name):[...state.choices,name];
+  } else {
+    const name = comboPlayOptions(row, previous).names[Number(button.dataset.pick)];
+    if (state.choices.includes(name)) state.choices = state.choices.filter(item => item !== name);
+    else if (!state.extraPlay || state.choices.length < 2) state.choices = [...state.choices,name];
   }
   showChoices(input);
   updateComboSelection();
-  input.closest(".selection").querySelector(b.dataset.play!=null?`[data-play="${b.dataset.play}"]`:`[data-pick="${b.dataset.pick}"]`)?.focus({preventScroll:true});
+  const refocus = button.dataset.play != null ? `[data-play="${button.dataset.play}"]` : `[data-pick="${button.dataset.pick}"]`;
+  root.querySelector(refocus)?.focus({preventScroll:true});
 });
 function validGroup(group){
   return group.length>=2 && group.length<=8 && group.every(r=>openListed(r) && r.choices.length>0 &&
@@ -505,10 +537,19 @@ function setComboSelection(keys) {
 }
 function renderCombos() {
   const ranked=fullListing().filter(openListed);
-  const rows = [...ranked,...saleRows().filter(r=>openListed(r)&&!ranked.includes(r)&&(r.odds?.home>1||r.odds?.handicap_home>1))];
+  const offered = new Map((board.goal_fixtures || []).map(row => [issueKey(row),row.lottery_pools]));
+  const rowsByMatch = new Map();
+  for (const row of [...ranked,...saleRows(),...(board.goal_fixtures || [])]) {
+    if (!openListed(row) || rowsByMatch.has(issueKey(row))) continue;
+    const lottery_pools = offered.get(issueKey(row));
+    const extra = ["crs","ttg"].some(code => lottery_pools?.[code]?.combo && lottery_pools[code].prices.some(price => price > 1));
+    if (ranked.includes(row) || row.odds?.home > 1 || row.odds?.handicap_home > 1 || extra)
+      rowsByMatch.set(issueKey(row), {...row,lottery_pools,comboRanked:ranked.includes(row)});
+  }
+  const rows = [...rowsByMatch.values()];
   // Keep the checked rows, keyboard focus and scroll position during timer refreshes.
   const signature = JSON.stringify(rows.map(r => [
-    comboKey(r), r.handicap, r.league, r.confidence, r.single_rate, legChoice(r).names, r.odds
+    comboKey(r), r.handicap, r.league, r.confidence, r.single_rate, legChoice(r).names, r.odds, r.lottery_pools
   ]));
   if (signature === comboSignature) return;
   const keys = new Set(selectedGames().map(comboKey));
@@ -522,7 +563,7 @@ function renderCombos() {
   comboPool = rows;
   comboList.innerHTML = rows.map((r,i) => `<div class="selection"><label>
     <input type="checkbox" value="${i}">
-    <span><small>${r.match_no} · ${r.league} · ${r.kickoff.slice(5)} ${ranked.includes(r)?" · 上榜":""}</small>
+    <span><small>${r.match_no} · ${r.league} · ${r.kickoff.slice(5)} ${r.comboRanked?" · 上榜":""}</small>
       <strong>${r.home} <em>vs</em> ${r.away}</strong><small class="small-sp"></small></span><b></b>
   </label><div class="choice-editor" hidden></div></div>`).join("") || "暂无未开赛的上榜比赛";
   setComboSelection(keys);
@@ -1304,6 +1345,53 @@ function listedGoalDetail(row) {
     ${market?.goal_reason ? `<p>${safeName(market.goal_reason)}</p>` : ""}`;
 }
 
+function handicapScenarios(line) {
+  const threshold = -line;
+  if (threshold > 0) {
+    return [
+      `主队至少净胜 ${threshold + 1} 球`,
+      `主队恰好净胜 ${threshold} 球`,
+      threshold === 1 ? "主队踢平或输球" : `主队最多净胜 ${threshold - 1} 球，或踢平、输球`,
+    ];
+  }
+  if (threshold < 0) {
+    const cushion = -threshold;
+    return [
+      cushion === 1 ? "主队赢球或踢平" : `主队赢球、踢平，或最多净负 ${cushion - 1} 球`,
+      `主队恰好净负 ${cushion} 球`,
+      `主队至少净负 ${cushion + 1} 球`,
+    ];
+  }
+  return ["主队赢球", "两队踢平", "主队输球"];
+}
+
+function handicapAnalysis(row, tip) {
+  const market = row.lottery_pools?.hhad;
+  const raw = tip?.value ?? market?.line ?? row.handicap;
+  if (!/^[+-]?\d+$/.test(String(raw ?? ""))) {
+    return "<p>暂无确认的让球数，无法判断让胜、让平或让负。</p>";
+  }
+  const line = Number(raw);
+  const scenarios = handicapScenarios(line);
+  const names = ["让胜","让平","让负"];
+  const odds = market && Number(market.line) === line ? market.prices : [];
+  const title = line < 0 ? `主队让 ${-line} 球` : line > 0 ? `主队受让 ${line} 球` : "主队让球数为 0";
+  const model = tip ? `<p><b>模型首选 ${names[tip.pick]} · ${tip.prob[tip.pick]}%</b>，比第二方向高 ${tip.gap} 个百分点。</p>`
+    : "<p>模型数据待补，暂不给方向。</p>";
+  return `<div class="handicap-analysis">
+    <p><b>让球分析 · ${title}</b>（常规时间）</p>
+    ${model}
+    <div class="handicap-outcomes">${scenarios.map((scenario, i) => {
+      const price = odds[i];
+      return `<div><strong>${names[i]}${tip?.pick === i ? " · 首选" : ""}</strong>
+        <span>${scenario}</span>
+        <small>模型 ${tip?.prob?.[i] != null ? tip.prob[i] + "%" : "待补"}
+        · 体彩赔率 ${price > 1 ? price.toFixed(2) + " · 保本 " + (100/price).toFixed(1) + "%" : "待同步"}</small></div>`;
+    }).join("")}</div>
+    <p>${safeName(tip ? handicapNotice(row) : row.line_reason || "资料待补")}</p>
+  </div>`;
+}
+
 function renderGoals(){
   const page = document.querySelector(".nav button.active")?.dataset.page;
   const view = page === "scores" ? predictionView : marketKind;
@@ -1354,16 +1442,15 @@ function renderGoals(){
       </article>`;
     }
     const reason = r.line_reason || "资料待补";
-    let choices = `<span>${reason}</span>`, detail = "";
+    let choices = `<span>${safeName(reason)}</span>`;
     if(line&&tip){
       const names=["让胜","让平","让负"],signed=tip.value>0?"+"+tip.value:tip.value;
       choices=`<b>主 ${signed} · ${names[tip.pick]} ${tip.prob[tip.pick]}%</b><span>领先 ${tip.gap} 个百分点</span>`;
       choices += `<small class="line-notice">${handicapNotice(r)}</small>`;
-      detail=`<div class="linePrices">${names.map((n,i)=>`<span>${n}　${tip.prob[i]}%<br>赔率 ${tip.prices[i]??"—"}</span>`).join("")}</div>`;
     }
     return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
       ${compactSummary({...r,confidence:null},ranked(r),choices)}
-      <div class="explanation">${r.kickoff}　${r.league||""}　${reason}${detail}</div></details>`;
+      <div class="explanation">${handicapAnalysis(r,tip)}</div></details>`;
   }).join("")||(group.length?"当前没有上榜场次":"暂无待开赛场次");
 }
 

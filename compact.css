@@ -381,3 +381,12 @@ body .nav button.active::before {
   .mixed-leg-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
   .mixed-leg-fields label:first-of-type {grid-column:1/-1}
 }
+
+.days button[aria-pressed=true] > b {background:none}
+.choice-editor > .choice-extra {display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));max-height:230px;overflow:auto}
+.choice-editor > .choice-markets {flex-wrap:wrap}
+.choice-markets button {min-width:62px}
+.handicap-outcomes {display:grid;grid-template-columns:repeat(auto-fit,minmax(139px,1fr));gap:8px}
+.handicap-outcomes > div {display:grid;gap:3px;padding:9px;background:var(--tile);border-radius:12px}
+.handicap-outcomes small {color:var(--soft)}
+.handicap-analysis > p {margin:6px 0}
