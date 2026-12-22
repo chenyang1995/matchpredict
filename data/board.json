@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-22T11:06:24+08:00",
-  "beijing_now": "2026-12-22 11:06",
+  "updated_at": "2026-12-22T11:50:25+08:00",
+  "beijing_now": "2026-12-22 11:50",
   "on_sale_count": 0,
   "listed_count": 0,
   "sale_dates": [
@@ -17162,9 +17162,9 @@
     ]
   },
   "quota": {
-    "spent": 4,
+    "spent": 0,
     "results": 0,
-    "remaining": 7484,
+    "remaining": null,
     "limited": false,
     "day": "2026-12-22",
     "today": 184,
