@@ -7,21 +7,11 @@
 <link rel="stylesheet" href="styles.css?v=113">
 <meta name="theme-color" content="#09111d">
 <script>
-  (() => {
-    const themes = ["amber", "lime", "crimson"];
-    const hour = 3600000;
-    let nextSwitch;
-    function applyTheme() {
-      clearTimeout(nextSwitch);
-      const beijingTime = Date.now() + 8 * hour;
-      const theme = themes[Math.floor(beijingTime / hour) % themes.length];
-      document.documentElement.dataset.theme = theme;
-      nextSwitch = setTimeout(applyTheme, hour - beijingTime % hour);
-    }
-    applyTheme();
-    document.addEventListener("visibilitychange", applyTheme);
-    window.addEventListener("pageshow", applyTheme);
-  })();
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("mp-scan-theme") || "amber";
+  } catch {
+    document.documentElement.dataset.theme = "amber";
+  }
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
 <link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=133"></head>
@@ -171,6 +161,6 @@
   </section>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=133"></script>
+<script src="app.js?v=134"></script>
 </body>
 </html>

@@ -1126,11 +1126,23 @@ function fetchGithubJson(name) {
 function fetchLocalJson(name) {
   return fetch(`data/${name}?t=${Date.now()}`, { cache: "no-store" }).then((res) => res.ok ? res.json() : null).catch(() => null);
 }
+function applyScanTheme(data) {
+  const themes = ["amber", "lime", "crimson"];
+  const theme = themes[(data.scan_number ?? 0) % themes.length];
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem("mp-scan-theme", theme);
+  } catch {
+    // Storage can be disabled in private browsing.
+  }
+}
+
 function loadBoard() {
   return Promise.all([fetchGithubJson("board.json").catch(() => fetchLocalJson("board.json")), fetchLocalJson("recovered-parlays.json"), fetchGithubJson("history.json").catch(() => fetchLocalJson("history.json")), fetchLocalJson("match-search.json")]).then(([data, tickets, history, searchRows]) => {
     if (!data || (!history && storedHistory)) throw new Error("刷新未完成");
     if (board.beijing_now && board.beijing_now > data.beijing_now) return;
     board = data;
+    applyScanTheme(board);
     showQuota(data.quota);
     recoveredParlays = Array.isArray(tickets) ? tickets : [];
     storedHistory = history && (history.listed || history.primary || history.parlays) ? history : null;
@@ -1149,6 +1161,7 @@ async function refreshResults() {
   const [history,latest]=await Promise.all(["history.json","board.json"].map(n=>fetchGithubJson(n).catch(()=>null)));
   if(latest?.updated_at && latest.updated_at>board.updated_at){
     board=latest;
+    applyScanTheme(board);
     renderRefresh(board.beijing_now);
     showQuota(board.quota);
   }

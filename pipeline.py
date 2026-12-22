@@ -2323,6 +2323,7 @@ def main():
 
     published = history_public(history, ledger)
     board_doc = {
+        "scan_number": previous_board.get("scan_number", 0) + 1,
         "ok": True,
         "updated_at": iso(now_cst()),
         "beijing_now": now_cst().strftime("%Y-%m-%d %H:%M"),
