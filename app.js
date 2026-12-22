@@ -163,7 +163,7 @@ function fixtureLine(r,on,listed=false) {
     ? '<small class="lottery-single" title="体彩胜平负支持单场投注">体彩单关</small>'
     : "";
   return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}${featured?" featured-fixture":""}">
-    ${featured ? rankedSummary(r, choices, drawBadge, singleBadge) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"",singleBadge,drawBadge)}
+    ${featured ? rankedSummary(r, pick, drawBadge, singleBadge) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"",singleBadge,drawBadge)}
     <div class="explanation">
       <p>${r.kickoff}　${r.league||""}　${r.score||""} ${r.result||""}　${on?"上榜":"未上榜"}</p>
       <p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?r.why_out||r.reason||"当时未保存理由":reason}</p>
@@ -192,7 +192,7 @@ function handicapNotice(row) {
   if (probability * price <= 100) return skip("模型概率未超过保本概率");
   return `让球仅供模拟 · ${["让胜","让平","让负"][index]} ${probability}% · 保本概率 ${(100 / price).toFixed(1)}%`;
 }
-function rankedSummary(row, choices, drawBadge, singleBadge="") {
+function rankedSummary(row, pick, drawBadge, singleBadge="") {
   const odds = row.odds || {};
   const labels = [["主","home"],["平","draw"],["客","away"]];
   const handicap = row.handicap && labels.some(([,key])=>odds["handicap_"+key] != null);
@@ -209,7 +209,11 @@ function rankedSummary(row, choices, drawBadge, singleBadge="") {
         <span>${labels.map(([label,key])=>`<span>${{主:"让胜",平:"让平",客:"让负"}[label]} <b>${price(odds["handicap_"+key])}</b></span>`).join("")}</span></span>` : ""}
     ${handicap ? `<small class="line-notice">${handicapNotice(row)}</small>` : ""}
     ${drawBadge}
-    <span class="featured-footer"><span class="compactpick">${choices}</span><span class="resultmark">${row.confidence!=null?row.confidence+"分":""} <span class="star">★ 上榜</span></span></span>
+    <span class="featured-footer">
+      <span class="rank-score"><span>★ 上榜</span><b>${row.confidence ?? "—"}<small> 分</small></b></span>
+      <span class="rank-pair">双向<b>${row.pick?.length===2 ? row.pick.join(" / ") : "—"}</b>${row.dual_rate!=null ? row.dual_rate+"%" : ""}</span>
+      <span class="rank-pick"><span>单向 · ${pick || "待定"}</span><b>${row.single_rate!=null ? row.single_rate+"%" : "—"}</b></span>
+    </span>
   </summary>`;
 }
 function compactSummary(r,on,choices,state="",singleBadge="",drawBadge=""){
@@ -308,8 +312,12 @@ function renderResults(){
   const days=[...new Set(rows.map(issueDate))].filter(day=>recentDate(day)).sort().reverse(), prev=resultDay.value;
   resultDay.replaceChildren(...days.map(d=>new Option(d,d)));
   if(days.includes(prev))resultDay.value=prev;
-  document.getElementById("resultsList").innerHTML=rows.filter(r=>issueDate(r)===resultDay.value).map(r=>
-    `<div class="scoreline"><span>${r.match_no}<small>${r.league||""}</small></span><b>${r.home}　${r.score||"vs"}　${r.away}<small>${r.kickoff.slice(5)} ${r.half?" · 半场 "+r.half:""}</small></b><span>${r.void?"作废":r.result||matchPhase(r)}</span></div>`).join("")||"暂无赛果";
+  const selected = rows.filter(r=>issueDate(r)===resultDay.value);
+  document.getElementById("resultCount").textContent = selected.length+" 场";
+  document.getElementById("resultSplit").innerHTML = ["主胜","平","客胜"].map(name=>
+    `<span>${name} <b>${selected.filter(r=>!r.void && r.result===name).length}</b></span>`).join("");
+  document.getElementById("resultsList").innerHTML=selected.map(r=>
+    `<div class="scoreline"><span>${r.match_no}<small>${r.league||""}</small></span><b><span class="result-teams"><span>${r.home}</span><em>${r.score||"VS"}</em><span>${r.away}</span></span><small>${r.kickoff.slice(5)} ${r.half?" · 半场 "+r.half:""}</small></b><span>${r.void?"作废":r.result||matchPhase(r)}</span></div>`).join("")||"暂无赛果";
 }
 function fullListing() {
   const rows = [];
@@ -874,6 +882,33 @@ function renderMatchSearch() {
     </article>`;
   }).join("");
 }
+function directionTrend(single, dual) {
+  const days = [...new Set([...single,...dual].map(issueDate))].sort();
+  const series = [
+    ["单向",single,r=>r.single===r.result],
+    ["双向",dual,r=>r.dual.includes(r.result)]
+  ].map(([label,rows,hit],index)=>{
+    let total=0, hits=0;
+    const points=[];
+    days.forEach((day,i)=>{
+      const batch=rows.filter(r=>issueDate(r)===day);
+      total+=batch.length;
+      hits+=batch.filter(hit).length;
+      if(total) points.push([days.length===1 ? 150 : 6+288*i/(days.length-1),86-80*hits/total,day,hits,total]);
+    });
+    return {
+      key:`<div class="series-${index}"><span>${label}</span><b>${total ? (100*hits/total).toFixed(1)+"%" : "—"}</b></div>`,
+      path:`<g class="series-${index}"><polyline points="${points.map(([x,y])=>x+","+y).join(" ")}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        ${points.map(([x,y,date,h,n])=>`<path d="M${x} ${y}h0.01" stroke="currentColor" stroke-linecap="round" stroke-width="7" vector-effect="non-scaling-stroke"><title>${date} ${label} ${h}/${n} · ${(100*h/n).toFixed(1)}%</title></path>`).join("")}</g>`
+    };
+  });
+  return `<div class="trend-head"><h4>方向累计命中率</h4>${series.map(s=>s.key).join("")}</div>
+    ${days.length ? `<div class="trend-plot"><div><span>100%</span><span>50%</span><span>0%</span></div>
+    <svg viewBox="0 0 300 92" preserveAspectRatio="none" role="img" aria-label="按有结算记录的场次日期累计">
+      <path d="M0 6H300 M0 46H300 M0 86H300" stroke="var(--line)" stroke-dasharray="3 3"/>
+      ${series.map(s=>s.path).join("")}</svg></div>
+    <div class="trend-axis">${days.map((d,i)=>`<span>${i===days.length-1 || (i%Math.ceil(days.length/5)===0 && days.length-1-i>=Math.ceil(days.length/5)) ? d.slice(5).replace("-","/") : ""}</span>`).join("")}</div>` : "<p>暂无已结算方向预测</p>"}`;
+}
 function renderRate() {
   const history = storedHistory || {};
   const fixtures = new Map();
@@ -942,13 +977,14 @@ function renderRate() {
   ];
   document.getElementById("saleSummary").innerHTML = summary.map(([label, value]) =>
     `<div><dt>${label}</dt><dd>${value}<small> 场</small></dd></div>`).join("");
+  document.getElementById("directionTrend").innerHTML = directionTrend(single,dual);
   const rateGroup = (title, rows, unit) => `<section class="rate-group">
-    <h4>${title}</h4><div class="rate-grid">${rows.map(([label,hits,count]) => {
+    <h4>${title}<small>命中 / 结算（${unit}）</small></h4><div class="rate-grid">${rows.map(([label,hits,count]) => {
       const rate = count ? (100 * hits / count).toFixed(1) : null;
       return `<article class="rate-card">
         <span>${label}</span><strong>${rate === null ? "—" : rate + "%"}</strong>
         <span class="rate-meter" aria-hidden="true"><i style="width:${rate || 0}%"></i></span>
-        <small>命中 ${hits} / 已结算 ${count} ${unit}</small>
+        <small>${count ? hits+" / "+count : "待结算"}</small>
       </article>`;
     }).join("")}</div></section>`;
   document.getElementById("rateCards").innerHTML =
