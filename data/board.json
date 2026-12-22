@@ -1,7 +1,8 @@
 {
+  "scan_number": 1,
   "ok": true,
-  "updated_at": "2026-12-22T16:58:45+08:00",
-  "beijing_now": "2026-12-22 16:58",
+  "updated_at": "2026-12-22T17:06:34+08:00",
+  "beijing_now": "2026-12-22 17:06",
   "on_sale_count": 3,
   "listed_count": 1,
   "sale_dates": [
@@ -88,11 +89,11 @@
       "weather": "4°C 多云",
       "lineup": "未公布",
       "injury": "未收录明确伤停",
-      "move": "较初盘 +7.6% · 近1小时 +1.2% · 正常",
+      "move": "较初盘 +7.6% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "odds_prev": {
-        "home": 1.68,
-        "draw": 3.6,
+        "home": 1.7,
+        "draw": 3.52,
         "away": 3.75
       },
       "book_odds": {
@@ -254,11 +255,11 @@
       "weather": "4°C 多云",
       "lineup": "未公布",
       "injury": "未收录明确伤停",
-      "move": "较初盘 +7.6% · 近1小时 +1.2% · 正常",
+      "move": "较初盘 +7.6% · 近1小时 +0.0% · 正常",
       "low_price": false,
       "odds_prev": {
-        "home": 1.68,
-        "draw": 3.6,
+        "home": 1.7,
+        "draw": 3.52,
         "away": 3.75
       },
       "book_odds": {
@@ -17914,7 +17915,7 @@
             53,
             26
           ],
-          "at": "2026-12-22T16:58:45.554542+08:00"
+          "at": "2026-12-22T17:06:34.127867+08:00"
         }
       }
     },
@@ -17930,7 +17931,7 @@
   "health": {
     "status": "正常",
     "count": 3,
-    "last_success": "2026-12-22 16:58"
+    "last_success": "2026-12-22 17:06"
   },
   "mixed_recommendations": [],
   "mixed_replay": {
@@ -23723,10 +23724,10 @@
   "quota": {
     "spent": 22,
     "results": 1,
-    "remaining": 7250,
+    "remaining": 7227,
     "limited": false,
     "day": "2026-12-22",
-    "today": 418,
+    "today": 441,
     "budget": 7500,
     "overdue": 1
   },
