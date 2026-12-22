@@ -19,7 +19,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=92">
-<link rel="stylesheet" href="night.css?v=91"><link rel="stylesheet" href="compact.css?v=101"></head>
+<link rel="stylesheet" href="night.css?v=91"><link rel="stylesheet" href="compact.css?v=104"></head>
 <body>
 <div class="topbar">
 <header>
@@ -50,7 +50,6 @@
 <div id="compactTabs" class="switcher" role="group" aria-label="比赛视图">
   <button aria-pressed="true" aria-controls="scheduleView">体彩场次</button>
   <button aria-pressed="false" aria-controls="listedView">上榜球队</button>
-  <button aria-pressed="false" aria-controls="singlesView">单场推荐</button>
   <button aria-pressed="false" aria-controls="combosView">组合推荐</button>
 </div>
 <div id="scheduleView">
@@ -70,13 +69,11 @@
 <aside id="todayPage">
 <div class="switcher" role="group" aria-label="推荐类型">
 <button aria-pressed="true" aria-controls="listedView">上榜球队</button>
-<button aria-pressed="false" aria-controls="singlesView">单场推荐</button>
 <button aria-pressed="false" aria-controls="combosView">组合推荐</button>
 </div>
 <section id="listedView">
   <div id="primary" class="sheet"></div>
 </section>
-<section id="singlesView" hidden><div id="singleGrid" class="sheet"></div></section>
 <section id="combosView" hidden>
   <form id="comboForm" class="sheet">
     <div class="combo-toolbar">
@@ -192,6 +189,6 @@
   <div id="goalsList"></div>
 </section>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=101"></script><script src="book.js?v=90"></script>
+<script src="app.js?v=104"></script><script src="book.js?v=90"></script>
 </body>
 </html>

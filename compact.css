@@ -29,13 +29,13 @@ body .switcher button:hover{color:var(--gold)}
 .schedule-filters input:checked,#marketOnly:checked{background:var(--gold)}
 .schedule-filters input:checked:before,#marketOnly:checked:before{left:15px;background:var(--bg)}
 .schedule-filters #saleDay{padding:4px 8px;font-size:13px}
-body :is(#saleList,#primary,#singleGrid,#goalsList) .compact{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding-inline:0;overflow:hidden}
-body :is(#saleList,#primary,#singleGrid,#goalsList) .compact.ranked{border-bottom-color:transparent;background:linear-gradient(95deg,var(--marked),color-mix(in srgb,var(--gold) 9%,var(--panel)));border-radius:9px;box-shadow:inset 4px 0 var(--gold);margin-block:2px}
-body :is(#saleList,#primary,#singleGrid,#goalsList) .compact>summary{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:11px 10px;list-style:none;cursor:pointer}
+body :is(#saleList,#primary,#goalsList) .compact{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding-inline:0;overflow:hidden}
+body :is(#saleList,#primary,#goalsList) .compact.ranked{border-bottom-color:transparent;background:linear-gradient(95deg,var(--marked),color-mix(in srgb,var(--gold) 9%,var(--panel)));border-radius:9px;box-shadow:inset 4px 0 var(--gold);margin-block:2px}
+body :is(#saleList,#primary,#goalsList) .compact>summary{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:11px 10px;list-style:none;cursor:pointer}
 .compact summary::-webkit-details-marker{display:none}
 .compact .clockcode{color:var(--muted);font-size:11px;text-align:center}
 .compact .clockcode b{display:block;color:var(--white);font-size:13px;line-height:1.6}
-body :is(#saleList,#primary,#singleGrid,#goalsList) .compact strong{font-size:15px;letter-spacing:-.2px}
+body :is(#saleList,#primary,#goalsList) .compact strong{font-size:15px;letter-spacing:-.2px}
 .compact em{font-style:normal;font-size:10px;color:var(--muted);margin:0 4px}
 .compact .resultmark{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--soft)}
 .compact .resultmark i{font-style:normal;color:var(--muted);font-size:19px}
@@ -100,9 +100,9 @@ body .compact>.explanation{font-size:13px;padding:10px 12px;line-height:1.75;bor
  #goalsPage{padding-top:10px}
 }
 @media(max-width:540px){
- body :is(#primary,#singleGrid,#saleList,#goalsList) .compact>summary{grid-template-columns:44px minmax(0,1fr) auto;padding:9px 7px;gap:8px}
+ body :is(#primary,#saleList,#goalsList) .compact>summary{grid-template-columns:44px minmax(0,1fr) auto;padding:9px 7px;gap:8px}
  .compact .resultmark{font-size:13px;gap:7px}
- body :is(#primary,#singleGrid,#saleList,#goalsList) .compact strong{font-size:14px}
+ body :is(#primary,#saleList,#goalsList) .compact strong{font-size:14px}
  .compact .compactpick{font-size:11.5px;gap:1px 8px}
  .compact .star{padding:2px 5px}
  .compact .clockcode b{font-size:12px}
@@ -117,7 +117,7 @@ body .compact>.explanation{font-size:13px;padding:10px 12px;line-height:1.75;bor
  #compactTabs button{font-size:12px}
 }
 
-body :is(#saleList,#primary,#singleGrid) .featured-fixture > .featured-summary {
+body :is(#saleList,#primary) .featured-fixture > .featured-summary {
   display: grid;
   grid-template-columns: minmax(0,1fr);
   gap: 8px;
@@ -134,15 +134,15 @@ body :is(#saleList,#primary,#singleGrid) .featured-fixture > .featured-summary {
 .featured-meta b {color: var(--gold)}
 .featured-meta time {white-space: nowrap}
 .featured-teams {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
-body :is(#saleList,#primary,#singleGrid) .featured-teams strong {font-size:17px}
+body :is(#saleList,#primary) .featured-teams strong {font-size:17px}
 .featured-teams strong:last-child {text-align:right}
 .featured-odds {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;font-size:12px;color:var(--muted)}
 .featured-odds > span {display:flex;align-items:center;justify-content:space-between;gap:3px;background:var(--tile);padding:4px 7px;border-radius:5px}
 .featured-odds b,.featured-handicap span b {color:var(--white)}
 .featured-handicap {font-size:12px;color:#ffbb79}
 .featured-footer {border-top:1px solid var(--line);padding-top:6px}
-body :is(#saleList,#primary,#singleGrid) .featured-footer .compactpick {display:flex;margin:0}
-body :is(#saleList,#primary,#singleGrid) .featured-footer .resultmark {flex-direction:row;min-width:0;gap:6px}
+body :is(#saleList,#primary) .featured-footer .compactpick {display:flex;margin:0}
+body :is(#saleList,#primary) .featured-footer .resultmark {flex-direction:row;min-width:0;gap:6px}
 
 
 /* A keeps the blue palette and adds orange to a few controls. */
@@ -200,3 +200,21 @@ body :is(#saleList,#primary,#singleGrid) .featured-footer .resultmark {flex-dire
 .replay-row {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .replay-row b {margin-left:auto;font-variant-numeric:tabular-nums}
 .replay-row small {flex-basis:100%}
+
+.lottery-single {
+  display:inline-block;
+  width:max-content;
+  padding:1px 5px;
+  border:1px solid color-mix(in srgb,var(--green) 45%,var(--line));
+  border-radius:4px;
+  color:var(--green);
+  font-size:11px;
+  font-weight:650;
+  white-space:nowrap;
+}
+.matchbody > .lottery-single {margin-inline-start:5px}
+@media(min-width:1151px) {
+  #saleList .matchbody:has(.lottery-single) {flex-wrap:wrap}
+}
+#compactTabs {grid-template-columns:repeat(3,minmax(0,1fr))}
+#todayPage .switcher {grid-template-columns:repeat(2,minmax(0,1fr))}

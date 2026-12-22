@@ -39,7 +39,7 @@ function showMatchView() {
   const compact = compactLayout.matches;
   document.getElementById("scheduleView").hidden = compact && compactView !== "scheduleView";
   document.getElementById("todayPage").hidden = compact && compactView === "scheduleView";
-  for (const id of ["listedView","singlesView","combosView"]) {
+  for (const id of ["listedView","combosView"]) {
     document.getElementById(id).hidden = id !== recommendationView;
   }
   document.querySelectorAll(".switcher button").forEach(item=>{
@@ -56,7 +56,6 @@ document.querySelectorAll(".switcher button").forEach(button=>{
 });
 compactLayout.addEventListener("change", showMatchView);
 showMatchView();
-function singleCard(row) {return fixtureLine(row,true,true)}
 let board = { board: [], primary: [], secondary: [], history: {}, ledger: {} };
 let recoveredParlays = [];
 let storedHistory = null;
@@ -79,16 +78,11 @@ function onHome(row) {
   return !row.started && !kickoffStarted(row) && !row.result && !row.void && !closedMatches.has(issueKey(row));
 }
 function renderHomeFixtures() {
-  const qualified = listedPool().filter(onHome).sort((a, b) => String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
   const core = document.getElementById("primary");
   const expanded = new Set([...core.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
-  core.innerHTML = fullListing().filter(onHome).map(r=>fixtureLine(r,true,false,true)).join("") || "暂无未开赛的上榜球队";
+  core.innerHTML = fullListing().filter(onHome).map(r=>fixtureLine(r,true,true)).join("") || "暂无未开赛的上榜球队";
   core.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
   renderCombos();
-  const grid = document.getElementById("singleGrid");
-  const open = new Set([...grid.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
-  grid.innerHTML = qualified.map(singleCard).join("") || `<div class="analysis">暂无未开赛的单场推荐。</div>`;
-  grid.querySelectorAll(".fixture").forEach(x=>x.open=open.has(x.dataset.match));
   renderSaleList();
   renderGoals();
 }
@@ -156,7 +150,7 @@ function listingReason(r,on,pick) {
   const stable = r.move?.endsWith("正常") ? "，赔率变动正常" : "";
   return `${r.seven?.tags?"七维":"模型"}与市场均看${pick}（${model}% / ${market}%）${stable}`;
 }
-function fixtureLine(r,on,single=false,listed=false) {
+function fixtureLine(r,on,listed=false) {
   const pick = r.single_pick?.[0] || r.pick?.[0];
   const odds = r.odds || {};
 
@@ -171,8 +165,11 @@ function fixtureLine(r,on,single=false,listed=false) {
   const probs = ["主胜","平","客胜"].map(name=>`${name} ${r.points?.[name]??"—"}%`).join("　");
   const featured = on && !r.archived;
   const drawBadge = featured ? drawWarning(r) : "";
+  const singleBadge = !r.archived && r.single === true
+    ? '<small class="lottery-single" title="体彩胜平负支持单场投注">体彩单关</small>'
+    : "";
   return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}${featured?" featured-fixture":""}">
-    ${featured ? rankedSummary(r, choices, drawBadge) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"")}
+    ${featured ? rankedSummary(r, choices, drawBadge, singleBadge) : compactSummary(r,on,choices,r.archived?r.score||matchPhase(r):"",singleBadge)}
     <div class="explanation">
       <p>${r.kickoff}　${r.league||""}　${r.score||""} ${r.result||""}　${on?"上榜":"未上榜"}</p>
       <p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?r.why_out||r.reason||"当时未保存理由":reason}</p>
@@ -201,7 +198,7 @@ function handicapNotice(row) {
   if (probability * price <= 100) return skip("模型概率未超过保本概率");
   return `让球仅供模拟 · ${["让胜","让平","让负"][index]} ${probability}% · 保本概率 ${(100 / price).toFixed(1)}%`;
 }
-function rankedSummary(row, choices, drawBadge) {
+function rankedSummary(row, choices, drawBadge, singleBadge="") {
   const odds = row.odds || {};
   const labels = [["主","home"],["平","draw"],["客","away"]];
   const handicap = row.handicap && labels.some(([,key])=>odds["handicap_"+key] != null);
@@ -209,7 +206,7 @@ function rankedSummary(row, choices, drawBadge) {
   const kick = (row.kickoff || "").replace(/^\d{4}-(\d{2})-(\d{2}) /,(_,m,d)=>`${Number(m)}月${Number(d)}日 `);
   return `<summary class="featured-summary">
     <span class="featured-meta">
-      <span><b>${row.match_no}</b><span>${row.league || ""}</span><span>${matchPhase(row)}</span></span>
+      <span><b>${row.match_no}</b><span>${row.league || ""}</span><span>${matchPhase(row)}</span>${singleBadge}</span>
       <time>${kick}</time>
     </span>
     <span class="featured-teams"><strong>${row.home}</strong><em>VS</em><strong>${row.away}</strong></span>
@@ -221,9 +218,9 @@ function rankedSummary(row, choices, drawBadge) {
     <span class="featured-footer"><span class="compactpick">${choices}</span><span class="resultmark">${row.confidence!=null?row.confidence+"分":""} <span class="star">★ 上榜</span></span></span>
   </summary>`;
 }
-function compactSummary(r,on,choices,state=""){
+function compactSummary(r,on,choices,state="",singleBadge=""){
   return `<summary><span class="clockcode">${r.match_no}<b>${kickTime(r)}</b></span>
-    <span class="matchbody"><strong>${r.home} <em>VS</em> ${r.away}</strong><span class="compactpick">${choices}</span></span>
+    <span class="matchbody"><strong>${r.home} <em>VS</em> ${r.away}</strong>${singleBadge}<span class="compactpick">${choices}</span></span>
     <span class="resultmark">${state|| (r.confidence!=null?r.confidence+"分":"")}${on?'<span class="star">★ 上榜</span>':'<i>›</i>'}</span></summary>`;
 }
 const searchToggle=document.getElementById("searchToggle");
