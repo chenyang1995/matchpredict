@@ -10,6 +10,12 @@ import pipeline as mp
 
 
 class SiteTests(unittest.TestCase):
+    def test_portugal_fixture_names(self):
+        for name, api in [("布拉加", "SC Braga"), ("维塞乌", "Academico Viseu"),
+                          ("里斯本", "Sporting CP"), ("埃斯托里", "Estoril")]:
+            self.assertTrue(mp.alias_hits(name, api), name)
+        self.assertFalse(mp.alias_hits("里斯本", "Benfica"))
+
     def test_season_archive_without_runner_cache(self):
         row = dict(h=1, a=2, gh=2, ga=1, t="2026-01-10T12:00:00+00:00")
         archive = {"39-2026": {"rows": [row]}}

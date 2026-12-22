@@ -83,6 +83,8 @@ ALIASES = {
     "阿贾克斯": ["ajax"], "埃因霍温": ["psv"], "费耶诺德": ["feyenoord"],
     "阿尔克马": ["az alkmaar"], "特温特": ["twente"], "乌得勒支": ["utrecht"],
     "赫拉克勒": ["heracles"], "格拉夫": ["de graafschap"], "福图纳": ["fortuna sittard"],
+    "布拉加": ["braga"], "维塞乌": ["viseu"],
+    "里斯本": ["sporting cp", "sporting lisbon", "sporting clube de portugal"], "埃斯托里": ["estoril"],
     "本菲卡": ["benfica"], "波尔图": ["porto"], "葡萄牙体育": ["sporting cp"],
     "凯尔特人": ["celtic"], "流浪者": ["rangers"],
     "悉尼FC": ["sydney fc"], "珀斯光荣": ["perth glory"], "墨尔本胜利": ["melbourne victory"],
