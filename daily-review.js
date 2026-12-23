@@ -52,8 +52,20 @@ function reviewCounts(reviews){
   });
 }
 
+// Use the actual site palette in the browser and the same CSS declarations in the scheduled scan.
+function posterPalette(theme){
+  const keys=["bg","panel","tile","line","gold","soft","muted","white","glow","far-glow"];
+  if(typeof document!=="undefined"){
+    const style=getComputedStyle(document.documentElement);
+    return Object.fromEntries(keys.map(key=>[key,style.getPropertyValue("--"+key).trim()]));
+  }
+  const css=require("node:fs").readFileSync(require("node:path").join(__dirname,"compact.css"),"utf8");
+  const block=css.split(`:root[data-theme="${theme}"]`)[1].split("}")[0];
+  return Object.fromEntries([...block.matchAll(/--([a-z-]+)\s*:\s*(#[a-f0-9]+)/gi)].map(m=>[m[1],m[2]]));
+}
+
 // Both the scheduled scan and the in-app image use the same dated, pre-match records.
-function dailyPoster(day,history){
+function dailyPoster(day,history,theme="amber"){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
   const games=new Map();
   for(const group of ["sale","draws"]){
@@ -73,7 +85,9 @@ function dailyPoster(day,history){
   const voided=cards.length-results.length-pending;
   const [year,month,date]=day.split("-");
   const week="日一二三四五六"[new Date(day+"T00:00:00Z").getUTCDay()];
-  const gold="#ffdc91",white="#fff8ea",muted="#adc0d8",mint="#57edb2";
+  const colors=posterPalette(theme);
+  const {bg,panel,tile,line:border,gold,soft,muted,white,glow}=colors;
+  const mint="#65e6ae";
   const svg=[];
   function box(x,y,w,h,fill,rad=18,stroke="none"){
     svg.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`);
@@ -84,57 +98,61 @@ function dailyPoster(day,history){
     const escaped=String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
     svg.push(`<text x="${x}" y="${y}" font-size="${px}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}">${escaped}</text>`);
   }
-  function field(x,y,w,label,value,hit){
-    const fill=hit?"#103e3e":"#192d46";
-    box(x,y,w,104,fill,16,hit?"#26be91":"#344961");
-    text(x+17,y+35,label,24,hit?mint:muted,500);
-    if(value)text(x+w-15,y+37,hit?"✓":"×",31,hit?mint:"#91a6c1",700,"end");
-    text(x+w/2,y+82,value||"未推荐",value?33:27,hit?mint:value?"#e3e9f5":"#90a5bf",650,"middle",w-24);
+  function panelBox(y,height){
+    box(36,y,1008,height,panel,46,border);
+    box(36,y,1008,height,"url(#sheet)",46);
   }
-  svg.push(`<path fill="url(#sky)" d="M0 0H1080V760H0Z"/>
-    <path d="M320 0L0 350V210L195 0ZM550 0L0 610V510L465 0Z" fill="#fff" opacity=".045"/>
-    <g transform="translate(905 117) rotate(19)" fill="none" stroke="#ffdbac" opacity=".31">
-      <circle r="214" stroke-width="2"/><circle r="195" stroke-dasharray="4 12" stroke-width="5"/>
-      <circle r="147" stroke-width="7"/>
-      <path d="M0 -65L62 -20L38 53H-38L-62 -20Z" fill="#ffdbac"/>
-      ${Array.from({length:5},(_,i)=>`<g transform="rotate(${72*i})"><path d="M0 -65V-116L-45 -140M0 -116L45 -140" stroke-width="6"/><path d="M-46 -139Q0 -155 46 -139L0 -114Z" fill="#ffdbac"/></g>`).join("")}
-    </g>`);
-  box(52,50,158,49,"#17283b",24);
-  text(131,85,"AI 预测",29,gold,750,"middle");
-  text(235,84,"M A T C H    R E V I E W",24,"#ffe3c3",700);
-  text(48,202,month+"."+date+"  赛事复盘",89,white,850);
-  const status=[year+" 年 · 周"+week,"完赛 "+results.length+" 场",pending?"待赛果 "+pending+" 场":"",voided?"作废 "+voided+" 场":""].filter(Boolean);
-  text(55,261,status.join("    /    "),30,white,550);
-  box(42,306,996,162,"#0d1f35",30,"#d69261");
+  svg.push(`<rect width="1080" height="1290" fill="url(#sky)"/><rect width="1080" height="1640" fill="url(#warm)"/>`);
+  text(52,95,"AI",50,white,850);
+  text(115,95,"预测",50,gold,800);
+  text(1027,92,year+"."+month+"."+date+"   周"+week,34,soft,550,"end");
+  box(40,137,1000,2,border,0);
+  text(48,233,"赛事复盘",64,white,780);
+  const status=["完赛 "+results.length+" 场",pending?"待赛果 "+pending+" 场":"",voided?"作废 "+voided+" 场":""].filter(Boolean);
+  text(1028,228,status.join("  ·  "),32,soft,550,"end",650);
+  panelBox(287,166);
   stats.forEach(({hits,count,label},i)=>{
-    const x=142+i*199;
-    if(i)box(x-100,345,2,83,"#34475e",0);
-    text(x,384,count?hits+"/"+count:"—",57,count&&hits?mint:white,750,"middle");
-    text(x,434,label,28,muted,550,"middle");
+    const x=137+i*201;
+    if(i)box(x-101,322,2,95,border,0);
+    text(x,352,label,31,soft,500,"middle");
+    text(x,415,count?hits+"/"+count:"—",51,gold,750,"middle");
   });
-  let y=500;
+  let y=482;
   for(const {r,fields,scores,listed,warn,hits,total,line} of results){
     const [h,a]=r.score.split(":").map(Number);
     const outcome=h>a?"主胜":h===a?"平局":"客胜";
     const hasScores=scores.length>0;
-    const height=total?(hasScores?567:437):270;
-    box(42,y,996,height,"url(#card)",29,"#465771");
-    box(72,y+30,108,50,"url(#orange)",12);
-    text(126,y+66,r.match_no.slice(-3),33,white,800,"middle");
-    text(198,y+65,r.league||r.match_no.slice(0,2),28,muted,600,"start",155);
-    if(listed)text(371,y+65,"★ 上榜",26,gold);
-    if(warn)text(501,y+65,"赛前防平",26,gold);
-    text(1005,y+64,r.kickoff.slice(5,16),26,muted,500,"end");
-    text(422,y+165,r.home,48,white,750,"end",340);
-    text(540,y+170,r.score,70,gold,800,"middle",199);
-    text(658,y+165,r.away,48,white,750,"start",340);
-    const actual=[outcome,(h+a)+" 球",r.half?"半场 "+r.half:"",total?"命中 "+hits+"/"+total+" 项":"无赛前推荐"];
-    text(540,y+227,actual.filter(Boolean).join("   ·   "),29,muted,500,"middle");
+    const height=total?(hasScores?695:599):259;
+    panelBox(y,height);
+    text(78,y+63,[r.match_no,r.league].filter(Boolean).join(" · "),30,soft,500,"start",310);
+    if(listed)text(397,y+63,"上榜",29,gold);
+    if(warn)text(508,y+63,"赛前防平",29,gold);
+    text(1001,y+63,r.kickoff.slice(5,16),29,soft,500,"end");
+    text(78,y+150,r.home,47,white,700,"start",350);
+    text(540,y+157,r.score,68,gold,800,"middle",199);
+    text(1001,y+150,r.away,47,white,700,"end",350);
+    const actual=[outcome,(h+a)+" 球",r.half?"半场 "+r.half:""];
+    text(78,y+216,actual.filter(Boolean).join("  ·  "),30,soft,500);
+    text(1001,y+216,total?"命中 "+hits+"/"+total+" 项":"无赛前推荐",30,soft,500,"end");
     if(total){
-      fields.slice(0,4).forEach(([label,value,hit],i)=>field(72+237*i,y+259,225,label,value,hit));
-      if(hasScores)scores.slice(0,3).forEach(([x,z],i)=>{
-        field(72+316*i,y+383,304,["比分首选","比分次选","比分第三"][i],x+":"+z,r.score===x+":"+z);
+      box(70,y+250,940,hasScores?360:264,tile,32);
+      box(70,y+250,940,hasScores?360:264,"url(#body)",32);
+      fields.slice(0,4).forEach(([label,value,hit],i)=>{
+        const baseline=y+306+60*i;
+        text(101,baseline,label,32,soft,500);
+        text(333,baseline,value||"未推荐",34,value?white:muted,600);
+        if(value)text(973,baseline,hit?"✓ 命中":"× 未中",31,hit?mint:soft,600,"end");
       });
+      if(hasScores){
+        box(102,y+518,870,2,border,0);
+        text(101,y+578,"比分",32,soft,500);
+        scores.slice(0,3).forEach(([x,z],i)=>{
+          const exact=x+":"+z;
+          text(333+155*i,y+555,["首选","次选","第三"][i],25,soft,500);
+          text(333+155*i,y+593,exact,34,exact===r.score?mint:white,700);
+        });
+        text(973,y+578,fields[4][2]?"✓ 命中":"× 未中",31,fields[4][2]?mint:soft,600,"end");
+      }
       const hitNames=fields.flatMap(([,value,hit],i)=>value&&hit?[stats[i].label]:[]);
       let note=hitNames.length?"命中项目　"+hitNames.join("、"):"有记录的赛前推荐均未命中";
       if(fields[0][1] && !fields[0][2] && fields[1][2])note="单向未中，双向覆盖了"+outcome+"。";
@@ -142,9 +160,9 @@ function dailyPoster(day,history){
         const adjusted=h-a+Number(line.value);
         note="主队"+(h>a?"净胜 "+(h-a)+" 球":h<a?"净负 "+(a-h)+" 球":"战平")+"，让球后为"+(adjusted===0?"让平":adjusted>0?"让胜":"让负")+"，赛前选的是"+fields[2][1]+"。";
       }
-      text(76,y+height-30,note,27,hits?mint:muted,550);
+      text(79,y+height-34,note,29,soft,500,"start",924);
     }
-    y+=height+26;
+    y+=height+27;
   }
   const tickets=(history.mixed_recommendations||[]).filter(t=>t.day===day);
   const settled=tickets.map(t=>t.legs.map(l=>{
@@ -161,21 +179,22 @@ function dailyPoster(day,history){
   if(draws.length)lines.push(`赛前提醒防平 ${draws.length} 场，其中 ${draws.filter(({r})=>r.score.split(":")[0]===r.score.split(":")[1]).length} 场打平。`);
   if(settled.length)lines.push(`组合复盘　已结算 ${settled.length} 组，全部场次命中 ${settled.filter(legs=>legs.every(Boolean)).length} 组。`);
   const summaryHeight=120+lines.length*50;
-  box(42,y,996,summaryHeight,"#11253c",28,"#c2a068");
-  text(80,y+65,"本期小结",36,gold,750);
-  lines.forEach((v,i)=>text(80,y+122+50*i,v,29,white,500,"start",916));
+  panelBox(y,summaryHeight);
+  text(80,y+65,"本期小结",37,white,750);
+  lines.forEach((v,i)=>text(80,y+122+50*i,v,29,soft,500,"start",916));
   y+=summaryHeight;
   text(540,y+62,"按体彩编号日汇总 · 仅统计有赛前记录的已完赛项目",26,muted,500,"middle");
   text(540,y+109,"AI 预测    /    "+day+"    /    仅供赛事复盘",24,gold,600,"middle");
   const height=y+159;
-  const source=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${height}" viewBox="0 0 1080 ${height}" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  const source=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${height}" viewBox="0 0 1080 ${height}" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fb5d2a"/><stop offset=".32" stop-color="#d83e22"/><stop offset="1" stop-color="#08182a"/></linearGradient>
-      <linearGradient id="card" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#223651"/><stop offset="1" stop-color="#0f2036"/></linearGradient>
-      <linearGradient id="orange"><stop stop-color="#fe8440"/><stop offset="1" stop-color="#f45127"/></linearGradient>
+      <radialGradient id="sky" cx="82%" cy="0%" r="74%"><stop stop-color="${glow}"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
+      <radialGradient id="warm" cx="12%" cy="49%" r="49%"><stop stop-color="${colors["far-glow"]}"/><stop offset="1" stop-color="${colors["far-glow"]}" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sheet" x2=".7" y2=".7"><stop stop-color="white" stop-opacity=".044"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+      <linearGradient id="body" x2="1" y2=".3"><stop stop-color="${gold}" stop-opacity=".05"/><stop offset="1" stop-color="white" stop-opacity=".012"/></linearGradient>
     </defs>
-    <rect width="1080" height="${height}" fill="#08182a"/>${svg.join("\n")}</svg>`;
-  return {source,height};
+    <rect width="1080" height="${height}" fill="${bg}"/>${svg.join("\n")}</svg>`;
+  return {source,height,theme};
 }
 
 function latestReviewDay(history){

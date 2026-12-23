@@ -1,0 +1,194 @@
+[hidden]{display:none!important}
+body #homePage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1250px}
+body #todayPage.unified-analysis{background:none;border:0;padding:0}
+body #analysisPanel{padding:0 14px 12px;margin:0;border:1px solid var(--line);border-radius:var(--corner);background:var(--panel)}
+#analysisPanel:not([open]){padding-bottom:0}
+#analysisPanel>summary,#ordinaryCombo>summary,#mixedRecommendations>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;padding:16px 0;font-size:15px;list-style:none}
+#analysisPanel>summary::-webkit-details-marker,#ordinaryCombo>summary::-webkit-details-marker,#mixedRecommendations>summary::-webkit-details-marker{display:none}
+#analysisPanel>summary span{font-size:12px;color:var(--muted);margin-left:auto}
+#analysisPanel>summary:after,#ordinaryCombo>summary:after,#mixedRecommendations>summary:after{content:"⌄";font-size:18px;color:var(--gold)}
+#analysisPanel[open]>summary:after,#ordinaryCombo[open]>summary:after,#mixedRecommendations[open]>summary:after{transform:rotate(180deg)}
+#analysisPanel .unified-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 12px}
+#analysisPanel .unified-tabs button{min-width:0;min-height:42px;padding:8px 2px;font-size:13px}
+#analysisPanel #ordinaryCombo,#analysisPanel #mixedRecommendations{margin:8px 0;padding:0 12px 6px;border:1px solid var(--line);background:transparent}
+#ordinaryCombo:not([open]),#mixedRecommendations:not([open]){padding-bottom:0}
+#analysisPanel #marketCards{margin:10px 0}
+#analysisPanel #goalsList{padding:0;border:0;background:none}
+#analysisPanel #marketCards .linehead{font-size:13px;margin:8px 0}
+
+body #saleList .fixture{padding:0;box-shadow:none}
+body #saleList .fixture.ranked{box-shadow:inset 3px 0 var(--gold);margin:4px 0;border:0}
+body #saleList .compact summary{padding-block:12px}
+
+#saleList .compactpick{line-height:1.55}
+body #homePage .source-info{justify-content:flex-end}
+
+body #historyPage{max-width:1250px!important}
+#historyPage .results-panel{padding:16px}
+#historyPage .result-title{font-weight:700;font-size:17px;color:var(--white)}
+#historyPage .result-title small{font-size:12px;color:var(--muted);margin-left:5px}
+#historyPage .results-panel .linehead{justify-content:flex-end;margin:0 0 8px}
+#historyPage #resultsList{border:0;padding:0;background:none}
+.simple-result{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(48px,auto) minmax(0,1fr);align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:17px 3px;text-align:center}
+.simple-result strong{font-size:15px;color:var(--white);overflow-wrap:anywhere}
+.simple-result .result-number{font-size:12px;color:var(--muted)}
+.simple-score{font-size:22px;min-width:54px;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.source-caveat{font-size:11px;color:var(--muted);margin:12px 0 0}
+@media(max-width:640px){
+  body #homePage{gap:10px}
+  body #todayPage.unified-analysis{padding:0}
+  #analysisPanel{scroll-margin-top:12px}
+  .simple-result{grid-template-columns:1fr 52px 1fr;gap:6px;padding:14px 0}
+  .simple-result .result-number{grid-column:1/-1;text-align:center}
+  .simple-result .simple-score{min-width:0;font-size:20px}
+  .simple-result strong{font-size:14px}
+  #historyPage .results-panel{padding:12px}
+}
+
+
+
+
+/* Premium, compact theme-aware ranked medal. Never use a fixed example percentage. */
+.rank-medal{
+  --medal-accent:var(--gold,#d0ff43);
+  display:inline-flex;flex-direction:column;flex:0 0 auto;align-items:stretch;
+  width:48px;max-width:100%;border:1px solid color-mix(in srgb,var(--medal-accent) 72%,var(--line));
+  border-radius:7px;overflow:hidden;vertical-align:middle;
+  box-shadow:0 2px 8px color-mix(in srgb,var(--medal-accent) 18%,transparent),inset 0 1px rgba(255,255,255,.08);
+  font-variant-numeric:tabular-nums;
+}
+.rank-medal-title{
+  display:flex;align-items:center;justify-content:center;gap:3px;padding:2px 4px;
+  background:linear-gradient(128deg,color-mix(in srgb,var(--medal-accent) 80%,white),var(--medal-accent) 52%,color-mix(in srgb,var(--medal-accent) 76%,#140b0a));
+  color:#141219;letter-spacing:.15px;font-size:10px;line-height:1.3;font-weight:800;white-space:nowrap;
+}
+.rank-medal-value{
+  display:flex;align-items:center;justify-content:center;gap:2px;min-height:21px;
+  padding:1px 3px;background:radial-gradient(ellipse at 75% 0%,color-mix(in srgb,var(--medal-accent) 27%,var(--bg)),var(--panel) 90%);
+  color:var(--medal-accent);white-space:nowrap;
+}
+.rank-medal-value b{font-size:13px;font-weight:800;line-height:1.25;color:inherit}
+.rank-medal-value small{color:inherit;font-size:9px;font-weight:600}
+.rank-medal svg{width:10px;height:10px;display:block;flex:none}
+.rank-medal-simple{width:auto;min-width:42px}
+.rank-medal-simple .rank-medal-title{padding:4px 5px}
+.compact .resultmark:has(.rank-medal){gap:5px;white-space:nowrap}
+.rank-result{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:400px){.rank-medal{width:44px}.rank-medal-simple{width:auto}.compact .resultmark:has(.rank-medal){gap:4px}.rank-medal-title{font-size:10px}.rank-medal-value b{font-size:12px}}
+
+/* Third page reuses analysis without showing the homepage match list. */
+#scoresPage{max-width:1250px;margin:22px auto 85px;width:var(--page,100%);min-width:0}
+#scoresPage #scoreDays{margin-bottom:14px}
+#scoresPage #analysisPanel>summary{display:none}
+#scoresPage #analysisPanel{padding-top:0;background:none;border:0}
+#scoresPage #analysisPanel .unified-tabs{margin:0 0 12px}
+#scoresPage #todayPage{margin:0}
+#historyPage #rateDashboard{margin-top:16px;width:100%}
+@media(max-width:740px){#scoresPage{width:auto;margin:12px 12px 90px}#scoresPage #analysisPanel{padding-inline:0}}
+
+/* Compact disclosure rows: keep calculations and controls inside their original sections. */
+.detail-fold{margin:9px 0;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 78%,transparent);padding:0 11px}
+.detail-fold>summary{display:flex;align-items:center;gap:9px;min-height:38px;padding:8px 0;list-style:none;cursor:pointer;color:var(--white);font-weight:650;font-size:14px}
+.detail-fold>summary::-webkit-details-marker{display:none}
+.detail-fold>summary::after{content:"⌄";color:var(--gold);font-size:17px;margin-left:auto}
+.detail-fold[open]>summary::after{transform:rotate(180deg)}
+.detail-fold>summary small{font-weight:500;color:var(--muted);font-size:12px;margin-left:auto}
+.detail-fold>summary:has(small)::after{margin-left:3px}
+.detail-fold[open]{padding-bottom:10px}
+.replay-detail.ticket-panel:not([open]){padding:0 11px}
+.replay-detail.ticket-panel>label{margin-top:6px}
+.account-detail>p{margin:4px 0 9px}
+.account-rounds>summary{cursor:pointer;padding:5px 0;color:var(--soft)}
+
+#saleList .home-line-direction{white-space:nowrap;color:var(--soft)}#saleList .compactpick{row-gap:3px} #saleList .compactpick .brief-pick{white-space:nowrap}
+
+#saleList .home-row-odds{display:flex;flex-basis:100%;flex-wrap:wrap;gap:4px 12px;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.5}#saleList .home-odds-part{display:flex;flex-wrap:wrap;gap:2px 7px}#saleList .home-row-odds b{color:var(--white);font-weight:600;font-variant-numeric:tabular-nums}
+#analysisPanel .fold-hint::before {content:"展开查看"}
+#analysisPanel[open] .fold-hint::before {content:"收起"}
+#historyPage .results-panel .linehead {justify-content:space-between}
+#resultSplit {font-size:14px;color:var(--soft)}
+#dailyAudit {margin-top:12px}
+#dailyAudit .audit {margin-top:8px}
+#dailyAudit .audit summary {display:block;cursor:pointer;list-style:none;padding:12px 0}
+#saleList .home-odds-part span {white-space:nowrap}
+#saleList .matchbody strong {overflow-wrap:anywhere}
+#saleList .compactpick>:not(.home-row-odds) {white-space:nowrap}
+#analysisPanel .explanation {overflow-wrap:anywhere}
+#analysisPanel .score-tiles {max-width:480px;margin:auto}
+#analysisPanel .score-tile {text-align:center}
+#todayPage.unified-analysis,#analysisPanel,#analysisPanel .sheet {min-width:0}
+@media(min-width:1151px){
+  #saleList .matchbody {display:grid;grid-template-columns:minmax(160px,1fr) minmax(430px,1.75fr)}
+  #saleList .compactpick {display:flex;align-items:center;gap:5px 16px}
+  #saleList .home-row-odds {gap:4px 24px}
+  #saleList .home-odds-part {gap:12px}
+}
+
+/* Use the original featured match typography in the unified list. */
+body #saleList .fixture .matchbody > strong,
+body #goalsList .compact .matchbody > strong,
+.simple-result strong {
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -.2px;
+  font-weight: 700;
+}
+#saleList .clockcode {font-size:12px;line-height:1.5}
+#saleList .clockcode b {font-size:13px}
+#saleList .compactpick, #saleList .brief-pick, #goalsList .compactpick {
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: .012em;
+}
+#saleList .compactpick {gap:4px 10px}
+#saleList .brief-pick {margin:0}
+#saleList .compactpick > b, #saleList .dual, #saleList .brief-pick:nth-child(-n+2) {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--white);
+}
+#saleList .ranked .compactpick > b, #saleList .ranked .brief-pick:first-child {color:var(--gold)}
+#saleList .home-row-odds {font-size:12px;line-height:1.55;margin-top:1px}
+#saleList .home-odds-part b {font-weight:700}
+#saleList .rank-medal {width:52px}
+#saleList .rank-medal-title {font-size:12px}
+#saleList .rank-medal-value {padding:2px;gap:2px}
+#saleList .rank-medal-value b {font-size:16px}
+#saleList .rank-medal-value small {font-size:10px}
+#saleList .rank-medal svg {width:11px;height:13px}
+#saleList .resultmark {font-size:14px;white-space:nowrap;gap:4px}
+#saleList .matchbody,.compact .clockcode {min-width:0}
+#analysisPanel .slip-row, #analysisPanel .slip-bar button {
+  font-family:inherit;
+  letter-spacing:inherit;
+  line-height:1.45;
+}
+#mixedBuilder .slip-row b,.mixed-leg b {font-size:13px;font-weight:650}
+.slip-meta,.mixed-leg small {font-size:12px}
+#mixedBuilder .slip-meta small {font-size:11px;white-space:nowrap}
+#accountReview .account-detail > summary {font-size:14px;font-weight:700;line-height:1.55}
+#accountReview .account-pair strong {font-size:22px;line-height:1.45}
+@media(max-width:540px){
+  body #saleList .fixture>summary {grid-template-columns:49px minmax(0,1fr) 52px;gap:8px;padding:12px 8px}
+  #saleList .compactpick {margin-top:4px}
+  #saleList .resultmark {justify-content:flex-end}
+  #saleList .home-odds-part {gap:3px 10px}
+  #saleList .home-row-odds {gap:3px 12px}
+  #saleList .clockcode {white-space:nowrap}
+  #saleList .matchbody strong {display:block}
+
+  #historyPage .results-panel .simple-result strong {font-size:16px}
+}
+@media(max-width:400px){
+  body #saleList .fixture>summary {gap:6px;padding-inline:6px}
+  #saleList .compactpick {column-gap:7px}
+  #saleList .home-odds-part {column-gap:7px}
+  #accountReview .account-pair > div {padding:10px}
+}
+@media(max-width:360px){
+  body #saleList .fixture>summary {grid-template-columns:49px minmax(0,1fr) 43px}
+  #saleList .rank-medal-value b {font-size:14px}
+  #saleList .rank-medal-value small {display:none}
+  #saleList .home-odds-part {column-gap:5px}
+  #saleList .home-row-odds {font-size:11.5px}
+}

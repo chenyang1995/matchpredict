@@ -14,12 +14,12 @@
   }
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=138"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=138"><link rel="stylesheet" href="unified.css?v=139"></head>
 <body>
 <div class="topbar">
 <header>
   <button type="button" class="logo" title="显示或收起足球海报" aria-label="显示或收起足球海报" aria-expanded="false" aria-controls="posterBox"><svg class="brand-ball" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.15" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.8 3.5-1.8 5.6H9l-1.8-5.6Z" fill="currentColor" stroke="none"/><path d="M12 7V2.3m4.8 8.2 4.5-1.6M15 16l2.8 3.9M9 16l-2.8 3.9m1-9.4L2.7 8.9" stroke-width="1.6"/></svg>AI<i>预测</i></button>
-  <nav class="nav" aria-label="赛事导航"><button class="active" data-page="home" title="主页" aria-label="主页"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button data-page="history" title="赛程统计" aria-label="赛程统计"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v17H3zM3 9h18M7 2v4m10-4v4M7 15l3 2 6-5"/></svg></button><button data-page="scores" title="比分与进球数" aria-label="比分与进球数"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 4-2 6H9l-2-6zM12 7V2M7 11 2.5 9M17 11l4.5-2M9 17l-3 3m9-3 3 3"/></svg></button><button data-page="goals" title="玩法分析" aria-label="玩法分析"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10m6 10V4m6 16v-7m6 7V7"/></svg></button><button data-page="sim" title="模拟投入" aria-label="模拟投入"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8H3V5l14-2v5M3 8v13h18V8m0 5h-6v4h6"/></svg></button></nav>
+  <nav class="nav" aria-label="赛事导航"><button class="active" aria-current="page" data-page="home" title="主页" aria-label="主页"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button data-page="history" title="赛程赛果" aria-label="赛程赛果"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v17H3zM3 9h18M7 2v4m10-4v4M7 15l3 2 6-5"/></svg></button><button data-page="scores" title="比分与进球数" aria-label="比分与进球数"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 4-2 6H9l-2-6zM12 7V2M7 11 2.5 9M17 11l4.5-2M9 17l-3 3m9-3 3 3"/></svg></button><button data-page="sim" title="模拟投入" aria-label="模拟投入"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8H3V5l14-2v5M3 8v13h18V8m0 5h-6v4h6"/></svg></button></nav>
   <div class="tools"><button type="button" id="searchToggle" aria-label="搜索与刷新" aria-expanded="false" aria-controls="refreshBar"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"/></svg></button>
   </div>
 </header>
@@ -40,18 +40,13 @@
   </div>
   <div class="poster-dots" role="group" aria-label="切换海报"></div></div>
 
-<div id="compactTabs" class="switcher" role="group" aria-label="比赛视图">
-  <button aria-pressed="true" aria-controls="scheduleView">体彩场次</button>
-  <button aria-pressed="false" aria-controls="listedView">上榜球队</button>
-  <button aria-pressed="false" aria-controls="combosView">组合推荐</button>
-</div>
 <div id="scheduleView">
 <div class="days" id="issueDays" aria-label="体彩编号日"></div>
 <div class="linehead"><div class="day-count" id="saleCount"></div><div class="schedule-filters"><label><input type="checkbox" id="onlyListed"> 只看上榜</label><select id="saleDay" aria-label="体彩场次日期"></select></div></div>
 <div id="saleList"></div>
 <div class="source-info">
-  <span id="oddsNotice"></span>
   <details><summary>更新详情</summary>
+    <div id="oddsNotice"></div>
     <div>数据时间 <span id="clock">—</span> · 在售 <span id="count">—</span></div>
     <div id="quota"></div>
     <div id="manualRefresh" hidden>上次手动刷新 <span id="manualRefreshTime"></span></div>
@@ -59,15 +54,21 @@
 </div>
 </div>
 </section>
-<aside id="todayPage">
-<div class="switcher" role="group" aria-label="推荐类型">
-<button aria-pressed="true" aria-controls="listedView">上榜球队</button>
-<button aria-pressed="false" aria-controls="combosView">组合推荐</button>
-</div>
-<section id="listedView">
-  <div id="primary" class="sheet"></div>
-</section>
-<section id="combosView" hidden>
+<section id="todayPage" class="unified-analysis">
+  <details id="analysisPanel" class="sheet" aria-label="玩法分析与组合推荐">
+    <summary><strong>玩法分析与组合推荐</strong><span class="fold-hint"></span></summary>
+    <div class="rate-tabs unified-tabs" role="group" aria-label="分析玩法">
+      <button type="button" data-unified-view="line" aria-pressed="false">让球</button>
+      <button type="button" data-unified-view="totals" aria-pressed="false">进球数</button>
+      <button type="button" data-unified-view="scores" aria-pressed="false">比分</button>
+      <button type="button" data-unified-view="mixed" class="active" aria-pressed="true">组合推荐</button>
+    </div>
+    <div id="marketCards" hidden>
+  <div class="linehead"><span id="goalCount"></span><label><input id="marketOnly" type="checkbox"> 只看上榜</label></div>
+  <div id="goalsList"></div>
+  </div>
+    <div id="combosView">
+      <details class="sheet" id="ordinaryCombo"><summary>普通组合</summary>
   <div class="sheet" id="archivedCombos" hidden></div>
   <form id="comboForm" class="sheet">
     <div class="combo-toolbar">
@@ -92,28 +93,47 @@
     </div>
     <div id="comboCards"></div>
   </details>
-</section></aside></main>
+</details>
+      <details class="sheet" id="mixedRecommendations"><summary>混合组合</summary>
+    <div id="mixedBuilder"></div>
+    <details class="rules">
+      <summary>查看模型推荐组合</summary>
+      <div id="mixedSuggestions"></div>
+    </details>
+  </details>
+    </div>
+  </details>
+</section></main>
 <section id="historyPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
-  <div class="linehead"><h2 class="section-title">赛程统计</h2><button class="desk-link" type="button" onclick="document.querySelector('[data-page=sim]').click()">长期模拟</button></div>
+  <div class="linehead"><h2 class="section-title">赛程赛果</h2></div>
   <div class="days" id="resultDays" aria-label="赛果编号日"></div>
-  <details class="sheet results-panel" open><summary>体彩赛果 <small id="resultCount"></small></summary>
+  <section class="sheet results-panel"><div class="result-title">体彩赛果 <small id="resultCount"></small></div>
 <div class="linehead"><span id="resultSplit"></span>
     <button type="button" id="showReviewPoster" class="desk-link" disabled>复盘海报</button>
   </div>
-<div class="sheet" id="resultsList"></div><p>按场次编号日期查询 · 常规时间比分，最终以体彩公告为准</p>
-  </details>
+<div class="sheet" id="resultsList"></div><p class="source-caveat">常规时间比分，最终以体彩公告为准</p>
+  </section>
   <section id="rateDashboard" class="sheet" aria-labelledby="rateTitle">
     <h3 id="rateTitle">近 15 日命中率</h3>
     <dl id="saleSummary" aria-label="体彩场次概览"></dl>
     <div id="directionTrend"></div>
     <p id="drawSummary"></p>
     <div id="rateCards"></div>
+    <details class="rules" id="dailyBreakdown">
+      <summary>所选日期 · 逐场预测与命中明细</summary>
+      <div id="dailyAudit"></div>
+    </details>
     <p>体彩开售场次全部计数。命中率按各玩法有赛前预测且已有赛果的记录计算。</p>
     <details class="rules" id="marketHistory">
       <summary>进球数与让球历史命中明细 · 2026-12-18 起</summary>
       <div id="marketHistoryRows"></div>
     </details>
   </section>
+</section>
+<section id="scoresPage" class="score-page" hidden aria-labelledby="scorePageTitle">
+  <div class="linehead" id="scorePageHeader"><h2 id="scorePageTitle">比分与进球数</h2></div>
+  <div class="days" id="scoreDays" role="group" aria-label="体彩编号日"></div>
+  <div id="analysisDestination"></div>
 </section>
 <section id="simulationPage" class="sim-page">
   <div class="linehead"><h2>模拟投入</h2></div>
@@ -139,32 +159,6 @@
   </section>
   <section class="sheet" id="directionReference"></section>
 </section>
-<section id="scoresPage" class="score-page" hidden aria-labelledby="scorePageTitle">
-  <div class="linehead" id="scorePageHeader"><h2 id="scorePageTitle">比分与进球数</h2></div>
-  <div class="days" id="scoreDays" role="group" aria-label="体彩编号日"></div>
-  <div class="rate-tabs" role="group" aria-label="预测类型">
-    <button type="button" data-prediction-view="scores" class="active" aria-pressed="true">比分</button>
-    <button type="button" data-prediction-view="totals" aria-pressed="false">进球数</button>
-  </div>
-</section>
-<section id="goalsPage" hidden>
-  <div class="linehead" id="marketHeader"><h2>玩法分析</h2><select id="goalDay" aria-label="场次日期"></select></div>
-  <div class="rate-tabs" role="group" aria-label="分析玩法">
-    <button type="button" data-market-view="line" class="active" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M8 3v8m-4 10L20 3m-8 14h8"/></svg>让球</button>
-    <button type="button" data-market-view="mixed" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>混合组合</button>
-  </div>
-  <div id="marketCards">
-  <div class="linehead"><span id="goalCount"></span><label><input id="marketOnly" type="checkbox"> 只看上榜</label></div>
-  <div id="goalsList"></div>
-  </div>
-  <section id="mixedRecommendations" class="sheet" hidden aria-label="混合组合推荐">
-    <div id="mixedBuilder"></div>
-    <details class="rules">
-      <summary>查看模型推荐组合</summary>
-      <div id="mixedSuggestions"></div>
-    </details>
-  </section>
-</section>
 <dialog id="storeSlip" aria-labelledby="storeTitle">
   <form method="dialog"><strong id="storeTitle">门店核对单</strong><button aria-label="关闭">×</button></form>
   <div id="storeDetail"></div>
@@ -176,7 +170,7 @@
   <div class="poster-scroll"><img id="reviewImage" alt="赛前预测与实际赛果对照"></div>
   <div class="poster-actions"><a id="savePoster">保存长图</a><button type="button" id="sharePoster">分享海报</button></div>
 </dialog>
-<script src="daily-review.js?v=138"></script>
-<script src="app.js?v=138"></script>
+<script src="daily-review.js?v=139"></script>
+<script src="app.js?v=139"></script>
 </body>
 </html>
