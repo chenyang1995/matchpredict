@@ -1,8 +1,8 @@
 {
-  "scan_number": 32,
+  "scan_number": 33,
   "ok": true,
-  "updated_at": "2026-12-23T17:54:59+08:00",
-  "beijing_now": "2026-12-23 17:54",
+  "updated_at": "2026-12-23T18:06:15+08:00",
+  "beijing_now": "2026-12-23 18:06",
   "on_sale_count": 0,
   "listed_count": 0,
   "sale_dates": [
@@ -33349,13 +33349,42 @@
       0
     ]
   },
+  "api_prediction_check": {
+    "saved": 0,
+    "settled": 0,
+    "void": 0,
+    "direction": {
+      "hits": 0,
+      "count": 0
+    },
+    "local_direction_same_games": {
+      "hits": 0,
+      "count": 0
+    },
+    "total": {
+      "hits": 0,
+      "count": 0
+    },
+    "home_goals": {
+      "hits": 0,
+      "count": 0
+    },
+    "away_goals": {
+      "hits": 0,
+      "count": 0
+    },
+    "pending": 0,
+    "attempted": 0,
+    "captured": 0,
+    "eligible": 0
+  },
   "quota": {
     "spent": 4,
     "results": 0,
-    "remaining": 7441,
+    "remaining": 7437,
     "limited": false,
     "day": "2026-12-23",
-    "today": 111,
+    "today": 115,
     "budget": 7500,
     "overdue": 1
   },
