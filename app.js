@@ -1142,6 +1142,11 @@ if (matchSearch) matchSearch.addEventListener("input", renderMatchSearch);
 document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll(".nav button").forEach((item) => item.classList.toggle("active", item === btn));
   const page = btn.dataset.page;
+  // Both secondary pages use the exact same header slot, while preserving their date state.
+  document.documentElement.classList.toggle("secondary-calendar-page",["history","scores"].includes(page));
+  document.getElementById("secondaryCalendarBar").hidden=!["history","scores"].includes(page);
+  document.getElementById("secondaryHistoryHeader").hidden=page!=="history";
+  document.getElementById("secondaryScoresHeader").hidden=page!=="scores";
   document.querySelectorAll(".nav button").forEach(item=>item===btn?item.setAttribute("aria-current","page"):item.removeAttribute("aria-current"));
   window.scrollTo(0,0);
   if(page==="history")renderResults();
@@ -1921,6 +1926,9 @@ function mixedQuote(){
     return;
   }else text+=" · 缺赔率，暂不算返奖";
   out.textContent=text;
+  if(legs[0].hit!==null && !missing){
+    out.insertAdjacentHTML("beforeend",storeButton(legs,mixedMultiple,true));
+  }
   if(legs[0].hit!==null && showResults()){
     const result=document.createElement("p");
     result.textContent="历史复盘 · "+legs.filter(l=>l.hit).length+"/"+legs.length+" 场命中 · "+(legs.every(l=>l.hit)?"组合命中":"组合未中")+"　"+legs.map(l=>l.match_no+" "+l.score+(l.hit?" ✓":" ×")).join("　");
@@ -1991,6 +1999,8 @@ const ticketMultiples=new Map();
 const storeSlip=document.getElementById("storeSlip");
 const storeDetail=document.getElementById("storeDetail");
 const copySlip=document.getElementById("copySlip");
+const saveSlipImage=document.getElementById("saveSlipImage");
+const shareSlipImage=document.getElementById("shareSlipImage");
 function ticketLeg(leg){
   const {market,line,picks,match_no,kickoff,home,away}=leg;
   const names=picks.map(i=>leg.labels?.[i]??mixedLabels[market]?.[i]);
@@ -2017,13 +2027,23 @@ function canPreview(legs){
       (l.market!=="hhad" || Number(pool?.line??row.handicap??row.line)===Number(l.line));
   });
 }
-function storePayload(legs,multiple){
-  return encodeURIComponent(JSON.stringify({legs,multiple}));
+function storePayload(legs,multiple,past=false){
+  return encodeURIComponent(JSON.stringify({legs,multiple,past}));
 }
-function storeButton(legs,multiple){
-  if(legs.length>4 && legs.some(l=>l.market==="crs"))return "比分最多 4 关";
-  if(!canPreview(legs))return "请核对场次和开售状态";
-  return `<div class="ticket-output"><button type="button" data-store="${storePayload(legs,multiple)}">一键出票</button><small>仅生成门店核对单，实际以出票为准</small></div>`;
+function validSlipPreview(legs,multiple,past){
+  if(!Array.isArray(legs)||legs.length<2||legs.length>5||
+    !Number.isSafeInteger(multiple)||multiple<1||multiple>999||
+    legs.some(l=>!Array.isArray(l.names)||!l.names.length||!Array.isArray(l.prices)||
+      l.names.length!==l.prices.length||l.names.some(x=>!x)||
+      l.prices.some(x=>!Number.isFinite(x)||x<=1)||
+      (l.market==="hhad"&&!/^[+-]?\d+$/.test(l.line)))||
+    (legs.length>4&&legs.some(l=>["crs","hafu"].includes(l.market))))return false;
+  // Historical records can only produce a review slip, never a live ticket.
+  return past?legs.every(l=>!l.voided && /^\d+:\d+$/.test(l.score||"")):canPreview(legs);
+}
+function storeButton(legs,multiple,past=false){
+  if(!validSlipPreview(legs,multiple,past))return past?"历史核对单需完整赛果及赔率":"请核对场次和开售状态";
+  return `<div class="ticket-preview-action"><button type="button" data-store="${storePayload(legs,multiple,past)}">一键出票</button><small>${past?"历史复盘核对 · 不可实际出票":"仅生成模拟核对单 · 不实际出票、不扣余额"}</small></div>`;
 }
 function quoteOutput(legs,multiple,past){
   if(!Number.isInteger(multiple)||multiple<1||multiple>999)return "请输入 1–999 的整数倍数";
@@ -2076,26 +2096,143 @@ document.addEventListener("input",e=>{
   const multiple=e.target.valueAsNumber;
   if(e.target.validity.valid && multiple>0)ticketMultiples.set(key,multiple);
   panel.querySelector(".ticket-output").innerHTML=quoteOutput(legs,multiple,past);
+  if(past&&panel.nextElementSibling?.matches(".historic-ticket-receipt")){
+    panel.nextElementSibling.innerHTML=storeButton(legs,multiple,true);
+  }
 });
 document.addEventListener("click",e=>{
   const button=e.target.closest("[data-store]");
   if(!button)return;
-  const {legs,multiple}=JSON.parse(decodeURIComponent(button.dataset.store));
-  if(!canPreview(legs)){showToast("场次状态已变，请重新核对");return}
-  if(!Number.isSafeInteger(multiple)||multiple<1)return;
+  const {legs,multiple,past=false}=JSON.parse(decodeURIComponent(button.dataset.store));
+  if(!validSlipPreview(legs,multiple,past)){showToast("场次、选项或赔率需重新核对");return}
   const q=quoteLegs(legs,multiple);
   if(q.lowest==null)return;
-  storeDetail.innerHTML=`<header>${legs.length} 串 1　${q.count} 注　${multiple} 倍</header>`+
-    legs.map(l=>`<section><small>${issueDate(l)} · ${safeName(l.match_no)}</small>
-      <b>${safeName(l.home)} VS ${safeName(l.away)}</b><div>${safeName(ticketMarket(l))}　${safeName(ticketOptions(l))}</div></section>`).join("")+
-    `<footer>合计 ${money(q.cost)}</footer><small>仅供门店核对 · 未出票 · 请确认开售状态与最新赔率</small>`;
+  const selectionText=l=>l.names.map((name,i)=>{
+    const label=l.market==="hhad"?"让球"+String(name).replace(/^让/,""):name;
+    return label+" ("+Number(l.prices[i]).toFixed(2)+")";
+  }).join("、");
+  const lines=legs.map(l=>({
+    teams:l.match_no+"　"+l.home+" VS "+l.away,
+    market:ticketMarket(l),
+    choices:selectionText(l),
+  }));
+  const pass="过关方式："+legs.length+"关";
+  const sub=legs.length+"串1";
+  storeDetail.innerHTML=`<header><span>${pass}</span><small>${sub}</small></header>`+
+    lines.map(l=>`<section><b>${safeName(l.teams)}</b>
+      <small>${safeName(l.market)}</small><div class="store-choice">${safeName(l.choices)}</div></section>`).join("");
   copySlip.textContent="复制清单";
+  resetSlipImage();
   storeSlip.showModal();
+  generateSlipImage(pass,sub,lines,issueDate(legs[0]));
 });
 copySlip.onclick=async()=>{
-  try{await navigator.clipboard.writeText("门店核对单\n"+storeDetail.innerText);copySlip.textContent="已复制"}
+  try{await navigator.clipboard.writeText("出票参考单\n"+storeDetail.innerText);copySlip.textContent="已复制"}
   catch{copySlip.textContent="请长按清单复制或截图"}
 };
+
+// Generate a self-contained reference picture, not a real lottery ticket.
+let slipImageURL="",slipImageFile=null,slipImageGeneration=0;
+function resetSlipImage(){
+  slipImageGeneration++;
+  if(slipImageURL)URL.revokeObjectURL(slipImageURL);
+  slipImageURL="";slipImageFile=null;
+  saveSlipImage.removeAttribute("href");saveSlipImage.removeAttribute("download");
+  saveSlipImage.setAttribute("aria-disabled","true");
+  saveSlipImage.textContent="生成图片中…";
+  shareSlipImage.disabled=true;shareSlipImage.textContent="分享图片";
+}
+storeSlip.addEventListener("close",resetSlipImage);
+function slipWrap(ctx,text,maxWidth){
+  const result=[];let row="";
+  for(const c of Array.from(String(text))){
+    if(row&&ctx.measureText(row+c).width>maxWidth){result.push(row);row=c;}
+    else row+=c;
+  }
+  if(row)result.push(row);
+  return result.length?result:[""];
+}
+async function generateSlipImage(pass,sub,lines,date){
+  const generation=slipImageGeneration;
+  try{
+    const theme=getComputedStyle(document.documentElement);
+    const color=(name,fallback)=>theme.getPropertyValue(name).trim()||fallback;
+    const palette={bg:color("--bg","#161923"),panel:color("--panel","#232733"),tile:color("--tile","#2b303c"),white:color("--white","#fff"),muted:color("--muted","#b9bfcc"),gold:color("--gold","#ffcc69"),line:color("--line","#4d5362")};
+    const family=getComputedStyle(storeSlip).fontFamily||"system-ui";
+    const W=360,pad=16,inner=W-2*pad;
+    const canvas=document.createElement("canvas");
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw Error("canvas unavailable");
+    const font=(weight,size)=>weight+" "+size+"px "+family;
+    const wrapped=lines.map(l=>{
+      ctx.font=font(650,13);const teams=slipWrap(ctx,l.teams,inner-14);
+      ctx.font=font(400,11);const market=slipWrap(ctx,l.market,inner-14);
+      ctx.font=font(650,13);const choices=slipWrap(ctx,l.choices,inner-14);
+      return {teams,market,choices,height:16+teams.length*18+market.length*15+choices.length*18};
+    });
+    const H=99+wrapped.reduce((sum,r)=>sum+r.height,0)+28;
+    const scale=Math.min(2,7200/H);
+    canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);
+    ctx.scale(scale,scale);
+    ctx.fillStyle=palette.bg;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=palette.panel;ctx.beginPath();ctx.roundRect(5,5,W-10,H-10,12);ctx.fill();
+    ctx.strokeStyle=palette.line;ctx.lineWidth=1;ctx.stroke();
+    const write=(value,x,y,size,weight,c,align="center")=>{
+      ctx.textAlign=align;ctx.textBaseline="top";ctx.font=font(weight,size);ctx.fillStyle=c;ctx.fillText(value,x,y);
+    };
+    write("出票参考单",pad,16,16,650,palette.white,"left");
+    ctx.fillStyle=palette.tile;ctx.beginPath();ctx.roundRect(pad,42,inner,47,8);ctx.fill();
+    write(pass,W/2,49,15,650,palette.white);
+    write(sub,W/2,69,11,500,palette.muted);
+    let y=99;
+    wrapped.forEach((r,i)=>{
+      if(i>0){ctx.strokeStyle=palette.line;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke()}
+      y+=8;
+      for(const line of r.teams){write(line,W/2,y,13,650,palette.white);y+=18}
+      for(const line of r.market){write(line,W/2,y,11,400,palette.muted);y+=15}
+      for(const line of r.choices){write(line,W/2,y,13,650,palette.gold);y+=18}
+      y+=8;
+    });
+    write(date?"编号日 "+date:"赔率参考",W/2,H-20,10,450,palette.muted);
+    const png=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+    canvas.width=canvas.height=1;
+    if(generation!==slipImageGeneration)return;
+    if(!png)throw Error("image unavailable");
+    slipImageFile=new File([png],(date||"组合")+"-出票参考单.png",{type:"image/png"});
+    slipImageURL=URL.createObjectURL(png);
+    saveSlipImage.href=slipImageURL;saveSlipImage.download=slipImageFile.name;
+    saveSlipImage.removeAttribute("aria-disabled");saveSlipImage.textContent="一键保存";
+    shareSlipImage.disabled=false;
+  }catch{
+    if(generation!==slipImageGeneration)return;
+    saveSlipImage.textContent="图片生成失败，可截图";
+  }
+}
+let slipDownloadFallback=false;
+saveSlipImage.addEventListener("click",async e=>{
+  if(slipDownloadFallback)return;
+  const mobile=matchMedia("(pointer: coarse)").matches;
+  if(!slipImageFile||!mobile||!navigator.canShare?.({files:[slipImageFile]}))return;
+  e.preventDefault();
+  try{
+    await navigator.share({files:[slipImageFile],title:"出票参考单"});
+  }catch(error){
+    if(error.name==="AbortError"){return}
+    slipDownloadFallback=true;
+    saveSlipImage.click();
+    slipDownloadFallback=false;
+  }
+});
+shareSlipImage.onclick=async()=>{
+  if(!slipImageFile)return;
+  if(navigator.canShare?.({files:[slipImageFile]})){
+    try{await navigator.share({files:[slipImageFile],title:"出票参考单"});return}
+    catch(error){if(error.name==="AbortError")return}
+  }
+  // Desktop clients without file-sharing support can save and then share the same PNG.
+  slipDownloadFallback=true;saveSlipImage.click();slipDownloadFallback=false;shareSlipImage.textContent="图片已准备，可转发";
+};
+
 function recommendationCard(ticket,past=false){
   const legs=ticket.legs.map(ticketLeg);
   const rows=legs.map((leg,i)=>{
@@ -2107,7 +2244,7 @@ function recommendationCard(ticket,past=false){
   }).join("");
   const key=[ticket.day,ticket.scope,ticket.strategy,ticket.size,ticket.width,...legs.map(l=>l.match_no+l.market+l.names)].join("|");
   return `<article class="mixed-ticket"><div class="linehead"><b>${ticket.day} · ${ticket.scope==="listed"?"上榜":"全场"} · ${ticket.strategy==="trio"?"三种玩法":"混合"} ${ticket.size} 串 1 · ${ticket.width===1?"单向":"双向"}</b><strong>组合分 ${ticket.score.toFixed(1)}</strong></div>
-    ${rows}${ticketPanel(legs,past,key)}</article>`;
+    ${rows}${ticketPanel(legs,past,key)}${past?`<div class="historic-ticket-receipt">${storeButton(legs,ticketMultiples.get(key)??50,true)}</div>`:""}</article>`;
 }
 function pastRecommendations(day){
   const tickets=(storedHistory?.mixed_recommendations||[]).filter(t=>t.day===day && t.legs.some(l=>!onHome(l)));

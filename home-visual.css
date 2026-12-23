@@ -55,3 +55,58 @@ body .days .date-step{min-height:53px;font-size:23px}
 .date-caption,.date-center strong{color:var(--muted);font-family:inherit;letter-spacing:inherit;font-weight:500}
 .date-caption{font-size:12px}.date-center strong{font-size:14px;line-height:1.35}
 .date-center strong i{color:inherit;font-size:12px}
+
+/* Compact, theme-unified review receipt. No external submission or checkout. */
+.ticket-preview-action{margin-top:10px;display:grid;gap:6px}
+body #mixedBuilder .ticket-preview-action button,body .ticket-preview-action button{width:100%;min-height:37px;background:var(--gold);color:var(--bg);border:0;border-radius:9px;padding:8px 12px;font-family:inherit;font-size:14px;font-weight:650;line-height:1.4;cursor:pointer}
+.ticket-preview-action small{color:var(--muted);font-size:11px;text-align:center;line-height:1.45}
+body #storeSlip{font-family:inherit;font-size:14px;line-height:1.5;text-align:center;color:var(--white);background:var(--panel);border:1px solid var(--line);color-scheme:dark;border-radius:16px;padding:15px}
+body #storeSlip form{font-size:15px}
+body #storeSlip form button{background:var(--tile);color:var(--soft);width:29px;height:29px;font-size:19px;border:1px solid var(--line)}
+body #storeDetail header,body #storeDetail footer{background:var(--tile);color:var(--white);font-size:15px;font-weight:650;border-radius:10px;padding:10px;margin:12px 0}
+body #storeDetail header small{display:block;font-size:12px;font-weight:450;color:var(--muted);margin-top:3px}
+body #storeDetail section{padding:12px 2px;color:var(--soft)}
+body #storeDetail section+section{border-top:1px solid var(--line)}
+body #storeDetail b{display:block;font-size:14px;color:var(--white);font-weight:650}
+body #storeDetail section small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+body #storeDetail .store-choice{font-size:14px;font-weight:600;color:var(--gold);margin-top:4px}
+body #storeDetail>small{font-size:11px;color:var(--muted)}
+body #copySlip{background:var(--gold);color:var(--bg);font-family:inherit;font-size:14px;margin-top:12px}
+
+body #storeDetail header,body #storeDetail footer{width:100%;max-width:none;box-sizing:border-box}
+
+/* Shareable reference card: retain readable title, no stake or profit fields. */
+body #storeSlip form{position:relative;gap:8px;justify-content:flex-start}
+body #storeSlip form .slip-reference-label{margin-left:auto;font-size:10px;font-weight:450;color:var(--muted);white-space:nowrap}
+body #storeSlip form button{flex:none}
+.slip-image-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+body #storeSlip .slip-image-actions a,body #storeSlip .slip-image-actions button{display:flex;min-height:38px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-family:inherit;font-size:14px;font-weight:650;line-height:1.4;color:var(--white);background:var(--tile);padding:7px;cursor:pointer}
+body #storeSlip .slip-image-actions a{background:var(--gold);color:var(--bg);border-color:transparent}
+body #storeSlip .slip-image-actions [aria-disabled=true],body #storeSlip .slip-image-actions button:disabled{opacity:.5;pointer-events:none}
+body #copySlip{background:none;border:0;color:var(--muted);font-size:12px;font-weight:500;margin-top:5px;padding:5px}
+
+/* Make the view independent of the underlying platform, and keep receipt compact. */
+body #storeSlip::backdrop{background:#08090bf5;backdrop-filter:blur(22px)}
+body #storeSlip{width:min(90vw,380px);padding:12px}
+body #storeSlip form{font-size:14px}
+body #storeDetail header{padding:8px;margin:9px 0;font-size:14px}
+body #storeDetail header small{font-size:11px}
+body #storeDetail section{padding:9px 2px}
+body #storeDetail b,body #storeDetail .store-choice{font-size:13px}
+body #storeDetail section small{font-size:11px}
+body #storeSlip .slip-image-actions{margin-top:9px}
+body #storeSlip .slip-image-actions a,body #storeSlip .slip-image-actions button{font-size:13px;min-height:35px}
+
+body #storeSlip form{justify-content:space-between}
+
+/* Shared secondary-page date position. Home and simulation layout do not change. */
+#secondaryCalendarBar{width:calc(100% - 44px);max-width:1206px;margin:22px auto 12px}
+#secondaryCalendarBar .linehead{display:flex;align-items:center;height:32px;margin:0 0 10px;padding:0}
+#secondaryCalendarBar .linehead h2{margin:0}
+#secondaryCalendarBar #resultDays,#secondaryCalendarBar #scoreDays{width:100%;margin:0}
+body #historyPage{padding-top:0!important}
+body #scoresPage{margin-top:0}
+@media(max-width:740px){#secondaryCalendarBar{width:calc(100% - 24px);margin:12px auto 12px}}
+
+/* Equal vertical scrollbar reserve keeps dates aligned even on short result lists. */
+html.secondary-calendar-page{overflow-y:scroll;scrollbar-gutter:stable}

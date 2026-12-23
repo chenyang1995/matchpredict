@@ -14,7 +14,7 @@
   }
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=138"><link rel="stylesheet" href="unified.css?v=140"><link rel="stylesheet" href="home-visual.css?v=140"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=138"><link rel="stylesheet" href="unified.css?v=140"><link rel="stylesheet" href="home-visual.css?v=141"></head>
 <body>
 <div class="topbar">
 <header>
@@ -105,9 +105,17 @@
     </div>
   </details>
 </section></main>
-<section id="historyPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
+<div id="secondaryCalendarBar" hidden>
+  <div id="secondaryHistoryHeader" hidden>
   <div class="linehead"><h2 class="section-title">赛程赛果</h2></div>
   <div class="days" id="resultDays" aria-label="赛果编号日"></div>
+  </div>
+  <div id="secondaryScoresHeader" hidden>
+  <div class="linehead" id="scorePageHeader"><h2 id="scorePageTitle">比分与进球数</h2></div>
+  <div class="days" id="scoreDays" role="group" aria-label="体彩编号日"></div>
+  </div>
+</div>
+<section id="historyPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
   <section class="sheet results-panel"><div class="result-title">体彩赛果 <small id="resultCount"></small></div>
 <div class="linehead"><span id="resultSplit"></span>
     <button type="button" id="showReviewPoster" class="desk-link" disabled>复盘海报</button>
@@ -132,8 +140,6 @@
   </section>
 </section>
 <section id="scoresPage" class="score-page" hidden aria-labelledby="scorePageTitle">
-  <div class="linehead" id="scorePageHeader"><h2 id="scorePageTitle">比分与进球数</h2></div>
-  <div class="days" id="scoreDays" role="group" aria-label="体彩编号日"></div>
   <div id="analysisDestination"></div>
 </section>
 <section id="simulationPage" class="sim-page">
@@ -161,8 +167,9 @@
   <section class="sheet" id="directionReference"></section>
 </section>
 <dialog id="storeSlip" aria-labelledby="storeTitle">
-  <form method="dialog"><strong id="storeTitle">门店核对单</strong><button aria-label="关闭">×</button></form>
+  <form method="dialog"><strong id="storeTitle">出票参考单</strong><button aria-label="关闭">×</button></form>
   <div id="storeDetail"></div>
+  <div class="slip-image-actions"><a id="saveSlipImage" aria-disabled="true">生成图片中…</a><button type="button" id="shareSlipImage" disabled>分享图片</button></div>
   <button type="button" id="copySlip">复制清单</button>
 </dialog>
 <div class="toast" id="toast">已切换组合模式</div>
@@ -173,6 +180,6 @@
 </dialog>
 <script src="daily-review.js?v=139"></script>
 <script src="home-visual.js?v=140"></script>
-<script src="app.js?v=140"></script>
+<script src="app.js?v=141"></script>
 </body>
 </html>
