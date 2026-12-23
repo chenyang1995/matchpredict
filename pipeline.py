@@ -19,6 +19,7 @@ import math
 import os
 import re
 import ssl
+import subprocess
 import time
 import unicodedata
 import urllib.error
@@ -1793,6 +1794,25 @@ def history_public(history, ledger):
     }
 
 
+def update_daily_poster(history):
+    """Publish one SVG with the current results. Past days render from their archived picks."""
+    history.pop("daily_poster", None)
+    if not history.get("draws") and not history.get("sale"):
+        return
+    try:
+        run = subprocess.run(
+            ["node", str(ROOT / "daily-review.js")], input=json.dumps(history, ensure_ascii=False),
+            stdout=subprocess.PIPE, encoding="utf-8", check=True, timeout=20,
+        )
+        poster = json.loads(run.stdout)
+        if poster:
+            history["daily_poster"] = poster
+            print("Daily review poster", poster["day"])
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        # The browser has the same renderer. A poster failure must not delay the results.
+        print("Review poster deferred to browser", type(exc).__name__)
+
+
 def settle_only():
     DATA.mkdir(exist_ok=True)
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
@@ -1822,6 +1842,7 @@ def settle_only():
     board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
+    update_daily_poster(history)
     save("history.json", history)
     save("ledger.json", ledger)
     recent = published["history"]["recent"]
@@ -2386,6 +2407,7 @@ def main():
     board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
+    update_daily_poster(history)
     save("history.json", history)
     save("ledger.json", ledger)
     save("odds_state.json", odds_state)

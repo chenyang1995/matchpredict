@@ -508,7 +508,7 @@ body .nav button.active::before {
 #accountReview summary{font-size:13px;cursor:pointer;padding:6px 0}
 
 /* Expandable match reviews */
-#resultDays {margin:10px 0 16px}
+#resultDays,#scoreDays {margin:10px 0 16px}
 #resultsList {max-height:none;overflow:visible;background:none;padding:0}
 #resultSplit {font-variant-numeric:tabular-nums;font-size:13px}
 .audit-counts {
@@ -605,3 +605,17 @@ body .nav button.active::before {
 #mixedBuilder #mixedQuote [data-store] {background:var(--gold);color:#171921;padding:11px}
 #mixedQuote .ticket-output {font-size:13px}
 .ticket-output>.ticket-output {display:block}
+
+#showReviewPoster:disabled {opacity:.45;cursor:default}
+#resultSplit {gap:8px;flex-wrap:wrap}
+.results-panel>.linehead {gap:8px;flex-wrap:wrap}
+#reviewPoster {width:min(96vw,570px);max-width:none;max-height:92vh;max-height:92dvh;padding:0;background:var(--panel);border:1px solid var(--line);color:var(--white);border-radius:20px}
+#reviewPoster[open] {display:flex;flex-direction:column}
+#reviewPoster::backdrop {background:#030812d9}
+#reviewPoster form,.poster-actions {display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:10px}
+#reviewPoster form button {cursor:pointer;border:none;color:inherit;width:34px;height:34px;background:var(--tile);border-radius:50%;font:24px/1 system-ui}
+.poster-scroll {overflow:auto;overscroll-behavior:contain;min-height:0}
+#reviewImage {display:block;width:100%;height:auto}
+.poster-actions {padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.poster-actions a,.poster-actions button {flex:1;border:0;text-align:center;cursor:pointer;text-decoration:none;font:700 15px/42px system-ui;color:#101620;border-radius:11px;background:var(--gold)}
+.poster-actions button {background:var(--tile);color:var(--white)}

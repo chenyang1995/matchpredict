@@ -14,7 +14,7 @@
   }
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=137"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=138"></head>
 <body>
 <div class="topbar">
 <header>
@@ -97,7 +97,9 @@
   <div class="linehead"><h2 class="section-title">赛程统计</h2><button class="desk-link" type="button" onclick="document.querySelector('[data-page=sim]').click()">长期模拟</button></div>
   <div class="days" id="resultDays" aria-label="赛果编号日"></div>
   <details class="sheet results-panel" open><summary>体彩赛果 <small id="resultCount"></small></summary>
-<div class="linehead"><span id="resultSplit"></span></div>
+<div class="linehead"><span id="resultSplit"></span>
+    <button type="button" id="showReviewPoster" class="desk-link" disabled>复盘海报</button>
+  </div>
 <div class="sheet" id="resultsList"></div><p>按场次编号日期查询 · 常规时间比分，最终以体彩公告为准</p>
   </details>
   <section id="rateDashboard" class="sheet" aria-labelledby="rateTitle">
@@ -139,6 +141,7 @@
 </section>
 <section id="scoresPage" class="score-page" hidden aria-labelledby="scorePageTitle">
   <div class="linehead" id="scorePageHeader"><h2 id="scorePageTitle">比分与进球数</h2></div>
+  <div class="days" id="scoreDays" role="group" aria-label="体彩编号日"></div>
   <div class="rate-tabs" role="group" aria-label="预测类型">
     <button type="button" data-prediction-view="scores" class="active" aria-pressed="true">比分</button>
     <button type="button" data-prediction-view="totals" aria-pressed="false">进球数</button>
@@ -168,6 +171,12 @@
   <button type="button" id="copySlip">复制清单</button>
 </dialog>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=137"></script>
+<dialog id="reviewPoster" aria-labelledby="posterHeading">
+  <form method="dialog"><strong id="posterHeading">每日复盘</strong><button aria-label="关闭海报">×</button></form>
+  <div class="poster-scroll"><img id="reviewImage" alt="赛前预测与实际赛果对照"></div>
+  <div class="poster-actions"><a id="savePoster">保存长图</a><button type="button" id="sharePoster">分享海报</button></div>
+</dialog>
+<script src="daily-review.js?v=138"></script>
+<script src="app.js?v=138"></script>
 </body>
 </html>
