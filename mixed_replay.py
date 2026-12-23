@@ -311,6 +311,8 @@ def recommendations(fixtures, trio=False):
                     probability = sum(leg["prob"][:n_picks])/100
                     for (size,played), (score,legs) in best.items():
                         state = (size+1,played|mask)
+                        if size==4 and state[1] & (1 << MARKETS.index("crs")):
+                            continue
                         if size==5 or score*probability <= next_best.get(state,(0,[]))[0]:
                             continue
                         next_best[state]=(score*probability,legs+[{

@@ -48,3 +48,6 @@ class HandicapFallback(unittest.TestCase):
         self.assertNotIn("pick",row)
         goals.publish(board,{"hhad":[]})
         self.assertFalse(board["goal_fixtures"][0].get("line_ranked"))
+        row["odds"].update(home=1.4,draw=4.5,away=6)
+        goals.publish(board,{})
+        self.assertNotIn("line_fallback",row)

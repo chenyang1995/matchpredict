@@ -224,6 +224,7 @@ def publish(board, pools):
 
 def handicap_fallback(row, item):
     """Keep handicap selections outside the ordinary 1X2 ledger."""
+    row.pop("line_fallback", None)
     odds = row.get("odds") or {}
     tip = item.get("line_tip")
     if not tip or str(tip["value"]) != str(row.get("handicap", "")).lstrip("+"):

@@ -14,7 +14,7 @@
   }
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=133"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=136"></head>
 <body>
 <div class="topbar">
 <header>
@@ -68,6 +68,7 @@
   <div id="primary" class="sheet"></div>
 </section>
 <section id="combosView" hidden>
+  <div class="sheet" id="archivedCombos" hidden></div>
   <form id="comboForm" class="sheet">
     <div class="combo-toolbar">
       <strong id="comboLabel">选择球队</strong>
@@ -94,8 +95,9 @@
 </section></aside></main>
 <section id="historyPage" style="display:none;max-width:1800px;margin:0 auto;padding:28px 22px 40px">
   <div class="linehead"><h2 class="section-title">赛程统计</h2><button class="desk-link" type="button" onclick="document.querySelector('[data-page=sim]').click()">长期模拟</button></div>
+  <div class="days" id="resultDays" aria-label="赛果编号日"></div>
   <details class="sheet results-panel" open><summary>体彩赛果 <small id="resultCount"></small></summary>
-<div class="linehead"><span id="resultSplit"></span><select aria-label="场次日期" id="resultDay"></select></div>
+<div class="linehead"><span id="resultSplit"></span></div>
 <div class="sheet" id="resultsList"></div><p>按场次编号日期查询 · 常规时间比分，最终以体彩公告为准</p>
   </details>
   <section id="rateDashboard" class="sheet" aria-labelledby="rateTitle">
@@ -160,7 +162,12 @@
     </details>
   </section>
 </section>
+<dialog id="storeSlip" aria-labelledby="storeTitle">
+  <form method="dialog"><strong id="storeTitle">门店核对单</strong><button aria-label="关闭">×</button></form>
+  <div id="storeDetail"></div>
+  <button type="button" id="copySlip">复制清单</button>
+</dialog>
 <div class="toast" id="toast">已切换组合模式</div>
-<script src="app.js?v=134"></script>
+<script src="app.js?v=136"></script>
 </body>
 </html>

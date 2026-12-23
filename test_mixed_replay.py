@@ -53,6 +53,15 @@ class MixedReplayTests(unittest.TestCase):
             self.assertEqual(len({replay.key(r) for r in rec["legs"]}),rec["size"])
             self.assertGreaterEqual(len({r["market"] for r in rec["legs"]}),2)
 
+    def test_five_leg_recommendations_respect_score_limit(self):
+        def market(p):
+            return dict(combo=True,prob=[p],prices=[2],picks=[0],line=None)
+        rows=[dict(kickoff="2026-12-22 20:00",match_no=f"周二00{i}",home=f"H{i}",away=f"A{i}",
+                   markets=dict(had=market(45),ttg=market(35),crs=market(60))) for i in range(5)]
+        recs={r["size"]:{l["market"] for l in r["legs"]} for r in replay.recommendations(rows)}
+        self.assertIn("crs",recs[4])
+        self.assertEqual(recs[5],{"had","ttg"})
+
     def test_warning_and_score(self):
         now=datetime.fromisoformat("2026-12-22T10:00:00+08:00")
         crs=dict(labels=["1:0","2:1","1:1"],prices=[6,10,12],picks=[0,1,2],prob=[11,10,9],combo=True,single=True)
