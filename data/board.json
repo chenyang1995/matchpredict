@@ -1,8 +1,8 @@
 {
-  "scan_number": 21,
+  "scan_number": 22,
   "ok": true,
-  "updated_at": "2026-12-23T10:50:10+08:00",
-  "beijing_now": "2026-12-23 10:50",
+  "updated_at": "2026-12-23T10:54:47+08:00",
+  "beijing_now": "2026-12-23 10:54",
   "on_sale_count": 0,
   "listed_count": 0,
   "sale_dates": [
@@ -19,7 +19,7 @@
     "api_football": {
       "ok": true,
       "message": "赛程已读取",
-      "fixtures": 584
+      "fixtures": 582
     },
     "weather": {
       "ok": false,
@@ -33350,12 +33350,12 @@
     ]
   },
   "quota": {
-    "spent": 0,
+    "spent": 4,
     "results": 0,
-    "remaining": null,
+    "remaining": 7484,
     "limited": false,
     "day": "2026-12-23",
-    "today": 64,
+    "today": 68,
     "budget": 7500,
     "overdue": 1
   },
