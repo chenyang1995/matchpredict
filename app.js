@@ -145,7 +145,7 @@ function homeLiveDirections(row,pick) {
   }
   return bits.join("")||"暂无赛前推荐";
 }
-function fixtureLine(r,on) {
+function fixtureLine(r,on,rankVisible=true) {
   const fallback = r.line_fallback;
   if(fallback) r={...r,confidence:fallback.score??r.confidence,single_rate:fallback.rate};
   const pick = fallback ? mixedLabels.hhad[fallback.pick] : r.single_pick?.[0] || r.pick?.[0];
@@ -172,8 +172,8 @@ function fixtureLine(r,on) {
   return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}">
     ${compactSummary(r,on,choices,"",homeRowOdds(r))}
     <div class="explanation">
-      <p>${r.kickoff}　${r.league||""}　${on?"上榜":"未上榜"}</p>
-      <p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?fallback?.reason||r.why_out||r.reason||"当时未保存理由":reason}</p>
+      <p>${r.kickoff}　${r.league||""}　${rankVisible?(on?"上榜":"未上榜"):"历史场次"}</p>
+      ${rankVisible?`<p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?fallback?.reason||r.why_out||r.reason||"当时未保存理由":reason}</p>`:""}
       ${r.archived?"":riskLine(r)+stats+drawBadge+singleBadge}
       ${r.archived?"":`      ${oddsLine(r)}${handicap}<br>${r.move||""}
       <p>${originalDetail}</p><p>${probs}</p>${analysisDetail(r)}${on ? listedGoalDetail(r) : ""}<p>${info}</p>
@@ -314,13 +314,16 @@ function renderSaleList(){
   dayStrip.innerHTML=scoreDays.innerHTML=calendarButtons(calendarStart,days,activeDay);
   const group=rows.filter(r=>issueDate(r)===activeDay).sort((a,b)=>a.match_no.localeCompare(b.match_no,"zh-CN",{numeric:true}));
   selectedArchive=group.filter(r=>r.archived);
-  const ranked=r=>r.archived?Boolean(r.listed):keys.has(issueKey(r));
-  const count=group.filter(ranked).length;
+  const rankVisible=showRankHistory(activeDay);
+  onlyListed.disabled=!rankVisible;
+  if(!rankVisible)onlyListed.checked=false;
+  const ranked=r=>rankVisible && (r.archived?Boolean(r.listed):keys.has(issueKey(r)));
+  const count=rankVisible?group.filter(ranked).length:null;
   renderDailyHero(activeDay,group.length,count,group.filter(r=>!r.archived && onHome(r)).length);
-  document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length} 场</b>　${activeDay<today?"曾上榜":"上榜"} ${count} 场`;
+  document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length} 场</b>　${rankVisible?(activeDay<today?"曾上榜":"上榜")+" "+count+" 场":"上榜仅展示近15天"}`;
   const box=document.getElementById("saleList");
   const expanded=new Set([...box.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
-  box.innerHTML=group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r))).join("")||(group.length?"当天暂无上榜场次":"暂无场次");
+  box.innerHTML=group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")||(group.length?"当天暂无上榜场次":"暂无场次");
   box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
 }
 
@@ -367,7 +370,7 @@ function reviewCard(r,review) {
   }).join("");
   return `<details class="audit" data-game-key="${issueKey(r)}">
     <summary>
-      <span class="audit-meta">${safeName(r.match_no)} · ${safeName(r.league||"")}　${listed?rankBadge():''}<time>${r.kickoff.slice(5)}</time></span>
+      <span class="audit-meta">${safeName(r.match_no)} · ${safeName(r.league||"")}　${listed && showRankHistory(issueDate(r))?rankBadge():''}<time>${r.kickoff.slice(5)}</time></span>
       <span class="audit-match"><strong>${safeName(r.home)}</strong><em>${r.void?"作废":r.score||"VS"}</em><strong>${safeName(r.away)}</strong><i></i></span>
       <span class="audit-meta">${r.void?"作废":r.result||"已开赛"}${r.half?" · 半场 "+r.half:""}${warn?"<b>　平局预警</b>":""}<span>${total?"命中 "+hits+"/"+total:"赛前记录"}</span></span>
     </summary>
@@ -410,7 +413,10 @@ function renderResults(){
   document.getElementById("resultCount").textContent = selected.length+" 场";
   document.getElementById("resultSplit").textContent=recordLabel(resultDate);
   const root=document.getElementById("resultsList");
-  document.getElementById("showReviewPoster").disabled=!reviews.some(x=>x.done);
+  const posterButton=document.getElementById("showReviewPoster");
+  const inWindow=withinReviewDays(resultDate,5);
+  posterButton.disabled=!completedReview(resultDate,h);
+  posterButton.textContent=inWindow?"复盘海报":"海报仅保留近5天";
   root.innerHTML=selected.length?selected.map(r=>`<div class="simple-result">
     <span class="result-number">${safeName(r.match_no)}</span>
     <strong>${safeName(r.home)}</strong>
@@ -1644,14 +1650,17 @@ function renderGoals(){
     mixedDay=day?(isLive?day:"history:"+day):"";
     renderMixedRecommendations(); return;
   }
+  const rankVisible=showRankHistory(day);
   marketOnly.parentElement.hidden = scores;
+  marketOnly.disabled=!rankVisible;
+  if(!rankVisible)marketOnly.checked=false;
   const root=document.getElementById("goalsList");
   const open=new Set([...root.querySelectorAll("[open]")].map(x=>x.dataset.id));
   const group=all.filter(r=>!day||issueDate(r)===day);
-  const ranked=r=>!scores && (line?r.line_ranked:r.goal_ranked);
+  const ranked=r=>rankVisible && !scores && (line?r.line_ranked:r.goal_ranked);
   const visible=group.filter(r=>scores||!marketOnly.checked||ranked(r));
   const dateLabel=day ? `<b>${recordLabel(day)}</b>　` : "";
-  document.getElementById("goalCount").innerHTML=`${dateLabel}共 ${group.length} 场${scores ? "" : `　<b>上榜 ${group.filter(ranked).length} 场</b>`}`;
+  document.getElementById("goalCount").innerHTML=`${dateLabel}共 ${group.length} 场${scores ? "" : rankVisible ? `　<b>上榜 ${group.filter(ranked).length} 场</b>` : "　上榜仅展示近15天"}`;
   root.innerHTML=visible.map(r=>{
     const id=view+issueKey(r),a=r.estimate||(!r.goal_reason&&r.analysis),tip=r.line_tip;
     if(r.archived)return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
@@ -2087,7 +2096,7 @@ function ticketPanel(legs,past,key,initial=50){
   const escapedKey=encodeURIComponent(key);
   const status=showResults() ? (legs.some(l=>l.voided)?"有作废场":legs.some(l=>!l.settled)?"待赛果":legs.every(l=>l.hitIndex>=0)?"组合命中":"组合未中") : "";
   return `<details class="ticket-panel replay-detail detail-fold" data-ticket="${encoded}" data-replay-key="${escapedKey}" ${expandedReplayPanels.has(escapedKey)?"open":""}>
-    <summary>赛前赔率 · 模拟复盘${status?` <small>${status}</small>`:""}</summary>${detail}</details>`;
+    <summary>赛前赔率 · 模拟复盘${status?` <small>${status}</small>`:""}</summary>${detail}<div class="historic-ticket-receipt">${storeButton(legs,multiple,true)}</div></details>`;
 }
 document.addEventListener("input",e=>{
   const panel=e.target.closest(".ticket-panel");
@@ -2096,9 +2105,8 @@ document.addEventListener("input",e=>{
   const multiple=e.target.valueAsNumber;
   if(e.target.validity.valid && multiple>0)ticketMultiples.set(key,multiple);
   panel.querySelector(".ticket-output").innerHTML=quoteOutput(legs,multiple,past);
-  if(past&&panel.nextElementSibling?.matches(".historic-ticket-receipt")){
-    panel.nextElementSibling.innerHTML=storeButton(legs,multiple,true);
-  }
+  const receipt=panel.querySelector(".historic-ticket-receipt");
+  if(past&&receipt)receipt.innerHTML=storeButton(legs,multiple,true);
 });
 document.addEventListener("click",e=>{
   const button=e.target.closest("[data-store]");
@@ -2244,7 +2252,7 @@ function recommendationCard(ticket,past=false){
   }).join("");
   const key=[ticket.day,ticket.scope,ticket.strategy,ticket.size,ticket.width,...legs.map(l=>l.match_no+l.market+l.names)].join("|");
   return `<article class="mixed-ticket"><div class="linehead"><b>${ticket.day} · ${ticket.scope==="listed"?"上榜":"全场"} · ${ticket.strategy==="trio"?"三种玩法":"混合"} ${ticket.size} 串 1 · ${ticket.width===1?"单向":"双向"}</b><strong>组合分 ${ticket.score.toFixed(1)}</strong></div>
-    ${rows}${ticketPanel(legs,past,key)}${past?`<div class="historic-ticket-receipt">${storeButton(legs,ticketMultiples.get(key)??50,true)}</div>`:""}</article>`;
+    ${rows}${ticketPanel(legs,past,key)}</article>`;
 }
 function pastRecommendations(day){
   const tickets=(storedHistory?.mixed_recommendations||[]).filter(t=>t.day===day && t.legs.some(l=>!onHome(l)));
@@ -2321,9 +2329,11 @@ document.getElementById("showReviewPoster").onclick=()=>showDailyPoster(false);
 async function showDailyPoster(latest){
   const history=storedHistory||{};
   const day=latest?latestReviewDay(history):resultDate;
-  const cached=history.daily_poster;
+  if(!withinReviewDays(day,5)){showToast("复盘海报仅保留近5天");return}
+  if(!completedReview(day,history)){showToast("全部赛果确认后生成每日海报");return}
+  const cached=history.daily_posters?.[day];
   const theme=document.documentElement.dataset.theme||"amber";
-  const poster=day && (cached?.day===day && cached.theme===theme && cached.source ? cached : dailyPoster(day,history,theme));
+  const poster=cached?.day===day && cached.source ? cached : dailyPoster(day,history,theme);
   if(!poster){showToast("该日暂无完场赛果");return}
   resetPoster();
   const filename=day+"-赛事复盘";

@@ -65,8 +65,7 @@ function posterPalette(theme){
 }
 
 // Both the scheduled scan and the in-app image use the same dated, pre-match records.
-function dailyPoster(day,history,theme="amber"){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
+function reviewGames(day,history){
   const games=new Map();
   for(const group of ["sale","draws"]){
     for(const r of history[group]||[]){
@@ -75,8 +74,12 @@ function dailyPoster(day,history,theme="amber"){
       if(!old || r.void || r.score || !old.score)games.set(r.match_no,r);
     }
   }
-  const cards=[...games.values()].sort((a,b)=>a.match_no.localeCompare(b.match_no))
-    .map(r=>({r,...reviewData(r,history)}));
+  return games;
+}
+function dailyPoster(day,history,theme="amber"){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
+  const games=reviewGames(day,history);
+  const cards=[...games.values()].sort((a,b)=>a.match_no.localeCompare(b.match_no)).map(r=>({r,...reviewData(r,history)}));
   const results=cards.filter(c=>c.done);
   if(!results.length)return null;
   const stats=reviewCounts(results);
@@ -197,15 +200,40 @@ function dailyPoster(day,history,theme="amber"){
   return {source,height,theme};
 }
 
-function latestReviewDay(history){
-  const finished=[...(history.draws||[]),...(history.sale||[])].filter(r=>!r.void && /^\d+:\d+$/.test(r.score));
-  return finished.map(issueDate).sort().at(-1);
+// One finished issue, one poster. Keep only five Beijing calendar dates.
+function reviewToday(){
+  return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+function withinReviewDays(day,days,today=reviewToday()){
+  return Boolean(day && day>=shiftDay(today,1-days) && day<=today);
+}
+function showRankHistory(day,today=reviewToday()){
+  return Boolean(day && day>=shiftDay(today,-14));
+}
+function completedReview(day,history,today=reviewToday()){
+  if(!withinReviewDays(day,5,today))return false;
+  const games=[...reviewGames(day,history).values()];
+  return games.some(r=>!r.void && /^\d+:\d+$/.test(r.score)) &&
+    games.every(r=>r.void || /^\d+:\d+$/.test(r.score));
+}
+function latestReviewDay(history,today=reviewToday()){
+  const days=[...new Set([...(history.draws||[]),...(history.sale||[])].map(issueDate))];
+  return days.filter(day=>completedReview(day,history,today)).sort().at(-1);
+}
+function retainDailyPosters(history,today=reviewToday(),theme="amber"){
+  const posters={};
+  for(let offset=4;offset>=0;offset--){
+    const day=shiftDay(today,-offset);
+    if(!completedReview(day,history,today))continue;
+    const saved=history.daily_posters?.[day];
+    const poster=saved?.day===day && saved.source?saved:dailyPoster(day,history,theme);
+    if(poster)posters[day]={day,...poster};
+  }
+  return posters;
 }
 
-if(typeof module!=="undefined")module.exports={dailyPoster,reviewData,reviewCounts,issueDate,latestReviewDay};
+if(typeof module!=="undefined")module.exports={dailyPoster,reviewData,reviewCounts,issueDate,latestReviewDay,withinReviewDays,showRankHistory,completedReview,retainDailyPosters};
 if(typeof module!=="undefined" && require.main===module){
   const history=JSON.parse(require("node:fs").readFileSync(0,"utf8"));
-  const day=latestReviewDay(history);
-  const poster=day && dailyPoster(day,history);
-  process.stdout.write(JSON.stringify(poster?{day,...poster}:null));
+  process.stdout.write(JSON.stringify(retainDailyPosters(history,process.argv[2]||reviewToday(),process.argv[3]||"amber")));
 }

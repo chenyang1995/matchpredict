@@ -26,3 +26,22 @@ test("No double counting, void or pending grades, or invented scores",()=>{
   assert.match(poster.source,/无赛前推荐/);
   assert.doesNotMatch(poster.source,/比分首选/);
 });
+
+test("Daily retention: only five dates, complete issues, and one stable poster per date",()=>{
+  const {retainDailyPosters,completedReview,withinReviewDays,showRankHistory,latestReviewDay}=require("./daily-review.js");
+  const today="2026-12-23";
+  const make=(day,num=1,score="2:1")=>({home:"Home",away:"Away",kickoff:day+" 20:00",match_no:"周"+"日一二三四五六"[new Date(day+"T00:00:00Z").getUTCDay()]+String(num).padStart(3,"0"),score});
+  const draws=["17","18","19","20","21","22","23"].map(d=>make("2026-12-"+d));
+  draws.push(make("2026-12-23",2,null));
+  const history={draws, daily_posters:{"2026-12-18":{day:"2026-12-18",source:"expired"},"2026-12-22":{day:"2026-12-22",source:"cached",theme:"amber"}}};
+  const kept=retainDailyPosters(history,today,"lime");
+  assert.deepEqual(Object.keys(kept),["2026-12-19","2026-12-20","2026-12-21","2026-12-22"]);
+  assert.equal(kept["2026-12-22"].source,"cached");
+  assert.equal(completedReview(today,history,today),false);
+  assert.equal(latestReviewDay(history,today),"2026-12-22");
+  assert.equal(withinReviewDays("2026-12-18",5,today),false);
+  assert.equal(showRankHistory("2026-12-09",today),true);
+  assert.equal(showRankHistory("2026-12-08",today),false);
+  assert.equal(showRankHistory("2026-12-24",today),true);
+  assert.equal(history.draws.length,8);
+});

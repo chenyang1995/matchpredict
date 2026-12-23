@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import comparison
+import api_predictions
 import validation
 from statistics import mean
 import match_analysis
@@ -1794,22 +1795,28 @@ def history_public(history, ledger):
     }
 
 
-def update_daily_poster(history):
-    """Publish one SVG with the current results. Past days render from their archived picks."""
-    history.pop("daily_poster", None)
+def update_daily_poster(history, board_doc):
+    """Cache one completed review per issue date, retaining only five Beijing dates."""
+    today = now_cst().date()
+    cutoff = (today - timedelta(days=4)).isoformat()
+    end = today.isoformat()
+    history.pop("daily_poster", None)  # replace the old single-poster format
+    history["daily_posters"] = {
+        day: poster for day, poster in (history.get("daily_posters") or {}).items()
+        if cutoff <= day <= end
+    }
     if not history.get("draws") and not history.get("sale"):
         return
+    theme = ["amber", "lime", "crimson"][board_doc.get("scan_number", 0) % 3]
     try:
         run = subprocess.run(
-            ["node", str(ROOT / "daily-review.js")], input=json.dumps(history, ensure_ascii=False),
+            ["node", str(ROOT / "daily-review.js"), end, theme], input=json.dumps(history, ensure_ascii=False),
             stdout=subprocess.PIPE, encoding="utf-8", check=True, timeout=20,
         )
-        poster = json.loads(run.stdout)
-        if poster:
-            history["daily_poster"] = poster
-            print("Daily review poster", poster["day"])
+        history["daily_posters"] = json.loads(run.stdout)
+        print("Daily review posters", len(history["daily_posters"]))
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
-        # The browser has the same renderer. A poster failure must not delay the results.
+        # Do not delay results or discard existing valid posters if rendering fails.
         print("Review poster deferred to browser", type(exc).__name__)
 
 
@@ -1840,9 +1847,10 @@ def settle_only():
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
     board_doc["score_replay"] = score_replay.report(history, now_cst())
     board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
+    board_doc["api_prediction_check"] = api_predictions.report(history)
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
-    update_daily_poster(history)
+    update_daily_poster(history, board_doc)
     save("history.json", history)
     save("ledger.json", ledger)
     recent = published["history"]["recent"]
@@ -2405,9 +2413,17 @@ def main():
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
     board_doc["score_replay"] = score_replay.report(history, now_cst())
     board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
+    # Shadow comparison only: no values feed into ranking, selection or the ledger.
+    shadow = {"attempted": 0, "captured": 0, "eligible": 0}
+    if key and sources["lottery"].get("ok") and not sources["lottery"].get("cached"):
+        shadow = api_predictions.capture(history, scored, api_get, key, now_cst,
+            can_request=lambda: not _api["limited"] and _api["spent"] < 180
+                and (_api["remaining"] is None or _api["remaining"] > 350))
+    board_doc["api_prediction_check"] = {**api_predictions.report(history), **shadow}
+    print("API predictions shadow:", shadow)
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
-    update_daily_poster(history)
+    update_daily_poster(history, board_doc)
     save("history.json", history)
     save("ledger.json", ledger)
     save("odds_state.json", odds_state)
