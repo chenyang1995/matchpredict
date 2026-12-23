@@ -210,7 +210,7 @@ function rankedSummary(row, pick, drawBadge, singleBadge="") {
       <span><b>${row.match_no}</b><span>${row.league || ""}</span><span>${matchPhase(row)}</span>${singleBadge}</span>
       <time>${kick}</time>
     </span>
-    <span class="featured-teams"><strong>${teamName(row.home)}</strong><em>VS</em><strong>${teamName(row.away,true)}</strong></span>
+    <span class="featured-teams"><strong>${safeName(row.home)}</strong><em>VS</em><strong>${safeName(row.away)}</strong></span>
     <span class="featured-direction">
       <span class="rank-score"><span>★ 上榜</span><b>${row.confidence ?? "—"}<small> 分</small></b></span>
       ${row.line_fallback?`<span class="rank-pair">主 ${row.handicap}<b>保本 ${row.line_fallback.threshold}%</b></span>`:`<span class="rank-pair">双向<b>${row.pick?.length===2 ? row.pick.join(" / ") : "—"}</b>${row.dual_rate!=null ? row.dual_rate+"%" : ""}</span>`}
@@ -225,7 +225,7 @@ function rankedSummary(row, pick, drawBadge, singleBadge="") {
 }
 function compactSummary(r,on,choices,state="",singleBadge="",drawBadge=""){
   return `<summary><span class="clockcode">${r.match_no}<b>${kickTime(r)}</b></span>
-    <span class="matchbody"><strong>${teamName(r.home)} <em>VS</em> ${teamName(r.away,true)}</strong>${singleBadge}<span class="compactpick">${choices}</span>${drawBadge}</span>
+    <span class="matchbody"><strong>${safeName(r.home)} <em>VS</em> ${safeName(r.away)}</strong>${singleBadge}<span class="compactpick">${choices}</span>${drawBadge}</span>
     <span class="resultmark">${state|| (r.confidence!=null?r.confidence+"分":"")}${on?'<span class="star">★ 上榜</span>':'<i>›</i>'}</span></summary>`;
 }
 const searchToggle=document.getElementById("searchToggle");
@@ -341,16 +341,6 @@ function calendarButtons(start, days, active) {
   return '<button aria-label="前五天" data-jump="-5">‹</button>'+buttons.join("")+'<button aria-label="后五天" data-jump="5">›</button>';
 }
 
-function teamName(name, right=false) {
-  const id = storedHistory?.team_ids?.[name] ?? ({"谢菲联":62,"西布罗姆":60})[name];
-  const img = Number.isInteger(id) ? `<img class="crest" alt="" loading="lazy" src="https://media.api-sports.io/football/teams/${id}.png">` : "";
-  const badge = img || '<span class="crest empty-crest" aria-hidden="true">⚽</span>';
-  return right ? safeName(name)+badge : badge+safeName(name);
-}
-document.addEventListener("error", e=>{
-  if(e.target.matches?.("img.crest")) e.target.outerHTML='<span class="crest empty-crest" aria-hidden="true">⚽</span>';
-},true);
-
 function savedRow(group,r) {
   return (storedHistory?.[group]||[]).find(x=>x.kickoff===r.kickoff && x.match_no===r.match_no &&
     x.home===r.home && x.away===r.away && (group!=="mixed_replay" || x.scope==="open"));
@@ -402,7 +392,7 @@ function reviewCard(r,review) {
   return `<details class="audit" data-game-key="${issueKey(r)}">
     <summary>
       <span class="audit-meta">${safeName(r.match_no)} · ${safeName(r.league||"")}　${listed?"<b>★ 上榜</b>":""}<time>${r.kickoff.slice(5)}</time></span>
-      <span class="audit-match"><strong>${teamName(r.home)}</strong><em>${r.void?"作废":r.score||"VS"}</em><strong>${teamName(r.away,true)}</strong><i></i></span>
+      <span class="audit-match"><strong>${safeName(r.home)}</strong><em>${r.void?"作废":r.score||"VS"}</em><strong>${safeName(r.away)}</strong><i></i></span>
       <span class="audit-meta">${r.void?"作废":r.result||"已开赛"}${r.half?" · 半场 "+r.half:""}${warn?"<b>　平局预警</b>":""}<span>${total?"命中 "+hits+"/"+total:"赛前记录"}</span></span>
     </summary>
     <div class="audit-body">${marks}</div>
@@ -576,7 +566,7 @@ function comboGroupCard(group){
   const q=quoteCombination(group,multiple);
   const lines=q.legs.map(({row,names,prices})=>{
     const options=names.map((name,i)=>(row.useLine?mixedLabels.hhad[results3.indexOf(name)]:name)+" "+(prices[i]?prices[i].toFixed(2):"—")).join(" / ");
-    return `<div class="combo-leg"><span><small>${row.match_no} · ${row.league} · ${row.kickoff.slice(5)}</small><b>${teamName(row.home)} vs ${teamName(row.away,true)}</b></span><strong>${row.extraPlay ? (row.extraPlay === "crs" ? "比分 · " : "总进球 · ") : row.useLine ? "让球 "+row.handicap+" · " : ""}${options}</strong></div>`;
+    return `<div class="combo-leg"><span><small>${row.match_no} · ${row.league} · ${row.kickoff.slice(5)}</small><b>${safeName(row.home)} vs ${safeName(row.away)}</b></span><strong>${row.extraPlay ? (row.extraPlay === "crs" ? "比分 · " : "总进球 · ") : row.useLine ? "让球 "+row.handicap+" · " : ""}${options}</strong></div>`;
   }).join("");
   const legs=q.legs.map(({row,names,prices})=>({
     match_no:row.match_no,kickoff:row.kickoff,home:row.home,away:row.away,
@@ -738,7 +728,7 @@ function renderCombos() {
   comboList.innerHTML = rows.map((r,i) => `<div class="selection"><label>
     <input type="checkbox" value="${i}">
     <span><small>${r.match_no} · ${r.league} · ${r.kickoff.slice(5)} ${r.comboRanked?" · 上榜":""}</small>
-      <strong>${teamName(r.home)} <em>vs</em> ${teamName(r.away,true)}</strong><small class="small-sp"></small></span><b></b>
+      <strong>${safeName(r.home)} <em>vs</em> ${safeName(r.away)}</strong><small class="small-sp"></small></span><b></b>
   </label><div class="choice-editor" hidden></div></div>`).join("") || "暂无未开赛的上榜比赛";
   setComboSelection(keys);
   if (keys.size !== selectedGames().length) comboResult.textContent = "已移除开赛或下榜的场次，请重新确认。";
@@ -763,7 +753,7 @@ function renderComboPresets() {
   const groups = combinations(bettableListed(), size);
   const cards = document.getElementById("comboCards");
   cards.innerHTML = groups.map(group => `<div class="preset-row">
-    <div>${group.map(r => `<div><small>${r.match_no}</small> ${teamName(r.home)} vs ${teamName(r.away,true)}<small> ${legChoice(r).names.map(n=>n+" "+legOdds(r,[n])[0]).join(" / ")}</small></div>`).join("")}</div>
+    <div>${group.map(r => `<div><small>${r.match_no}</small> ${safeName(r.home)} vs ${safeName(r.away)}<small> ${legChoice(r).names.map(n=>n+" "+legOdds(r,[n])[0]).join(" / ")}</small></div>`).join("")}</div>
     <button type="button">选用</button>
   </div>`).join("") || `未开赛的精选场次不足 ${size} 场`;
   cards.querySelectorAll("button").forEach((button, i) => button.onclick = () => {
@@ -1039,7 +1029,7 @@ function renderMatchSearch() {
     if (!row.listed) reason = `<p>未上榜理由：${row.why_out || row.reason || "当时没有留下原因"}</p>`;
     const outcome = row.result ? [score, row.listed ? state : ""].join(" ").trim() : state;
     return `<article class="match-search-card">
-      <div class="search-teams"><span>${row.kickoff || row.date || ""}</span><strong>${teamName(row.home)} vs ${teamName(row.away,true)}</strong></div>
+      <div class="search-teams"><span>${row.kickoff || row.date || ""}</span><strong>${safeName(row.home)} vs ${safeName(row.away)}</strong></div>
       <div class="search-pick">${listed}${pick ? " · 推荐 " + pick : ""}<strong>${outcome}</strong></div>
       <details><summary>查看理由</summary>${row.match_no || ""}${reason}</details>
     </article>`;
@@ -1564,7 +1554,7 @@ function renderMarketArchive() {
     const rows = entries.map(({row, label, hit}) =>
       `<div style="padding:8px 0;border-top:1px solid var(--line)">
         <small>${safeName(issueDate(row))} · ${safeName(row.match_no)}</small>
-        <div>${teamName(row.home)}　<b>${row.score}</b>　${teamName(row.away,true)}</div>
+        <div>${safeName(row.home)}　<b>${row.score}</b>　${safeName(row.away)}</div>
         ${safeName(label)}　<strong>${hit ? "命中" : "未中"}</strong>
       </div>`).join("");
     return `<details data-key="${title}" ${open.has(title) ? "open" : ""}>
@@ -1686,7 +1676,7 @@ function renderGoals(){
     if(r.archived)return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
       ${compactSummary(r,!scores && ranked(r),briefReview(r,[line?2:scores?4:3]),r.void?"作废":r.score||"已开赛")}
       <div class="explanation">${briefReview(r,[0,1,2,3,4])}</div></details>`;
-    const teams = `<div class="score-teams"><small>${safeName(r.match_no)}</small><strong>${teamName(r.home)}</strong><small>VS</small><strong>${teamName(r.away,true)}</strong></div>`;
+    const teams = `<div class="score-teams"><small>${safeName(r.match_no)}</small><strong>${safeName(r.home)}</strong><small>VS</small><strong>${safeName(r.away)}</strong></div>`;
     if (scores) {
       const model = r.analysis?.scores ? r.analysis : a?.source === "model" ? a : r.analysis;
       const tiles = (model?.scores || []).slice(0, 3).map(([home, away, probability], index) =>
@@ -1909,7 +1899,7 @@ function mixedGrid(r,m,leg){
 function mixedRow(r,index){
   const leg=mixedSlip.get(issueKey(r));
   const meta=`<span class="slip-meta">${Object.values(r.lottery_pools||{}).some(p=>p.snapshot)?"赛前快照 · ":""}${safeName(r.match_no)}<small>${safeName(r.kickoff.slice(5))}</small></span>`;
-  const teams=`<b>${teamName(r.home)} <em>${r.replay?r.score:"VS"}</em> ${teamName(r.away,true)}</b>`;
+  const teams=`<b>${safeName(r.home)} <em>${r.replay?r.score:"VS"}</em> ${safeName(r.away)}</b>`;
   if(!mixedEditing)return `<button class="slip-row" data-game="${index}" aria-pressed="${!!leg}" ${!leg&&mixedSlip.size>=5?"disabled":""}>
     <span>${leg?"☑":"☐"}</span>${meta}${teams}<small>${safeName(r.league||"")}</small></button>`;
   if(!leg)return "";
@@ -2120,7 +2110,7 @@ function recommendationCard(ticket,past=false){
   const rows=legs.map((leg,i)=>{
     const probability=ticket.legs[i].prob.reduce((total,p)=>total+p,0).toFixed(1);
     const result=leg.voided?"作废":!leg.settled?(kickoffStarted(leg)?"已开赛 · 待赛果":"待开赛"):leg.score+(leg.hitIndex>=0?" ✓ 中":" × 未中");
-    return `<div class="mixed-leg"><b>${teamName(leg.home)} vs ${teamName(leg.away,true)}</b>
+    return `<div class="mixed-leg"><b>${safeName(leg.home)} vs ${safeName(leg.away)}</b>
       ${past?`<span class="leg-mark ${leg.hitIndex>=0?"won":""}">${safeName(result)}</span>`:""}
       <small>${safeName(ticketMarket(leg))} · ${safeName(ticketOptions(leg))} · 模型 ${probability}%</small></div>`;
   }).join("");

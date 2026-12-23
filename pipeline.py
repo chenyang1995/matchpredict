@@ -1829,34 +1829,6 @@ def settle_only():
     print(f"settle-only pending_recent={pending} beijing={board_doc['beijing_now']}")
 
 
-def update_team_ids(history, fixtures, key):
-    """Resolve historical crests by fixture ID once, in batches of up to 20."""
-    rows = {r["api_fixture_id"]: r for r in history.get("draws", []) if r.get("api_fixture_id")}
-    teams = history.setdefault("team_ids", {})
-
-    def remember_ids(games):
-        for game in games:
-            row = rows.get(game.get("fixture", {}).get("id"))
-            if row:
-                for side in ("home", "away"):
-                    ident = (game.get("teams", {}).get(side) or {}).get("id")
-                    if ident:
-                        teams[row[side]] = ident
-
-    remember_ids(fixtures)
-    missing = [str(fid) for fid, r in rows.items() if r["home"] not in teams or r["away"] not in teams]
-    if key:
-        for start in range(0, min(len(missing), 60), 20):
-            try:
-                batch = "-".join(missing[start:start+20])
-                payload = api_get(f"/fixtures?ids={batch}", key)
-                if not payload.get("response"):
-                    break
-                remember_ids(payload["response"])
-            except (OSError, ValueError, KeyError, TypeError):
-                break
-
-
 def main():
     reset_budget()
     DATA.mkdir(exist_ok=True)
@@ -2405,7 +2377,6 @@ def main():
                     item.setdefault("lottery_pools",{}).setdefault(market,dict(offer,snapshot=True))
     elif previous_board.get("goal_fixtures"):
         board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
-    update_team_ids(history, fixtures, key)
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
