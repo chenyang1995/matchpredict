@@ -1,8 +1,8 @@
 {
-  "scan_number": 43,
+  "scan_number": 44,
   "ok": true,
-  "updated_at": "2026-12-24T03:46:14+08:00",
-  "beijing_now": "2026-12-24 03:46",
+  "updated_at": "2026-12-24T03:51:02+08:00",
+  "beijing_now": "2026-12-24 03:51",
   "on_sale_count": 0,
   "listed_count": 0,
   "sale_dates": [
@@ -33373,15 +33373,18 @@
       "hits": 0,
       "count": 0
     },
-    "pending": 0
+    "pending": 0,
+    "attempted": 0,
+    "captured": 0,
+    "eligible": 0
   },
   "quota": {
-    "spent": 0,
+    "spent": 4,
     "results": 0,
-    "remaining": null,
+    "remaining": 7393,
     "limited": false,
     "day": "2026-12-24",
-    "today": 12,
+    "today": 16,
     "budget": 7500,
     "overdue": 0
   },
