@@ -5,7 +5,7 @@
   const week="日一二三四五六";
   function dayMode(now=Date.now()){
     // Beijing calendar day, not the latest data snapshot or selected fixture date.
-    return Math.floor((now+8*3600000)/86400000)%2===0?"overview":"tactical";
+    return Math.floor((now+8*3600000)/86400000)%2===0?"tactical":"overview";
   }
   function dayLabel(day){
     const [year,month,date]=day.split("-").map(Number);
