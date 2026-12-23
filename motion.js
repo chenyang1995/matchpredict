@@ -3,7 +3,12 @@
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const canAnimate = () => !reduce.matches && typeof Element.prototype.animate === "function";
-  const mode="scale";
+  function dailyMotionMode(now=Date.now()) {
+    // Beijing civil day, anchored to C on 2026-12-23.
+    const day=Math.floor((now+8*3600000)/86400000);
+    const first=Math.floor(Date.UTC(2026,11,23)/86400000);
+    return ["scale","fade","slide"][((day-first)%3+3)%3];
+  }
   const states=new WeakMap();
   const number=(v)=>parseFloat(v)||0;
   function toggleDetails(el){
@@ -49,6 +54,7 @@
       const target=document.getElementById(page);
       if(!target || !button.classList.contains("active"))return;
       pageAnimation?.cancel();
+      const mode=dailyMotionMode();
       const first=mode==="slide"?{opacity:.2,transform:"translateX("+(direction*18)+"px)"}:
         mode==="scale"?{opacity:.2,transform:"scale(.985)"}:{opacity:.15};
       const last=mode==="fade"?{opacity:1}:{opacity:1,transform:"none"};
