@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI预测 · 足球赛事预测</title>
-<link rel="stylesheet" href="styles.css?v=143">
+<link rel="stylesheet" href="styles.css?v=144">
 <meta name="theme-color" content="#09111d">
 <script>
   try {
@@ -13,8 +13,8 @@
     document.documentElement.dataset.theme = "amber";
   }
 </script>
-<link rel="stylesheet" href="layout.css?v=143">
-<link rel="stylesheet" href="night.css?v=143"><link rel="stylesheet" href="compact.css?v=143"><link rel="stylesheet" href="unified.css?v=143"><link rel="stylesheet" href="home-visual.css?v=143"></head>
+<link rel="stylesheet" href="layout.css?v=144">
+<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=144"><link rel="stylesheet" href="motion.css?v=144"></head>
 <body>
 <div class="topbar">
 <header>
@@ -121,20 +121,24 @@
     <button type="button" id="showReviewPoster" class="desk-link" disabled>复盘海报</button>
   </div>
 <div class="sheet" id="resultsList"></div><p class="source-caveat">常规时间比分，最终以体彩公告为准</p>
+    <details class="rules detail-fold" id="dailyBreakdown">
+      <summary>当日复盘 <small id="dailyBreakdownLabel">命中与未中</small></summary>
+      <div id="dailyAudit"></div>
+    </details>
   </section>
   <section id="rateDashboard" class="sheet" aria-labelledby="rateTitle">
     <h3 id="rateTitle">近 15 日命中率</h3>
+    <p id="statsPeriod" class="stats-period"></p>
     <dl id="saleSummary" aria-label="体彩场次概览"></dl>
-    <div id="directionTrend"></div>
-    <p id="drawSummary"></p>
     <div id="rateCards"></div>
-    <details class="rules" id="dailyBreakdown">
-      <summary>所选日期 · 逐场预测与命中明细</summary>
-      <div id="dailyAudit"></div>
-    </details>
-    <p>体彩开售场次全部计数。命中率按各玩法有赛前预测且已有赛果的记录计算。</p>
+    <details class="rules" id="comboRatePanel"><summary>串关组合命中率</summary><div id="comboRateCards"></div></details>
+    <details class="rules" id="trendPanel"><summary>方向命中趋势与平局复盘</summary><div id="directionTrend"></div><p id="drawSummary"></p></details>
+    <details class="rules" id="coveragePanel"><summary>数据覆盖与来源</summary><div id="statsCoverage"></div></details>
+    <details class="rules" id="apiComparePanel"><summary id="apiCompareTitle">API-Football 独立对照</summary><div id="apiCompare"></div></details>
+
+    <p>仅统计有赛前预测且已完场的样本；缺记录不计为未中。</p>
     <details class="rules" id="marketHistory">
-      <summary>进球数与让球历史命中明细 · 2026-12-18 起</summary>
+      <summary>进球数与让球历史命中明细 · 近15日</summary>
       <div id="marketHistoryRows"></div>
     </details>
   </section>
@@ -152,7 +156,15 @@
     </div>
     <div id="accountReview"></div>
     <h4>长期观察 · 每种策略至少 100 场</h4>
-    <label>模拟方式 <select id="longSize"><option value="1">单场</option><option value="2">2 串 1</option><option value="3">3 串 1</option><option value="4">4 串 1</option><option value="5">5 串 1</option></select></label>
+    <div class="long-filters">
+      <div class="rate-tabs long-tabs" role="group" aria-label="模拟串法">
+        <button type="button" class="active" data-long-size="1" aria-pressed="true">单场</button><button type="button" data-long-size="2" aria-pressed="false">2串1</button><button type="button" data-long-size="3" aria-pressed="false">3串1</button><button type="button" data-long-size="4" aria-pressed="false">4串1</button><button type="button" data-long-size="5" aria-pressed="false">5串1</button>
+      </div>
+      <select id="longSize" hidden aria-label="模拟串法"><option value="1">单场</option><option value="2">2串1</option><option value="3">3串1</option><option value="4">4串1</option><option value="5">5串1</option></select>
+      <div class="rate-tabs long-market-tabs" role="group" aria-label="模拟玩法">
+        <button type="button" class="active" data-long-market="had" aria-pressed="true">方向</button><button type="button" data-long-market="hhad" aria-pressed="false">让球</button><button type="button" data-long-market="ttg" aria-pressed="false">进球数</button><button type="button" data-long-market="crs" aria-pressed="false">比分</button><button type="button" data-long-market="hafu" aria-pressed="false">半全场</button><button type="button" data-long-market="mixed" aria-pressed="false">混合</button><button type="button" data-long-market="all" aria-pressed="false">全部</button>
+      </div>
+    </div>
     <div id="trialRows"></div>
     <details class="rules"><summary>计数和换玩法规则</summary>
       <p>每种策略去重统计已结算比赛，满 100 场后的下一个比赛日起，再用至少 100 场验证。每场或每组模拟 100 元，多选均分，按税前赔率计。场次可能重叠，各项盈亏不能相加。</p>
@@ -178,8 +190,9 @@
   <div class="poster-scroll"><img id="reviewImage" alt="赛前预测与实际赛果对照"></div>
   <div class="poster-actions"><a id="savePoster">保存长图</a><button type="button" id="sharePoster">分享海报</button></div>
 </dialog>
-<script src="daily-review.js?v=143"></script>
-<script src="home-visual.js?v=143"></script>
-<script src="app.js?v=143"></script>
+<script src="daily-review.js?v=144"></script>
+<script src="home-visual.js?v=144"></script>
+<script src="app.js?v=144"></script>
+<script src="motion.js?v=144"></script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+/* Motion tokens: quick, restrained, non-blocking. */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled), summary, .desk-link {
+    transition: transform 115ms ease-out, filter 115ms ease-out;
+    touch-action: manipulation;
+  }
+  button:not(:disabled):active, .desk-link:active {transform:scale(.97);filter:brightness(.93)}
+  summary:active {filter:brightness(.92)}
+}
+@media (prefers-reduced-motion: reduce) {
+  button,summary,.desk-link {transition:none!important}
+}
+

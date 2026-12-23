@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import comparison
 import api_predictions
+import result_repair
 import validation
 from statistics import mean
 import match_analysis
@@ -1824,6 +1825,7 @@ def settle_only():
     DATA.mkdir(exist_ok=True)
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
+    result_repair.apply(history, load("result_repairs.json", []), iso(now_cst()))
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
     board_doc = load("board.json", {})
     if not key:
@@ -1867,6 +1869,7 @@ def main():
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
     force_lottery = os.environ.get("REFRESH_LOTTERY", "").lower() in ("1", "true", "yes")
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
+    result_repair.apply(history, load("result_repairs.json", []), iso(now_cst()))
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
     previous_board = load("board.json", {})
     odds_state = load("odds_state.json", {})
