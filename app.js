@@ -228,14 +228,21 @@ let activeDay="", calendarStart="", currentIssue="";
 saleDay.onchange=()=>{activeDay=saleDay.value;calendarStart="";renderSaleList();renderCombos();renderGoals()};
 onlyListed.onchange=renderSaleList;
 const dayStrip=document.getElementById("issueDays"),scoreDays=document.getElementById("scoreDays");
-dayStrip.onclick=scoreDays.onclick=e=>{
-  const btn=e.target.closest("button");
-  if(!btn || btn.disabled)return;
-  if(btn.dataset.jump)calendarStart=shiftDay(calendarStart,Number(btn.dataset.jump));
-  else {activeDay=btn.dataset.issue;onlyListed.checked=false}
+function selectFixtureDate(day){
+  if(!day)return;
+  activeDay=day;
+  calendarStart="";
+  onlyListed.checked=false;
   renderSaleList();
   renderCombos();
   renderGoals();
+}
+dayStrip.onclick=scoreDays.onclick=e=>{
+  const btn=e.target.closest("button[data-issue]");
+  if(btn&&!btn.disabled)selectFixtureDate(btn.dataset.issue);
+};
+dayStrip.onchange=scoreDays.onchange=e=>{
+  if(e.target.matches(".date-picker-select"))selectFixtureDate(e.target.value);
 };
 function archivedFixtures(){
   const index=new Map();
@@ -309,6 +316,7 @@ function renderSaleList(){
   selectedArchive=group.filter(r=>r.archived);
   const ranked=r=>r.archived?Boolean(r.listed):keys.has(issueKey(r));
   const count=group.filter(ranked).length;
+  renderDailyHero(activeDay,group.length,count,group.filter(r=>!r.archived && onHome(r)).length);
   document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length} 场</b>　${activeDay<today?"曾上榜":"上榜"} ${count} 场`;
   const box=document.getElementById("saleList");
   const expanded=new Set([...box.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
@@ -316,14 +324,27 @@ function renderSaleList(){
   box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
 }
 
-function calendarButtons(start, days, active) {
-  const week = "日一二三四五六";
-  const buttons = Array.from({length:5}, (_,i) => {
-    const d = shiftDay(start,i);
-    const weekday = week[new Date(d+"T00:00:00Z").getUTCDay()];
-    return `<button data-issue="${d}" aria-label="${d}" aria-pressed="${d===active}" ${days.includes(d)?"":"disabled"}>周${weekday}<b>${Number(d.slice(-2))}</b></button>`;
-  });
-  return '<button aria-label="前五天" data-jump="-5">‹</button>'+buttons.join("")+'<button aria-label="后五天" data-jump="5">›</button>';
+function calendarButtons(start,days,active) {
+  return HomeVisual.datePicker(days,active);
+}
+function renderDailyHero(day,total,listed,pending){
+  const hero=document.getElementById("dailyHomeHero");
+  const mode=HomeVisual.dayMode();
+  const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const key=[mode,day,total,listed,pending,today].join("|");
+  if(hero.dataset.key!==key){
+    hero.dataset.key=key;
+    hero.dataset.mode=mode;
+    hero.innerHTML=HomeVisual.heroContent(mode,day,total,listed,pending,day===today);
+  }
+  updateHeroStatus();
+}
+function updateHeroStatus(){
+  const label=document.getElementById("heroSourceStatus");
+  if(!label)return;
+  const status=document.getElementById("sourceStatus")?.textContent;
+  label.textContent=status==="正常"?"数据状态正常":status&&status!=="—"?"数据源 "+status:"数据待更新";
+  label.parentElement.classList.toggle("healthy",status==="正常");
 }
 
 function briefReview(r,indices,onlyPicks=false){
@@ -356,12 +377,17 @@ function reviewCard(r,review) {
 
 let resultStart="", resultDate="", newestResult="";
 const resultStrip=document.getElementById("resultDays");
-resultStrip.onclick=e=>{
-  const button=e.target.closest("button");
-  if(!button || button.disabled)return;
-  if(button.dataset.jump)resultStart=shiftDay(resultStart,Number(button.dataset.jump));
-  else resultDate=button.dataset.issue;
+function selectResultDate(day){
+  if(!day)return;
+  resultDate=day;
   renderResults();
+}
+resultStrip.onclick=e=>{
+  const button=e.target.closest("button[data-issue]");
+  if(button&&!button.disabled)selectResultDate(button.dataset.issue);
+};
+resultStrip.onchange=e=>{
+  if(e.target.matches(".date-picker-select"))selectResultDate(e.target.value);
 };
 function renderResults(){
   const h=storedHistory||{}, map=new Map();
@@ -1136,7 +1162,7 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
     }
     const leavingScores=!scoresPage.hidden;
     scoresPage.hidden=true;
-    if(leavingScores)renderGoals();
+    if(leavingScores)document.querySelector('[data-unified-view="mixed"]').click();
   }
 }));
 function officialRound(value) {
@@ -1214,6 +1240,7 @@ function renderRefresh(scriptRaw) {
   status.textContent=h?.status||(failed?"异常":scriptRaw?"正常":"—");
   if(late && status.textContent==="正常") status.textContent="更新延迟";
   status.style.color=status.textContent==="正常"?"var(--green)":"var(--gold)";
+  updateHeroStatus();
   document.getElementById("updatedCount").textContent=(h?.count??board.on_sale_count??"—")+" 场";
 }
 function fetchGithubJson(name) {

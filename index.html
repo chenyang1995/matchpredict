@@ -14,7 +14,7 @@
   }
 </script>
 <link rel="stylesheet" href="layout.css?v=113">
-<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=138"><link rel="stylesheet" href="unified.css?v=139"></head>
+<link rel="stylesheet" href="night.css?v=118"><link rel="stylesheet" href="compact.css?v=138"><link rel="stylesheet" href="unified.css?v=140"><link rel="stylesheet" href="home-visual.css?v=140"></head>
 <body>
 <div class="topbar">
 <header>
@@ -40,6 +40,7 @@
   </div>
   <div class="poster-dots" role="group" aria-label="切换海报"></div></div>
 
+<section id="dailyHomeHero" class="daily-home-hero" aria-label="每日赛事视觉概览"></section>
 <div id="scheduleView">
 <div class="days" id="issueDays" aria-label="体彩编号日"></div>
 <div class="linehead"><div class="day-count" id="saleCount"></div><div class="schedule-filters"><label><input type="checkbox" id="onlyListed"> 只看上榜</label><select id="saleDay" aria-label="体彩场次日期"></select></div></div>
@@ -55,8 +56,8 @@
 </div>
 </section>
 <section id="todayPage" class="unified-analysis">
-  <details id="analysisPanel" class="sheet" aria-label="玩法分析与组合推荐">
-    <summary><strong>玩法分析与组合推荐</strong><span class="fold-hint"></span></summary>
+  <details id="analysisPanel" class="sheet" aria-label="组合推荐">
+    <summary><strong>组合推荐</strong><span class="fold-hint"></span></summary>
     <div class="rate-tabs unified-tabs" role="group" aria-label="分析玩法">
       <button type="button" data-unified-view="line" aria-pressed="false">让球</button>
       <button type="button" data-unified-view="totals" aria-pressed="false">进球数</button>
@@ -171,6 +172,7 @@
   <div class="poster-actions"><a id="savePoster">保存长图</a><button type="button" id="sharePoster">分享海报</button></div>
 </dialog>
 <script src="daily-review.js?v=139"></script>
-<script src="app.js?v=139"></script>
+<script src="home-visual.js?v=140"></script>
+<script src="app.js?v=140"></script>
 </body>
 </html>
