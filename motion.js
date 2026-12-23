@@ -3,7 +3,7 @@
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const canAnimate = () => !reduce.matches && typeof Element.prototype.animate === "function";
-  const mode="slide";
+  const mode="scale";
   const states=new WeakMap();
   const number=(v)=>parseFloat(v)||0;
   function toggleDetails(el){
