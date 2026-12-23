@@ -31,3 +31,20 @@ class Cases(unittest.TestCase):
         a={"form":.2,"xg":1}
         self.assertEqual(comparison.performance([h,a])["pick"],"需复核")
         self.assertEqual(comparison.performance([{},{}])["pick"],"资料不足")
+
+
+class HandicapFallback(unittest.TestCase):
+    def test_independent_handicap(self):
+        row = dict(match_no="周二003", kickoff="2026-12-23 04:45", home="甲", away="乙",
+                   handicap="-2", odds=dict(handicap_home=2.1, handicap_draw=3.6, handicap_away=2.6),
+                   analysis=dict(line=-2, handicap=[46.5,20.4,33.1]))
+        board = dict(board=[row], sources={"lottery":{"ok":True}})
+        goals.publish(board,{})
+        self.assertFalse(row["line_fallback"]["ranked"])
+        self.assertEqual(row["line_fallback"]["threshold"],47.6)
+        row["analysis"]["handicap"]=[51,20,29]
+        goals.publish(board,{})
+        self.assertTrue(row["line_fallback"]["ranked"])
+        self.assertNotIn("pick",row)
+        goals.publish(board,{"hhad":[]})
+        self.assertFalse(board["goal_fixtures"][0].get("line_ranked"))

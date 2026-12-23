@@ -90,7 +90,7 @@ def lock_markets(history, board, stamp):
         estimate=g.get("estimate")
         line=a.get("line")
         prices=[(row.get("odds") or {}).get("handicap_"+k) or 0 for k in PRICES]
-        valid=g.get("line_open",True) is True and a.get("handicap") and line is not None and min(prices)>1
+        valid=g.get("line_open",True) is not False and a.get("handicap") and line is not None and min(prices)>1
         if not valid and not estimate:
             continue
         if key not in index:
@@ -103,6 +103,8 @@ def lock_markets(history, board, stamp):
             if g.get("goal_ranked"):
                 item.setdefault("rank_goal",dict(span=estimate["span"],at=stamp.isoformat()))
             item.setdefault("goal",dict(span=estimate["span"],low=estimate["low"],source=estimate["source"],at=stamp.isoformat()))
+        if valid and row.get("line_fallback"):
+            item.setdefault("fallback",dict(row["line_fallback"],at=stamp.isoformat()))
         if valid:
             prob=a["handicap"]
             top,second,_=sorted(range(3),key=lambda i:-prob[i])

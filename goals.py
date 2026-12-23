@@ -197,7 +197,16 @@ def publish(board, pools):
             first,second,_=sorted(range(3),key=lambda i:-prob[i])
             gap=round(prob[first]-prob[second],1)
             item["line_tip"]=dict(value=a["line"],prob=prob,pick=first,prices=prices,gap=gap)
-            if item["line_open"] is None:
+            offer = item["lottery_pools"].get("hhad")
+            if offer and str(offer.get("line")).lstrip("+") != str(a["line"]):
+                item["line_open"] = False
+                item["line_reason"] = "让球盘口待核对"
+            elif item["line_open"] is None and not (
+                board.get("sources", {}).get("lottery", {}).get("ok")
+                and not board["sources"]["lottery"].get("cached")
+                and str(r.get("handicap", "")).lstrip("+") == str(a["line"])
+                and all(price(x) for x in prices)
+            ):
                 item["line_reason"]="让球开售清单暂未同步"
             elif not all(price(x) for x in prices):
                 item["line_reason"]="让球赔率待补"
@@ -208,5 +217,33 @@ def publish(board, pools):
             else:
                 item["line_ranked"]=True
                 item["line_reason"]="模型与赔率同向，首选至少 45% 且领先至少 10 个百分点"
+        handicap_fallback(r, item)
     board["goal_fixtures"]=items
     board["market_sources"]={k:len(v) for k,v in pools.items()}
+
+
+def handicap_fallback(row, item):
+    """Keep handicap selections outside the ordinary 1X2 ledger."""
+    odds = row.get("odds") or {}
+    tip = item.get("line_tip")
+    if not tip or str(tip["value"]) != str(row.get("handicap", "")).lstrip("+"):
+        return
+    i = tip["pick"]
+    probability = tip["prob"][i]
+    quote = price(tip["prices"][i])
+    if not quote:
+        return
+    threshold = 100 / quote
+    score = min(100, round(probability + tip["gap"] / 2 + (4 if row.get("lineup_confirmed") else 0)))
+    reason = item["line_reason"]
+    if item.get("line_ranked") and probability <= threshold:
+        reason = f"模型概率 {probability}% 未超过保本线 {threshold:.1f}%"
+        item["line_ranked"] = False
+    item["line_reason"] = reason
+    if all(price(odds.get(side)) for side in ("home", "draw", "away")):
+        return
+    row["line_fallback"] = dict(pick=i, rate=probability, value=tip["value"],
+                                score=score, threshold=round(threshold, 1),
+                                ranked=bool(item.get("line_ranked")), reason=reason)
+    row["why_out"] = "" if item.get("line_ranked") else reason
+    row["move"] = "普通胜平负暂无报价 · 按让球评估"

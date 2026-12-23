@@ -1829,6 +1829,34 @@ def settle_only():
     print(f"settle-only pending_recent={pending} beijing={board_doc['beijing_now']}")
 
 
+def update_team_ids(history, fixtures, key):
+    """Resolve historical crests by fixture ID once, in batches of up to 20."""
+    rows = {r["api_fixture_id"]: r for r in history.get("draws", []) if r.get("api_fixture_id")}
+    teams = history.setdefault("team_ids", {})
+
+    def remember_ids(games):
+        for game in games:
+            row = rows.get(game.get("fixture", {}).get("id"))
+            if row:
+                for side in ("home", "away"):
+                    ident = (game.get("teams", {}).get(side) or {}).get("id")
+                    if ident:
+                        teams[row[side]] = ident
+
+    remember_ids(fixtures)
+    missing = [str(fid) for fid, r in rows.items() if r["home"] not in teams or r["away"] not in teams]
+    if key:
+        for start in range(0, min(len(missing), 60), 20):
+            try:
+                batch = "-".join(missing[start:start+20])
+                payload = api_get(f"/fixtures?ids={batch}", key)
+                if not payload.get("response"):
+                    break
+                remember_ids(payload["response"])
+            except (OSError, ValueError, KeyError, TypeError):
+                break
+
+
 def main():
     reset_budget()
     DATA.mkdir(exist_ok=True)
@@ -2056,7 +2084,7 @@ def main():
         elif not model_points:
             reasons.append("数学模型样本不足，不能只用体彩赔率")
         elif not market_points:
-            reasons.append("没有体彩赔率，不能合成方向")
+            reasons.append("普通胜平负暂无报价，另看让球评估")
         elif not agree:
             reasons.append(f"七维看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif _danger:
@@ -2074,7 +2102,7 @@ def main():
                 f"单选 {single_name}，胜率 {single_rate}%。"
             )
         elif model_points:
-            direction = f"只有模型，没有体彩赔率，不合成胜率。"
+            direction = f"普通胜平负暂无报价。"
         else:
             direction = "数学模型未算出，不用赔率单独定方向。"
         summary = (
@@ -2352,6 +2380,18 @@ def main():
     if lottery:
         goals.publish(board_doc,pools)
         if not sources["lottery"].get("cached"):
+            current = {mixed_replay.key(r): r for group in ("primary", "secondary", "board")
+                       for r in board_doc[group] if not r.get("started") and not match_started(r)}
+            for draw in history.get("draws", []):
+                row = current.get(mixed_replay.key(draw))
+                if not row or draw.get("result") or draw.get("void"):
+                    continue
+                if row.get("pick"):
+                    draw.setdefault("draw_warning", bool((row.get("analysis") or {}).get("draw_alert")
+                        or "防平" in (row.get("seven") or {}).get("tags", [])
+                        or "平" in row["pick"] or row["points"].get("平", 0) >= 25))
+                if row.get("line_fallback", {}).get("ranked"):
+                    draw.setdefault("listed_line", dict(row["line_fallback"], at=iso(now_cst())))
             capture_slip_prices(history, board_doc, now_cst())
             mixed_replay.capture(board_doc,history,now_cst())
             validation.lock_markets(history,board_doc,now_cst())
@@ -2365,6 +2405,7 @@ def main():
                     item.setdefault("lottery_pools",{}).setdefault(market,dict(offer,snapshot=True))
     elif previous_board.get("goal_fixtures"):
         board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
+    update_team_ids(history, fixtures, key)
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)

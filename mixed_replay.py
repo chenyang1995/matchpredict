@@ -102,6 +102,8 @@ def lock_switch(saved,legs,now):
 def capture(board, history, now):
     featured = {key(r) for label in ("primary","secondary") for r in board.get(label, [])}
     rows = {key(r):r for label in ("board","secondary","primary") for r in board.get(label, [])}
+    line_only = {k for k,r in rows.items() if (r.get("line_fallback") or {}).get("ranked")}
+    featured.update(line_only)
     snap = history.setdefault("mixed_replay", [])
     known = {(r["scope"],key(r)):r for r in snap}
     recs = []
@@ -119,6 +121,8 @@ def capture(board, history, now):
         for scope in ("open","listed"):
             if scope == "listed" and key(item) not in featured:
                 continue
+            if scope == "listed" and key(item) in line_only:
+                legs = {m:leg for m,leg in legs.items() if m == "hhad"}
             identity = (scope,key(item))
             if identity not in known:
                 record = dict(scope=scope,kickoff=item["kickoff"],match_no=item["match_no"],
