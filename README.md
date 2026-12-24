@@ -120,3 +120,18 @@ provider prices and company identities are not exported. The existing
 forecast weights are unchanged. These non-actionable audit summaries are
 retained independently of predictions (one per official ID, official
 quote reception timestamp and observed audit status); audit data cannot initiate a transaction.
+
+### External-only market research baseline (separate, prospective)
+
+The newly isolated comparator requires at least eight verified independent
+operators in the authorized comparable pre-match observation. De-vig each
+operator separately, take the component-wise median, and normalize it to a
+complete probability vector. No official price, opening price, or selection
+score enters that estimator. Keep the existing official odds solely as a
+separate recorded benchmark and settlement reference for this new research
+cohort. The old combined model remains unchanged for an honest paired
+comparison; **do not promote this new baseline to the recommendation ranking
+without prospective validation.** No old row is backfilled. If the source
+authorization, time alignment, eight independent operators, same official
+result, or contemporaneous old model vectors are missing, the paired sample
+count stays zero and errors remain null. The code adds no transaction channel.

@@ -1517,6 +1517,11 @@ def record_sale(history, rows, day):
                         "model_points_source":"standalone_direction_model","market_points_source":"published_official_odds_devig_rounded",
                         "points_source":"seven_dimension_combined","captured_at":meta["locked_at"],
                         **{k:meta[k] for k in ("official_match_id","api_fixture_id","quote_at","sale_source_at","forecast_at","forecast_version","forecast_revision","locked_at","research_epoch","epoch_started_at")}})
+        # Separate external-only research cohort; no influence on legacy score,
+        # selections, simulated allocations, or the official settlement price.
+        from external_consensus_research import archive as archive_external_consensus
+        research=archive_external_consensus(row,saved,now)
+        if research is not None:saved["external_consensus_research"]=research
         records.append(saved)
         known.add(str(meta["official_match_id"]))
 

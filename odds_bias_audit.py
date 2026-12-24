@@ -133,6 +133,7 @@ def describe(history, now=None, league_results=None):
             "counts":{k:counts[k] for k in ("valid_locked_fixtures","settled_official_fixtures","pending_official_result","void","invalid_lock_or_odds","duplicate_official_id","missing_same_lock_independent_vector","complete_same_lock_three_vectors")},
             "by_quote_band":bands,"probability_errors":{k:error_summary(metrics[k]) for k in ("independent","market","combined")},
             "same_lock_paired_errors":{k:error_summary(paired[k]) for k in ("independent","market","combined")},
+            "external_consensus_research":__import__("external_consensus_research").summarize(history,now),
             "market_dependency":dependency_notes(),
             "selection_bias":{"status":"not_assessed","training_rows":training_count,"reason":"No complete common-time official sale roster and full same-league fixture cohort. Historical training results do not prove sale status.",
                               "required_fields":["league_id","season","fixture_id","home_id","away_id","kickoff_utc","complete_roster_source","roster_as_of","roster_complete","verified_sale_status","official_result_source"],
