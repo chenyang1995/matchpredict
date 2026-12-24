@@ -1701,7 +1701,8 @@ function releaseSwipe(rebound=false){
 document.addEventListener("touchstart",e=>{
   releaseSwipe(false);
   const touch=e.touches[0];
-  const skip=e.target.closest("button,input,select,textarea,.nav,.switcher,#custom,.rate-tabs,table,.mixed-table,[contenteditable],dialog,#mobileMotionTest");
+  const target=e.target instanceof Element?e.target:e.target?.parentElement;
+  const skip=target?.closest("a,button,input,select,textarea,.nav,.switcher,#custom,.rate-tabs,table,.mixed-table,[contenteditable],dialog,#mobileMotionTest,#previewControls");
   if(skip||e.touches.length!==1||!touch||touch.clientX<18||touch.clientX>innerWidth-18)return;
   swipeStart={x:touch.clientX,y:touch.clientY,targets:swipeTargets(),horizontal:false};
 },{passive:true});
@@ -1714,7 +1715,7 @@ document.addEventListener("touchmove",e=>{
     swipeStart.horizontal=true;
   }
   if(e.cancelable)e.preventDefault();
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(window.MatchPredictMotion?.motionEnabled?.()===false)return;
   const buttons=[...document.querySelectorAll(".nav button")],index=buttons.findIndex(b=>b.classList.contains("active"));
   const hasNext=Boolean(buttons[index-Math.sign(dx)]);
   const drag=Math.max(-80,Math.min(80,dx*(hasNext ? .40 : .15)));
@@ -1724,7 +1725,7 @@ document.addEventListener("touchcancel",()=>releaseSwipe(true),{passive:true});
 document.addEventListener("touchend",e=>{
   if(!swipeStart||!e.changedTouches.length)return;
   const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;
-  const direction=window.MatchPredictMotion?.swipeIntent(dx,dy)||0;
+  const direction=swipeStart.horizontal?(window.MatchPredictMotion?.swipeIntent(dx,dy)||0):0;
   const buttons=[...document.querySelectorAll(".nav button")];
   const next=direction?buttons[buttons.findIndex(b=>b.classList.contains("active"))+direction]:null;
   if(!next){releaseSwipe(true);return}

@@ -11,11 +11,22 @@
     if(Math.abs(dx)<48 || Math.abs(dx)<1.5*Math.abs(dy))return 0;
     return dx<0 ? 1 : -1;
   }
-  function travelDistance(width){return width<=740?Math.max(80,Math.min(136,width*.27)):36}
+  function travelDistance(width,mobile=width<=740){return mobile?Math.max(80,Math.min(136,width*.27)):36}
   if(typeof module!=="undefined"&&module.exports){module.exports={dailyMotionMode,swipeIntent,travelDistance};return}
   window.MatchPredictMotion={swipeIntent};
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const canAnimate = () => !reduce.matches && typeof Element.prototype.animate === "function";
+  const motionRoot=document.documentElement;
+  const motionEnabled = () => !reduce.matches || motionRoot.dataset.fullMotion==="true";
+  const preference=document.getElementById("motionPreference");
+  const syncPreference=()=>{if(!preference)return;const full=motionRoot.dataset.fullMotion==="true";preference.setAttribute("aria-pressed",String(full));preference.textContent=full?"动效：完整":"动效：跟随系统"};
+  if(preference){
+    preference.addEventListener("click",()=>{const full=motionRoot.dataset.fullMotion!=="true";if(full)motionRoot.dataset.fullMotion="true";else delete motionRoot.dataset.fullMotion;
+      try{if(full)localStorage.setItem("mp-full-motion","1");else localStorage.removeItem("mp-full-motion")}catch{}
+      syncPreference();
+    });syncPreference();
+  }
+  const canAnimate = () => motionEnabled() && typeof Element.prototype.animate === "function";
+  window.MatchPredictMotion.motionEnabled=motionEnabled;
   const states=new WeakMap();
   const number=v=>parseFloat(v)||0;
   function toggleDetails(el){
@@ -48,7 +59,7 @@
     el.classList.add(cls);
   }
   document.addEventListener("click",e=>{
-    if(reduce.matches)return;
+    if(!motionEnabled())return;
     const control=e.target.closest?.("button:not(:disabled), summary");
     if(control) pulse(control,"mp-pressed");
     const summary=e.target.closest?.("summary");
@@ -59,16 +70,40 @@
   });
   const pageIds={home:"homePage",history:"historyPage",scores:"scoresPage",sim:"simulationPage",beidan:"beidanPage"};
   let pendingPage=0;
+  const pageAnimations=new Map();
+  function stopPageAnimations(){
+    for(const [element,animation] of pageAnimations){animation.cancel();element.classList.remove("mp-page-enter")}
+    pageAnimations.clear();
+  }
+  function enterPage(element,mode,direction){
+    // iOS WebKit can coalesce style changes around display toggles.
+    // WAAPI runs explicit transform/opacity keyframes after the visible page is laid out.
+    const mobile=innerWidth<=960 || matchMedia("(any-pointer:coarse)").matches;
+    element.dataset.mpMotion=mode;
+    element.style.setProperty("--mp-travel",direction*travelDistance(innerWidth,mobile)+"px");
+    element.classList.remove("mp-page-enter");
+    if(mobile && canAnimate()){
+      const before=mode==="slide"?{opacity:.25,transform:"translate3d("+direction*travelDistance(innerWidth,mobile)+"px,0,0)"}:
+        mode==="scale"?{opacity:.13,transform:"scale(.90)"}:{opacity:.08,transform:"translate3d(0,20px,0)"};
+      try{
+        const animation=element.animate([{...before,transformOrigin:"center top"},{opacity:1,transform:"none",transformOrigin:"center top"}],{duration:mode==="slide"?480:510,easing:"cubic-bezier(.22,.75,.2,1)",fill:"both"});
+        pageAnimations.set(element,animation);
+        animation.onfinish=()=>{if(pageAnimations.get(element)===animation){pageAnimations.delete(element);animation.cancel()}};
+        return;
+      }catch(error){/* Fall back to standard CSS on older Safari. */}
+    }
+    pulse(element,"mp-page-enter");
+  }
   document.addEventListener("click",e=>{
     const button=e.target.closest?.(".nav button[data-page]");
-    if(!button||reduce.matches)return;
+    if(!button||!motionEnabled())return;
     const nav=[...document.querySelectorAll(".nav button[data-page]")];
     const from=nav.findIndex(b=>b.classList.contains("active")), to=nav.indexOf(button);
     if(from===to)return;
     const direction=to>=from?1:-1, page=pageIds[button.dataset.page];
     const swept=button.dataset.mpSwipe==="1";
     delete button.dataset.mpSwipe;
-    cancelAnimationFrame(pendingPage);
+    cancelAnimationFrame(pendingPage);stopPageAnimations();
     pendingPage=requestAnimationFrame(()=>{
       const target=document.getElementById(page);
       if(!target || !button.classList.contains("active"))return;
@@ -78,17 +113,13 @@
       document.documentElement.dataset.motionTrigger=swept?"swipe":"tap";
       const targets=[target];
       if(["history","scores"].includes(button.dataset.page))targets.push(document.getElementById("secondaryCalendarBar"));
-      for(const element of targets.filter(Boolean)){
-        element.dataset.mpMotion=mode;
-        element.style.setProperty("--mp-travel",direction*travelDistance(window.innerWidth)+"px");
-        pulse(element,"mp-page-enter");
-      }
+      for(const element of targets.filter(Boolean))enterPage(element,mode,direction);
     });
   },true);
   // Date changes are horizontal transitions too. The controls stay stationary.
   document.addEventListener("click",e=>{
     const date=e.target.closest?.("button.date-step[data-issue]");
-    if(!date||date.disabled||reduce.matches)return;
+    if(!date||date.disabled||!motionEnabled())return;
     const dir=date.getAttribute("aria-label")==="上一比赛日"?-1:1;
     const strip=date.closest(".days")?.id;
     const lists={issueDays:["saleList"],scoreDays:["analysisDestination"],resultDays:["resultsList"],bdDays:["bdMatches","bdResults"]};

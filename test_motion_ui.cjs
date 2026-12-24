@@ -28,7 +28,8 @@ test("Page transition uses CSS rather than requiring Web Animations API",()=>{
  const js=fs.readFileSync("motion.js","utf8");
  const css=fs.readFileSync("motion.css","utf8");
  for(const mode of ["fade","slide","scale"])assert.match(css,new RegExp("mp-page-"+mode));
- assert.match(js,/if\(!button\|\|reduce\.matches\)return/);
+ assert.match(js,/if\(!button\|\|!motionEnabled\(\)\)return/);
+ assert.match(js,/element\.animate\(/);assert.match(js,/pulse\(element,"mp-page-enter"\)/);
  assert.match(css,/animation-duration:380ms/);
 });
 test("North fixtures, results, and stats share a page but simulation accounts stay separate",()=>{

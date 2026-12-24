@@ -11,10 +11,11 @@
   (()=>{const first=Date.UTC(2026,11,24)-8*3600000;
     const slot=Math.floor((Date.now()-first)/(6*3600000));
     document.documentElement.dataset.theme=["crimson","amber","lime"][((slot%3)+3)%3];
+    try { if(localStorage.getItem("mp-full-motion")==="1")document.documentElement.dataset.fullMotion="true"; } catch {}
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=144">
-<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=147"><link rel="stylesheet" href="beidan.css?v=146r4"><link rel="stylesheet" href="theme-glow.css?v=147r2"></head>
+<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=146r4"><link rel="stylesheet" href="theme-glow.css?v=148r4"></head>
 <body>
 <div class="topbar">
 <header>
@@ -26,6 +27,7 @@
 <div class="refresh-bar" id="refreshBar">
   <span>最后成功 <b id="lastRefresh">—</b></span><span>数据源 <b id="sourceStatus">—</b></span><span>本次更新 <b id="updatedCount">—</b></span>
 <button id="manualRefreshBtn">手动刷新</button>
+<button type="button" id="motionPreference" aria-pressed="false" title="仅本站；无需更改设备系统设置">动效：跟随系统</button>
 <div class="match-search home-search">
     <label for="matchSearch">搜索</label>
     <input id="matchSearch" type="search" placeholder="队名、场次或日期" autocomplete="off">
@@ -221,8 +223,8 @@
 </dialog>
 <script src="daily-review.js?v=144"></script>
 <script src="home-visual.js?v=147r3"></script>
-<script src="app.js?v=147"></script>
+<script src="app.js?v=148"></script>
 <script src="beidan.js?v=146r4"></script>
-<script src="motion.js?v=147r3"></script>
+<script src="motion.js?v=148"></script>
 </body>
 </html>

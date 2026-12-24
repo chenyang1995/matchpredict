@@ -48,3 +48,22 @@
 }
 @media(prefers-reduced-motion:reduce){.mp-date-enter,.mp-swipe-return{animation:none!important}.mp-swipe-drag{transform:none!important}}
 @media(max-width:740px){html{overflow-x:hidden}@supports(overflow:clip){html{overflow-x:clip}}}
+
+/* Allow vertical scrolling and pinch zoom while leaving left/right gestures
+   to the page on touch browsers, rather than to their horizontal pan handler. */
+@media (any-pointer:coarse), (max-width:960px){
+  #homePage,#historyPage,#scoresPage,#beidanPage,#simulationPage,#secondaryCalendarBar{
+    touch-action:pan-y pinch-zoom;
+  }
+}
+/* Opt-in is persisted per website and never changes the OS setting. */
+@media(prefers-reduced-motion:reduce){
+ html[data-full-motion="true"] .mp-page-enter{animation-duration:510ms!important;animation-timing-function:cubic-bezier(.22,.75,.2,1);animation-fill-mode:both;will-change:transform,opacity}
+ html[data-full-motion="true"] .mp-page-enter[data-mp-motion="fade"]{animation-name:mp-page-fade!important;animation-duration:510ms!important}
+ html[data-full-motion="true"] .mp-page-enter[data-mp-motion="slide"]{animation-name:mp-page-slide!important;animation-duration:480ms!important}
+ html[data-full-motion="true"] .mp-page-enter[data-mp-motion="scale"]{animation-name:mp-page-scale!important;animation-duration:510ms!important}
+ html[data-full-motion="true"] .mp-date-enter{animation:mp-date-slide 330ms cubic-bezier(.2,.72,.2,1) both!important}
+ html[data-full-motion="true"] .mp-swipe-return{animation:mp-swipe-return 180ms ease-out!important}
+ html[data-full-motion="true"] .mp-swipe-drag{transform:translateX(var(--mp-drag-x,0px))!important;transition:none!important}
+ html[data-full-motion="true"] .mp-pressed{animation:mp-press 220ms ease-out!important}
+}
