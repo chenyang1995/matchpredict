@@ -1017,6 +1017,10 @@ function renderMatchSearch() {
   const input = document.getElementById("matchSearch");
   if (!box || !input) return;
   const query = input.value.trim().toLowerCase();
+  if (query === "3d") {
+    box.innerHTML = '<article class="match-search-card"><div class="search-teams"><a href="https://private-research-gate.breezyrhubarb32.chatgpt.site/#three" rel="noreferrer" referrerpolicy="no-referrer"><strong>打开 3D 研究站 ›</strong></a></div></article>';
+    return;
+  }
   if (!query) {
     box.innerHTML = "";
     return;
