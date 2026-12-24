@@ -286,6 +286,7 @@ def production(row, lock, profiles, now=None):
 
 def capture(rows, history, fixtures, now, request, clock):
     from sale_fresh import fresh_sale, strict_time
+    from external_quote_audit import ready as quote_ready
     saved = history.setdefault("comparison", [])
     revisions = history.setdefault("comparison_revisions", [])
     seen = {p["api_fixture_id"]:p for p in saved+revisions}
@@ -312,7 +313,7 @@ def capture(rows, history, fixtures, now, request, clock):
         if budget<=0 or monotonic()>=deadline:
             break
         fid = row.get("api_fixture_id")
-        if not fid or not row.get("model_points") or fid not in by_id or not fresh_sale(row,clock()):
+        if not fid or not row.get("model_points") or fid not in by_id or not fresh_sale(row,clock()) or ('external_quote_audit' in row and not quote_ready(row.get('external_quote_audit'),clock())):
             continue
         status = (by_id[fid]["fixture"].get("status") or {}).get("short")
         if status and status != "NS":
@@ -324,7 +325,7 @@ def capture(rows, history, fixtures, now, request, clock):
         try:
             profiles = collect(by_id[fid], row, get, when)
             stamp = clock()
-            if not fresh_sale(row,stamp):
+            if not fresh_sale(row,stamp) or ('external_quote_audit' in row and not quote_ready(row.get('external_quote_audit'),stamp)):
                 continue
             local = row.get("_profiles") or [{},{}]
             profiles = [{**a,**b} for a,b in zip(local,profiles)]

@@ -33,8 +33,12 @@ class Freshness(unittest.TestCase):
         first={"home":2,"ts":"2026-12-24T15:30:00+08:00"}
         self.assertIn("未核实",p.move_label("home",{k:first for k in ("current","opening","previous")})[0])
         last={"home":2,"ts":NOW.isoformat()}
-        self.assertIn("稳定已核实",p.move_label("home",dict(current=last,opening=first,previous=first))[0])
+        self.assertIn("未核实",p.move_label("home",dict(current=last,opening=first,previous=first))[0])
+        previous={"home":2,"ts":"2026-12-24T15:45:00+08:00"}
+        self.assertIn("稳定已核实",p.move_label("home",dict(current=last,opening=first,previous=previous))[0])
         self.assertTrue(p.move_label("home",dict(current=dict(last,home=2.25),opening=first,previous=first))[1])
+        self.assertIn("高危降水",p.move_label("home",dict(current=dict(last,home=1.6),opening=first,previous=previous))[0])
+        self.assertTrue(p.move_label("home",dict(current=dict(last,home=1.6),opening=first,previous=previous))[1])
     def test_no_duplicate_paper_ticket(self):
         row=verified_open_rows([base()],{"had":[offer()]},source(),NOW)[0][0]
         row.update(forecast_at=NOW.isoformat(),forecast_version=150,forecast_revision="r",api_fixture_id=123,pick=["主胜"])

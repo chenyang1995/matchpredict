@@ -8,6 +8,7 @@ The key is read from the environment and is never written into JSON or the page.
 from __future__ import annotations
 
 import json
+from collections import Counter
 import comparison
 import api_predictions
 import result_repair
@@ -1393,8 +1394,13 @@ def fmt_move(current, base):
 
 
 def move_label(target_key,state):
+    """Verify observed quote movement, not safety or probability of a result.
+
+    A low price is not evidence of stability. Three strictly ordered snapshots
+    are required; both directions of large movement invalidate a stable label.
+    """
     if not isinstance(state,dict):return "稳定性未核实",False
-    c,o,p=(state.get(k) or {} for k in ("current","opening","previous"))
+    c,o,p=(state.get(k) if isinstance(state.get(k),dict) else {} for k in ("current","opening","previous"))
     ct,ot,pt=(strict_time(x.get("ts")) for x in (c,o,p))
     if ct is None:return "稳定性未核实",False
     def price_ok(x):
@@ -1404,9 +1410,19 @@ def move_label(target_key,state):
     recent=bool(pt and pt<ct and ct-pt<=timedelta(hours=1) and price_ok(p))
     a=fmt_move(c[target_key],o[target_key]) if opened else None
     b=fmt_move(c[target_key],p[target_key]) if recent else None
-    danger=bool((a is not None and a>.08) or (b is not None and b>.05))
+    def exceeds(delta,limit):
+        # Preserve strict > thresholds at decimal-quote boundaries despite float rounding.
+        return delta is not None and delta>limit and not math.isclose(delta,limit,rel_tol=1e-12,abs_tol=1e-12)
+    rising=bool(exceeds(a,.08) or exceeds(b,.05))
+    falling=bool(exceeds(-a if a is not None else None,.08) or exceeds(-b if b is not None else None,.05))
+    danger=rising or falling
+    complete=bool(opened and recent and ot<pt<ct)
     detail=" · ".join(([f"较首次 {a*100:+.1f}%"] if a is not None else [])+([f"近{round((ct-pt).total_seconds()/60)}分钟 {b*100:+.1f}%"] if b is not None else []))
-    tag="高危升水" if danger else "稳定已核实" if opened and recent else "稳定性未核实"
+    if rising and falling:tag="高危双向波动"
+    elif rising:tag="高危升水"
+    elif falling:tag="高危降水"
+    elif complete:tag="稳定已核实"
+    else:tag="稳定性未核实"
     return tag+(" · "+detail if detail else ""),danger
 
 
@@ -1483,7 +1499,25 @@ def record_sale(history, rows, day):
         now=now_cst();meta=lock_meta(row,now)
         fid=row.get("api_fixture_id");dual=row.get("dual") or row.get("pick") or [];single=row.get("single_pick") or row.get("pick") or []
         if not meta or not fid or not single or len(dual)!=2 or str(meta["official_match_id"]) in known:continue
-        records.append({**meta,"date":row.get("date") or day,"single":single[0],"dual":dual,"odds":dict(row["odds"]),"points":dict(row.get("points") or {}),"single_allowed":row.get("single") is True,"combo_allowed":row.get("combo_allowed") is True})
+        saved={**meta,"date":row.get("date") or day,"single":single[0],"dual":list(dual),"odds":dict(row["odds"]),"points":dict(row.get("points") or {}),"single_allowed":row.get("single") is True,"combo_allowed":row.get("combo_allowed") is True}
+        if isinstance(row.get("external_quote_audit"),dict):saved["external_quote_audit"]=dict(row["external_quote_audit"])
+        # This archive resides in the public data file. The only new values
+        # are derived probabilities already present in public(board) when the
+        # source publication authorization is explicitly enabled. Never add
+        # raw player, lineup, book, profile, or private service inputs here.
+        if os.environ.get("MATCHPREDICT_PUBLIC_DATA_AUTHORIZED")=="true" and valid_lock(saved):
+            def public_vector(name):
+                value=row.get(name)
+                return dict(value) if (isinstance(value,dict) and set(value)==set(comparison.LABELS) and all(type(p)is int and 0<=p<=100 for p in value.values()) and sum(value.values())==100) else None
+            independent,market,combined=(public_vector(name) for name in ("model_points","market_points","points"))
+            implied=devig(saved["odds"])
+            if independent is not None and market is not None and combined is not None and implied is not None and market==to_points(implied):
+                saved.update(model_points=independent,market_points=market,points=combined,
+                    probability_archive={"schema":"v150-public-three-vectors-v1","unit":"integer_percent",
+                        "model_points_source":"standalone_direction_model","market_points_source":"published_official_odds_devig_rounded",
+                        "points_source":"seven_dimension_combined","captured_at":meta["locked_at"],
+                        **{k:meta[k] for k in ("official_match_id","api_fixture_id","quote_at","sale_source_at","forecast_at","forecast_version","forecast_revision","locked_at","research_epoch","epoch_started_at")}})
+        records.append(saved)
         known.add(str(meta["official_match_id"]))
 
 
@@ -1860,8 +1894,22 @@ def main():
     prepared = []
     scored = []
     weather_ok = 0
+    import external_quote_audit as quote_audit
+    external_records=quote_audit.load_authorized()
+    quote_reviews=[]
+    audit_history=history.setdefault("external_quote_audits",[])
+    audit_seen={(r.get("official_match_id"),r.get("quote_at"),r.get("status")) for r in audit_history if isinstance(r,dict)}
     for match in pool:
         fixture = choose_fixture(match, fixtures) if fixtures else None
+        audit,verified_books=quote_audit.evaluate(match,fixture,external_records,now_cst())
+        review={"official_match_id":match.get("official_match_id"),"match_no":match.get("match_no"),"kickoff":match.get("kickoff"),"quote_at":match.get("quote_at"),**audit}
+        quote_reviews.append(review)
+        audit_ident=(review["official_match_id"],review["quote_at"],review["status"])
+        if all(audit_ident) and audit_ident not in audit_seen:
+            audit_history.append({**META,**review});audit_seen.add(audit_ident)
+        # Retain only non-actionable audit summaries. A price-only schedule
+        # remains visible independently, but no model/forecast/ticket is made.
+        if not quote_audit.ready(audit,now_cst()):continue
         market = devig(match["odds"])
         model = None
         injury_note = "未取到伤停"
@@ -1955,17 +2003,13 @@ def main():
                 "draw": previous_state["current"].get("draw"),
                 "away": previous_state["current"].get("away"),
             }
-        book_odds = None
-        if key and api_fixture_id:
-            try:
-                book_odds = fetch_book_odds(api_fixture_id, key)
-            except Exception:
-                book_odds = None
+        book_odds = verified_books
+        if not quote_audit.ready(audit,now_cst()):continue
         model_points = to_points(model) if model else None
         market_points = to_points(market) if market else None
         baseline = blend_triple(model, market) if model and market else None
         baseline_pick = rank_triple(baseline)[:2] if baseline else []
-        raw = dict(match, api_fixture_id=api_fixture_id, model_points=model_points, market_points=market_points,
+        raw = dict(match, api_fixture_id=api_fixture_id, model_points=model_points, market_points=market_points, external_quote_audit=audit,
                    points=to_points(baseline) if baseline else {}, pick=baseline_pick, single_pick=baseline_pick[:1],
                    agree=bool(baseline and rank_triple(model)[0]==rank_triple(market)[0]),
                    started=bool(match.get("started") or match_started(match)), injury=injury_note, book_odds=book_odds,
@@ -1981,7 +2025,7 @@ def main():
                          lam_h,lam_a,rated if model else None,context_rest,weather,lineup,lineup_confirmed,state,odds_prev))
 
     if key and fixtures:
-        comparison.capture([r for r,*_ in prepared if r.get("single_pick")],history,fixtures,
+        comparison.capture([r for r,*_ in prepared if r.get("single_pick") and quote_audit.ready(r.get("external_quote_audit"),now_cst())],history,fixtures,
                            now_cst(),lambda path: api_get(path,key),now_cst)
     locks = {p["api_fixture_id"]:p for p in (history.get("comparison",[])+history.get("comparison_revisions",[])) if not p.get("void") and not p.get("result")}
     # Optional PRIVATE observer refresh only after explicit lawful-data authorization.
@@ -1999,6 +2043,7 @@ def main():
         return response.get("response",[]) if not response.get("errors") else []
     for (match,fixture,market,model,prematch,markets,home_id,away_id,home_rate,away_rate,
          lam_h,lam_a,rated,context_rest,weather,lineup,lineup_confirmed,state,odds_prev) in prepared:
+        if not quote_audit.ready(match.get("external_quote_audit"),now_cst()):continue
         api_fixture_id, injury_note, book_odds = match["api_fixture_id"], match["injury"], match["book_odds"]
         model_points,market_points = match["model_points"],match["market_points"]
         signals = comparison.production(match,locks.get(api_fixture_id),(prematch or {}).get("profiles"),now_cst())
@@ -2066,7 +2111,7 @@ def main():
         elif not agree:
             reasons.append(f"七维看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif _danger:
-            reasons.append("赔率急升，方向不稳，不上榜")
+            reasons.append("报价出现明显波动，稳定性不足，不上榜")
         elif grade < 50:
             reasons.append(f"综合分 {grade}，未到 50")
         if weather.get("harsh"):
@@ -2095,6 +2140,7 @@ def main():
             **{k: match[k] for k in ("match_no", "league", "home", "away", "handicap", "cutoff", "kickoff", "single", "odds")},
             **META,**{k:match.get(k) for k in ("sale_verified","quote_at","sale_source_at","official_match_id","combo_allowed")},
             "forecast_at": signals.get("at"), "forecast_version":signals.get("version"), "forecast_revision":signals.get("research_input_revision"),
+            "external_quote_audit":match.get("external_quote_audit"),
             "_needs": match["_needs"],
             "paper_observation": fresh_research,
             "seven": {k:signals[k] for k in ("tags","missing","gap","performance","at") if k in signals},
@@ -2146,7 +2192,10 @@ def main():
     elif key:
         sources["weather"] = {"ok": False, "message": "没有可用的球场坐标或预报"}
 
-    scored=[r for r in scored if fresh_sale(r,now_cst())]
+    scored=[r for r in scored if fresh_sale(r,now_cst()) and quote_audit.ready(r.get("external_quote_audit"),now_cst())]
+    quote_counts=Counter(r["status"] for r in quote_reviews)
+    sources["external_quote_audit"]={"ok":bool(quote_reviews) and quote_counts["comparable"]==len(quote_reviews),
+        "message":f"报价可比性核验：可比 {quote_counts['comparable']} 场，待核验 {quote_counts['pending']} 场，价格差异需核验 {quote_counts['review']} 场"}
     qualified_rows = sorted([item for item in scored if item["qualified"] and forecast_ready(item,now_cst())], key=lambda item: -item["confidence"])
     primary = qualified_rows[:4]
     secondary = qualified_rows[4:10]
@@ -2176,7 +2225,7 @@ def main():
             "paper_observation":item.get("paper_observation"),
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
-            "odds_prev": item.get("odds_prev"), "book_odds": item.get("book_odds"),
+            "odds_prev": item.get("odds_prev"), "book_odds": None,"external_quote_audit":item.get("external_quote_audit"),
             "analysis": item.get("analysis"), "lineup_confirmed": item.get("lineup_confirmed",False),
             "qualified": bool(item.get("qualified")),
             "reason": item["reason"], "why_out": extra or item.get("why_out") or "",
@@ -2351,6 +2400,7 @@ def main():
         "listed_count": len(primary),
         "sale_dates": sorted({r["issue_date"][5:7]+"月"+r["issue_date"][8:]+"日" for r in published_schedule}),
         "published_schedule":published_schedule,
+        "external_quote_audits":quote_reviews,
         "sources": sources,
         "primary": [public(item) for item in primary] + carried["primary"],
         "secondary": [public(item, "；".join(item["blockers"])) for item in secondary] + carried["secondary"],

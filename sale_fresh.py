@@ -21,6 +21,9 @@ def fresh_sale(row,now):
     return all(_price(odds.get(k)) for k in ('home','draw','away'))
 def forecast_ready(row,now):
     if not fresh_sale(row,now) or row.get('forecast_version')!=150 or not row.get('forecast_revision'):return False
+    if 'external_quote_audit' in row:
+        from external_quote_audit import ready
+        if not ready(row.get('external_quote_audit'),now):return False
     at=strict_time(row.get('forecast_at'));cut=strict_time(row.get('cutoff'))
     return bool(at and START<=at<=now<cut and now-at<=QUOTE_MAX_AGE)
 def lock_meta(row,now):

@@ -12,6 +12,7 @@ import validation as v
 import build_search
 from research_epoch import START,META
 from sale_fresh import lock_meta
+from test_external_quote_audit import evidence
 
 
 class Tests(unittest.TestCase):
@@ -72,11 +73,22 @@ class Tests(unittest.TestCase):
             stack.enter_context(patch.dict(os.environ,{"API_FOOTBALL_KEY":"mock","SETTLE_ONLY":"","MATCHPREDICT_PUBLIC_DATA_AUTHORIZED":"true","MATCHPREDICT_OFFICIAL_JC_RESULTS_AUTHORIZED":"false"}))
             had={**r,"match_id":"99","source_at":self.now.isoformat(),"pool_selling":True,"pool_single":True,"pool_combo":True,"had":{"h":1.5,"d":3.5,"a":5}}
             stack.enter_context(patch.object(p.goals,"fetch_pools",return_value={"had":[had]}))
+            import external_quote_audit
+            quote_loader=stack.enter_context(patch.object(external_quote_audit,"load_authorized",return_value=[]))
             for name,value in dict(now_cst=self.now,fetch_lottery=([r],{"ok":True,"fetched_at":self.now.isoformat()}),fetch_fixtures=([f],[]),
                 choose_fixture=f,api_get={"response":[]},http_get=(500,{},b""),weather_for=(None,""),
                 league_table=[],prematch_adjust=dict(lam_h=1.,lam_a=1.8),squad_roles={},strength_text="",elo_compare=("",0)).items():
                 stack.enter_context(patch.object(p,name,return_value=value))
             stack.enter_context(patch.object(p.RatingBook,"rates",return_value=rates))
+            p.main()
+            self.assertFalse(p.load("history.json",{}).get("comparison"))
+            self.assertFalse(p.load("history.json",{}).get("sale"))
+            self.assertFalse(p.load("ledger.json",{}).get("orders"))
+            blocked=p.load("board.json",{})
+            self.assertEqual(blocked["external_quote_audits"][0]["label"],"报价待核验")
+            self.assertEqual(p.load("history.json",{})["external_quote_audits"][0]["label"],"报价待核验")
+            self.assertFalse(blocked["primary"]+blocked["secondary"]+blocked["board"])
+            quote_loader.return_value=[evidence(r,f,self.now)]
             p.main()
             pair=p.load("history.json",{})["comparison"][0]
             b=p.load("board.json",{})
@@ -84,6 +96,12 @@ class Tests(unittest.TestCase):
             self.assertNotIn("old_pick",pair)
             self.assertEqual(item["points"],p.to_points(pair["new"]))
             self.assertEqual(item["pick"],p.rank_triple(pair["new"])[:2])
+            locked=p.load("history.json",{})["sale"][0]
+            self.assertEqual(locked["probability_archive"]["schema"],"v150-public-three-vectors-v1")
+            self.assertEqual(locked["model_points"],item["model_points"])
+            self.assertEqual(locked["market_points"],item["market_points"])
+            self.assertEqual(locked["points"],item["points"])
+            self.assertEqual(locked["forecast_revision"],item["forecast_revision"])
             self.assertEqual(b["validation"]["live"],{})
             self.assertEqual(item["analysis"]["draw"],item["points"]["平"])
             self.assertFalse(item["qualified"])
