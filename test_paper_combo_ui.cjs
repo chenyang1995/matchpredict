@@ -14,3 +14,10 @@ test('one default featured group, all other groups folded and retained',()=>{
   assert.match(folded,/3串1 · 混合/);assert.match(folded,/4串1 · 混合/);
   assert.match(folded,/其他观察组合 <small>2 组/);
 });
+test('historical fallback uses prior archived picks only, not settlement outcomes',()=>{
+ const {historicalGroups}=require('./paper-combo.js');const row=(date,n,conf)=>({date,match_no:'周五00'+n,home:'甲'+n,away:'乙'+n,pick:['主胜'],confidence:conf,result:'客胜',score:'0:9'});
+ const history={listed:[row('2026-12-18',1,60),row('2026-12-18',2,59),row('2026-12-18',3,58),row('2026-12-18',4,57)]};
+ assert.deepEqual(historicalGroups(history,'2026-12-18',now).groups.map(g=>g.size),[2,3,4]);
+ const rendered=markup({},'2026-12-24',now,history);assert.match(rendered,/2026-12-18 历史推演/);assert.doesNotMatch(rendered,/0:9|客胜/);assert.match(rendered,/不计入新模型的真实战绩/);assert.match(rendered,/其他观察组合/);
+ assert.doesNotMatch(markup(good,'2026-12-24',now,history),/2026-12-18 历史推演/);
+});

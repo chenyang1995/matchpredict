@@ -321,7 +321,7 @@ function renderSaleList(){
   const expanded=new Set([...box.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
   box.innerHTML=group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")||(group.length?"当天暂无上榜场次":"暂无场次");
   box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
-  window.PaperCombo?.render(board,activeDay);
+  window.PaperCombo?.render(board,activeDay,undefined,storedHistory||board.history);
 }
 
 function calendarButtons(start,days,active) {
