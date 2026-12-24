@@ -1,13 +1,34 @@
-/* Motion tokens: quick, restrained, non-blocking. */
-@media (prefers-reduced-motion: no-preference) {
-  button:not(:disabled), summary, .desk-link {
-    transition: transform 115ms ease-out, filter 115ms ease-out;
-    touch-action: manipulation;
+/* CSS transitions work even on browsers without Web Animations API. */
+@keyframes mp-page-fade{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+@keyframes mp-page-slide{
+  from{opacity:.10;transform:translateX(var(--mp-travel,36px))}
+  to{opacity:1;transform:none}
+}
+@keyframes mp-page-scale{
+  from{opacity:.12;transform:scale(.94)}
+  to{opacity:1;transform:none}
+}
+@keyframes mp-press{
+  0%{transform:scale(.94);filter:brightness(.86)}
+  100%{transform:none;filter:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  button:not(:disabled), summary, .desk-link{
+    transition:transform 145ms ease-out,filter 145ms ease-out;
+    touch-action:manipulation;
   }
-  button:not(:disabled):active, .desk-link:active {transform:scale(.97);filter:brightness(.93)}
-  summary:active {filter:brightness(.92)}
+  button:not(:disabled):active,.desk-link:active{transform:scale(.94);filter:brightness(.88)}
+  summary:active{filter:brightness(.90)}
+  .mp-pressed{animation:mp-press 220ms ease-out}
+  .mp-page-enter{transform-origin:center top;animation-duration:380ms;animation-timing-function:cubic-bezier(.22,.75,.2,1);animation-fill-mode:both;will-change:transform,opacity}
+  .mp-page-enter[data-mp-motion="fade"]{animation-name:mp-page-fade}
+  .mp-page-enter[data-mp-motion="slide"]{animation-name:mp-page-slide}
+  .mp-page-enter[data-mp-motion="scale"]{animation-name:mp-page-scale}
 }
-@media (prefers-reduced-motion: reduce) {
-  button,summary,.desk-link {transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  button,summary,.desk-link{transition:none!important}
+  .mp-page-enter,.mp-pressed{animation:none!important;will-change:auto}
 }
-

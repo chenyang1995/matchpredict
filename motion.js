@@ -1,16 +1,16 @@
-/* MatchPredict: restrained, accessible interactions. No model or data changes. */
+/* Visual-only interactions. No model, statistics, or data changes. */
 (() => {
   "use strict";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const canAnimate = () => !reduce.matches && typeof Element.prototype.animate === "function";
   function dailyMotionMode(now=Date.now()) {
-    // Beijing civil day, anchored to C on 2026-12-23.
     const day=Math.floor((now+8*3600000)/86400000);
     const first=Math.floor(Date.UTC(2026,11,23)/86400000);
     return ["scale","fade","slide"][((day-first)%3+3)%3];
   }
+  if(typeof module!=="undefined"&&module.exports){module.exports={dailyMotionMode};return}
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const canAnimate = () => !reduce.matches && typeof Element.prototype.animate === "function";
   const states=new WeakMap();
-  const number=(v)=>parseFloat(v)||0;
+  const number=v=>parseFloat(v)||0;
   function toggleDetails(el){
     const summary=el.querySelector(":scope > summary");
     if(!summary || !canAnimate())return false;
@@ -25,7 +25,7 @@
     const to=desired?el.getBoundingClientRect().height:closed;
     el.style.overflow="hidden";
     const animation=el.animate([{height:from+"px"},{height:Math.max(0,to)+"px"}],
-      {duration:desired?230:190,easing:"cubic-bezier(.22,.7,.2,1)",fill:"both"});
+      {duration:desired?360:300,easing:"cubic-bezier(.25,.8,.25,1)",fill:"both"});
     const state={animation,desired,initial};states.set(el,state);
     animation.onfinish=()=>{
       if(states.get(el)!==state)return;
@@ -34,7 +34,16 @@
     };
     return true;
   }
+  function dayMode(){return dailyMotionMode()}
+  function pulse(el,cls){
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
   document.addEventListener("click",e=>{
+    if(reduce.matches)return;
+    const control=e.target.closest?.("button:not(:disabled), summary");
+    if(control) pulse(control,"mp-pressed");
     const summary=e.target.closest?.("summary");
     if(!summary||e.defaultPrevented||e.target.closest?.("a,button,input,select,textarea,[contenteditable]"))return;
     const details=summary.parentElement;
@@ -42,24 +51,31 @@
     if(toggleDetails(details))e.preventDefault();
   });
   const pageIds={home:"homePage",history:"historyPage",scores:"scoresPage",sim:"simulationPage"};
-  let pageAnimation;
+  let pendingPage=0;
   document.addEventListener("click",e=>{
     const button=e.target.closest?.(".nav button[data-page]");
-    if(!button||!canAnimate())return;
+    if(!button||reduce.matches)return;
     const nav=[...document.querySelectorAll(".nav button[data-page]")];
     const from=nav.findIndex(b=>b.classList.contains("active")), to=nav.indexOf(button);
     if(from===to)return;
     const direction=to>=from?1:-1, page=pageIds[button.dataset.page];
-    requestAnimationFrame(()=>{
+    cancelAnimationFrame(pendingPage);
+    pendingPage=requestAnimationFrame(()=>{
       const target=document.getElementById(page);
       if(!target || !button.classList.contains("active"))return;
-      pageAnimation?.cancel();
-      const mode=dailyMotionMode();
-      const first=mode==="slide"?{opacity:.2,transform:"translateX("+(direction*18)+"px)"}:
-        mode==="scale"?{opacity:.2,transform:"scale(.985)"}:{opacity:.15};
-      const last=mode==="fade"?{opacity:1}:{opacity:1,transform:"none"};
-      pageAnimation=target.animate([first,last],{duration:mode==="slide"?245:205,easing:"cubic-bezier(.22,.7,.2,1)"});
+      const mode=dayMode();
+      document.documentElement.dataset.motionMode=mode;
+      const targets=[target];
+      if(["history","scores"].includes(button.dataset.page))targets.push(document.getElementById("secondaryCalendarBar"));
+      for(const element of targets.filter(Boolean)){
+        element.dataset.mpMotion=mode;
+        element.style.setProperty("--mp-travel",direction*36+"px");
+        pulse(element,"mp-page-enter");
+      }
     });
   },true);
+  document.addEventListener("animationend",e=>{
+    if(e.animationName.startsWith("mp-page-"))e.target.classList.remove("mp-page-enter");
+    if(e.animationName==="mp-press")e.target.classList.remove("mp-pressed");
+  });
 })();
-
