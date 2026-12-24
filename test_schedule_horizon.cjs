@@ -1,0 +1,42 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const home=require('./home-visual.js');
+test('nearest published date up to five Beijing calendar days, today otherwise',()=>{
+ const now=Date.parse('2026-12-24T17:00:00+08:00');
+ assert.equal(home.beijingDay(now),'2026-12-24');
+ assert.equal(home.defaultScheduleDate(['2026-12-23','2026-12-27','2026-12-26'],'2026-12-24'),'2026-12-26');
+ assert.equal(home.defaultScheduleDate(['2026-12-26','2026-12-24'],'2026-12-24'),'2026-12-24');
+ assert.equal(home.defaultScheduleDate(['2026-12-30'],'2026-12-24'),'2026-12-24');
+ assert.equal(home.defaultScheduleDate(['2026-12-29'],'2026-12-24'),'2026-12-29');
+});
+test('preview separate from recommendation and manual date preserved',()=>{
+ const s=fs.readFileSync('app.js','utf8'),b=fs.readFileSync('beidan.js','utf8');
+ assert.match(s,/function currentPublishedSchedule/);
+ assert.match(s,/仅赛程预览；未产生赔率、方向预测或模拟投入/);
+ assert.match(s,/previewGroup\.map\(publishedScheduleLine\)/);
+ assert.match(s,/!manualFixtureDate&&activeDay!==latest/);
+ assert.match(b,/defaultScheduleDate\(upcoming\.map\(r=>r\.date\),today\)/);
+});
+test('real JC renderSaleList displays 26th price-free preview and preserves manual earlier date',()=>{
+ const vm=require('node:vm');
+ const now=Date.parse('2026-12-24T17:00:00+08:00');
+ const row={research_epoch:'V150-2026-12-24',epoch_started_at:'2026-12-24T14:56:00+08:00',official_match_id:'synthetic',match_no:'周六001',issue_date:'2026-12-26',kickoff:'2026-12-27 01:00',home:'A',away:'B',schedule_status:'published',schedule_observed_at:'2026-12-24T16:50:00+08:00',source:'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=had&channel=c'};
+ const el={saleCount:{},saleList:{querySelectorAll:()=>[]}};
+ const context={HomeVisual:{...home,beijingDay:()=>home.beijingDay(now)},Date:class extends Date{static now(){return now}},board:{...row,published_schedule:[row]},isResearchEpoch:r=>r?.research_epoch==='V150-2026-12-24',epochTime:s=>Date.parse(s?.replace(' ','T')+(s?.includes('+')?'':'+08:00')),RESEARCH_EPOCH_AT:row.epoch_started_at,issueDate:r=>r.issue_date,issueKey:r=>r.issue_date+'/'+r.match_no,homeRanking:()=>[],archivedFixtures:()=>new Map(),saleRows:()=>[],onHome:()=>false,safeName:String,compactSummary:r=>r.home+' VS '+r.away,showRankHistory:()=>false,recordLabel:s=>s,renderDailyHero:()=>{},calendarButtons:(a,b,c)=>home.datePicker(b,c),Option:class{},saleDay:{replaceChildren:()=>{}},dayStrip:{},scoreDays:{},marketOnly:{},onlyListed:{},activeDay:'',currentIssue:'',manualFixtureDate:false,calendarStart:'',shiftDay:s=>s,window:{},document:{getElementById:id=>el[id]}};
+ vm.createContext(context);
+ const text=fs.readFileSync('app.js','utf8');
+ vm.runInContext(text.slice(text.indexOf('let selectedArchive=[];'),text.indexOf('function calendarButtons(')),context);
+ context.renderSaleList();
+ assert.equal(context.activeDay,'2026-12-26');
+ assert.match(el.saleList.innerHTML,/A VS B/);assert.match(el.saleList.innerHTML,/仅赛程预览/);
+ context.board.published_schedule=[];context.renderSaleList();assert.equal(context.activeDay,'2026-12-24');
+});
+test('existing exact 3d search routes to authorized public statistics site only',()=>{
+ const vm=require('node:vm'),s=fs.readFileSync('app.js','utf8');
+ const box={},input={value:' 3D '};
+ const context={document:{getElementById:id=>id==='matchSearchBody'?box:input}};
+ vm.createContext(context);
+ vm.runInContext(s.slice(s.indexOf('function renderMatchSearch('),s.indexOf('function renderMatchSearch(')+s.slice(s.indexOf('function renderMatchSearch(')).indexOf('\n}\n')+3),context);
+ context.renderMatchSearch();
+ assert.match(box.innerHTML,/https:\/\/chenyang1995\.github\.io\/public-statistics\//);
+ assert.doesNotMatch(box.innerHTML,/chatgpt\.site/);
+});

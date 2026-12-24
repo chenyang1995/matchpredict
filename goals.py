@@ -73,7 +73,7 @@ def build(rows, official):
 
 
 
-def fetch_pools(request, *, use_system_certs=False):
+def fetch_pools(request, *, use_system_certs=False, schedule_out=None):
     pools={}
     for code in ("ttg","hhad","had","crs","hafu"):
         url=URL.replace("=ttg","="+code)
@@ -88,7 +88,14 @@ def fetch_pools(request, *, use_system_certs=False):
                     if status!=200:
                         break
                 received=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
-                pools[code]=[dict(r,source_at=received) for r in fixtures(json.loads(raw),code)]
+                doc=json.loads(raw)
+                if code=="had" and schedule_out is not None:
+                    from schedule_horizon import schedule_rows
+                    # Published-schedule display is independent of sale parsing.
+                    # A malformed optional metadata field cannot suppress the old path.
+                    try:schedule_out.extend(schedule_rows(doc,received,datetime.fromisoformat(received),url))
+                    except (ValueError,KeyError,TypeError,AttributeError):pass
+                pools[code]=[dict(r,source_at=received) for r in fixtures(doc,code)]
                 break
             except (ValueError,KeyError,TypeError,AttributeError):
                 break

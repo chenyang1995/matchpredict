@@ -26,7 +26,7 @@ const money=n=>"¥"+Number(n||0).toFixed(2);
 const signed=n=>Number(n)>0?"+"+money(n):Number(n)<0?"-"+money(-Number(n)):money(0);
 const netClass=n=>Number(n)>0?"bd-positive":Number(n)<0?"bd-negative":"";
 const empty=t=>`<div class="bd-empty">${esc(t)}</div>`;
-let currentDate="",view="schedule",model="all",simMarket="jc",doc=null,busy=false,loadedAt=0;
+let currentDate="",manualNorthDate=false,view="schedule",model="all",simMarket="jc",doc=null,busy=false,loadedAt=0;
 function labelStrategy(s){return s.replace("handicap", "让球").replace("goals","进球数").replace("score","比分")}
 function isLive(row){return row.status==="selling"&&Date.parse(row.cutoff)>Date.now()}
 function rowsFor(day){return Object.values(doc.history.fixtures||{}).filter(r=>r.date===day).sort((a,b)=>a.cutoff.localeCompare(b.cutoff)||a.no-b.no)}
@@ -178,13 +178,18 @@ function renderMatches(selected){
  const visible=searchedRows(selected).filter(r=>isUpcoming(r));
  $("bdListTitle").textContent=view==="schedule"?"未开赛场次与预测":label[view];
  $("bdListCount").textContent=visible.length+" 场"+(visible.length>10?" · 滑动查看更多":"");
- $("bdMatches").innerHTML=visible.length?visible.map(fixture).join(""):empty("暂无符合条件赛前观察。");
+ $("bdMatches").innerHTML=visible.length?visible.map(fixture).join(""):empty("未来5天暂无已核实公布赛程或符合条件赛前观察。");
  scrollList($("bdMatches"),visible.length);
 }
 function render(){
  const b=doc.board;const rows=Object.values(doc.history.fixtures||{});
- const days=[...new Set(rows.map(r=>r.date))].sort();
- if(!days.includes(currentDate))currentDate=days.at(-1)||new Date().toISOString().slice(0,10);
+ const today=HomeVisual.beijingDay();
+ const upcoming=rows.filter(r=>isUpcoming(r)&&HomeVisual.withinScheduleHorizon(r.date,today)&&
+   r.markets?.handicap?.source===("https://www.bjlot.com.cn/data/200ParlayGetGame_"+r.issue+".xml")&&
+   Number.isFinite(Date.parse(r.markets.handicap.observed_at))&&Date.parse(r.markets.handicap.observed_at)>=Date.parse("2026-12-24T14:56:00+08:00")&&Date.parse(r.markets.handicap.observed_at)<=Date.now());
+ const latest=HomeVisual.defaultScheduleDate(upcoming.map(r=>r.date),today);
+ const days=[...new Set([...rows.map(r=>r.date).filter(d=>d<=today||HomeVisual.withinScheduleHorizon(d,today)),latest])].sort();
+ if(!manualNorthDate||!days.includes(currentDate)){if(!days.includes(currentDate))manualNorthDate=false;currentDate=latest;}
  $("bdDays").innerHTML=HomeVisual.datePicker(days,currentDate);
  $("bdIssue").textContent="第 "+(b.current_issue||"—")+" 期";
  $("bdHealth").textContent=b.has_errors?"部分源待同步":"官方数据";
@@ -214,7 +219,7 @@ async function activate(){
 }
 $("bdSearch").addEventListener("input",()=>{if(doc){const rows=rowsFor(currentDate);renderMatches(rows);results(searchedRows(rows))}});
 for(const page of [root,simRoot])page.addEventListener("click",e=>{
- const date=e.target.closest("#bdDays button[data-issue]");if(date){currentDate=date.dataset.issue;render();return}
+ const date=e.target.closest("#bdDays button[data-issue]");if(date){manualNorthDate=true;currentDate=date.dataset.issue;render();return}
  const tab=e.target.closest("[data-bd-view]");if(tab&&doc){view=tab.dataset.bdView;for(const b of root.querySelectorAll("[data-bd-view]")){b.classList.toggle("active",b===tab);b.setAttribute("aria-pressed",String(b===tab))}render();return}
  const mt=e.target.closest("[data-bd-model]");if(mt&&doc){model=mt.dataset.bdModel;for(const b of simRoot.querySelectorAll("[data-bd-model]")){b.classList.toggle("active",b===mt);b.setAttribute("aria-pressed",String(b===mt))}paper();return}
 

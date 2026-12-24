@@ -1835,7 +1835,8 @@ def main():
         cached = load("lottery_cache.json", {}).get("matches") or []
         lottery = cached
         sources["lottery"] = {"ok": False, "message": f"体彩名单读取失败：{exc}", "count": len(cached), "cached": bool(cached)}
-    raw_pools = goals.fetch_pools(http_get, use_system_certs=True)
+    published_schedule=[]
+    raw_pools = goals.fetch_pools(http_get, use_system_certs=True, schedule_out=published_schedule)
     pool,pools=verified_open_rows(lottery,raw_pools,sources["lottery"],now_cst())
     if not pool:sources["lottery"]={**sources["lottery"],"active_verified":0,"message":str(sources["lottery"].get("message",""))+" · 无可验证当前官方在售报价"}
     lottery=pool
@@ -2348,7 +2349,8 @@ def main():
         "beijing_now": now_cst().strftime("%Y-%m-%d %H:%M"),
         "on_sale_count": len(pool),
         "listed_count": len(primary),
-        "sale_dates": [day.strftime("%m月%d日") for day in (sale_window()[0], sale_window()[0] + timedelta(days=1))],
+        "sale_dates": sorted({r["issue_date"][5:7]+"月"+r["issue_date"][8:]+"日" for r in published_schedule}),
+        "published_schedule":published_schedule,
         "sources": sources,
         "primary": [public(item) for item in primary] + carried["primary"],
         "secondary": [public(item, "；".join(item["blockers"])) for item in secondary] + carried["secondary"],

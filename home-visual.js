@@ -32,7 +32,16 @@
     const stats=mode==="overview"?`<div class="hero-num">${format(total)}<small>场</small></div><div class="hero-stats"><div><b>${format(listed)}</b><span>${isToday?"上榜场次":"曾上榜"}</span></div><div><b>${format(pending)}</b><span>待开赛</span></div></div>`:'<p class="hero-sub">数据与比赛的连接</p>';
     return `<div class="hero-copy"><div class="hero-kicker">${mode==="overview"?"MATCH DAY / "+label:"MATCH INTELLIGENCE"}</div><h1>${mode==="overview"?(isToday?"今日赛事概览":"赛事概览"):"赛事洞察"}</h1>${stats}</div>${mode==="overview"?overviewArt:pitch+'<div class="hero-badge">TACTICAL VIEW</div>'}<div class="hero-status"><span class="hero-dot"></span><span id="heroSourceStatus">数据待更新</span></div>`;
   }
-  const api={dayMode,dailyTheme,datePicker,heroContent};
+  function beijingDay(now=Date.now()){return new Date(now+8*3600000).toISOString().slice(0,10);}
+  function withinScheduleHorizon(day,today=beijingDay()){
+    if(!datePattern.test(day)||!datePattern.test(today))return false;
+    const d=Date.parse(day+"T00:00:00Z"),t=Date.parse(today+"T00:00:00Z");
+    return Number.isFinite(d)&&Number.isFinite(t)&&new Date(d).toISOString().slice(0,10)===day&&d>=t&&d<=t+5*86400000;
+  }
+  function defaultScheduleDate(days,today=beijingDay()){
+    return [...new Set(days)].filter(d=>withinScheduleHorizon(d,today)).sort()[0]||today;
+  }
+  const api={dayMode,dailyTheme,datePicker,heroContent,beijingDay,withinScheduleHorizon,defaultScheduleDate};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else root.HomeVisual=api;
 })(globalThis);

@@ -220,13 +220,13 @@ searchToggle.onclick=()=>{
 };
 document.querySelector(".logo").onclick=()=>document.querySelector('[data-page="home"]').click();
 const saleDay=document.getElementById("saleDay"), onlyListed=document.getElementById("onlyListed");
-let activeDay="", calendarStart="", currentIssue="";
-saleDay.onchange=()=>{activeDay=saleDay.value;calendarStart="";renderSaleList();renderCombos();renderGoals()};
+let activeDay="", calendarStart="", currentIssue="", manualFixtureDate=false;
+saleDay.onchange=()=>{manualFixtureDate=true;activeDay=saleDay.value;calendarStart="";renderSaleList();renderCombos();renderGoals()};
 onlyListed.onchange=renderSaleList;
 const dayStrip=document.getElementById("issueDays"),scoreDays=document.getElementById("scoreDays");
 function selectFixtureDate(day){
   if(!day)return;
-  activeDay=day;
+  manualFixtureDate=true;activeDay=day;
   calendarStart="";
   onlyListed.checked=false;
   renderSaleList();
@@ -271,6 +271,19 @@ function drawWarning(row) {
   return `<span class="draw-badge"><b>⚠ 可能平 ${label}</b>${reasons.length?`<small>${reasons.join(" · ")}</small>`:""}</span>`;
 }
 let selectedArchive=[];
+function currentPublishedSchedule(now=Date.now()){
+  if(!isResearchEpoch(board))return [];
+  const today=HomeVisual.beijingDay(now);
+  return (Array.isArray(board.published_schedule)?board.published_schedule:[]).filter(r=>{
+    const at=epochTime(r.schedule_observed_at),kick=epochTime(r.kickoff);
+    return isResearchEpoch(r)&&r.schedule_status==="published"&&r.official_match_id&&r.match_no&&r.home&&r.away&&
+      /^https:\/\/webapi\.sporttery\.cn\/gateway\/jc\/football\/getMatchCalculatorV1\.qry\?poolCode=had&channel=c$/.test(r.source||"")&&
+      Number.isFinite(at)&&at>=epochTime(RESEARCH_EPOCH_AT)&&at<=now&&kick>now&&r.issue_date===issueDate(r)&&HomeVisual.withinScheduleHorizon(r.issue_date,today);
+  });
+}
+function publishedScheduleLine(row){
+  return `<details class="fixture" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>官方赛程已公布 · 在售未核验</span>','待核验')}<div class="fixture-detail">仅赛程预览；未产生赔率、方向预测或模拟投入。</div></details>`;
+}
 function renderSaleList(){
   const keys=new Set(homeRanking().map(issueKey));
   const all=archivedFixtures();
@@ -281,13 +294,15 @@ function renderSaleList(){
 
   }
   const rows=[...all.values()].sort((a,b)=>issueKey(a).localeCompare(issueKey(b)));
-  const today=beijingToday();
-  const days=[...new Set(rows.map(issueDate))].filter(Boolean).sort();
-  const lastDay=days.filter(day=>day<=today).at(-1);
-  const nextDay=days.find(day=>day>today);
-  const latest=nextDay && lastDay!==today && !rows.some(r=>issueDate(r)===lastDay && !r.score && !r.void)
-    ? nextDay : lastDay||nextDay||today;
-  if(!days.includes(activeDay) || (latest!==currentIssue && currentIssue===activeDay)){
+  const today=HomeVisual.beijingDay();
+  const schedule=currentPublishedSchedule();
+  const occupied=new Set(rows.map(issueKey));
+  const preview=schedule.filter(r=>!occupied.has(issueKey(r)));
+  const upcoming=[...saleRows().map(issueDate),...schedule.map(r=>r.issue_date)];
+  const latest=HomeVisual.defaultScheduleDate(upcoming,today);
+  const days=[...new Set([...rows.map(issueDate).filter(d=>d<=today||HomeVisual.withinScheduleHorizon(d,today)),...schedule.map(r=>r.issue_date),latest])].filter(Boolean).sort();
+  if((!manualFixtureDate&&activeDay!==latest) || !days.includes(activeDay)){
+    if(!days.includes(activeDay))manualFixtureDate=false;
     marketOnly.checked=false;
     activeDay=latest;
     calendarStart="";
@@ -299,17 +314,18 @@ function renderSaleList(){
   saleDay.value=activeDay;
   dayStrip.innerHTML=scoreDays.innerHTML=calendarButtons(calendarStart,days,activeDay);
   const group=rows.filter(r=>issueDate(r)===activeDay).sort((a,b)=>a.match_no.localeCompare(b.match_no,"zh-CN",{numeric:true}));
+  const previewGroup=preview.filter(r=>r.issue_date===activeDay);
   selectedArchive=group.filter(r=>r.archived);
   const rankVisible=showRankHistory(activeDay);
   onlyListed.disabled=!rankVisible;
   if(!rankVisible)onlyListed.checked=false;
   const ranked=r=>rankVisible && (r.archived?Boolean(r.listed):keys.has(issueKey(r)));
   const count=rankVisible?group.filter(ranked).length:null;
-  renderDailyHero(activeDay,group.length,count,group.filter(r=>!r.archived && onHome(r)).length);
-  document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length} 场</b>　${rankVisible?(activeDay<today?"曾上榜":"上榜")+" "+count+" 场":"上榜仅展示近15天"}`;
+  renderDailyHero(activeDay,group.length+previewGroup.length,count,group.filter(r=>!r.archived && onHome(r)).length+previewGroup.length);
+  document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length+previewGroup.length} 场</b>　${rankVisible?(activeDay<today?"曾上榜":"上榜")+" "+count+" 场":"上榜仅展示近15天"}`;
   const box=document.getElementById("saleList");
   const expanded=new Set([...box.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
-  box.innerHTML=group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")||"暂无符合条件赛前观察";
+  box.innerHTML=(group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")+(!onlyListed.checked?previewGroup.map(publishedScheduleLine).join(""):""))||"未来5天暂无已核实公布赛程或符合条件的赛前观察";
   box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
   window.PaperCombo?.render(board,activeDay);
 }
@@ -983,7 +999,7 @@ function renderMatchSearch() {
   if (!box || !input) return;
   const query = input.value.trim().toLowerCase();
   if (query === "3d") {
-    box.innerHTML = '<article class="match-search-card"><div class="search-teams"><a href="https://private-research-gate.breezyrhubarb32.chatgpt.site/#three" rel="noreferrer" referrerpolicy="no-referrer"><strong>打开 3D 研究站 ›</strong></a></div></article>';
+    box.innerHTML = '<article class="match-search-card"><div class="search-teams"><a href="https://chenyang1995.github.io/public-statistics/" rel="noreferrer" referrerpolicy="no-referrer"><strong>打开独立统计站 ›</strong></a></div></article>';
     return;
   }
   if (!query) {
