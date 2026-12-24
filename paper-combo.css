@@ -53,3 +53,8 @@
 @media(max-width:600px){.paper-compact-legs{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 7px}.paper-compact-teams{display:none}.paper-compact-no{display:block}.paper-compact-leg{justify-content:flex-start;gap:4px}.paper-compact-leg span{max-width:57%}}
 /* The actual closed ranked row controls height on each viewport. Fallback when no ranked row exists. */
 #paperComboPanel .paper-combo-compact>summary{height:var(--paper-ranked-height,93px);min-height:var(--paper-ranked-height,93px)}
+#paperComboPanel .paper-feature-badge.paper-history-hit{background:var(--gold);color:#171b22}
+#paperComboPanel .paper-feature-badge.paper-history-miss{background:#733b46;color:#ffe1e1}
+#paperComboPanel .paper-feature-badge.paper-history-pending,#paperComboPanel .paper-feature-badge.paper-history-void{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.paper-history-text-hit{color:var(--gold)!important}.paper-history-text-miss{color:#ff9da9!important}
+#jcHistoryComboStatBody h3,#jcHistoryComboAuditBody h3{font-size:14px;margin:12px 0 6px}

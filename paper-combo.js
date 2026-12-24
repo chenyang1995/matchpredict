@@ -33,7 +33,7 @@
     const distinct=new Map();
     raw.filter(r=>r.date===requested&&r.match_no&&r.home&&r.away&&Array.isArray(r.pick)&&picks.has(r.pick[0])).forEach(r=>{
       const old=distinct.get(r.match_no),rank=valid(r.confidence)?r.confidence:0;
-      if(!old||rank>old.rank)distinct.set(r.match_no,{match_no:r.match_no,home:r.home,away:r.away,selection:r.pick[0],market:"胜平负",rank});
+      if(!old||rank>old.rank)distinct.set(r.match_no,{match_no:r.match_no,home:r.home,away:r.away,kickoff:r.kickoff,selection:r.pick[0],picks:[r.pick[0]],market:"胜平负",marketCode:"had",rank});
     });
     const rows=[...distinct.values()].sort((a,b)=>b.rank-a.rank||a.match_no.localeCompare(b.match_no,"zh-CN",{numeric:true}));
     const groups=[2,3,4].filter(n=>rows.length>=n).map(size=>({size,legs:rows.slice(0,size),label:"方向"}));
@@ -44,15 +44,50 @@
     for(const size of [2,3,4]){
       const candidate=locked.filter(g=>g.day===requested&&g.size===size&&g.width===1&&Number.isFinite(parse(g.at))&&Array.isArray(g.legs)&&g.legs.length===size&&new Set(g.legs.map(l=>l.match_no)).size===size&&g.legs.every(l=>l.home&&l.away&&l.match_no&&markets[l.market]&&parse(g.at)<parseKick(l.kickoff)&&Array.isArray(l.picks)&&l.picks.length&&l.picks.every(i=>Number.isInteger(i)&&i>=0&&(labels[l.market]?.[i]!=null||(l.market==="ttg"&&i<=7)||(l.market==="crs"&&Array.isArray(l.labels)&&l.labels[i]!=null))))).sort((a,b)=>(b.score||0)-(a.score||0))[0];
       if(!candidate)continue;
-      const group={size,label:new Set(candidate.legs.map(l=>l.market)).size>1?"混合":"同玩法",legs:candidate.legs.map(l=>({home:l.home,away:l.away,match_no:l.match_no,market:markets[l.market],selection:l.picks.map(i=>labels[l.market]?.[i]??(l.market==="ttg"?(i===7?"7+球":i+"球"):l.labels[i])).join(" / ")}))};
+      const group={size,label:new Set(candidate.legs.map(l=>l.market)).size>1?"混合":"同玩法",legs:candidate.legs.map(l=>({home:l.home,away:l.away,match_no:l.match_no,kickoff:l.kickoff,market:markets[l.market],marketCode:l.market,line:l.line,scoreLabels:l.labels,picks:l.picks.map(i=>labels[l.market]?.[i]??(l.market==="ttg"?(i===7?"7+球":i+"球"):l.labels[i])),selection:l.picks.map(i=>labels[l.market]?.[i]??(l.market==="ttg"?(i===7?"7+球":i+"球"):l.labels[i])).join(" / ")}))};
       const i=groups.findIndex(g=>g.size===size);if(i>=0)groups[i]=group;else groups.push(group);
     }
     return {day:requested,groups:groups.sort((a,b)=>a.size-b.size)};
   }
+  const outcomeLabels={hit:"命中",miss:"未中",pending:"待结算",void:"作废"};
+  function historicalLegOutcome(history,day,l){
+    const rows=["draws","sale","listed","search"].flatMap(k=>Array.isArray(history?.[k])?history[k]:[])
+      .filter(r=>r.match_no===l.match_no&&r.home===l.home&&r.away===l.away&&((r.date===day)||(r.kickoff&&l.kickoff&&r.kickoff===l.kickoff)));
+    if(rows.some(r=>r.void===true||r.result==="作废"))return {state:"void",score:"作废"};
+    const scores=[...new Set(rows.filter(r=>r.settled!==false&&/^[0-9]+[:：][0-9]+$/.test(String(r.score||""))).map(r=>String(r.score).replace("：",":")))];
+    if(scores.length!==1)return {state:"pending",score:"—"};
+    const score=scores[0],[h,a]=score.split(":").map(Number),diff=h-a;
+    let actual;
+    if(l.marketCode==="had")actual=diff>0?"主胜":diff<0?"客胜":"平";
+    if(l.marketCode==="hhad"&&l.line!=null&&l.line!==""&&Number.isFinite(Number(l.line))){const gap=diff+Number(l.line);actual=gap>0?"让胜":gap<0?"让负":"让平";}
+    if(l.marketCode==="ttg")actual=h+a>=7?"7+球":(h+a)+"球";
+    if(l.marketCode==="crs"&&Array.isArray(l.scoreLabels))actual=l.scoreLabels.includes(score)?score:diff>0?"胜其他":diff<0?"负其他":"平其他";
+    if(actual==null||!Array.isArray(l.picks))return {state:"pending",score};
+    return {state:l.picks.includes(actual)?"hit":"miss",score,actual};
+  }
+  function historicalOutcome(history,day,g){
+    const legs=g.legs.map(l=>historicalLegOutcome(history,day,l));
+    const state=legs.some(l=>l.state==="void")?"void":legs.some(l=>l.state==="pending")?"pending":legs.every(l=>l.state==="hit")?"hit":"miss";
+    return {state,legs};
+  }
+  function historicalStats(history,now=Date.now()){
+    const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(now));
+    const days=[...new Set((Array.isArray(history?.listed)?history.listed:[]).map(r=>r.date).filter(d=>typeof d==="string"&&d>="2026-12-18"&&d<today))].sort();
+    const sizes={};
+    for(const day of days)for(const g of historicalGroups(history,day,now).groups){
+      const r=sizes[g.size]??={size:g.size,total:0,hit:0,miss:0,pending:0,void:0};
+      r.total++;r[historicalOutcome(history,day,g).state]++;
+    }
+    return Object.values(sizes).sort((a,b)=>a.size-b.size);
+  }
+  function historicalStatsMarkup(history,now){
+    const rows=historicalStats(history,now);
+    return '<h3>历史推演统计 · 12月18日起</h3>'+ (rows.length?rows.map(r=>`<div class="paper-combo-leg"><div><b>${r.size}串1</b><small>共 ${r.total} 组 · 命中 ${r.hit} · 未中 ${r.miss}${r.pending?" · 待 "+r.pending:""}${r.void?" · 作废 "+r.void:""}</small></div><span>${r.hit+r.miss?(r.hit/(r.hit+r.miss)*100).toFixed(1)+"%":"—"}</span></div>`).join(""):'<p class="game-note">暂无可核对的历史推演样本。</p>')+'<p class="game-note">历史重组单独统计，未结算与作废不计入命中率；不同组可能重复场次。不计入真实比赛或模拟投入收益。</p>';
+  }
   function historicalMarkup(history,day,now){
     const x=historicalGroups(history,day,now);
     if(!x.groups.length)return "";
-    const card=g=>`<details class="paper-combo-candidate paper-combo-featured paper-combo-compact"><summary><div class="paper-compact-main"><div class="paper-combo-group-title"><strong>${g.size}串1 · ${esc(g.label)}</strong><small class="paper-feature-badge">历史推演</small></div><div class="paper-compact-legs">${g.legs.map(l=>`<div class="paper-compact-leg"><b class="paper-compact-teams">${esc(l.home)} vs ${esc(l.away)}</b><b class="paper-compact-no">${esc(l.match_no)}</b><span>${esc(l.market)} ${esc(l.selection)}</span></div>`).join("")}</div></div><i class="paper-compact-chevron">›</i></summary><div class="paper-compact-detail">${g.legs.map(l=>`<div class="paper-combo-leg"><div><b>${esc(l.home)} vs ${esc(l.away)}</b><small>${esc(l.match_no)} · ${esc(l.market)}</small></div><span>${esc(l.selection)}</span></div>`).join("")}<p class="game-note">按既有预测留档重组，不按赛果选取，不计入新模型的真实战绩。</p></div></details>`;
+    const card=g=>{const o=historicalOutcome(history,x.day,g);return `<details class="paper-combo-candidate paper-combo-featured paper-combo-compact"><summary><div class="paper-compact-main"><div class="paper-combo-group-title"><strong>${g.size}串1 · ${esc(g.label)}</strong><small class="paper-feature-badge paper-history-${o.state}">${outcomeLabels[o.state]}</small></div><div class="paper-compact-legs">${g.legs.map(l=>`<div class="paper-compact-leg"><b class="paper-compact-teams">${esc(l.home)} vs ${esc(l.away)}</b><b class="paper-compact-no">${esc(l.match_no)}</b><span>${esc(l.market)} ${esc(l.selection)}</span></div>`).join("")}</div></div><i class="paper-compact-chevron">›</i></summary><div class="paper-compact-detail">${g.legs.map((l,i)=>`<div class="paper-combo-leg"><div><b>${esc(l.home)} vs ${esc(l.away)}</b><small>${esc(l.match_no)} · ${esc(l.market)} · 赛果 ${esc(o.legs[i].score)}</small></div><div><span>${esc(l.selection)}</span><small class="paper-history-text-${o.legs[i].state}">${outcomeLabels[o.legs[i].state]}</small></div></div>`).join("")}<p class="game-note">按既有预测留档重组，不按赛果选取，不计入新模型的真实战绩。</p></div></details>`;};
     const first=x.groups[0],others=x.groups.slice(1);
     return `<div class="paper-combo-status"><small>${x.day===day?"":"所选日暂无合格组合 · 最近 "} ${esc(x.day)} 历史推演 · 非当天推荐</small></div>${card(first)}<details class="paper-combo-others"><summary>其他观察组合 <small>${others.length} 组</small></summary>${[2,3,4,5].map(n=>`<details class="paper-combo-size"><summary><strong>${n}串1 · 其他组合</strong><small>${others.filter(g=>g.size===n).length||"暂无"}</small></summary>${others.filter(g=>g.size===n).map(card).join("")||'<p class="game-note">该尺寸资料不足，不补造场次。</p>'}</details>`).join("")}</details><details class="paper-combo-why"><summary>模拟规则</summary><p class="game-note">历史推演仅展示旧数据，不是真实赛前优选、未结算的实时推荐，也不进入新模拟账本。</p></details>`;
   }
@@ -72,7 +107,7 @@
     return `<div class="paper-combo-status"><small>${featured.length?"模拟观察 · 未通过长期收益验证":esc(x.reason)}</small></div>
       ${primary}<details class="paper-combo-others"><summary>其他观察组合 <small>${others.length} 组</small></summary>${cards}</details><details class="paper-combo-why"><summary>模拟规则</summary><p class="game-note">${esc(x.n)}/${esc(x.min)} 场真实验证。固定模拟 ¥100，不单打、不叠加、不翻倍追亏。资料不足时跳过。无真实交易。</p></details>`;
   }
-  if(typeof module!=="undefined"&&module.exports){module.exports={displayData,markup,historicalGroups};return;}
+  if(typeof module!=="undefined"&&module.exports){module.exports={displayData,markup,historicalGroups,historicalOutcome,historicalStats,historicalStatsMarkup};return;}
   let heightObserver;
   function matchRankHeight(){
     heightObserver?.disconnect();
@@ -82,8 +117,9 @@
     match();requestAnimationFrame(match);
     if(typeof ResizeObserver!=="undefined"){heightObserver=new ResizeObserver(match);heightObserver.observe(list);const summary=list.querySelector(".compact.ranked>summary");if(summary)heightObserver.observe(summary);}
   }
-  root.PaperCombo={render:function(doc,day,now,history){
+  root.PaperCombo={renderStats:function(history,now){for(const id of ["jcHistoryComboStatBody","jcHistoryComboAuditBody"]){const el=document.getElementById(id);if(el)el.innerHTML=historicalStatsMarkup(history,now);}},render:function(doc,day,now,history){
     const el=document.getElementById("paperComboBody");
     if(el){el.innerHTML=markup(doc,day,now,history);matchRankHeight();}
+    root.PaperCombo.renderStats(history,now);
   }};
 })(typeof globalThis!=="undefined"?globalThis:this);

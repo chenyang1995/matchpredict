@@ -15,7 +15,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=144">
-<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=146r4"><link rel="stylesheet" href="theme-glow.css?v=149r5"><link rel="stylesheet" href="paper-combo.css?v=149r5"></head>
+<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=146r4"><link rel="stylesheet" href="theme-glow.css?v=149r6"><link rel="stylesheet" href="paper-combo.css?v=149r6"></head>
 <body>
 <div class="topbar">
 <header>
@@ -133,7 +133,7 @@
     <dl id="saleSummary" aria-label="体彩场次概览"></dl>
     <div id="rateCards"></div>
     <details class="rules" id="scoreModelStat"><summary>进球数与比分模型对照</summary><div id="scoreModelStatBody"></div></details>
-    <details class="rules" id="jcComboStat"><summary>组合筛选命中统计</summary><div id="jcComboStatBody"></div></details>
+    <details class="rules" id="jcComboStat"><summary>组合筛选命中统计</summary><div id="jcComboStatBody"></div><div id="jcHistoryComboStatBody"></div></details>
     <details class="rules" id="comboRatePanel"><summary>串关组合命中率</summary><div id="comboRateCards"></div></details>
     <details class="rules" id="trendPanel"><summary>方向命中趋势与平局复盘</summary><div id="directionTrend"></div><p id="drawSummary"></p></details>
     <details class="rules" id="coveragePanel"><summary>数据覆盖与来源</summary><div id="statsCoverage"></div></details>
@@ -153,7 +153,7 @@
   <div class="linehead"><h2>模拟投入</h2></div>
   <div class="rate-tabs sim-market-tabs" role="group" aria-label="选择模拟账户"><button type="button" data-sim-market="jc" class="active" aria-pressed="true">竞彩</button><button type="button" data-sim-market="beidan" aria-pressed="false">北单</button></div>
   <div id="jcSimulationPanel">
-  <details class="sheet" id="jcComboAudit"><summary>组合筛选 · 模拟复盘</summary><div id="jcComboAuditBody"></div></details>
+  <details class="sheet" id="jcComboAudit"><summary>组合筛选 · 模拟复盘</summary><div id="jcComboAuditBody"></div><div id="jcHistoryComboAuditBody"></div></details>
   <section class="sheet" id="mixedSimulation" aria-labelledby="mixedSimulationTitle">
     <h3 id="mixedSimulationTitle">体彩模拟测试</h3>
     <div class="rate-tabs" role="group" aria-label="测试范围">
@@ -230,13 +230,13 @@
   <div class="poster-scroll"><img id="reviewImage" alt="赛前预测与实际赛果对照"></div>
   <div class="poster-actions"><a id="savePoster">保存长图</a><button type="button" id="sharePoster">分享海报</button></div>
 </dialog>
-<script src="daily-review.js?v=149r5"></script>
+<script src="daily-review.js?v=149r6"></script>
 <script src="home-visual.js?v=147r3"></script>
-<script src="combo-audit-ui.js?v=149r5"></script>
-<script src="paper-combo.js?v=149r5"></script>
-<script src="app.js?v=149r5"></script>
-<script src="north-paper-combo.js?v=149r5"></script>
-<script src="beidan.js?v=149r5"></script>
+<script src="combo-audit-ui.js?v=149r6"></script>
+<script src="paper-combo.js?v=149r6"></script>
+<script src="app.js?v=149r6"></script>
+<script src="north-paper-combo.js?v=149r6"></script>
+<script src="beidan.js?v=149r6"></script>
 <script src="motion.js?v=148"></script>
 </body>
 </html>
