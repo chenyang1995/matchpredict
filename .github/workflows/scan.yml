@@ -24,6 +24,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scan:
+    # Public data refresh stays disabled until source publication rights are confirmed.
+    if: ${{ vars.MATCHPREDICT_PUBLIC_DATA_AUTHORIZED == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
