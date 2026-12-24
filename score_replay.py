@@ -18,7 +18,11 @@ def lock(history, board, pools, now):
         record = recorded.get(match)
         if record is None:
             record = {field: row[field] for field in ("kickoff", "match_no", "home", "away")}
-            record.update(picks=picks, at=now.isoformat(), tickets={})
+            record.update(picks=picks, at=now.isoformat(), tickets={}, model_version=(row.get("analysis")or{}).get("score_model","legacy-dc"))
+            baseline=(row.get("analysis")or{}).get("legacy_score_goals",{}).get("scores")
+            if record["model_version"]!="legacy-dc" and baseline:
+                record["baseline_picks"]=baseline
+
             records.append(record)
             recorded[match] = record
         if (record["home"],record["away"]) != (row["home"],row["away"]):

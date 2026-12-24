@@ -1,0 +1,53 @@
+/* Uses the existing theme and type system; no new navigation or global style changes. */
+#paperComboPanel{margin-bottom:10px}
+#paperComboPanel summary{cursor:pointer}
+.paper-combo-status{display:grid;gap:6px;padding:6px 0 12px}
+.paper-combo-status strong{color:var(--gold)}
+.paper-combo-status small,.paper-combo-leg small{display:block;color:var(--muted);line-height:1.5}
+.paper-combo-size,.paper-combo-candidate{border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:8px}
+.paper-combo-size>summary,.paper-combo-candidate summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.paper-combo-candidate summary::-webkit-details-marker{display:none}
+.paper-combo-size>summary small,.paper-combo-candidate summary small{color:var(--gold)}
+.paper-combo-leg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.paper-combo-leg span{color:var(--gold);text-align:right}
+.paper-combo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:10px}
+.paper-combo-metrics>div{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.paper-combo-metrics b{display:block;color:var(--text);font-size:14px;line-height:1.6}
+@media(max-width:390px){.paper-combo-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.paper-combo-group-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.paper-combo-group-title small{color:var(--muted);font-weight:400;font-size:12px}.paper-combo-why{margin-top:8px}.paper-combo-why summary{font-size:12px;color:var(--muted);font-weight:400;padding:4px 0}.paper-combo-why .game-note{margin:6px 0}
+
+/* JC flagship recommendation board, sibling of the ranked match list. North unchanged. */
+#homePage #paperComboPanel.paper-combo-ranking{margin:15px 0 11px;padding:0}
+#paperComboPanel .paper-ranking-title{margin:0 0 5px}
+#paperComboPanel .paper-ranking-title h2{font-size:var(--section-title-size,17px);margin:0;color:var(--white,var(--text));font-weight:750}
+#paperComboPanel .paper-ranking-note{font-size:12px;color:var(--muted)}
+#paperComboPanel .paper-combo-status{padding:2px 0 7px}
+#paperComboPanel .paper-combo-featured{position:relative;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:11px 12px;background:var(--marked,var(--panel));background:linear-gradient(95deg,var(--marked,var(--panel)),color-mix(in srgb,var(--gold) 13%,var(--panel)));margin:7px 0}
+#paperComboPanel .paper-combo-featured .paper-combo-group-title strong{font-weight:750}
+#paperComboPanel .paper-feature-badge{font-size:12px;font-weight:750;color:#171b22;background:var(--gold);border-radius:6px;padding:3px 8px}
+#paperComboPanel .paper-combo-leg:last-of-type{border-bottom:0}
+#paperComboPanel .paper-combo-others{border-top:1px solid var(--line);margin-top:10px}
+#paperComboPanel .paper-combo-others>summary{display:flex;justify-content:space-between;padding:10px 0;font-size:13px;color:var(--white,var(--text));font-weight:600}
+#paperComboPanel .paper-combo-others>summary small{color:var(--muted);font-weight:400}
+
+/* Collapsed featured groups have the same footprint and rhythm as ranked fixtures. */
+#paperComboPanel .paper-combo-featured.paper-combo-compact{border:0;border-radius:9px;box-shadow:inset 4px 0 var(--gold);padding:0;margin:2px 0;overflow:hidden}
+#paperComboPanel .paper-combo-compact>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;min-height:88px;padding:9px 12px;box-sizing:border-box;align-items:center}
+.paper-compact-main{min-width:0}
+#paperComboPanel .paper-combo-compact .paper-combo-group-title strong{font-size:15px;letter-spacing:-.2px}
+.paper-compact-legs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;margin-top:4px}
+.paper-compact-leg{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12px;line-height:1.4}
+.paper-compact-leg b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+.paper-compact-leg span{flex:none;color:var(--gold);font-weight:550;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paper-compact-chevron{font-size:19px;color:var(--muted);font-style:normal}
+.paper-combo-compact[open] .paper-compact-chevron{transform:rotate(90deg)}
+.paper-compact-detail{padding:8px 12px 10px;border-top:1px solid var(--line)}
+@media(max-width:600px){.paper-compact-legs{grid-template-columns:minmax(0,1fr);gap:2px}.paper-compact-leg{justify-content:space-between}}
+
+/* All collapsed sizes use a single ranked-row footprint, even 4/5 legs. */
+#paperComboPanel .paper-combo-compact{padding:0;margin:3px 0;overflow:hidden;border-radius:9px}
+#paperComboPanel .paper-combo-compact>summary{height:88px;min-height:88px;overflow:hidden}
+.paper-compact-legs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:16px;gap:2px 10px;max-height:34px;overflow:hidden}
+.paper-compact-no{display:none}
+@media(max-width:600px){.paper-compact-legs{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 7px}.paper-compact-teams{display:none}.paper-compact-no{display:block}.paper-compact-leg{justify-content:flex-start;gap:4px}.paper-compact-leg span{max-width:57%}}

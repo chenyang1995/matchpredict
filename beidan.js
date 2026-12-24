@@ -175,6 +175,8 @@ function render(){
  $("bdOverview").innerHTML=`<div><b>${sell}</b><small>在售</small></div><div><b>${b.settled??0}</b><small>本期已开奖</small></div><div><b>${b.pending??0}</b><small>本期待开奖</small></div>`;
  $("bdCounts").textContent=`历史库 ${rows.length} 场 · 当日 ${selected.length} 场 · 更新 ${String(b.updated_at||"").slice(5,16).replace("T"," ")}`;
  renderMatches(selected);
+ window.NorthPaperCombo?.render(b,currentDate);
+ window.ComboAudit?.north(b);
  results(searchedRows(selected));combos();stats();paper();
 }
 async function activate(){
@@ -186,7 +188,7 @@ async function activate(){
  const changed=!doc||doc.board.updated_at!==results[0].updated_at||doc.board.has_errors!==results[0].has_errors;
  let comparison=null;
  try {const cr=await fetch("data/beidan_comparison.json?t="+Date.now(),{cache:"no-store"});if(cr.ok){const c=await cr.json();if(c.type==="comparison-only")comparison=c}}catch{}
- doc={board:results[0],history:results[1],ledger:results[2],comparison};loadedAt=Date.now();if(changed)render();
+ doc={board:results[0],history:results[1],ledger:results[2],comparison};loadedAt=Date.now();if(changed)render();else window.NorthPaperCombo?.render(doc.board,currentDate);
  }catch(e){$("bdHealth").textContent="数据待同步";if(!doc)$("bdMatches").innerHTML=empty("北单独立数据库暂未读取成功，竞彩数据不受影响。")}finally{busy=false}
 }
 $("bdSearch").addEventListener("input",()=>{if(doc){const rows=rowsFor(currentDate);renderMatches(rows);results(searchedRows(rows))}});

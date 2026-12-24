@@ -287,7 +287,7 @@ def capture(row,fixtures,now,rates=None):
                     "ref_sp":sp,"display_ref_sp":mr.get("display_ref_sp",{}),"kind":"dc20_market80" if modeled else "market_baseline"}
     if not markets:return None
     return {"id":row["id"],"date":row["date"],"issue":row["issue"],"captured_at":stamp(now),"cutoff":row["cutoff"],
-            "version":MODEL_VERSION,"markets":markets,"rates":list(rates) if rates else None}
+            "version":MODEL_VERSION,"markets":markets,"rates":list(rates) if rates else None,"pre_match_line":row["line"],"research_lineup_revision":row.get("research_lineup_revision")}
 
 def strategy_picks(pred):
     m=pred["markets"];out=[]
@@ -384,6 +384,13 @@ def update(sources,issues,now,history=None,api_key=None):
            "settled":sum(r["status"]=="settled" for r in current),"pending":sum(r["status"]=="pending" for r in current),
            "all_count":len(history["fixtures"]),"all_settled":sum(r["status"]=="settled" for r in history["fixtures"].values()),
            "void":sum(r["status"]=="void" for r in current),"all_void":sum(r["status"]=="void" for r in history["fixtures"].values()),"has_errors":bool(errors),"errors":errors,"model_version":MODEL_VERSION,"prediction_count":len(history["predictions"]),"api_calls":helper.calls if helper else 0}
+    # Independent research readout; no changes to first-lock forecasts or ledger.
+    from north_paper_combo import report as north_research_report
+    research_audit={}
+    if os.environ.get("MATCHPREDICT_RESEARCH_AGGREGATES_AUTHORIZED")=="true":
+        from north_paper_store import read_private_aggregate
+        research_audit=read_private_aggregate(os.environ.get("MATCHPREDICT_PRIVATE_BD_DB"))
+    board["paper_filter"]=north_research_report(board,history,now,OPTIONS,model_distributions,audit=research_audit)
     return board,history,paper
 
 def main():

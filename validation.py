@@ -102,7 +102,11 @@ def lock_markets(history, board, stamp):
         if estimate:
             if g.get("goal_ranked"):
                 item.setdefault("rank_goal",dict(span=estimate["span"],at=stamp.isoformat()))
-            item.setdefault("goal",dict(span=estimate["span"],low=estimate["low"],source=estimate["source"],at=stamp.isoformat()))
+            goal=dict(span=estimate["span"],low=estimate["low"],source=estimate["source"],at=stamp.isoformat(),model_version=a.get("score_model","legacy-dc"))
+            baseline=(a.get("legacy_score_goals")or{}).get("span")
+            if goal["model_version"]!="legacy-dc" and isinstance(baseline,int):
+                goal["baseline_span"]=baseline
+            item.setdefault("goal",goal)
         if valid and row.get("line_fallback"):
             item.setdefault("fallback",dict(row["line_fallback"],at=stamp.isoformat()))
         if valid:
@@ -127,14 +131,14 @@ def report(history):
         h,a=map(int,r["score"].split(":"))
         if "rank_goal" in x:
             span=x["rank_goal"]["span"]
-            add("rank_goal",span<=h+a<=span+1)
+            add("rank_goal",span<=min(7,h+a)<=span+1)
         if "rank_line" in x:
             line=x["rank_line"]
             diff=h+line["value"]-a
             add("rank_line",line["pick"]==(0 if diff>0 else 1 if diff==0 else 2))
         if "goal" in x:
             g=x["goal"]
-            ok=g["span"]<=h+a<=g["span"]+1
+            ok=g["span"]<=min(7,h+a)<=g["span"]+1
             add("range",ok)
             add(g["source"],ok)
             if g["low"]!=50:

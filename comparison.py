@@ -262,7 +262,10 @@ def make_pair(row, profiles, now):
     if analysis:
         analysis["draw"]=round(100*test["prob"][1],1)
         analysis["draw_alert"]="防平" in test["tags"] or analysis["draw"]>=25
+    from research_refresh import inputs as research_inputs
+    revision = research_inputs(row)
     return {**{k: row.get(k) for k in ("api_fixture_id","home","away","kickoff","league","odds","analysis","handicap")},
+            "research_profile_key":revision["profile_key"], "research_input_revision":revision["input_revision"], "research_lineup_revision":revision["lineup_revision"],
             "analysis":analysis, "at": now.isoformat(timespec="seconds"),
             "new": test.pop("prob"), "profiles": profiles, "performance":performance(profiles),
             "model_pick":LABELS[base.index(max(base))],

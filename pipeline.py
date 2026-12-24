@@ -16,6 +16,10 @@ from statistics import mean
 import match_analysis
 import score_replay
 import mixed_replay
+import paper_combo
+import research_refresh
+import pacecal_runtime
+import score_model_stats
 import goals
 import math
 import os
@@ -1848,7 +1852,14 @@ def settle_only():
     mixed_replay.lock_recommendations(board_doc,history,now_cst())
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
     board_doc["score_replay"] = score_replay.report(history, now_cst())
+    board_doc["score_model_stats"]=score_model_stats.compute(history)
     board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
+    # Research-only readout. No historical locks, ledger changes or transaction.
+    research_audit={}
+    if os.environ.get("MATCHPREDICT_RESEARCH_AGGREGATES_AUTHORIZED")=="true":
+        from paper_combo_store import read_private_aggregate
+        research_audit=read_private_aggregate(os.environ.get("MATCHPREDICT_PRIVATE_JC_DB"))
+    board_doc["paper_combo"] = paper_combo.report(board_doc,now_cst(),audit=research_audit)
     board_doc["api_prediction_check"] = api_predictions.report(history)
     validation.monitor(board_doc,history,_api,now_cst())
     save("board.json", board_doc)
@@ -2029,11 +2040,34 @@ def main():
         comparison.capture([r for r,*_ in prepared if r.get("single_pick")],history,fixtures,
                            now_cst(),lambda path: api_get(path,key),now_cst)
     locks = {p["api_fixture_id"]:p for p in history.get("comparison",[]) if not p.get("void") and not p.get("result")}
+    # Optional PRIVATE observer refresh only after explicit lawful-data authorization.
+    # Does not overwrite existing seven-dimensional capture or ranking.
+    private_refresh = os.environ.get("MATCHPREDICT_PRIVATE_RESEARCH_AUTHORIZED")=="true"
+    research_calls = 0
+    pacecal_fits = {}
+    research_deadline = time.monotonic()+60
+    def get_research_profile(path):
+        nonlocal research_calls
+        if not private_refresh or not key or research_calls>=20 or time.monotonic()>research_deadline or _api.get("limited") or (_api.get("remaining") is not None and _api["remaining"]<750):
+            return []
+        research_calls+=1
+        response=api_get(path,key)
+        return response.get("response",[]) if not response.get("errors") else []
     for (match,fixture,market,model,prematch,markets,home_id,away_id,home_rate,away_rate,
          lam_h,lam_a,rated,context_rest,weather,lineup,lineup_confirmed,state,odds_prev) in prepared:
         api_fixture_id, injury_note, book_odds = match["api_fixture_id"], match["injury"], match["book_odds"]
         model_points,market_points = match["model_points"],match["market_points"]
         signals = comparison.production(match,locks.get(api_fixture_id),(prematch or {}).get("profiles"))
+        # Separate fresh research probabilities, built only from coherent current inputs.
+        # Without a verified profile or a refresh authorization, changed-input candidates are withheld.
+        loader=None
+        if private_refresh and key and fixture and api_fixture_id and match.get("model_points"):
+            def loader(f=fixture,r=match):
+                kick=research_refresh.dt((f.get("fixture") or {}).get("date"))
+                return comparison.collect(f,r,get_research_profile,kick) if kick else None
+        fresh_research=research_refresh.refresh(match,locks.get(api_fixture_id),now_cst(),comparison.forecast,loader)
+        if fresh_research.get("available"):
+            fresh_research["analysis"]=match.get("analysis") or {}
         blended = signals.get("new")
         shown = to_points(blended) if blended else {"主胜":0,"平":0,"客胜":0}
         ranked = rank_triple(blended)[:2] if blended else []
@@ -2120,6 +2154,7 @@ def main():
         scored.append({
             **{k: match[k] for k in ("match_no", "league", "home", "away", "handicap", "cutoff", "kickoff", "single", "odds")},
             "_needs": match["_needs"],
+            "paper_observation": fresh_research,
             "seven": {k:signals[k] for k in ("tags","missing","gap","performance","at") if k in signals},
             "started": bool(match.get("started") or match_started(match)),
             "api_fixture_id": api_fixture_id,
@@ -2154,6 +2189,15 @@ def main():
                 markets = match_analysis.score_markets(lam_h,lam_a,rated["rho"],match.get("handicap"),tau,outcome=blended)
             scored[-1]["analysis"] = match_analysis.diagnostic(markets,scored[-1],prematch.get("form_signal"),
                                                                 prematch.get("hist_games",[]))
+            # Only new score/total fields in test V149. Direction, handicap, score
+            # grade and ranking remain the already-computed production values.
+            new_score=pacecal_runtime.proposal(prematch,home_id,away_id,lam_h,lam_a,rated["rho"],
+                                               match["kickoff"],now_cst(),tau,pacecal_fits)
+            if new_score:
+                scored[-1]["analysis"]=pacecal_runtime.apply(scored[-1]["analysis"],new_score)
+                if fresh_research.get("available"):
+                    fresh_research["analysis"]=pacecal_runtime.apply(fresh_research.get("analysis")or{},new_score)
+
 
     if weather_ok:
         sources["weather"] = {"ok": True, "message": f"已取 {weather_ok} 场开赛时段天气"}
@@ -2184,6 +2228,8 @@ def main():
             "single_rate": item.get("single_rate") or 0, "dual_rate": item.get("dual_rate") or 0,
             "context": item.get("context") or "", "confidence": item["confidence"],
             "model_points": item.get("model_points"), "market_points": item.get("market_points"), "seven":item.get("seven"),
+            "research_needs": {k:v for k,v in (item.get("_needs") or {}).items() if k in ("home","away") and v in ("must_win","must_draw","doomed")},
+            "paper_observation":item.get("paper_observation"),
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
             "odds_prev": item.get("odds_prev"), "book_odds": item.get("book_odds"),
@@ -2415,7 +2461,14 @@ def main():
     mixed_replay.lock_recommendations(board_doc,history,now_cst())
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
     board_doc["score_replay"] = score_replay.report(history, now_cst())
+    board_doc["score_model_stats"]=score_model_stats.compute(history)
     board_doc["mixed_rates"] = mixed_replay.recommended_rates(history,now_cst())
+    # Research-only readout. No historical locks, ledger changes or transaction.
+    research_audit={}
+    if os.environ.get("MATCHPREDICT_RESEARCH_AGGREGATES_AUTHORIZED")=="true":
+        from paper_combo_store import read_private_aggregate
+        research_audit=read_private_aggregate(os.environ.get("MATCHPREDICT_PRIVATE_JC_DB"))
+    board_doc["paper_combo"] = paper_combo.report(board_doc,now_cst(),audit=research_audit)
     # Shadow comparison only: no values feed into ranking, selection or the ledger.
     shadow = {"attempted": 0, "captured": 0, "eligible": 0}
     if key and sources["lottery"].get("ok") and not sources["lottery"].get("cached"):

@@ -37,7 +37,7 @@ function reviewData(r,history=storedHistory) {
     ["单向", single, single===result],
     ["双向", dual.length===2 ? dual.join(" / ") : "", dual.includes(result)],
     [line?"让球 "+(line.value>0?"+":"")+line.value:"让球", line && ["让胜","让平","让负"][line.pick], line?.pick===(diff>0?0:diff===0?1:2)],
-    ["进球数", Number.isInteger(span)?span+"–"+(span+1)+" 球":"", h+a===span || h+a===span+1],
+    ["进球数", Number.isInteger(span)?span+"–"+(span===6?"7+":span+1)+" 球":"", Math.min(7,h+a)===span || Math.min(7,h+a)===span+1],
     ["比分", scores.map(([x,y])=>x+":"+y).join(" / "), scores.some(([x,y])=>x===h && y===a)]
   ];
   const settled = fields.filter(f=>done && f[1]);

@@ -6,7 +6,7 @@ body .daily-home-hero{
  linear-gradient(133deg,color-mix(in srgb,var(--accent-depth) 66%,var(--bg)),var(--bg) 82%);
  box-shadow:inset 0 1px color-mix(in srgb,var(--accent-edge) 36%,transparent),inset 0 -1px color-mix(in srgb,var(--accent-depth) 80%,transparent);
 }
-body :is(#saleList,#primary,#goalsList) .compact.ranked{
+body :is(#saleList,#primary,#goalsList) .compact.ranked,body #paperComboPanel .paper-combo-featured.paper-combo-compact{
  background:radial-gradient(ellipse 72% 170% at 0% 45%,color-mix(in srgb,var(--accent-glow) 18%,var(--marked)),transparent 95%),
  linear-gradient(106deg,var(--marked),color-mix(in srgb,var(--panel) 86%,var(--bg)));
  box-shadow:inset 4px 0 var(--gold),inset 0 1px color-mix(in srgb,var(--accent-edge) 18%,transparent);
@@ -36,7 +36,7 @@ body{
  background:radial-gradient(ellipse 110% 110% at 98% 0%,#d91b36 0%,#8d1027 29%,#3c0a16 66%,#170c13 100%);
  box-shadow:inset 0 1px 1px #ffc6c9b5,inset 0 -1px 1px #f7657355,0 6px 30px #ff16352b;
 }
-[data-theme="crimson"] body :is(#saleList,#primary,#goalsList) .compact.ranked{
+[data-theme="crimson"] body :is(#saleList,#primary,#goalsList) .compact.ranked,[data-theme="crimson"] body #paperComboPanel .paper-combo-featured.paper-combo-compact{
  background:radial-gradient(ellipse 95% 175% at 0% 100%,#8d1d33 0%,#4d1d28 55%,transparent 100%),linear-gradient(130deg,#5b252f,#2c151d 68%,#671624);
  box-shadow:inset 4px 0 var(--gold),inset 0 1px #ff9ba365;
 }
@@ -44,12 +44,12 @@ body{
  background:radial-gradient(ellipse 110% 110% at 0% 0%,#149c86 0%,#145d72 34%,#102d50 70%,#0b1726 100%);
  box-shadow:inset 0 1px 1px #8fffe1b0,inset 0 -1px 1px #49dbdf55,0 6px 30px #14c5cf28;
 }
-[data-theme="amber"] body :is(#saleList,#primary,#goalsList) .compact.ranked{
+[data-theme="amber"] body :is(#saleList,#primary,#goalsList) .compact.ranked,[data-theme="amber"] body #paperComboPanel .paper-combo-featured.paper-combo-compact{
  background:radial-gradient(ellipse 85% 175% at 96% 100%,#227689 0%,#204457 47%,transparent 100%),linear-gradient(130deg,#29424b,#14232b 70%,#135b6b);
  box-shadow:inset 4px 0 var(--gold),inset 0 1px #79e7d96b;
 }
 
-[data-theme="lime"] body :is(#saleList,#primary,#goalsList) .compact.ranked{
+[data-theme="lime"] body :is(#saleList,#primary,#goalsList) .compact.ranked,[data-theme="lime"] body #paperComboPanel .paper-combo-featured.paper-combo-compact{
  background:radial-gradient(ellipse 90% 160% at 0% 45%,#425c19,transparent 100%),linear-gradient(130deg,#38471e,#1c2513 70%,#355108);
  box-shadow:inset 4px 0 var(--gold),inset 0 1px #d0ff4366;
 }
@@ -67,7 +67,7 @@ body{
 [data-theme="lime"] body .daily-home-hero :is(.hero-num small,.hero-stats span,.hero-status,.hero-sub){color:var(--soft)}
 [data-theme="lime"] body .daily-home-hero .hero-dot{background:var(--gold)}
 [data-theme="lime"] body .daily-home-hero .hero-badge{color:var(--soft);border-color:var(--line)}
-[data-theme="lime"] body :is(#saleList,#primary,#goalsList) .compact.ranked{
+[data-theme="lime"] body :is(#saleList,#primary,#goalsList) .compact.ranked,[data-theme="lime"] body #paperComboPanel .paper-combo-featured.paper-combo-compact{
  background:radial-gradient(ellipse 90% 160% at 0% 45%,#264d29,transparent 100%),linear-gradient(130deg,#28442c,#16291f 70%,#205739);
  box-shadow:inset 4px 0 var(--gold),inset 0 1px #d0ff434f;
 }
@@ -104,13 +104,13 @@ body :is(.rate-tabs button.active,.switcher button[aria-pressed=true]){
 :root[data-theme="amber"]{--edge-main:#fff0b0;--edge-main-mid:#32dac9;--edge-main-base:rgba(117,214,211,.29);--edge-secondary:rgba(185,205,197,.58);--edge-secondary-mid:rgba(111,164,159,.37);--edge-secondary-base:rgba(185,205,197,.16)}
 :root[data-theme="lime"]{--edge-main:#efffb4;--edge-main-mid:#a6eb61;--edge-main-base:rgba(178,240,145,.29);--edge-secondary:rgba(187,210,172,.58);--edge-secondary-mid:rgba(123,165,111,.37);--edge-secondary-base:rgba(187,210,172,.16)}
 /* Only established, meaningful cards. Ordinary fixture rows stay unadorned. */
-body :where(.daily-home-hero,#saleList .compact.ranked,#historyPage .results-panel,#scoresPage #goalsList .compact.ranked,#scoresPage .score-card,#beidanPage .bd-overview,#beidanPage .bd-results) {
+body :where(.daily-home-hero,#saleList .compact.ranked,#paperComboPanel .paper-combo-featured,#historyPage .results-panel,#scoresPage #goalsList .compact.ranked,#scoresPage .score-card,#beidanPage .bd-overview,#beidanPage .bd-results) {
  position:relative;isolation:isolate;
  --edge-light:var(--edge-secondary);--edge-mid:var(--edge-secondary-mid);--edge-base:var(--edge-secondary-base);--edge-thickness:1.25px;--edge-period:9s;
 }
-body .daily-home-hero,body #saleList .compact.ranked{--edge-light:var(--edge-main);--edge-mid:var(--edge-main-mid);--edge-base:var(--edge-main-base);--edge-thickness:1.8px;--edge-period:6s}
+body .daily-home-hero,body #saleList .compact.ranked,body #paperComboPanel .paper-combo-featured{--edge-light:var(--edge-main);--edge-mid:var(--edge-main-mid);--edge-base:var(--edge-main-base);--edge-thickness:1.8px;--edge-period:6s}
 body .daily-home-hero{--edge-thickness:2.4px;--edge-period:5.8s}
-body :where(.daily-home-hero,#saleList .compact.ranked,#historyPage .results-panel,#scoresPage #goalsList .compact.ranked,#scoresPage .score-card,#beidanPage .bd-overview,#beidanPage .bd-results)::after {
+body :where(.daily-home-hero,#saleList .compact.ranked,#paperComboPanel .paper-combo-featured,#historyPage .results-panel,#scoresPage #goalsList .compact.ranked,#scoresPage .score-card,#beidanPage .bd-overview,#beidanPage .bd-results)::after {
  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
  box-shadow:inset 0 0 0 1px var(--edge-base);
  background-image:
@@ -142,7 +142,7 @@ body :where(.daily-home-hero,#saleList .compact.ranked,#historyPage .results-pan
 body #saleList .compact.ranked:nth-child(even)::after{animation-delay:-2.3s;-webkit-animation-delay:-2.3s}
 body :is(#historyPage .results-panel,#beidanPage .bd-results)::after{animation-delay:-3s;-webkit-animation-delay:-3s}
 @media(prefers-reduced-motion:reduce){
- body :where(.daily-home-hero,#saleList .compact.ranked,#historyPage .results-panel,#scoresPage #goalsList .compact.ranked,#scoresPage .score-card,#beidanPage .bd-overview,#beidanPage .bd-results)::after{
+ body :where(.daily-home-hero,#saleList .compact.ranked,#paperComboPanel .paper-combo-featured,#historyPage .results-panel,#scoresPage #goalsList .compact.ranked,#scoresPage .score-card,#beidanPage .bd-overview,#beidanPage .bd-results)::after{
   -webkit-animation:none;animation:none;background-position:40% 0,100% -80%,165% 100%,0 165%;
  }
 }
@@ -150,7 +150,7 @@ body :is(#historyPage .results-panel,#beidanPage .bd-results)::after{animation-d
 /* Explicit visitor preference overrides reduced motion on this site only.
    Visitors who have not opted in continue to receive their device setting. */
 @media(prefers-reduced-motion:reduce){
- html[data-full-motion="true"] body :where(.daily-home-hero,#saleList .compact.ranked,#historyPage .results-panel,#scoresPage #goalsList .compact.ranked,#scoresPage .score-card,#beidanPage .bd-overview,#beidanPage .bd-results)::after{
+ html[data-full-motion="true"] body :where(.daily-home-hero,#saleList .compact.ranked,#paperComboPanel .paper-combo-featured,#historyPage .results-panel,#scoresPage #goalsList .compact.ranked,#scoresPage .score-card,#beidanPage .bd-overview,#beidanPage .bd-results)::after{
   -webkit-animation:mp-edge-travel var(--edge-period) linear infinite;animation:mp-edge-travel var(--edge-period) linear infinite;
  }
 }
@@ -162,7 +162,7 @@ body :is(#historyPage .results-panel,#beidanPage .bd-results)::after{animation-d
 @keyframes mp-home-beam{to{--mp-home-beam-angle:402deg}}
 @media(min-width:961px) and (hover:hover) and (pointer:fine){
  @supports((background:conic-gradient(from 0deg,red,blue)) and (mask-composite:exclude)){
-  body :is(.daily-home-hero,#saleList .compact.ranked)::after{
+  body :is(.daily-home-hero,#saleList .compact.ranked,#paperComboPanel .paper-combo-featured)::after{
    padding:1.5px;background:conic-gradient(from var(--mp-home-beam-angle),transparent 0deg,transparent 245deg,color-mix(in srgb,var(--accent-glow) 25%,transparent) 265deg,var(--gold) 302deg,var(--accent-edge) 326deg,var(--accent-glow) 344deg,transparent 360deg);
    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
@@ -171,7 +171,7 @@ body :is(#historyPage .results-panel,#beidanPage .bd-results)::after{animation-d
   body #saleList .compact.ranked::after{padding:1px;animation-duration:8.5s}
   body #saleList .compact.ranked:nth-child(even)::after{animation-delay:-3.2s}
   @media(prefers-reduced-motion:reduce){
-    html:not([data-full-motion="true"]) body :is(.daily-home-hero,#saleList .compact.ranked)::after{animation:none}
+    html:not([data-full-motion="true"]) body :is(.daily-home-hero,#saleList .compact.ranked,#paperComboPanel .paper-combo-featured)::after{animation:none}
   }
  }
 }

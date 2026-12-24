@@ -72,7 +72,7 @@ def selection(item, row):
             picks.append(i)
             probabilities.append(p)
         if picks:
-            choices[market] = dict(pool,line=line,picks=picks,prob=probabilities)
+            choices[market] = dict(pool,line=line,picks=picks,prob=probabilities,**({"model_version":analysis.get("score_model","legacy-dc")} if market in ("ttg","crs") else {}))
     return choices
 
 

@@ -1,0 +1,41 @@
+/* North-only paper observations. Not an official ticket builder. */
+(function(root){
+  "use strict";
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const parse=s=>Date.parse(s);
+  const money=v=>typeof v==="number"&&Number.isFinite(v)?(v>=0?"+":"−")+"¥"+Math.abs(v).toFixed(2):"—";
+  const pct=v=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(1)+"%":"—";
+  function view(board,day,now=Date.now()){
+    const p=board?.paper_filter;
+    const empty={groups:[],observations:[],reason:"北单暂未保存有效的两次赛前SP快照，暂无可靠组合",n:0,min:1000};
+    if(!p||p.version!=="north-paper-combo-v2")return empty;
+    const age=now-parse(p.at);
+    if(board.has_errors!==false||p.state==="stale"||!Number.isFinite(age)||age<0||age>75*60*1000)return {...empty,reason:"北单数据或即时SP未确认实时同步，暂停筛选"};
+    const leg=l=>l?.fixture_id&&(!day||day===l.day)&&Number.isFinite(parse(l.cutoff))&&parse(l.cutoff)>now+20*60*1000&&
+      Number.isFinite(parse(l.snapshot_at))&&parse(l.snapshot_at)<=now&&now-parse(l.snapshot_at)<=75*60*1000&&
+      Array.isArray(l.selection_labels)&&l.selection_labels.length&&Array.isArray(l.current_sp)&&l.current_sp.length===l.selection_labels.length;
+    const groups=(Array.isArray(p.groups)?p.groups:[]).filter(g=>g?.research_only===true&&g.floating_sp===true&&g.stake===100&&[2,3].includes(g.size)&&
+     Array.isArray(g.legs)&&g.legs.length===g.size&&new Set(g.legs.map(l=>l.fixture_id)).size===g.size&&
+     ["handicap","goals","score"].includes(g.market)&&g.legs.every(l=>l.market===g.market&&leg(l)));
+    const observations=(Array.isArray(p.independent_observations)?p.independent_observations:[]).filter(leg);
+    return {groups,observations,reason:groups.length?"同玩法观察候选 · SP浮动，未通过长期收益验证":p.reason||empty.reason,n:p.validated_matches||0,min:p.minimum_matches||1000};
+  }
+  function markup(board,day,now){
+    const d=view(board,day,now),sorted=d.groups.slice().sort((a,b)=>b.score-a.score||a.size-b.size);
+    const row=l=>`<div class="paper-combo-leg"><div><b>${esc(l.home)} vs ${esc(l.away)}</b><small>${esc(l.market_name)}${l.line==null?"":" ("+esc(l.line)+")"}</small></div><div><span>${l.selection_labels.map(esc).join(" / ")}</span></div></div>`;
+    const card=(g,highlight)=>`<div class="paper-combo-candidate"><div class="paper-combo-group-title"><strong>${g.size}串1 · ${esc(g.market_name)}</strong><small>${highlight?"优先观察":"其他候选"}</small></div>
+        ${g.legs.map(row).join("")}<details class="paper-combo-why"><summary>筛选依据</summary>${g.legs.map(l=>`<p class="game-note">${esc(l.route||"")} · ${esc(l.route_reason||"")} ${esc(l.lineup_status||"")}</p>`).join("")}<div class="paper-combo-metrics"><div>即时SP假设情景<b>${money(g.hypothetical_sp_net)}</b></div><div>SP下浮压力情景<b>${money(g.adverse_sp_net)}</b></div><div>独立假设覆盖<b>${pct(g.illustrative_cover)}</b></div></div><p class="game-note">即时SP为浮动奖池参考，不是固定赔率。赛后须以官方开奖SP核对。</p></details></div>`;
+    const featured=sorted.filter(g=>g.featured===true).sort((a,b)=>b.illustrative_cover-a.illustrative_cover||a.size-b.size).slice(0,3);
+    const primary=featured.length?featured.map(g=>card(g,true)).join(""):'<p class="game-note">暂无合格观察组合</p>';
+    const sizes=[2,3].map(size=>{
+      const rows=sorted.filter(g=>g.size===size&&g.featured!==true).sort((a,b)=>b.illustrative_cover-a.illustrative_cover);
+      const cards=rows.map(g=>card(g,false)).join("");
+      return `<details class="paper-combo-size"><summary><strong>${size}串1 · 其他组合</strong><small>${rows.length?rows.length+"组":"暂无"}</small></summary>${cards||'<p class="game-note">没有其他合格组合。</p>'}</details>`;
+    }).join("");
+    return `<div class="paper-combo-status"><small>${esc(d.reason)}</small></div>
+      ${primary}${sizes}${d.observations.length?`<details class="paper-combo-size"><summary><strong>不同维度独立观察</strong><small>不作混玩法串关</small></summary>${d.observations.map(row).join("")}<p class="game-note">独立观察，不计算跨玩法组合收益。</p></details>`:""}
+      <details class="paper-combo-why"><summary>模拟规则</summary><p class="game-note">${esc(d.n)}/${esc(d.min)} 场真实验证。固定每组虚拟 ¥100，独立记账，不追亏、不翻倍、不实际出票。</p></details>`;
+  }
+  if(typeof module!=="undefined"&&module.exports){module.exports={view,markup};return;}
+  root.NorthPaperCombo={render:(board,day,now)=>{const el=document.getElementById("bdPaperFilterBody");if(el)el.innerHTML=markup(board,day,now);}};
+})(typeof globalThis!=="undefined"?globalThis:this);

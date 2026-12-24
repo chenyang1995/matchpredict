@@ -44,6 +44,7 @@ let recoveredParlays = [];
 let storedHistory = null;
 let matchSearchRows = [];
 function renderBoard() {
+  window.ComboAudit?.jc(board);
   renderHomeFixtures();
 }
 // Match numbers repeat each week. Only remove confirmed results for the same issue.
@@ -320,6 +321,7 @@ function renderSaleList(){
   const expanded=new Set([...box.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
   box.innerHTML=group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")||(group.length?"当天暂无上榜场次":"暂无场次");
   box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
+  window.PaperCombo?.render(board,activeDay);
 }
 
 function calendarButtons(start,days,active) {
@@ -1129,7 +1131,7 @@ function renderRate() {
     if (Number.isInteger(goal?.span) && Date.parse(goal.at)<kickoffMs(lock)) {
       goalSamples.push(result);
       goalCounts[1]++;
-      if (home + away === goal.span || home + away === goal.span+1) goalCounts[0]++;
+      if (Math.min(7,home+away) === goal.span || Math.min(7,home+away) === goal.span+1) goalCounts[0]++;
     }
     if (Number.isInteger(line?.value) && [0,1,2].includes(line.pick) && Date.parse(line.at)<kickoffMs(lock)) {
       lineSamples.push(result);
@@ -1509,8 +1511,8 @@ function marketArchive(history, line, ranked) {
       label = "主 " + (pick.value > 0 ? "+" : "") + pick.value + " · " + ["让胜","让平","让负"][pick.pick];
       hit = pick.pick === (diff > 0 ? 0 : diff === 0 ? 1 : 2);
     } else {
-      label = pick.span + "–" + (pick.span + 1) + " 球";
-      hit = home + away >= pick.span && home + away <= pick.span + 1;
+      label = pick.span + "–" + (pick.span===6?"7+":pick.span + 1) + " 球";
+      hit = Math.min(7,home+away) >= pick.span && Math.min(7,home+away) <= pick.span + 1;
     }
     entries.push({row, label, hit});
   }
@@ -1556,7 +1558,7 @@ function listedGoalDetail(row) {
   const low = Number(estimate.low);
   const scores = row.analysis?.scores || estimate.scores || [];
   return `<p><b>比分参考</b>　${scores.length ? scores.map(([home, away, p]) => `${home}:${away} · ${p.toFixed(1)}%`).join("　") : "暂无预测"}</p>
-    <p><b>进球数分析</b>　${estimate.span}–${estimate.span + 1} 球 · ${estimate.span_pct}%</p>
+    <p><b>进球数分析</b>　${estimate.span}–${estimate.span===6?"7+":estimate.span+1} 球 · ${estimate.span_pct}%</p>
     ${goalSplit(low)}
     <div class="goal-chart">${estimate.totals.map((n,i)=>`<div><small>${n}%</small><i style="height:${n*2}px" class="${i===estimate.span||i===estimate.span+1?"best":""}"></i>${i===7?"7+":i}</div>`).join("")}</div>
     ${market?.lottery_pools?.ttg?.prices ? `<div class="goal-prices">${market.lottery_pools.ttg.prices.map((price,i) =>
@@ -1669,7 +1671,7 @@ function renderGoals(){
       const estimate = a?.totals ? a : r.analysis;
       const low = Number(estimate?.low);
       const hasEstimate = estimate?.totals && Number.isFinite(low) && low >= 0 && low <= 100;
-      return expandable(hasEstimate ? `推荐区间 <b>${estimate.span}–${estimate.span + 1} 球</b> · ${estimate.span_pct}%` : "暂无进球数推荐",
+      return expandable(hasEstimate ? `推荐区间 <b>${estimate.span}–${estimate.span===6?"7+":estimate.span+1} 球</b> · ${estimate.span_pct}%` : "暂无进球数推荐",
         hasEstimate ? listedGoalDetail(r)||goalSplit(low) : safeName(r.goal_reason||"暂无赛前记录"));
     }
     const reason = r.line_reason || "资料待补";
@@ -2314,7 +2316,7 @@ function renderMixedRecommendations() {
     (!mixedSlip.size || row.size===size) && (!day || row.day===day) && row.legs.every(onHome));
   if(root.dataset.day!==mixedDay)root.parentElement.open=true;
   root.dataset.day=mixedDay;
-  root.previousElementSibling.textContent=past?"赛前推荐 · 组合复盘":"查看模型推荐组合";
+  root.previousElementSibling.textContent=past?"原模型 · 组合复盘":"原模型组合 · 参考";
   root.innerHTML=past?pastRecommendations(day):tickets.map(ticket=>recommendationCard(ticket)).join("") ||
     "<p>暂无可用混合组合。需要至少两种已确认开售的体彩玩法。</p>";
 }
@@ -2336,6 +2338,10 @@ function openAccountLink(){
   if(["#scores","#totals"].includes(location.hash)){
     document.querySelector('.nav button[data-page="scores"]').click();
     if(location.hash==="#totals")document.querySelector('[data-unified-view="totals"]').click();
+  }
+  if(location.hash==="#paperComboPanel"){
+    document.querySelector('.nav button[data-page="home"]').click();
+    requestAnimationFrame(()=>document.getElementById("paperComboPanel")?.scrollIntoView({block:"start"}));
   }
   if(["#mixed","#combos"].includes(location.hash)){
     document.querySelector('.nav button[data-page="home"]').click();

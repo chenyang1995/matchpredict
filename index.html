@@ -15,7 +15,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=144">
-<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=146r4"><link rel="stylesheet" href="theme-glow.css?v=148r4"></head>
+<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=146r4"><link rel="stylesheet" href="theme-glow.css?v=149r4"><link rel="stylesheet" href="paper-combo.css?v=149r4"></head>
 <body>
 <div class="topbar">
 <header>
@@ -42,6 +42,10 @@
 <div class="days" id="issueDays" aria-label="体彩编号日"></div>
 <div class="linehead"><div class="day-count" id="saleCount"></div><div class="schedule-filters"><label><input type="checkbox" id="onlyListed"> 只看上榜</label><select id="saleDay" aria-label="体彩场次日期"></select></div></div>
 <div id="saleList"></div>
+<section id="paperComboPanel" class="paper-combo-ranking" aria-labelledby="paperComboTitle">
+  <div class="linehead paper-ranking-title"><h2 id="paperComboTitle">组合推荐</h2><span class="paper-ranking-note">模拟观察</span></div>
+  <div id="paperComboBody" aria-live="polite"><p class="game-note">等待读取赛前数据</p></div>
+</section>
 <div class="source-info">
   <details><summary>更新详情</summary>
     <div id="oddsNotice"></div>
@@ -53,13 +57,13 @@
 </div>
 </section>
 <section id="todayPage" class="unified-analysis">
-  <details id="analysisPanel" class="sheet" aria-label="组合推荐">
-    <summary><strong>组合推荐</strong><span class="fold-hint"></span></summary>
+  <details id="analysisPanel" class="sheet" aria-label="玩法与组合工具">
+    <summary><strong>玩法与组合工具</strong><span class="fold-hint"></span></summary>
     <div class="rate-tabs unified-tabs" role="group" aria-label="分析玩法">
       <button type="button" data-unified-view="line" aria-pressed="false">让球</button>
       <button type="button" data-unified-view="totals" aria-pressed="false">进球数</button>
       <button type="button" data-unified-view="scores" aria-pressed="false">比分</button>
-      <button type="button" data-unified-view="mixed" class="active" aria-pressed="true">组合推荐</button>
+      <button type="button" data-unified-view="mixed" class="active" aria-pressed="true">组合工具</button>
     </div>
     <div id="marketCards" hidden>
   <div class="linehead"><span id="goalCount"></span><label><input id="marketOnly" type="checkbox"> 只看上榜</label></div>
@@ -128,6 +132,8 @@
     <p id="statsPeriod" class="stats-period"></p>
     <dl id="saleSummary" aria-label="体彩场次概览"></dl>
     <div id="rateCards"></div>
+    <details class="rules" id="scoreModelStat"><summary>进球数与比分模型对照</summary><div id="scoreModelStatBody"></div></details>
+    <details class="rules" id="jcComboStat"><summary>组合筛选命中统计</summary><div id="jcComboStatBody"></div></details>
     <details class="rules" id="comboRatePanel"><summary>串关组合命中率</summary><div id="comboRateCards"></div></details>
     <details class="rules" id="trendPanel"><summary>方向命中趋势与平局复盘</summary><div id="directionTrend"></div><p id="drawSummary"></p></details>
     <details class="rules" id="coveragePanel"><summary>数据覆盖与来源</summary><div id="statsCoverage"></div></details>
@@ -147,6 +153,7 @@
   <div class="linehead"><h2>模拟投入</h2></div>
   <div class="rate-tabs sim-market-tabs" role="group" aria-label="选择模拟账户"><button type="button" data-sim-market="jc" class="active" aria-pressed="true">竞彩</button><button type="button" data-sim-market="beidan" aria-pressed="false">北单</button></div>
   <div id="jcSimulationPanel">
+  <details class="sheet" id="jcComboAudit"><summary>组合筛选 · 模拟复盘</summary><div id="jcComboAuditBody"></div></details>
   <section class="sheet" id="mixedSimulation" aria-labelledby="mixedSimulationTitle">
     <h3 id="mixedSimulationTitle">体彩模拟测试</h3>
     <div class="rate-tabs" role="group" aria-label="测试范围">
@@ -182,6 +189,7 @@
     <p class="bd-muted">独立账本 · 每场/每组 ¥100 · 税前模拟</p>
     <div class="rate-tabs bd-tabs" role="group" aria-label="北单模拟类型"><button data-bd-model="all" class="active" aria-pressed="true">全部</button><button data-bd-model="dc20_market80" aria-pressed="false">模型+SP</button><button data-bd-model="market_baseline" aria-pressed="false">市场基线</button></div>
     <div id="bdPaperTotals"></div><div id="bdPaperRows"></div>
+    <details class="bd-fold" id="bdComboAudit"><summary>组合筛选 · 模拟复盘</summary><div id="bdComboAuditBody"></div></details>
     <details class="bd-fold"><summary>模拟明细 <span>展开查看</span></summary><div id="bdPaperDetails"></div></details>
     <details class="bd-fold bd-comparison"><summary>竞彩与北单 · 同期对照 <span>展开查看</span></summary><p id="bdComparePeriod" class="bd-muted"></p><div id="bdCompare"></div><p class="bd-note">仅比较同起始日、每场100元的已结算单场；竞彩固定赔率，北单浮动开奖SP。两边样本和让球规则不同；不足100场不判断哪边更稳定。组合策略仍在各自账户观察。</p></details><p class="bd-note">各策略独立观察，不将重叠场次投入相加。至少100个结算样本后再判断，同起始日、同玩法、同模拟本金比较。未命中与无预测严格分开。</p>
   </section>
@@ -197,6 +205,7 @@
   <div class="bd-search"><input type="search" id="bdSearch" placeholder="搜索北单球队、联赛或场次" aria-label="搜索北单当天场次" autocomplete="off"></div>
   <div class="bd-listhead"><b id="bdListTitle">场次与预测</b><span id="bdListCount" class="bd-muted"></span></div>
   <div id="bdMatches" class="bd-list"></div>
+  <details class="sheet bd-fold" id="bdPaperFilter" open><summary><b>北单组合推荐</b><span>独立模拟</span></summary><div id="bdPaperFilterBody" aria-live="polite"><p class="game-note">等待北单赛前SP留档</p></div></details>
   <details class="sheet bd-fold" id="bdCombo"><summary>组合分析 <span>展开查看</span></summary><div id="bdCombos"></div></details>
   <section class="sheet bd-results">
     <div class="bd-topline"><h3>北单赛果</h3><span id="bdResultCount" class="bd-muted"></span></div>
@@ -204,7 +213,7 @@
     <details class="bd-fold"><summary>当日复盘 <span id="bdDailyLabel">查看明细</span></summary><div id="bdDailyReview"></div></details>
   </section>
   <section class="sheet bd-statistics">
-    <h3>北单独立统计</h3><p id="bdStatPeriod" class="bd-muted"></p><div id="bdStats"></div><details class="bd-fold"><summary>组合、半全场与上下单双统计 <span>展开查看</span></summary><div id="bdExtraStats" class="bd-statgrid"></div></details>
+    <h3>北单独立统计</h3><p id="bdStatPeriod" class="bd-muted"></p><div id="bdStats"></div><details class="bd-fold" id="bdComboStat"><summary>组合筛选命中统计</summary><div id="bdComboStatBody"></div></details><details class="bd-fold"><summary>组合、半全场与上下单双统计 <span>展开查看</span></summary><div id="bdExtraStats" class="bd-statgrid"></div></details>
   </section>
   <details class="sheet bd-fold"><summary>数据来源与统计口径 <span>展开查看</span></summary><p class="bd-note">参考SP与开奖SP分开保存；实际以北京体彩网公布的逐场彩果和开奖SP为准。北单赛前预测首次锁定，已结束比赛不补造预测。竞彩数据库不参与北单记录。</p><p><a class="bd-source" href="https://www.bjlot.com.cn/ssm/dc200_spf.shtml" target="_blank" rel="noopener">北京体彩网 · 官方数据</a></p></details>
 </section>
@@ -221,10 +230,13 @@
   <div class="poster-scroll"><img id="reviewImage" alt="赛前预测与实际赛果对照"></div>
   <div class="poster-actions"><a id="savePoster">保存长图</a><button type="button" id="sharePoster">分享海报</button></div>
 </dialog>
-<script src="daily-review.js?v=144"></script>
+<script src="daily-review.js?v=149r4"></script>
 <script src="home-visual.js?v=147r3"></script>
-<script src="app.js?v=148"></script>
-<script src="beidan.js?v=146r4"></script>
+<script src="combo-audit-ui.js?v=149r4"></script>
+<script src="paper-combo.js?v=149r4"></script>
+<script src="app.js?v=149r4"></script>
+<script src="north-paper-combo.js?v=149r4"></script>
+<script src="beidan.js?v=149r4"></script>
 <script src="motion.js?v=148"></script>
 </body>
 </html>
