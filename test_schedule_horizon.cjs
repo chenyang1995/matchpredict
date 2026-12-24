@@ -12,7 +12,7 @@ test('preview separate from recommendation and manual date preserved',()=>{
  const s=fs.readFileSync('app.js','utf8'),b=fs.readFileSync('beidan.js','utf8');
  assert.match(s,/function currentPublishedSchedule/);
  assert.match(s,/仅赛程预览；未产生赔率、方向预测或模拟投入/);
- assert.match(s,/previewGroup\.map\(publishedScheduleLine\)/);
+ assert.match(s,/previewGroup\.filter\(r=>!onlyListed.checked\|\|snapshotRanked\(r\)\)\.map\(publishedScheduleLine\)/);
  assert.match(s,/!manualFixtureDate&&activeDay!==latest/);
  assert.match(b,/defaultScheduleDate\(upcoming\.map\(r=>r\.date\),today\)/);
 });
@@ -48,14 +48,14 @@ test('six real source-crosschecked 26th facts are display-only, deduplicated and
  const context={HomeVisual:{...home,beijingDay:(t=now)=>home.beijingDay(t)},Date:class extends Date{static now(){return now}},board:{...meta,published_schedule:[]},
    isResearchEpoch:r=>r?.research_epoch===meta.research_epoch,
    epochTime:s=>Date.parse(s?.replace(' ','T')+(s?.includes('+')?'':'+08:00')),RESEARCH_EPOCH_AT:meta.epoch_started_at,
-   issueDate:r=>r.issue_date,issueKey:r=>r.issue_date+'/'+r.match_no,homeRanking:()=>[],archivedFixtures:()=>new Map(),saleRows:()=>[],onHome:()=>false,safeName:String,compactSummary:(r,_,label)=>r.home+' VS '+r.away+label,showRankHistory:()=>false,recordLabel:s=>s,renderDailyHero:()=>{},calendarButtons:(a,b,c)=>home.datePicker(b,c),Option:class{},saleDay:{replaceChildren:()=>{}},dayStrip:{},scoreDays:{},marketOnly:{},onlyListed:{},activeDay:'',currentIssue:'',manualFixtureDate:false,calendarStart:'',shiftDay:s=>s,window:{},document:{getElementById:id=>el[id]}};
+   issueDate:r=>r.issue_date,issueKey:r=>r.issue_date+'/'+r.match_no,homeRanking:()=>[],archivedFixtures:()=>new Map(),saleRows:()=>[],onHome:()=>false,safeName:String,compactSummary:(r,_,label)=>r.home+' VS '+r.away+label,showRankHistory:()=>true,recordLabel:s=>s,renderDailyHero:()=>{},calendarButtons:(a,b,c)=>home.datePicker(b,c),Option:class{},saleDay:{replaceChildren:()=>{}},dayStrip:{},scoreDays:{},marketOnly:{},onlyListed:{},activeDay:'',currentIssue:'',manualFixtureDate:false,calendarStart:'',shiftDay:s=>s,window:{},document:{getElementById:id=>el[id]}};
  vm.createContext(context);vm.runInContext(s.slice(s.indexOf('let selectedArchive=[];'),s.indexOf('function calendarButtons(')),context);
  let rows=context.currentPublishedSchedule();
  assert.equal(rows.length,6);
  assert.deepEqual(Array.from(rows,r=>r.match_no),['周六002','周六005','周六006','周六007','周六016','周六017']);
  assert.equal(rows.every(r=>r.issue_date==='2026-12-26'&&!r.official_match_id&&!r.odds&&!r.pick&&!r.sale_verified&&!r.forecast_version),true);
  assert.equal(rows.filter(r=>r.kickoff.startsWith('2026-12-27')).length,2);
- context.renderSaleList();assert.equal(context.activeDay,'2026-12-26');assert.match(el.saleCount.innerHTML,/6 场/);assert.match(el.saleList.innerHTML,/体彩官方计算器/);assert.match(el.saleList.innerHTML,/官网快照 · API对照/);assert.match(el.saleList.innerHTML,/官网胜平负快照 2.03 \/ 3.20 \/ 3.00/);assert.match(el.saleList.innerHTML,/相差38分01秒/);assert.match(el.saleList.innerHTML,/schedule-preview/);
+ context.renderSaleList();assert.equal(context.activeDay,'2026-12-26');assert.match(el.saleCount.innerHTML,/6 场/);assert.match(el.saleCount.innerHTML,/上榜 4 场/);assert.deepEqual(Array.from(rows.filter(r=>context.marketSnapshotRank(r)),r=>r.match_no),["周六005","周六007","周六016","周六017"]);context.onlyListed.checked=true;context.renderSaleList();assert.equal((el.saleList.innerHTML.match(/schedule-preview/g)||[]).length,4);context.onlyListed.checked=false;context.renderSaleList();assert.match(el.saleList.innerHTML,/体彩官方计算器/);assert.match(el.saleList.innerHTML,/官网快照 · API对照/);assert.match(el.saleList.innerHTML,/官网胜平负快照 2.03 \/ 3.20 \/ 3.00/);assert.match(el.saleList.innerHTML,/相差38分01秒/);assert.match(el.saleList.innerHTML,/schedule-preview/);
  context.board.published_schedule=[{...rows[0],...meta,schedule_status:'published',official_match_id:'synthetic-real-id',schedule_observed_at:'2026-12-24T17:20:00+08:00',source:'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=had&channel=c'}];
  assert.equal(context.currentPublishedSchedule().length,6);
  assert.equal(context.currentPublishedSchedule()[0].official_match_id,'synthetic-real-id');

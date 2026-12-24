@@ -300,14 +300,24 @@ function currentPublishedSchedule(now=Date.now()){
     r.issue_date===issueDate(r)&&!official.some(v=>same(v,r)))];
 }
 const manualQuoteReference26={"周六002":{"sp":[2.03,3.2,3.0],"handicap":-1,"handicap_sp":[4.3,3.7,1.57],"snapshot_overround":13.84,"external_overround":4.75,"max_gap_pp":0.14,"source_count":8,"screenshot_probs":[43.27,27.45,29.28],"external_probs":[43.41,27.45,29.14]},"周六005":{"sp":[1.61,3.3,4.65],"handicap":-1,"handicap_sp":[3.12,3.2,1.98],"snapshot_overround":13.92,"external_overround":4.58,"max_gap_pp":3.24,"source_count":8,"screenshot_probs":[54.52,26.6,18.88],"external_probs":[51.29,27.4,21.31]},"周六006":{"sp":[2.05,3.25,2.92],"handicap":-1,"handicap_sp":[4.25,3.8,1.56],"snapshot_overround":13.8,"external_overround":5.27,"max_gap_pp":0.58,"source_count":8,"screenshot_probs":[42.87,27.04,30.09],"external_probs":[42.34,26.98,30.68]},"周六007":{"sp":[4.3,3.85,1.55],"handicap":1,"handicap_sp":[2.1,3.5,2.65],"snapshot_overround":13.75,"external_overround":4.8,"max_gap_pp":0.76,"source_count":8,"screenshot_probs":[20.45,22.84,56.72],"external_probs":[20.89,23.15,55.96]},"周六016":{"sp":[5.9,4.5,1.34],"handicap":1,"handicap_sp":[2.64,3.65,2.06],"snapshot_overround":13.8,"external_overround":4.59,"max_gap_pp":3.43,"source_count":8,"screenshot_probs":[14.89,19.53,65.58],"external_probs":[16.51,21.33,62.15]},"周六017":{"sp":[3.7,3.8,1.65],"handicap":1,"handicap_sp":[1.92,3.75,2.85],"snapshot_overround":13.95,"external_overround":4.7,"max_gap_pp":1.97,"source_count":8,"screenshot_probs":[23.72,23.09,53.19],"external_probs":[25.05,23.74,51.21]}};
+// Market-only list: a dated snapshot, never persisted as a model forecast.
+function marketSnapshotRank(row){
+  if(row.issue_date!=="2026-12-26"||row.schedule_status!=="manual_public_schedule"||!row.api_coverage_checked_at)return null;
+  const ref=manualQuoteReference26[row.match_no];
+  if(!ref||ref.source_count<8||ref.max_gap_pp>8)return null;
+  const order=ref.external_probs.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
+  if(order[0].v<48||order[0].v-order[1].v<12)return null;
+  return {direction:["主胜","平","客胜"][order[0].i],probability:order[0].v};
+}
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
   const label=manual?(row.api_coverage_checked_at?"官网快照 · API对照":"英超赛程已核对"):"官方赛程已公布 · 在售未核验";
   const ref=manual?manualQuoteReference26[row.match_no]:null;
+  const rank=marketSnapshotRank(row);
   const table=ref?'<p class="manual-quote-row">官网胜平负快照 ' + ref.sp.map(x=>x.toFixed(2)).join(" / ") + '</p>':"";
   const audit=ref?'<p>官网让球快照 ' + (ref.handicap>0?"+":"")+ref.handicap+'：'+ref.handicap_sp.map(x=>x.toFixed(2)).join(" / ")+'</p><p>描述性API八家对照：去水最大差 ' + ref.max_gap_pp.toFixed(2)+' 个百分点；截图超额概率 ' + ref.snapshot_overround.toFixed(2)+'%；外部报价超额概率中位数 ' + ref.external_overround.toFixed(2)+'% 。</p><p>去水后胜／平／负：体彩 '+ref.screenshot_probs.map(x=>x.toFixed(2)+'%').join(' / ')+'；API八家中位数 '+ref.external_probs.map(x=>x.toFixed(2)+'%').join(' / ')+'（市场描述，不是赛果预测）。</p><p>官网页面显示更新时间12月24日09:30:15（用户浏览器18:04核对）；API快照10:08:16，相差38分01秒，不是同一时点的实时SP。</p>':"";
   const source=manual?' <p>英超官方赛程核对：<a href="https://www.premierleague.com/en/matches/premier-league/2026-27" rel="noreferrer">赛程</a>、<a href="https://www.premierleague.com/en/news/4713230" rel="noreferrer">公告</a>；竞彩编号和对应报价来自 <a href="https://www.sporttery.cn/jc/jsq/zqspf/" rel="noreferrer">体彩官方计算器</a>；页面显示报价更新时间09:30:15，18:04在用户已打开的页面核对一致。未核验实时可交易状态。整理时间 '+safeName(row.prepared_at)+'。</p>':'';
-  return `<details class="fixture schedule-preview" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>'+label+'</span>'+table,manual?"官网快照":"待核验")}<div class="fixture-detail">${manual?"仅人工描述性参考，不用于预测或模拟投入。":"仅赛程预览；未产生赔率、方向预测或模拟投入。"}${audit}${source}</div></details>`;
+  return `<details class="fixture schedule-preview" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>'+label+'</span>'+table+(rank?'<p class="manual-quote-row">市场首选 '+rank.direction+' · '+rank.probability.toFixed(2)+'%</p>':''),rank?"上榜 · API市场":manual?"官网快照":"待核验")}<div class="fixture-detail">${manual?"API市场概率排序；不是七维模型正式冻结记录，不计入历史收益或自动模拟。":"仅赛程预览；未产生赔率、方向预测或模拟投入。"}${audit}${source}</div></details>`;
 }
 function renderSaleList(){
   const keys=new Set(homeRanking().map(issueKey));
@@ -345,12 +355,14 @@ function renderSaleList(){
   onlyListed.disabled=!rankVisible;
   if(!rankVisible)onlyListed.checked=false;
   const ranked=r=>rankVisible && (r.archived?Boolean(r.listed):keys.has(issueKey(r)));
-  const count=rankVisible?group.filter(ranked).length:null;
+  const snapshotRanked=r=>rankVisible&&Boolean(marketSnapshotRank(r));
+  const snapshotCount=previewGroup.filter(snapshotRanked).length;
+  const count=rankVisible?group.filter(ranked).length+snapshotCount:null;
   renderDailyHero(activeDay,group.length+previewGroup.length,count,group.filter(r=>!r.archived && onHome(r)).length+previewGroup.length);
-  document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length+previewGroup.length} 场</b>　${rankVisible?(activeDay<today?"曾上榜":"上榜")+" "+count+" 场":"上榜仅展示近15天"}`;
+  document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length+previewGroup.length} 场</b>　${rankVisible?(activeDay<today?"曾上榜":"上榜")+" "+count+" 场"+(snapshotCount?"（API市场 "+snapshotCount+"）":""):"上榜仅展示近15天"}`;
   const box=document.getElementById("saleList");
   const expanded=new Set([...box.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
-  box.innerHTML=(group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")+(!onlyListed.checked?previewGroup.map(publishedScheduleLine).join(""):""))||"未来5天暂无已核实公布赛程或符合条件的赛前观察";
+  box.innerHTML=(group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")+previewGroup.filter(r=>!onlyListed.checked||snapshotRanked(r)).map(publishedScheduleLine).join(""))||"未来5天暂无已核实公布赛程或符合条件的赛前观察";
   box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
   window.PaperCombo?.render(board,activeDay);
 }
