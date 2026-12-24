@@ -207,10 +207,10 @@ function rankBadge(value=null) {
   return '<span class="rank-medal'+(valid?' rank-medal-scored':' rank-medal-simple')+'" aria-label="'+(valid?'上榜，综合 '+score+' 分':'上榜')+'">'+
     (valid?'<span class="rank-medal-title">上榜</span><span class="rank-medal-value">'+bolt+'<b>'+score+'</b><small>分</small></span>':'<span class="rank-medal-title">'+bolt+'上榜</span>')+'</span>';
 }
-function compactSummary(r,on,choices,state="",prices=""){
+function compactSummary(r,on,choices,state="",prices="",badge=""){
   return `<summary><span class="clockcode">${r.match_no}<b>${kickTime(r)}</b></span>
     <span class="matchbody"><strong>${safeName(r.home)} <em>VS</em> ${safeName(r.away)}</strong><span class="compactpick">${choices}${prices}</span></span>
-    <span class="resultmark">${on?(state?'<span class="rank-result">'+safeName(state)+'</span>':'')+rankBadge(r.confidence):(state|| (r.confidence!=null?r.confidence+"分":""))+'<i>›</i>'}</span></summary>`;
+    <span class="resultmark">${on?(state?'<span class="rank-result">'+safeName(state)+'</span>':'')+(badge||rankBadge(r.confidence)):(state|| (r.confidence!=null?r.confidence+"分":""))+'<i>›</i>'}</span></summary>`;
 }
 const searchToggle=document.getElementById("searchToggle");
 searchToggle.onclick=()=>{
@@ -307,17 +307,22 @@ function marketSnapshotRank(row){
   if(!ref||ref.source_count<8||ref.max_gap_pp>8)return null;
   const order=ref.external_probs.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
   if(order[0].v<48||order[0].v-order[1].v<12)return null;
-  return {direction:["主胜","平","客胜"][order[0].i],probability:order[0].v};
+  return {direction:["主胜","平","客胜"][order[0].i],dual:order.slice(0,2).map(x=>["主胜","平","客胜"][x.i]),probability:order[0].v};
+}
+function marketRankBadge(rank){
+  return '<span class="rank-medal rank-medal-scored" aria-label="API市场上榜，市场概率 '+rank.probability.toFixed(2)+'%"><span class="rank-medal-title">上榜</span><span class="rank-medal-value"><b>'+rank.probability.toFixed(1)+'%</b></span></span>';
 }
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
   const label=manual?(row.api_coverage_checked_at?"官网快照 · API对照":"英超赛程已核对"):"官方赛程已公布 · 在售未核验";
   const ref=manual?manualQuoteReference26[row.match_no]:null;
   const rank=marketSnapshotRank(row);
-  const table=ref?'<p class="manual-quote-row">官网胜平负快照 ' + ref.sp.map(x=>x.toFixed(2)).join(" / ") + '</p>':"";
+  const table=ref?homeRowOdds({odds:{home:ref.sp[0],draw:ref.sp[1],away:ref.sp[2],handicap_home:ref.handicap_sp[0],handicap_draw:ref.handicap_sp[1],handicap_away:ref.handicap_sp[2]}}):"";
+  const choices=ref?(rank?'<b>市场单向 '+rank.direction+'</b><span class="dual">市场双向 '+rank.dual.join(' / ')+'</span>':'<span>API市场未上榜</span>')+'<span class="home-line-direction">让球 '+(ref.handicap>0?'+':'')+ref.handicap+' · 方向待模型</span>':'<span>'+label+'</span>';
+  const badge=rank?marketRankBadge(rank):"";
   const audit=ref?'<p>官网让球快照 ' + (ref.handicap>0?"+":"")+ref.handicap+'：'+ref.handicap_sp.map(x=>x.toFixed(2)).join(" / ")+'</p><p>描述性API八家对照：去水最大差 ' + ref.max_gap_pp.toFixed(2)+' 个百分点；截图超额概率 ' + ref.snapshot_overround.toFixed(2)+'%；外部报价超额概率中位数 ' + ref.external_overround.toFixed(2)+'% 。</p><p>去水后胜／平／负：体彩 '+ref.screenshot_probs.map(x=>x.toFixed(2)+'%').join(' / ')+'；API八家中位数 '+ref.external_probs.map(x=>x.toFixed(2)+'%').join(' / ')+'（市场描述，不是赛果预测）。</p><p>官网页面显示更新时间12月24日09:30:15（用户浏览器18:04核对）；API快照10:08:16，相差38分01秒，不是同一时点的实时SP。</p>':"";
   const source=manual?' <p>英超官方赛程核对：<a href="https://www.premierleague.com/en/matches/premier-league/2026-27" rel="noreferrer">赛程</a>、<a href="https://www.premierleague.com/en/news/4713230" rel="noreferrer">公告</a>；竞彩编号和对应报价来自 <a href="https://www.sporttery.cn/jc/jsq/zqspf/" rel="noreferrer">体彩官方计算器</a>；页面显示报价更新时间09:30:15，18:04在用户已打开的页面核对一致。未核验实时可交易状态。整理时间 '+safeName(row.prepared_at)+'。</p>':'';
-  return `<details class="fixture schedule-preview" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>'+label+'</span>'+table+(rank?'<p class="manual-quote-row">市场首选 '+rank.direction+' · '+rank.probability.toFixed(2)+'%</p>':''),rank?"上榜 · API市场":manual?"官网快照":"待核验")}<div class="fixture-detail">${manual?"API市场概率排序；不是七维模型正式冻结记录，不计入历史收益或自动模拟。":"仅赛程预览；未产生赔率、方向预测或模拟投入。"}${audit}${source}</div></details>`;
+  return `<details class="fixture compact schedule-preview ${rank?"ranked":""}" data-match="${safeName(issueKey(row))}">${compactSummary(row,Boolean(rank),choices,rank?"":manual?"未上榜":"待核验",table,badge)}<div class="fixture-detail">${manual?"API市场概率排序；不是七维模型正式冻结记录，不计入历史收益或自动模拟。":"仅赛程预览；未产生赔率、方向预测或模拟投入。"}${audit}${source}</div></details>`;
 }
 function renderSaleList(){
   const keys=new Set(homeRanking().map(issueKey));
