@@ -192,3 +192,14 @@ body #goalsList .compact .matchbody > strong,
   #saleList .home-odds-part {column-gap:5px}
   #saleList .home-row-odds {font-size:11.5px}
 }
+
+/* Factual schedule preview: match number and kickoff must never overlap. */
+body #saleList .schedule-preview > summary {grid-template-columns:72px minmax(0,1fr) 76px;gap:8px}
+body #saleList .schedule-preview .clockcode {display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;min-width:0;font-size:11px;line-height:1.4}
+body #saleList .schedule-preview .clockcode b {display:block;font-size:13px;line-height:1.5}
+body #saleList .schedule-preview .resultmark {font-size:12px;white-space:normal;text-align:right}
+@media(max-width:540px){
+ body #saleList .schedule-preview > summary {grid-template-columns:60px minmax(0,1fr) 64px;gap:6px;padding-inline:5px}
+ body #saleList .schedule-preview .clockcode {font-size:10px}
+ body #saleList .schedule-preview .clockcode b {font-size:12px}
+}

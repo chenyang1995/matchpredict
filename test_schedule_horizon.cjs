@@ -42,7 +42,7 @@ test('existing exact 3d search routes to authorized public statistics site only'
 });
 test('six real source-crosschecked 26th facts are display-only, deduplicated and expire at kickoff',()=>{
  const vm=require('node:vm'),s=fs.readFileSync('app.js','utf8');
- let now=Date.parse('2026-12-24T17:30:00+08:00');
+ let now=Date.parse('2026-12-24T17:35:00+08:00');
  const meta={research_epoch:'V150-2026-12-24',epoch_started_at:'2026-12-24T14:56:00+08:00'};
  const el={saleCount:{},saleList:{querySelectorAll:()=>[]}};
  const context={HomeVisual:{...home,beijingDay:(t=now)=>home.beijingDay(t)},Date:class extends Date{static now(){return now}},board:{...meta,published_schedule:[]},
@@ -55,7 +55,7 @@ test('six real source-crosschecked 26th facts are display-only, deduplicated and
  assert.deepEqual(Array.from(rows,r=>r.match_no),['周六002','周六005','周六006','周六007','周六016','周六017']);
  assert.equal(rows.every(r=>r.issue_date==='2026-12-26'&&!r.official_match_id&&!r.odds&&!r.pick&&!r.sale_verified&&!r.forecast_version),true);
  assert.equal(rows.filter(r=>r.kickoff.startsWith('2026-12-27')).length,2);
- context.renderSaleList();assert.equal(context.activeDay,'2026-12-26');assert.match(el.saleCount.innerHTML,/6 场/);assert.match(el.saleList.innerHTML,/竞彩编号来自用户提供的公开页面截图，未核验在售/);
+ context.renderSaleList();assert.equal(context.activeDay,'2026-12-26');assert.match(el.saleCount.innerHTML,/6 场/);assert.match(el.saleList.innerHTML,/竞彩编号来自用户提供的公开页面截图；12月24日17:34核验API赛前胜平负报价覆盖，未核验体彩在售及对应SP/);assert.match(el.saleList.innerHTML,/API报价覆盖已核验/);assert.match(el.saleList.innerHTML,/schedule-preview/);
  context.board.published_schedule=[{...rows[0],...meta,schedule_status:'published',official_match_id:'synthetic-real-id',schedule_observed_at:'2026-12-24T17:20:00+08:00',source:'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=had&channel=c'}];
  assert.equal(context.currentPublishedSchedule().length,6);
  assert.equal(context.currentPublishedSchedule()[0].official_match_id,'synthetic-real-id');

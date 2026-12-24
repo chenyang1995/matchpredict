@@ -292,7 +292,7 @@ function currentPublishedSchedule(now=Date.now()){
     ["周六017","2026-12-27 04:00","纽卡斯尔","曼城"]
   ].map(([match_no,kickoff,home,away])=>({match_no,kickoff,home,away,league:"英超",issue_date:"2026-12-26",
     schedule_status:"manual_public_schedule",source:"https://www.premierleague.com/en/matches/premier-league/2026-27",
-    secondary_source:"https://www.premierleague.com/en/news/4713230",number_source:"用户提供的公开竞彩页面截图",prepared_at:preparedAt})):[];
+    secondary_source:"https://www.premierleague.com/en/news/4713230",number_source:"用户提供的公开竞彩页面截图",prepared_at:preparedAt,api_coverage_checked_at:now>=epochTime("2026-12-24T17:34:00+08:00")?"2026-12-24T17:34:00+08:00":null})):[];
 
   const same=(a,b)=>issueKey(a)===issueKey(b)||(a.kickoff===b.kickoff&&a.home===b.home&&a.away===b.away);
   // Hide after kick-off, or when the independently verified true source takes precedence.
@@ -301,9 +301,9 @@ function currentPublishedSchedule(now=Date.now()){
 }
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
-  const label=manual?"英超赛程已核对 · 竞彩在售未核验":"官方赛程已公布 · 在售未核验";
-  const source=manual?' <p>英超官方赛程核对：<a href="https://www.premierleague.com/en/matches/premier-league/2026-27" rel="noreferrer">赛程</a>、<a href="https://www.premierleague.com/en/news/4713230" rel="noreferrer">公告</a>；竞彩编号来自用户提供的公开页面截图，未核验在售。整理时间 '+safeName(row.prepared_at)+'。</p>':'';
-  return `<details class="fixture" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>'+label+'</span>','待核验')}<div class="fixture-detail">仅赛程预览；未产生赔率、方向预测或模拟投入。${source}</div></details>`;
+  const label=manual?(row.api_coverage_checked_at?"API报价覆盖已核验":"英超赛程已核对"):"官方赛程已公布 · 在售未核验";
+  const source=manual?' <p>英超官方赛程核对：<a href="https://www.premierleague.com/en/matches/premier-league/2026-27" rel="noreferrer">赛程</a>、<a href="https://www.premierleague.com/en/news/4713230" rel="noreferrer">公告</a>；竞彩编号来自用户提供的公开页面截图；12月24日17:34核验API赛前胜平负报价覆盖，未核验体彩在售及对应SP。整理时间 '+safeName(row.prepared_at)+'。</p>':'';
+  return `<details class="fixture schedule-preview" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>'+label+'</span>',manual?"SP待核验":"待核验")}<div class="fixture-detail">仅赛程预览；未产生赔率、方向预测或模拟投入。${source}</div></details>`;
 }
 function renderSaleList(){
   const keys=new Set(homeRanking().map(issueKey));
@@ -370,7 +370,8 @@ function updateHeroStatus(){
   const label=document.getElementById("heroSourceStatus");
   if(!label)return;
   const status=document.getElementById("sourceStatus")?.textContent;
-  label.textContent=status==="正常"?"数据状态正常":status&&status!=="—"?"数据源 "+status:"数据待更新";
+  const coverage=activeDay==="2026-12-26"&&currentPublishedSchedule().some(r=>r.schedule_status==="manual_public_schedule"&&r.api_coverage_checked_at);
+  label.textContent=status==="正常"?"数据状态正常":coverage?"API覆盖已核验 · 体彩SP待核验":status&&status!=="—"?"数据源 "+status:"数据待更新";
   label.parentElement.classList.toggle("healthy",status==="正常");
 }
 
