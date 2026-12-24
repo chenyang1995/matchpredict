@@ -56,13 +56,17 @@ def score_markets(lh, la, rho, line, correction, outcome=None):
     mass = sum(total)
     top_scores = sorted(score_weights, key=lambda cell: cell[2], reverse=True)[:3]
     both_no_draw = sum(p for h,a,p in score_weights if h and a and h!=a)/mass
+    source = "legacy-direction-conditioned-dc" if outcome is not None else "legacy-unconditioned-dc"
+    expected = ([round(expected_home/mass,2),round(expected_away/mass,2)]
+                if outcome is not None else [round(lh,2),round(la,2)])
     return dict(both_no_draw=round(100*both_no_draw,1),scores=[[h, a, round(p * 100 / mass, 1)] for h, a, p in top_scores],
                 totals=percentages(total), low=round(sum(total[:3])*100/sum(total),1),
                 span=span, span_pct=round(sum(total[span:span+2])*100/sum(total),1),
                 line=line, handicap=percentages(margins) if line is not None else [],
                 ties=[round(p*100/sum(total),1) for p in ties],
-                expected=([round(expected_home/sum(total),2),round(expected_away/sum(total),2)]
-                          if outcome is not None else [round(lh,2),round(la,2)]))
+                expected=expected, direction_expected=expected, score_expected=expected,
+                direction_source="legacy-direction-model", expected_source=source,
+                handicap_source=source, score_total_source=source, score_model_status="legacy")
 
 
 def form_signal(home, away):

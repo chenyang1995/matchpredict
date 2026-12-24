@@ -9,7 +9,8 @@ from collections import defaultdict
 from math import isfinite,prod
 from itertools import combinations
 CST=timezone(timedelta(hours=8))
-VERSION="north-paper-combo-v2"
+from official_results import EPOCH,EPOCH_START,active_epoch
+VERSION="north-paper-combo-v3-V150"
 UNIT=100.
 MIN_MATCHES=1000
 MAX_CURRENT_AGE=timedelta(minutes=75)
@@ -39,10 +40,10 @@ def name(m,k):
     return LABELS[k] if m=="handicap" else (str(k)+"球" if m=="goals" and k!="7+" else k+"球" if m=="goals" else k)
 def team_key(v):return "".join(v.casefold().split())
 def leg_candidates(row,p,board_at,now,options,model_fn):
-    if not isinstance(row,dict) or not isinstance(p,dict):return [],"no_lock"
+    if not isinstance(row,dict) or not isinstance(p,dict) or not active_epoch(p):return [],"no_lock"
     if row.get("status")!="selling" or p.get("id")!=row.get("id") or p.get("issue")!=row.get("issue") or p.get("date")!=row.get("date"):return [],"not_selling_or_identity"
     cutoff=when(row.get("cutoff"));captured=when(p.get("captured_at"))
-    if cutoff is None or captured is None or cutoff!=when(p.get("cutoff")) or cutoff-now<MIN_CUTOFF or captured>=cutoff or captured>board_at:return [],"timing"
+    if cutoff is None or captured is None or captured<when(EPOCH_START) or cutoff!=when(p.get("cutoff")) or cutoff-now<MIN_CUTOFF or captured>=cutoff or captured>board_at:return [],"timing"
     if board_at-captured<MIN_SNAPSHOT_GAP:return [],"need_second_sp_snapshot"
     if now-captured>MAX_MODEL_AGE:return [],"old_model"
     line=row.get("line")
@@ -65,6 +66,8 @@ def leg_candidates(row,p,board_at,now,options,model_fn):
         opts=options[m]
         locked=(p.get("markets")or{}).get(m,{})
         current=(row.get("markets")or{}).get(m,{})
+        observed=when(current.get("observed_at"));locked_at=when(locked.get("sp_observed_at"))
+        if observed is None or locked_at is None or not when(EPOCH_START)<=locked_at<=captured<=observed<=board_at<=now or cutoff<=observed or now-observed>MAX_CURRENT_AGE:continue
         if locked.get("kind")!="dc20_market80" or current.get("status")!="selling" or current.get("winning") or current.get("draw_sp"):continue
         old=shares(locked.get("ref_sp"),opts);cur=shares(current.get("ref_sp"),opts)
         if old is None or cur is None:continue
@@ -111,19 +114,19 @@ def leg_candidates(row,p,board_at,now,options,model_fn):
             stress=sum((blend[k]+newq[k])/2*sp[k]*.90 for k in selected)/n
             out.append({"fixture_id":row["id"],"day":row["date"],"issue":row["issue"],
               "home":row["home"],"away":row["away"],"no":row.get("no"),"cutoff":row["cutoff"],
-              "captured_at":captured.isoformat(),"snapshot_at":board_at.isoformat(),"market":m,
+              "captured_at":captured.isoformat(),"snapshot_at":observed.isoformat(),"market":m,
               "market_name":NAMES[m],"lineup_status":"已核实" if lr else "未核实·市场观察", "route":route,"route_reason":reason,"line":line if m=="handicap" else None,
               "selections":selected,"selection_labels":[name(m,k)for k in selected],"width":n,
-              "current_sp":[sp[k]for k in selected],"model_coverage":sum(blend[k]for k in selected),
+              "current_sp":[sp[k]for k in selected],"preclose_sp":{k:current.get("preclose_sp",{}).get(k) for k in selected},"model_coverage":sum(blend[k]for k in selected),
               "market_coverage":sum(newq[k]for k in selected),"market_move_pp":round(drift*100,2),
               "scenario_factor":g,"stress_factor":stress})
     return out,("eligible_observation" if out else reasons[0] if reasons else "incomplete_market")
 def report(board,history,now,options,model_fn,audit=None):
-    result={"version":VERSION,"at":now.isoformat(),"state":"research_only","minimum_matches":MIN_MATCHES,
+    result={"research_epoch":EPOCH,"epoch_started_at":EPOCH_START,"version":VERSION,"at":now.isoformat(),"state":"research_only","minimum_matches":MIN_MATCHES,
             "validated_matches":max((int(v.get("independent_fixtures",0))for v in (audit or {}).values()),default=0),"audit":audit or {},"stake":UNIT,"groups":[],"independent_observations":[],"rejections":{},
             "reason":"未取得1000场真实独立赛前记录，暂不作正式推荐"}
     at=when(board.get("updated_at"))
-    if board.get("has_errors") is not False or at is None or at>now or now-at>MAX_CURRENT_AGE:
+    if not active_epoch(board) or not active_epoch(history) or board.get("has_errors") is not False or at is None or at>now or now-at>MAX_CURRENT_AGE:
         result.update(state="stale",reason="北单数据或即时SP未确认实时同步，暂停组合筛选");return result
     fixtures=history.get("fixtures",{});preds=history.get("predictions",{})
     groups=defaultdict(list);reject=defaultdict(int)

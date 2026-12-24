@@ -2,6 +2,8 @@
 from collections import defaultdict
 from datetime import date
 from math import isfinite
+from sale_fresh import forecast_ready, valid_lock, lock_meta, strict_time, QUOTE_MAX_AGE
+from research_epoch import META
 
 MARKETS = ("had", "hhad", "ttg", "crs")
 LABELS = ("主胜","平","客胜")
@@ -109,14 +111,15 @@ def capture(board, history, now):
     recs = []
     for item in board.get("goal_fixtures", []):
         match = rows.get(key(item), {})
-        if item.get("started") or match.get("started") or item["kickoff"] <= now.strftime("%Y-%m-%d %H:%M"):
+        if not forecast_ready(match,now) or item.get("started") or match.get("started") or item["kickoff"] <= now.strftime("%Y-%m-%d %H:%M"):
             continue
         if match.get("result") or match.get("void") or item.get("void"):
             continue
         legs = selection(item,match)
+        legs={m:l for m,l in legs.items() if str(l.get("official_match_id"))==match["official_match_id"] and strict_time(l.get("at")) and strict_time(l["at"])<=now and now-strict_time(l["at"])<=QUOTE_MAX_AGE}
         for leg in legs.values():
-            leg["at"]=now.isoformat()
-        recs.append(dict(kickoff=item["kickoff"], match_no=item["match_no"],
+            leg.update(lock_meta(match,now))
+        recs.append(dict(lock_meta(match,now),kickoff=item["kickoff"], match_no=item["match_no"],
                          home=item["home"],away=item["away"],listed=key(item) in featured,markets=legs))
         for scope in ("open","listed"):
             if scope == "listed" and key(item) not in featured:
@@ -125,7 +128,7 @@ def capture(board, history, now):
                 legs = {m:leg for m,leg in legs.items() if m == "hhad"}
             identity = (scope,key(item))
             if identity not in known:
-                record = dict(scope=scope,kickoff=item["kickoff"],match_no=item["match_no"],
+                record = dict(lock_meta(match,now),scope=scope,kickoff=item["kickoff"],match_no=item["match_no"],
                     home=item["home"],away=item["away"],day=issue_day(item),markets={},at=now.isoformat())
                 known[identity] = record
                 snap.append(record)
@@ -154,7 +157,7 @@ def capture(board, history, now):
 def result_index(history):
     out = {}
     for row in history.get("draws", []):
-        if not row.get("kickoff") or not row.get("match_no"):
+        if not valid_lock(row) or row.get("official_confirmation") is not True or not row.get("kickoff") or not row.get("match_no"):
             continue
         if row.get("void"):
             out[key(row)] = "void"
@@ -247,6 +250,7 @@ def summarize(history, now):
     # Merge imported legs once per match, preferring the original live lock.
     unique={}
     for r in sorted(history.get("mixed_replay",[]),key=lambda r:bool(r.get("imported"))):
+        if r.get("imported") or not valid_lock(r):continue
         row=unique.setdefault((r["scope"],key(r)),dict(r,markets={}))
         for name,leg in r["markets"].items():
             row["markets"].setdefault(name,leg)
@@ -260,31 +264,12 @@ def summarize(history, now):
                 days[row["day"]].append(row)
         rows = [r for games in days.values() for r in games]
         entries = []
-        for width in (1,2,3):
-            stats = defaultdict(counters)
-            daily = defaultdict(list)
-            for day in sorted(days):
-                batch = defaultdict(counters)
-                apply_day(days[day],outcomes,width,batch)
-                for k,values in batch.items():
-                    add(stats[k],values)
-                    if values[1]:
-                        daily[k].append(round(STAKE*(values[3]-values[1]),2))
-            for (size,mask), (count,done,hit,gross) in sorted(stats.items()):
-                if not count:
-                    continue
-                gross = round(gross * STAKE, 2)
-                cost = done * STAKE
-                net = round(gross-cost,2)
-                entries.append(dict(size=size,markets=[m for i,m in enumerate(MARKETS) if mask & (1<<i)],
-                                    width=width,count=count,done=done,hit=hit,cost=cost,gross=gross,
-                                    **risk(daily[(size,mask)]),net=net,roi=round(net/cost*100,2) if cost else None))
-        report[scope] = dict(accounts=historical_accounts(history,scope),fixtures=len(rows),priced=sum(bool(r["markets"]) for r in rows),entries=entries)
+        report[scope] = dict(accounts={},fixtures=len(rows),priced=sum(bool(r["markets"]) for r in rows),entries=entries)
     for t in ticket_report(history,now):
         report[t["scope"]].setdefault("selected",[]).append(t)
     report["draw_audit"]=draw_audit(history,now)
-    report["reference"]=direction_reference(history,now)
-    report["long_term"]=long_term(history)
+    report["reference"]={}
+    report["long_term"]={}
     for scope in ("open","listed"):
         alerts=[r for r in history.get("mixed_replay",[]) if r["scope"]==scope and r.get("warn")]
         report[scope]["routes"]={(m or "missing"):sum(r.get("switches",{}).get("single",{}).get("autoAlt",{}).get("market")==m for r in alerts)
@@ -317,6 +302,7 @@ def recommendations(fixtures, trio=False):
                             continue
                         next_best[state]=(score*probability,legs+[{
                             "match_no":row["match_no"],"kickoff":row["kickoff"],"home":row["home"],"away":row["away"],
+                            **{k:leg.get(k) for k in ("research_epoch","epoch_started_at","official_match_id","sale_verified","quote_at","sale_source_at","forecast_at","forecast_version","forecast_revision","locked_at","cutoff")},
                             "market":market,"line":leg["line"],"picks":leg["picks"][:n_picks],
                             "prob":leg["prob"][:n_picks],"prices":leg["prices"],"labels":leg.get("labels")
                         }])
@@ -333,15 +319,16 @@ def lock_recommendations(board, history, now):
     known = {(row.get("scope","open"),row.get("strategy","best"),row["day"],row["size"],row["width"]) for row in locked}
     for scope in ("open","listed"):
         rows=[r for r in board.get("mixed_fixtures",[]) if (scope=="open" or r["listed"])
-              and r["kickoff"]>now.strftime("%Y-%m-%d %H:%M")]
+              and valid_lock(r) and strict_time(r["cutoff"])>now]
         for strategy in ("best","trio"):
             for row in recommendations(rows, strategy=="trio"):
                 identity = (scope,strategy,row["day"],row["size"],row["width"])
                 if identity not in known:
-                    locked.append(dict(row,scope=scope,strategy=strategy,at=now.isoformat()))
+                    if not all(valid_lock(l) and strict_time(l["cutoff"])>now for l in row["legs"]):continue
+                    locked.append(dict(row,**META,locked_at=now.isoformat(),cutoff=min(l["cutoff"] for l in row["legs"]),scope=scope,strategy=strategy,at=now.isoformat()))
                     known.add(identity)
     board["mixed_recommendations"] = [r for r in locked if all(
-        leg["kickoff"] > now.strftime("%Y-%m-%d %H:%M") for leg in r["legs"])]
+        valid_lock(leg) and strict_time(leg["cutoff"])>now for leg in r["legs"])]
 
 
 def recommended_rates(history, now):
@@ -383,6 +370,7 @@ def ticket_report(history, now):
         if not 0 <= (now.date()-date.fromisoformat(day)).days < 15:
             continue
         legs=ticket["legs"]
+        if not all(valid_lock(l) for l in legs) or ticket.get("research_epoch")!=META["research_epoch"]:continue
         scores=[outcomes.get(key(leg)) for leg in legs]
         if "void" in scores or any(ticket["at"][:16].replace("T"," ")>=leg["kickoff"] for leg in legs):
             continue

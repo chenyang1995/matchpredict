@@ -21,15 +21,15 @@
    for(const [ver,m]of Object.entries(data?.models||{})){
      for(const [kind,v]of Object.entries(m||{})){
        const name=ver==="legacy-dc"?"旧DC":ver.startsWith("pacecal")?"PaceCal-DC":ver;
-       rows.push(`<div class="paper-combo-leg"><b>${esc(name)} · ${esc(kind)}</b><span>${esc(v.hits)}/${esc(v.settled)}${v.pending?" · 待 "+esc(v.pending):""}</span></div>`);
+       rows.push(`<div class="paper-combo-leg"><b>${esc(name)} · ${esc(kind)}</b><span>命中观察 ${esc(v.hits)}/${esc(v.settled)}${Number.isInteger(v.unique_fixtures)?" · 独立场次 "+esc(v.unique_fixtures):""}${v.pending?" · 待 "+esc(v.pending):""}</span></div>`);
      }
    }
    const paired=Object.entries(data?.paired||{}).map(([kind,v])=>`<p class="game-note">${esc(kind)} 同场 ${esc(v.n)}：旧 ${esc(v.old_hits)} · 新 ${esc(v.new_hits)}</p>`).join("");
-   return (rows.length?rows.join(""):'<p class="game-note">新模型暂无真实已结算数据</p>')+paired+'<p class="game-note">旧模型与新模型分开统计，不补造历史预测。</p>';
+   return (rows.length?rows.join(""):'<p class="game-note">新模型暂无真实已结算数据</p>')+paired+'<p class="game-note">各模型观察记录和独立场次分开统计，同场不能相加；不补造历史预测。</p>';
  }
  if(typeof module!=="undefined"&&module.exports){module.exports={markup,scoreMarkup};return;}
  root.ComboAudit={
-   jc:(board)=>{const s=document.getElementById("scoreModelStatBody");if(s)s.innerHTML=scoreMarkup(board?.score_model_stats);const a=board?.paper_combo?.audit;for(const [id,finance]of [["jcComboStatBody",false],["jcComboAuditBody",true]]){const el=document.getElementById(id);if(el)el.innerHTML=markup(a,"jc",finance)}},
-   north:(board)=>{const a=board?.paper_filter?.audit;for(const [id,finance]of [["bdComboStatBody",false],["bdComboAuditBody",true]]){const el=document.getElementById(id);if(el)el.innerHTML=markup(a,"beidan",finance)}}
+   jc:(board)=>{if(board?.research_epoch!=="V150-2026-12-24"||Date.parse(board.epoch_started_at)!==Date.parse("2026-12-24T14:56:00+08:00"))board={};const s=document.getElementById("scoreModelStatBody");if(s)s.innerHTML=scoreMarkup(board?.score_model_stats);const a=board?.paper_combo?.audit;for(const [id,finance]of [["jcComboStatBody",false],["jcComboAuditBody",true]]){const el=document.getElementById(id);if(el)el.innerHTML=markup(a,"jc",finance)}},
+   north:(board)=>{if(board?.research_epoch!=="V150-2026-12-24"||Date.parse(board.epoch_started_at)!==Date.parse("2026-12-24T14:56:00+08:00"))board={};const a=board?.paper_filter?.audit;for(const [id,finance]of [["bdComboStatBody",false],["bdComboAuditBody",true]]){const el=document.getElementById(id);if(el)el.innerHTML=markup(a,"beidan",finance)}}
  };
 })(typeof globalThis!=="undefined"?globalThis:this);

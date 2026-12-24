@@ -21,6 +21,8 @@ import research_refresh
 import pacecal_runtime
 import score_model_stats
 import goals
+from research_epoch import EPOCH, EPOCH_AT, META, START, require_epoch, epoch_docs_ok, atomic_json
+from sale_fresh import fresh_sale, forecast_ready, strict_time, lock_meta, valid_lock, verified_open_rows
 import math
 import os
 import re
@@ -139,14 +141,12 @@ def load(name, default):
 
 def save(name, obj):
     DATA.mkdir(exist_ok=True)
-    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_json(DATA / name, obj)
 
 
 def http_get(url, headers=None, timeout=25):
     req = urllib.request.Request(url, headers=headers or {"User-Agent": "MatchPredict/1.0"})
     ctx = None
-    if os.environ.get("INSECURE_SSL") == "1" and not headers:
-        ctx = ssl._create_unverified_context()
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=ctx) as res:
             body = res.read()
@@ -208,7 +208,7 @@ def parse_lottery(html):
             "away": title_in("wh-6"),
             "handicap": attr("rq"),
             "cutoff": attr("t"),
-            "kickoff": (kick.group(1).strip() if kick else attr("t")),
+            "kickoff": (kick.group(1).strip() if kick else ""),
             "single": single,
             "odds": {
                 "home": num(home_odds), "draw": num(draw_odds), "away": num(away_odds),
@@ -234,12 +234,12 @@ def fetch_lottery(force=False):
     fresh = False
     if fetched and not force:
         try:
-            then = datetime.fromisoformat(fetched)
-            fresh = (now_cst() - then).total_seconds() < LOTTERY_TTL and cache.get("matches")
+            then = strict_time(fetched)
+            fresh = bool(then and 0 <= (now_cst() - then).total_seconds() < LOTTERY_TTL and cache.get("matches"))
         except ValueError:
             fresh = False
     if fresh:
-        return cache["matches"], {"ok": True, "message": f"使用 {fetched} 缓存的开售名单", "count": len(cache["matches"]), "cached": True}
+        return cache["matches"], {"ok": True, "message": f"使用 {fetched} 缓存的开售名单", "count": len(cache["matches"]), "cached": True, "fetched_at": fetched}
     status, _headers, body = http_get(LOTTERY_URL, headers={
         "User-Agent": "Mozilla/5.0",
         "Accept-Language": "zh-CN,zh;q=0.9",
@@ -247,16 +247,17 @@ def fetch_lottery(force=False):
     })
     if status != 200:
         if cache.get("matches"):
-            return cache["matches"], {"ok": False, "message": f"体彩页 HTTP {status}，沿用上一轮名单", "count": len(cache["matches"]), "cached": True}
+            return cache["matches"], {"ok": False, "message": f"体彩页 HTTP {status}，沿用上一轮名单", "count": len(cache["matches"]), "cached": True, "fetched_at": fetched}
         return [], {"ok": False, "message": f"体彩页 HTTP {status}", "count": 0, "cached": False}
     text = body.decode("utf-8", "replace")
     if any(flag in text[:4000] for flag in ("验证码", "访问过于频繁", "安全验证")):
         if cache.get("matches"):
-            return cache["matches"], {"ok": False, "message": "体彩页出现验证，沿用上一轮名单", "count": len(cache["matches"]), "cached": True}
+            return cache["matches"], {"ok": False, "message": "体彩页出现验证，沿用上一轮名单", "count": len(cache["matches"]), "cached": True, "fetched_at": fetched}
         return [], {"ok": False, "message": "体彩页出现验证，已停止", "count": 0, "cached": False}
     matches = parse_lottery(text)
-    save("lottery_cache.json", {"fetched_at": iso(now_cst()), "matches": matches})
-    return matches, {"ok": True, "message": f"读取开售名单 {len(matches)} 场", "count": len(matches), "cached": False}
+    fetched_at=iso(now_cst())
+    save("lottery_cache.json", {"fetched_at": fetched_at, "matches": matches})
+    return matches, {"ok": True, "message": f"读取开售名单 {len(matches)} 场", "count": len(matches), "cached": False, "fetched_at":fetched_at}
 
 
 # One runner, one subscription. Keep a separate reserve for final scores.
@@ -340,18 +341,11 @@ def fetch_book_odds(fixture_id, key):
 
 
 def kickoff_at(match):
-    try:
-        return datetime.strptime(match.get("kickoff") or "", "%Y-%m-%d %H:%M").replace(tzinfo=CST)
-    except ValueError:
-        return None
-
+    return strict_time(match.get("kickoff"))
 
 def match_started(match, now=None):
-    kick = kickoff_at(match)
-    if not kick:
-        return False
-    return kick <= (now or now_cst())
-
+    kick=kickoff_at(match)
+    return not kick or kick<=(now or now_cst())
 
 def still_on_board(match, now=None):
     """Keep a match through kickoff so the page can mark 已开赛. Drop it after full time."""
@@ -1398,56 +1392,39 @@ def fmt_move(current, base):
     return (current - base) / base
 
 
-def move_label(target_key, state):
-    if not state or not state.get("current"):
-        return "暂无盘口对比", False
-    if (state.get("opening") or {}).get("ts") == (state.get("current") or {}).get("ts"):
-        return "刚记下初盘", False
-    current = state["current"].get(target_key)
-    opening = (state.get("opening") or {}).get(target_key)
-    previous = (state.get("previous") or {}).get(target_key)
-    parts = []
-    danger = False
-    open_move = fmt_move(current, opening)
-    hour_move = fmt_move(current, previous)
-    if open_move is not None:
-        parts.append(f"较初盘 {open_move * 100:+.1f}%")
-        if open_move > 0.08:
-            danger = True
-    if hour_move is not None and state.get("previous") and state["previous"].get("ts") != state["current"].get("ts"):
-        parts.append(f"近1小时 {hour_move * 100:+.1f}%")
-        if hour_move > 0.05:
-            danger = True
-    if not parts:
-        return "正常", False
-    if danger:
-        parts.append("高危升水")
-    elif open_move is not None and -0.08 <= open_move <= -0.03:
-        parts.append("方向确认")
-    else:
-        parts.append("正常")
-    return " · ".join(parts), danger
+def move_label(target_key,state):
+    if not isinstance(state,dict):return "稳定性未核实",False
+    c,o,p=(state.get(k) or {} for k in ("current","opening","previous"))
+    ct,ot,pt=(strict_time(x.get("ts")) for x in (c,o,p))
+    if ct is None:return "稳定性未核实",False
+    def price_ok(x):
+        return type(x.get(target_key)) in (int,float) and math.isfinite(x[target_key]) and x[target_key]>1
+    if not price_ok(c):return "稳定性未核实",False
+    opened=bool(ot and ot<ct and price_ok(o))
+    recent=bool(pt and pt<ct and ct-pt<=timedelta(hours=1) and price_ok(p))
+    a=fmt_move(c[target_key],o[target_key]) if opened else None
+    b=fmt_move(c[target_key],p[target_key]) if recent else None
+    danger=bool((a is not None and a>.08) or (b is not None and b>.05))
+    detail=" · ".join(([f"较首次 {a*100:+.1f}%"] if a is not None else [])+([f"近{round((ct-pt).total_seconds()/60)}分钟 {b*100:+.1f}%"] if b is not None else []))
+    tag="高危升水" if danger else "稳定已核实" if opened and recent else "稳定性未核实"
+    return tag+(" · "+detail if detail else ""),danger
 
 
 def remember(history, track, row):
+    if track=="parlays":
+        legs=row.get("legs") or []
+        if not legs or not all(valid_lock(x) for x in legs) or len({x["official_match_id"] for x in legs})!=len(legs):return
+        row={**row,**META,"locked_at":max(x["locked_at"] for x in legs),"cutoff":min(x["cutoff"] for x in legs)}
+    elif not valid_lock(row):return
     bucket = history.setdefault(track, [])
-    if any(item.get("id") == row["id"] for item in bucket):
-        return
+    if any(item.get("id") == row["id"] for item in bucket):return
+    if track in ("primary","secondary") and any(r.get("official_match_id")==row.get("official_match_id") for name in ("primary","secondary") for r in history.get(name,[])):return
     bucket.append(row)
 
-
-def remember_day(history, row):
-    bucket = history.setdefault("listed", [])
-    for item in bucket:
-        if item.get("id") != row["id"]:
-            continue
-        if item.get("settled") or item.get("result"):
-            return
-        for key in ("date", "track", "match_no", "home", "away", "kickoff", "pick", "dual", "confidence", "single_rate", "api_fixture_id"):
-            if key in row:
-                item[key] = row[key]
-        return
-    bucket.append(row)
+def remember_day(history,row):
+    if not valid_lock(row):return
+    bucket=history.setdefault("listed",[])
+    if not any(x.get("official_match_id")==row.get("official_match_id") for x in bucket):bucket.append(row)
 
 
 def batch_stats(rows, size=10, hit_key="hit"):
@@ -1500,26 +1477,14 @@ def result_label(home_goals, away_goals):
 
 
 def record_sale(history, rows, day):
-    """Keep the first available pre-match pick once per fixture, across dates."""
-    records = history.setdefault("sale", [])
-    known = {str(r["api_fixture_id"]) for r in records}
+    records=history.setdefault("sale",[])
+    known={str(r.get("official_match_id")) for r in records}
     for row in rows:
-        fid = row.get("api_fixture_id")
-        dual = row.get("dual") or row.get("pick") or []
-        single = row.get("single_pick") or row.get("pick") or []
-        if not fid or str(fid) in known or not single or len(dual) != 2:
-            continue
-        if row.get("started") or not row.get("kickoff"):
-            continue
-        date = row.get("date") or day
-        if date > row["kickoff"][:10]:
-            continue
-        record = {k: row.get(k) for k in ("api_fixture_id", "match_no", "home", "away", "kickoff")}
-        record.update(date=date, single=single[0], dual=dual)
-        if row.get("result") in comparison.LABELS:
-            record.update(result=row["result"], score=row.get("score"), settled_at=row["kickoff"])
-        records.append(record)
-        known.add(str(fid))
+        now=now_cst();meta=lock_meta(row,now)
+        fid=row.get("api_fixture_id");dual=row.get("dual") or row.get("pick") or [];single=row.get("single_pick") or row.get("pick") or []
+        if not meta or not fid or not single or len(dual)!=2 or str(meta["official_match_id"]) in known:continue
+        records.append({**meta,"date":row.get("date") or day,"single":single[0],"dual":dual,"odds":dict(row["odds"]),"points":dict(row.get("points") or {}),"single_allowed":row.get("single") is True,"combo_allowed":row.get("combo_allowed") is True})
+        known.add(str(meta["official_match_id"]))
 
 
 def recover_missing(history, key, now):
@@ -1560,17 +1525,14 @@ def recover_missing(history, key, now):
         print("Draw recovery skipped",day,type(exc).__name__)
 
 
-def record_draws(history, rows):
-    """Results have their own archive, including games without a forecast."""
-    draws = history.setdefault("draws", [])
-    by_key = {(r["kickoff"], r["match_no"]): r for r in draws}
+def record_draws(history,rows):
+    draws=history.setdefault("draws",[])
+    known={r.get("official_match_id") for r in draws}
     for row in rows:
-        key = row["kickoff"], row["match_no"]
-        if key not in by_key:
-            by_key[key] = {k: row.get(k) for k in ("kickoff", "match_no", "league", "home", "away", "api_fixture_id")}
-            draws.append(by_key[key])
-        elif row.get("api_fixture_id") and not by_key[key].get("result"):
-            by_key[key]["api_fixture_id"] = row["api_fixture_id"]
+        meta=lock_meta(row,now_cst())
+        if not meta or not meta.get("api_fixture_id") or not row.get("pick") or meta["official_match_id"] in known:continue
+        draws.append({**meta,"league":row.get("league"),"odds":dict(row["odds"]),"odds_at":meta["quote_at"]})
+        known.add(meta["official_match_id"])
 
 
 def capture_slip_prices(history, board, now):
@@ -1582,7 +1544,7 @@ def capture_slip_prices(history, board, now):
     for group in ("board", "primary", "secondary", "goal_fixtures"):
         for row in board.get(group) or []:
             record = draws.get(identity(row))
-            if not record or record.get("result") or record.get("void") or row.get("started"):
+            if not record or record.get("result") or record.get("void") or not forecast_ready(row,now):
                 continue
             if not kickoff_at(row) or match_started(row, now):
                 continue
@@ -1591,10 +1553,10 @@ def capture_slip_prices(history, board, now):
             if row.get("odds") and not record.get("odds"):
                 record["odds"] = dict(row["odds"])
                 record["handicap"] = row.get("handicap")
-                record["odds_at"] = now.isoformat()
+                record["odds_at"] = row["quote_at"]
             for code, pool in (row.get("lottery_pools") or {}).items():
                 if pool.get("combo") and pool.get("prices"):
-                    record.setdefault("lottery_pools", {}).setdefault(code, dict(pool, at=now.isoformat()))
+                    record.setdefault("lottery_pools", {}).setdefault(code, dict(pool, at=pool.get("at")))
 
 
 def update_health(board, old, count, sources):
@@ -1615,119 +1577,91 @@ def update_health(board, old, count, sources):
 
 
 def settle(history, ledger, key):
-    if "draws" not in history:
-        record_draws(history, [r for r in history.get("search", []) if r.get("kickoff") and r.get("match_no")])
-    draw_pending = [r for r in history.get("draws", []) if r.get("api_fixture_id")
-                    and not r.get("result") and not r.get("void") and match_started(r)]
-    pending_ids = [str(r["api_fixture_id"]) for r in draw_pending]
-    halves = {}
-    for track in ("primary", "secondary", "listed"):
+    # API-Football score/status alone is not official lottery settlement evidence.
+    # Read only explicit authorized, immutable external official result records.
+    from official_results import load_jc_results, confirmed_jc, provenance
+    now=now_cst()
+    records=load_jc_results(now)
+    if not records:return 0
+    anchors={}
+    for track in ("draws","sale","primary","secondary","listed","comparison","comparison_revisions","search"):
         for row in history.get(track) or []:
-            if not row.get("settled") and row.get("api_fixture_id"):
-                pending_ids.append(str(row["api_fixture_id"]))
-    sale_pending = [r for r in history.get("sale", []) if not r.get("result") and not r.get("void")]
-    pending_ids.extend(str(r["api_fixture_id"]) for r in sale_pending if match_started(r))
-    paired = [p for p in history.get("comparison", []) if not p.get("result") and not p.get("void")]
-    pending_ids.extend(str(p["api_fixture_id"]) for p in paired)
+            if row.get("api_fixture_id") and all(row.get(k) for k in ("match_no","home","away","kickoff")):
+                fid=str(row["api_fixture_id"])
+                anchors.setdefault(fid,[]).append(row)
+    def resolve(row):
+        result=confirmed_jc(row,records,now)
+        if result:return result
+        # Older paper legs may have a stable fixture and exact official match label,
+        # but no kickoff. Recover identity only from an exact stored fixture record.
+        fid=str(row.get("api_fixture_id",""))
+        candidates=[]
+        for anchor in anchors.get(fid,[]):
+            if row.get("match_no")!=anchor.get("match_no"):continue
+            label=f"{anchor['home']} VS {anchor['away']}"
+            if row.get("label") and row["label"]!=label:continue
+            if any(row.get(k) and row[k]!=anchor.get(k) for k in ("home","away","kickoff","cutoff","official_issue","issue")):continue
+            if not (row.get("label")==label or (row.get("home")==anchor["home"] and row.get("away")==anchor["away"])):continue
+            match=confirmed_jc(anchor,records,now)
+            if match and match not in candidates:candidates.append(match)
+        return candidates[0] if len(candidates)==1 else None
+    verified=set()
+    def apply(row,r,track):
+        row.update(provenance(r))
+        verified.add(r["api_fixture_id"])
+        if r["status"]=="void":
+            row.update(void=True,settled=True,hit=None,hit_dual=None)
+            return
+        row.update(result=r["result"],score=r["score"],half=r.get("half"),settled=True)
+        if track=="sale":
+            row.update(hit=r["result"]==(row.get("single") or (row.get("pick") or [None])[0]),hit_dual=r["result"] in (row.get("dual") or []))
+        elif track in ("primary","secondary","listed"):
+            row.update(hit=r["result"] in (row.get("pick") or []),hit_dual=r["result"] in (row.get("dual") or row.get("pick") or []))
+    for track in ("draws","sale","comparison","comparison_revisions","primary","secondary","listed"):
+        for row in history.get(track) or []:
+            if row.get("settled") or row.get("result") or row.get("void"):continue
+            r=resolve(row)
+            if r:apply(row,r,track)
     for order in ledger.get("orders") or []:
-        if order.get("status") == "待结算":
-            for leg in order.get("legs") or []:
-                if leg.get("api_fixture_id"):
-                    pending_ids.append(str(leg["api_fixture_id"]))
-    for ticket in history.get("parlays", []):
-        if not ticket.get("settled"):
-            pending_ids.extend(str(fid) for fid in ticket.get("api_fixture_ids", []) if fid)
-    pending_ids = list(dict.fromkeys(pending_ids))
-    finished = {}
-    regular = {}
-    scores = {}
-    if key and pending_ids:
-        for offset in range(0, len(pending_ids), 20):
-            chunk = "-".join(pending_ids[offset:offset + 20])
-            payload = api_get(f"/fixtures?ids={chunk}", key, settlement=True)
-            if payload.get("_status", 200) != 200 or payload.get("errors"):
-                raise ValueError(f"HTTP {payload.get('_status')} {payload.get('errors')}")
-            for fixture in payload.get("response") or []:
-                short = ((fixture.get("fixture") or {}).get("status") or {}).get("short")
-                goals = fixture.get("goals") or {}
-                fid = str(fixture["fixture"]["id"])
-                if short in ("CANC", "ABD", "AWD", "WO"):
-                    regular[fid] = "void"
-                if short in ("FT", "AET", "PEN"):
-                    ft = goals if short == "FT" else (fixture.get("score") or {}).get("fulltime") or {}
-                    if ft.get("home") is not None and ft.get("away") is not None:
-                        half = (fixture.get("score") or {}).get("halftime") or {}
-                        if half.get("home") is not None and half.get("away") is not None:
-                            halves[fid] = f"{half['home']}:{half['away']}"
-                        scores[fid] = f"{ft['home']}:{ft['away']}"
-                        regular[fid] = result_label(ft["home"], ft["away"])
-                        finished[fid] = (ft["home"], ft["away"])
-    stamp = iso(now_cst())
-    for record in draw_pending:
-        fid = str(record["api_fixture_id"])
-        if regular.get(fid) == "void":
-            record.update(void=True,settled_at=stamp)
-        elif fid in scores:
-            record.update(result=regular[fid], score=scores[fid], half=halves.get(fid), settled_at=stamp)
-    for record in sale_pending:
-        fid = str(record["api_fixture_id"])
-        if regular.get(fid) == "void":
-            record.update(void=True,settled_at=stamp)
-        elif fid in scores:
-            record.update(result=regular[fid], score=scores[fid], settled_at=stamp, settled=True,
-                          hit=regular[fid] == (record.get("single") or (record.get("pick") or [None])[0]), hit_dual=regular[fid] in (record.get("dual") or []))
-    for pair in paired:
-        result = regular.get(str(pair["api_fixture_id"]))
-        if result == "void":
-            pair["void"] = True
-        elif result:
-            pair["result"] = result
-    for track in ("primary", "secondary", "listed"):
-        for row in history.get(track) or []:
-            if row.get("settled"):
-                continue
-            if regular.get(str(row.get("api_fixture_id"))) == "void":
-                row.update(void=True, settled=True, hit=None, hit_dual=None)
-                continue
-            score = finished.get(str(row.get("api_fixture_id")))
-            if not score:
-                continue
-            label = result_label(*score)
-            row["settled"] = True
-            row["score"] = f"{score[0]}:{score[1]}"
-            row["result"] = label
-            row["hit"] = label in (row.get("pick") or [])
-            row["hit_dual"] = label in (row.get("dual") or row.get("pick") or [])
-    for order in ledger.get("orders") or []:
-        if order.get("status") != "待结算":
-            continue
-        legs = order.get("legs") or []
-        if not legs or any(str(leg.get("api_fixture_id")) not in regular for leg in legs):
-            continue
-        for leg in legs:
-            fid = str(leg["api_fixture_id"])
-            leg.update(result=regular[fid],score=scores.get(fid,""))
-        payout = match_analysis.payout(order)
-        if payout is None:
-            continue
-        order["status"] = "退回" if all(l["result"]=="void" for l in legs) else ("中奖" if payout else "未中")
-        order["payout"] = payout
-        order["profit"] = round(order["payout"] - order["stake"], 2)
-        ledger["balance"] = round(ledger.get("balance", 0) + order["payout"], 2)
-        ledger["payout"] = round(ledger.get("payout", 0) + order["payout"], 2)
-    for track in ("primary", "secondary", "parlays"):
-        for row in history.get(track) or []:
-            if track == "parlays" and not row.get("settled"):
-                ids = [str(item) for item in row.get("api_fixture_ids") or []]
-                if ids and any(regular.get(item)=="void" for item in ids):
-                    row.update(void=True,settled=True,hit=None)
-                elif ids and all(item in finished for item in ids):
-                    row["settled"] = True
-                    row["hit"] = all(result_label(*finished[item]) in pick for item, pick in zip(ids, row.get("picks") or []))
-    return len(regular)
+        if order.get("status")!="待结算":continue
+        legs=order.get("legs") or []
+        if not legs or not all(valid_lock(l) for l in legs):continue
+        found=[resolve(leg) for leg in legs]
+        if not legs or not all(found):continue
+        # Work with a copy so malformed payout does not partially mutate pending legs.
+        candidate=dict(order,legs=[dict(leg,**provenance(r),result="void" if r["status"]=="void" else r["result"],score=r.get("score") or "") for leg,r in zip(legs,found)])
+        payout=match_analysis.payout(candidate)
+        if payout is None:continue
+        order.update(candidate)
+        order["status"]="退回" if all(l["result"]=="void" for l in order["legs"]) else "中奖" if payout else "未中"
+        order["payout"]=payout
+        order["profit"]=round(payout-order["stake"],2)
+        ledger["balance"]=round(ledger.get("balance",0)+payout,2)
+        ledger["payout"]=round(ledger.get("payout",0)+payout,2)
+        verified.update(r["api_fixture_id"] for r in found)
+    for row in history.get("parlays") or []:
+        if row.get("settled"):continue
+        ids=row.get("api_fixture_ids") or [];legs=row.get("legs") or [];picks=row.get("picks") or []
+        if not ids or not len(ids)==len(legs)==len(picks) or not all(valid_lock(l) for l in legs):continue
+        found=[resolve(dict(leg,api_fixture_id=fid)) for fid,leg in zip(ids,legs)]
+        if not all(found):continue
+        row["official_confirmation"]=True
+        row["official_results"]=[provenance(r)|{"api_fixture_id":r["api_fixture_id"]} for r in found]
+        row["settled"]=True
+        if any(r["status"]=="void" for r in found):row.update(void=True,hit=None)
+        else:row["hit"]=all(r["result"] in pick for r,pick in zip(found,picks))
+        verified.update(r["api_fixture_id"] for r in found)
+    return len(verified)
 
 
 def place_order(ledger, order):
+    legs=order.get("legs") or []
+    if not legs or any(not valid_lock(leg) for leg in legs) or len({leg["official_match_id"] for leg in legs})!=len(legs):return
+    if len(legs)==1 and legs[0].get("single") is not True:return
+    if len(legs)>1 and not all(leg.get("combo_allowed") is True for leg in legs):return
+    order={**order,**META,"locked_at":max(leg["locked_at"] for leg in legs),"cutoff":min(leg["cutoff"] for leg in legs)}
+    def signature(o):return sorted((x.get("official_match_id",""),tuple(sorted(x.get("pick") or []))) for x in o.get("legs",[]))
+    if any(signature(x)==signature(order) for x in ledger.get("orders",[])):return
     if any(item.get("id") == order["id"] for item in ledger.get("orders") or []):
         return
     stake = STAKE * math.prod(len(l["pick"]) for l in order["legs"])
@@ -1744,9 +1678,10 @@ def place_order(ledger, order):
 
 
 def leg_from(match):
-    return {
+    return {**lock_meta(match,now_cst()),"single":match.get("single") is True,"combo_allowed":match.get("combo_allowed") is True,
         "match_no": match["match_no"],
         "label": f"{match['home']} VS {match['away']}",
+        "home": match["home"], "away":match["away"], "kickoff":match.get("kickoff"), "cutoff":match.get("cutoff"),
         "api_fixture_id": match.get("api_fixture_id"),
         "pick": match["pick"],
         "odds": match["odds"],
@@ -1771,8 +1706,10 @@ def backfill_dual_hits(history):
 
 
 def history_public(history, ledger):
+    history={**history,**{k:[r for r in history.get(k,[]) if valid_lock(r) and (not r.get("settled") or r.get("official_confirmation") is True)] for k in ("primary","secondary","listed")}}
+    ledger={**ledger,"orders":[r for r in ledger.get("orders",[]) if r.get("research_epoch")==META["research_epoch"] and all(valid_lock(l) for l in r.get("legs",[]))]}
     backfill_dual_hits(history)
-    parlay_rows = history.get("parlays") or []
+    parlay_rows = [r for r in history.get("parlays",[]) if r.get("research_epoch")==META["research_epoch"] and r.get("legs") and all(valid_lock(l) for l in r["legs"]) and (not r.get("settled") or r.get("official_confirmation") is True)]
     parlay_settled = [row for row in parlay_rows if row.get("settled") and not row.get("void")]
     return {
         "history": {
@@ -1790,7 +1727,7 @@ def history_public(history, ledger):
             "recent": list(reversed((history.get("primary") or []) + (history.get("secondary") or [])))[:30],
         },
         "ledger": {
-            "initial": ledger.get("initial", 1000),
+            **META, "initial": ledger.get("initial", 1000),
             "balance": round(ledger.get("balance", 1000), 2),
             "invested": round(ledger.get("invested", 0), 2),
             "payout": round(ledger.get("payout", 0), 2),
@@ -1829,15 +1766,13 @@ def settle_only():
     DATA.mkdir(exist_ok=True)
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
-    result_repair.apply(history, load("result_repairs.json", []), iso(now_cst()))
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
     board_doc = load("board.json", {})
-    if not key:
-        raise SystemExit("未配置 API_FOOTBALL_KEY，不能结算完场")
+    require_epoch(history,ledger,board_doc)
     previous = dict(board_doc)
     try:
         count = settle(history, ledger, key)
-        source = {"ok": True}
+        source = {"ok": bool(count), "message": "已核验官方赛果" if count else "等待官方赛果核验"}
     except (ValueError, OSError) as exc:
         count = 0
         source = {"ok": False, "message": str(exc)}
@@ -1849,7 +1784,6 @@ def settle_only():
     update_health(board_doc, previous, count, {**board_doc.get("sources", {}), "results": source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
-    mixed_replay.lock_recommendations(board_doc,history,now_cst())
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
     board_doc["score_replay"] = score_replay.report(history, now_cst())
     board_doc["score_model_stats"]=score_model_stats.compute(history)
@@ -1862,10 +1796,12 @@ def settle_only():
     board_doc["paper_combo"] = paper_combo.report(board_doc,now_cst(),audit=research_audit)
     board_doc["api_prediction_check"] = api_predictions.report(history)
     validation.monitor(board_doc,history,_api,now_cst())
-    save("board.json", board_doc)
     update_daily_poster(history, board_doc)
+    snapshot=iso(now_cst())
+    for doc in (history,ledger,board_doc):doc.update(META,snapshot_id=snapshot)
     save("history.json", history)
     save("ledger.json", ledger)
+    save("board.json", board_doc)
     recent = published["history"]["recent"]
     pending = sum(1 for row in recent if not row.get("settled"))
     print(f"settle-only pending_recent={pending} beijing={board_doc['beijing_now']}")
@@ -1880,9 +1816,12 @@ def main():
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
     force_lottery = os.environ.get("REFRESH_LOTTERY", "").lower() in ("1", "true", "yes")
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
-    result_repair.apply(history, load("result_repairs.json", []), iso(now_cst()))
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
     previous_board = load("board.json", {})
+    require_epoch(history,ledger,previous_board)
+    if now_cst()<START or os.environ.get("MATCHPREDICT_PUBLIC_DATA_AUTHORIZED")!="true":
+        print("V150: 未授权公开数据采集或未到研究周期，停止扫描，不产生新记录。")
+        return
     odds_state = load("odds_state.json", {})
     geo_cache = load("geo_cache.json", {})
     table_cache = {}
@@ -1896,15 +1835,14 @@ def main():
         cached = load("lottery_cache.json", {}).get("matches") or []
         lottery = cached
         sources["lottery"] = {"ok": False, "message": f"体彩名单读取失败：{exc}", "count": len(cached), "cached": bool(cached)}
-    pools = goals.fetch_pools(http_get, use_system_certs=True)
-    lottery = goals.merge(lottery,pools)
-    pool = upcoming(lottery)
+    raw_pools = goals.fetch_pools(http_get, use_system_certs=True)
+    pool,pools=verified_open_rows(lottery,raw_pools,sources["lottery"],now_cst())
+    if not pool:sources["lottery"]={**sources["lottery"],"active_verified":0,"message":str(sources["lottery"].get("message",""))+" · 无可验证当前官方在售报价"}
+    lottery=pool
     fixtures = []
     api_errors = []
-    if key:
-        today = now_cst().date()
+    if key and pool:
         dates = {(match.get("kickoff") or "")[:10] for match in pool if len(match.get("kickoff") or "") >= 10}
-        dates.update((today + timedelta(days=offset)).isoformat() for offset in range(4))
         dates = sorted(dates)
         try:
             fixtures, api_errors = fetch_fixtures(key, dates)
@@ -1997,11 +1935,16 @@ def main():
                         lineup = "未公布"
             except Exception as exc:
                 injury_note = f"动态数据不完整：{exc}"[:80]
-        odds_key = match["fixture_id"] or match["match_no"]
+        if not fresh_sale(match,now_cst()):continue
+        odds_key = f"{match['official_match_id']}|{match['kickoff']}|{match['match_no']}"
         previous_state = odds_state.get(odds_key) or {}
-        current_odds = {"home": match["odds"]["home"], "draw": match["odds"]["draw"], "away": match["odds"]["away"], "ts": iso(now_cst())}
-        opening = previous_state.get("opening") or current_odds
-        previous = previous_state.get("current") or current_odds
+        current_odds = {"home": match["odds"]["home"], "draw": match["odds"]["draw"], "away": match["odds"]["away"], "ts": match["quote_at"]}
+        def older(q):
+            t=strict_time((q or {}).get("ts"));ct=strict_time(current_odds["ts"])
+            return q if t and ct and START<=t<ct else current_odds
+        opening=older(previous_state.get("opening"))
+        previous=older(previous_state.get("current"))
+
         state = {"opening": opening, "previous": previous, "current": current_odds}
         odds_state[odds_key] = state
         odds_prev = None
@@ -2039,7 +1982,7 @@ def main():
     if key and fixtures:
         comparison.capture([r for r,*_ in prepared if r.get("single_pick")],history,fixtures,
                            now_cst(),lambda path: api_get(path,key),now_cst)
-    locks = {p["api_fixture_id"]:p for p in history.get("comparison",[]) if not p.get("void") and not p.get("result")}
+    locks = {p["api_fixture_id"]:p for p in (history.get("comparison",[])+history.get("comparison_revisions",[])) if not p.get("void") and not p.get("result")}
     # Optional PRIVATE observer refresh only after explicit lawful-data authorization.
     # Does not overwrite existing seven-dimensional capture or ranking.
     private_refresh = os.environ.get("MATCHPREDICT_PRIVATE_RESEARCH_AUTHORIZED")=="true"
@@ -2057,17 +2000,13 @@ def main():
          lam_h,lam_a,rated,context_rest,weather,lineup,lineup_confirmed,state,odds_prev) in prepared:
         api_fixture_id, injury_note, book_odds = match["api_fixture_id"], match["injury"], match["book_odds"]
         model_points,market_points = match["model_points"],match["market_points"]
-        signals = comparison.production(match,locks.get(api_fixture_id),(prematch or {}).get("profiles"))
+        signals = comparison.production(match,locks.get(api_fixture_id),(prematch or {}).get("profiles"),now_cst())
         # Separate fresh research probabilities, built only from coherent current inputs.
         # Without a verified profile or a refresh authorization, changed-input candidates are withheld.
-        loader=None
-        if private_refresh and key and fixture and api_fixture_id and match.get("model_points"):
-            def loader(f=fixture,r=match):
-                kick=research_refresh.dt((f.get("fixture") or {}).get("date"))
-                return comparison.collect(f,r,get_research_profile,kick) if kick else None
-        fresh_research=research_refresh.refresh(match,locks.get(api_fixture_id),now_cst(),comparison.forecast,loader)
-        if fresh_research.get("available"):
-            fresh_research["analysis"]=match.get("analysis") or {}
+        # Current forecast uses the actual versioned capture, not a stale lock paired to new prices.
+        fresh_research={"available":False,"reason":"等待当前资料完整重算"}
+        if signals:
+            fresh_research={"available":True,"forecast_at":signals["at"],"profile_at":signals["at"],"input_revision":signals.get("research_input_revision"),"points":to_points(signals["new"]),"analysis":signals.get("analysis") or match.get("analysis") or {}, "profile_confirmed":all(p.get("confirmed") for p in signals.get("profiles",[]))}
         blended = signals.get("new")
         shown = to_points(blended) if blended else {"主胜":0,"平":0,"客胜":0}
         ranked = rank_triple(blended)[:2] if blended else []
@@ -2114,7 +2053,7 @@ def main():
             context += elo_note
             context += f"首发：{'已确认' if lineup_confirmed else '未公布'}。伤停按门将、后卫、中场、前锋分开计。"
         strength = min(40, round(single_rate * 0.55))
-        grade = max(0, min(100, strength + (15 if agree else 0) + (0 if _danger else 10) + motive_adj + (4 if lineup_confirmed else 0) + form_adj))
+        grade = max(0, min(100, strength + (15 if agree else 0) + (10 if move_text.startswith("稳定已核实") and not _danger else 0) + motive_adj + (4 if lineup_confirmed else 0) + form_adj))
         confidence = grade
         reasons = []
         if not fixture:
@@ -2131,7 +2070,7 @@ def main():
             reasons.append(f"综合分 {grade}，未到 50")
         if weather.get("harsh"):
             reasons.append(f"天气偏不利（{weather.get('label')}），已下调两边进球率")
-        qualified = bool(blended) and agree and not _danger and grade >= 50
+        qualified = bool(blended) and agree and not _danger and grade >= 50 and fresh_sale(match,now_cst()) and signals.get("version")==150
         if model_points and market_points and single_name:
             direction = (
                 f"七维主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"
@@ -2153,6 +2092,8 @@ def main():
         )
         scored.append({
             **{k: match[k] for k in ("match_no", "league", "home", "away", "handicap", "cutoff", "kickoff", "single", "odds")},
+            **META,**{k:match.get(k) for k in ("sale_verified","quote_at","sale_source_at","official_match_id","combo_allowed")},
+            "forecast_at": signals.get("at"), "forecast_version":signals.get("version"), "forecast_revision":signals.get("research_input_revision"),
             "_needs": match["_needs"],
             "paper_observation": fresh_research,
             "seven": {k:signals[k] for k in ("tags","missing","gap","performance","at") if k in signals},
@@ -2172,7 +2113,7 @@ def main():
             "move": move_text,
             "odds_prev": odds_prev,
             "book_odds": book_odds,
-            "danger": False,
+            "danger": _danger,
             "low_price": False,
             "agree": agree,
             "model_points": model_points,
@@ -2184,7 +2125,7 @@ def main():
             "secondary_ok": False,
         })
 
-        if model and prematch:
+        if model and prematch and signals:
             if blended:
                 markets = match_analysis.score_markets(lam_h,lam_a,rated["rho"],match.get("handicap"),tau,outcome=blended)
             scored[-1]["analysis"] = match_analysis.diagnostic(markets,scored[-1],prematch.get("form_signal"),
@@ -2204,7 +2145,8 @@ def main():
     elif key:
         sources["weather"] = {"ok": False, "message": "没有可用的球场坐标或预报"}
 
-    qualified_rows = sorted([item for item in scored if item["qualified"] and not item.get("started")], key=lambda item: -item["confidence"])
+    scored=[r for r in scored if fresh_sale(r,now_cst())]
+    qualified_rows = sorted([item for item in scored if item["qualified"] and forecast_ready(item,now_cst())], key=lambda item: -item["confidence"])
     primary = qualified_rows[:4]
     secondary = qualified_rows[4:10]
     chosen = {item["match_no"] for item in primary + secondary}
@@ -2218,10 +2160,11 @@ def main():
             item["why_out"] = "上榜最多 10 场，分数靠后"
         board.append(item)
 
-    carried = carry_started(previous_board, {item.get("match_no") for item in scored})
+    carried = {"primary": [] if not scored else [], "secondary": [], "board": []}
 
     def public(item, extra=""):
         return {
+            **META,**{k:item.get(k) for k in ("sale_verified","quote_at","sale_source_at","official_match_id","combo_allowed","forecast_at","forecast_version","forecast_revision","danger")},
             "match_no": item["match_no"], "league": item["league"], "home": item["home"], "away": item["away"],
             "kickoff": item["kickoff"], "cutoff": item["cutoff"], "handicap": item["handicap"],
             "points": item["points"], "pick": item["pick"], "single_pick": item.get("single_pick") or [],
@@ -2269,7 +2212,7 @@ def main():
         return groups[:6]
 
     def combo(size):
-        source = primary + [item for item in secondary if item["match_no"] not in {row["match_no"] for row in primary}]
+        source = [item for item in primary+secondary if item.get("combo_allowed") is True and forecast_ready(item,now_cst())]
         if len(source) < size:
             return None
         legs = source[:size]
@@ -2285,18 +2228,14 @@ def main():
             "legs": [public(leg) for leg in legs],
         }
 
-    singles = [public(item) for item in scored if item["single"]]
+    singles = [public(item) for item in scored if item["single"] and forecast_ready(item,now_cst())]
     record_day = now_cst().strftime("%Y-%m-%d")
-    if "draws" not in history:
-        record_draws(history, [r for r in history.get("search", []) if r.get("kickoff") and r.get("match_no")])
     record_draws(history, scored)
-    recover_missing(history, key, now_cst())
-    match_analysis.record(history, scored, now_cst())
+    match_analysis.record(history, [r for r in scored if forecast_ready(r,now_cst())], now_cst())
     record_sale(history, [r for r in scored if not match_started(r)], record_day)
     for item in primary:
-        if item.get("started"):
-            continue
-        remember(history, "primary", {
+        if not forecast_ready(item,now_cst()):continue
+        remember(history, "primary", {**lock_meta(item,now_cst()),
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
             "date": now_cst().strftime("%Y-%m-%d"),
             "track": "主推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
@@ -2306,7 +2245,7 @@ def main():
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
-        remember_day(history, {
+        remember_day(history, {**lock_meta(item,now_cst()),
             "id": f"{record_day}-{item['match_no']}",
             "date": record_day,
             "track": "主推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
@@ -2325,9 +2264,8 @@ def main():
             "legs": [leg_from(placed)],
         })
     for item in secondary:
-        if item.get("started"):
-            continue
-        remember(history, "secondary", {
+        if not forecast_ready(item,now_cst()):continue
+        remember(history, "secondary", {**lock_meta(item,now_cst()),
             "id": f"{item['kickoff'][:10]}-{item['match_no']}",
             "date": now_cst().strftime("%Y-%m-%d"),
             "track": "副推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
@@ -2337,7 +2275,7 @@ def main():
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
-        remember_day(history, {
+        remember_day(history, {**lock_meta(item,now_cst()),
             "id": f"{record_day}-{item['match_no']}",
             "date": record_day,
             "track": "副推", "match_no": item["match_no"], "home": item["home"], "away": item["away"],
@@ -2347,7 +2285,7 @@ def main():
             "api_fixture_id": item.get("api_fixture_id"),
             "settled": False, "hit": None, "score": "",
         })
-    listed_now = [item for item in primary + secondary if not item.get("started")]
+    listed_now = [item for item in primary + secondary if item.get("combo_allowed") is True and forecast_ready(item,now_cst())]
     listed_now = sorted(listed_now, key=lambda item: -(item.get("confidence") or 0))
     for size, kind in ((2, "2串1"), (3, "3串1"), (4, "4串1")):
         for legs in combo_groups(listed_now, size):
@@ -2365,12 +2303,12 @@ def main():
                 "kind": kind,
                 "api_fixture_ids": [leg.get("api_fixture_id") for leg in ordered],
                 "picks": [ticket_picks[legs.index(leg)] for leg in ordered],
-                "legs": [{"match_no": leg["match_no"], "home": leg["home"], "away": leg["away"], "kickoff": leg["kickoff"], "pick": ticket_picks[legs.index(leg)]} for leg in ordered],
+                "legs": [{**lock_meta(leg,now_cst()),"match_no": leg["match_no"], "home": leg["home"], "away": leg["away"], "kickoff": leg["kickoff"], "pick": ticket_picks[legs.index(leg)]} for leg in ordered],
                 "settled": False, "hit": None,
             })
     two = combo(2)
-    if two and len(primary) >= 2:
-        legs = primary[:2]
+    if two and len(listed_now) >= 2:
+        legs = listed_now[:2]
         singles_only = []
         for leg in legs:
             copied = dict(leg)
@@ -2393,17 +2331,18 @@ def main():
             "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(placed['pick'])}",
             "legs": [leg_from(placed)],
         })
-    result_source = {"ok": True}
+    result_source = {"ok": False,"message":"等待官方赛果核验"}
     if key:
         try:
-            settle(history, ledger, key)
+            verified=settle(history, ledger, key)
+            result_source={"ok": bool(verified),"message":"已核验官方赛果" if verified else "等待官方赛果核验"}
         except Exception as exc:
             result_source = {"ok": False, "message": str(exc)}
             print("settlement incomplete", type(exc).__name__)
 
     published = history_public(history, ledger)
     board_doc = {
-        "scan_number": previous_board.get("scan_number", 0) + 1,
+        **META, "scan_number": previous_board.get("scan_number", 0) + 1,
         "ok": True,
         "updated_at": iso(now_cst()),
         "beijing_now": now_cst().strftime("%Y-%m-%d %H:%M"),
@@ -2420,15 +2359,10 @@ def main():
         **published,
         "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
     }
-    if not lottery and previous_board and not sources["lottery"].get("ok"):
-        # A clean runner has no local lottery fallback. Keep the published fixtures
-        # while still updating completed games.
-        for field in ("primary", "secondary", "board", "singles", "combos",
-                      "on_sale_count", "listed_count", "sale_dates"):
-            if field in previous_board:
-                board_doc[field] = previous_board[field]
     if lottery:
         goals.publish(board_doc,pools)
+        current_forecasts={mixed_replay.key(r):r for group in ("primary","secondary","board") for r in board_doc[group] if forecast_ready(r,now_cst())}
+        board_doc["goal_fixtures"]=[{**g,**lock_meta(current_forecasts[mixed_replay.key(g)],now_cst()),"odds":current_forecasts[mixed_replay.key(g)]["odds"]} for g in board_doc.get("goal_fixtures",[]) if mixed_replay.key(g) in current_forecasts]
         if not sources["lottery"].get("cached"):
             current = {mixed_replay.key(r): r for group in ("primary", "secondary", "board")
                        for r in board_doc[group] if not r.get("started") and not match_started(r)}
@@ -2446,19 +2380,10 @@ def main():
             mixed_replay.capture(board_doc,history,now_cst())
             validation.lock_markets(history,board_doc,now_cst())
             score_replay.lock(history, board_doc, pools, now_cst())
-        # Retain the last pre-match quote for display only after a feed outage.
-        # Never use this fallback to create a new bet or override a successful feed.
-        saved={mixed_replay.key(r):r for r in history.get("mixed_replay",[]) if r["scope"]=="open"}
-        for item in board_doc.get("goal_fixtures",[]):
-            for market,offer in saved.get(mixed_replay.key(item),{}).get("offers",{}).items():
-                if market not in pools:
-                    item.setdefault("lottery_pools",{}).setdefault(market,dict(offer,snapshot=True))
-    elif previous_board.get("goal_fixtures"):
-        board_doc["goal_fixtures"] = previous_board["goal_fixtures"]
     update_health(board_doc, previous_board, len(scored), {**sources, "results": result_source})
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
-    mixed_replay.lock_recommendations(board_doc,history,now_cst())
+    if lottery: mixed_replay.lock_recommendations(board_doc,history,now_cst())
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
     board_doc["score_replay"] = score_replay.report(history, now_cst())
     board_doc["score_model_stats"]=score_model_stats.compute(history)
@@ -2472,16 +2397,18 @@ def main():
     # Shadow comparison only: no values feed into ranking, selection or the ledger.
     shadow = {"attempted": 0, "captured": 0, "eligible": 0}
     if key and sources["lottery"].get("ok") and not sources["lottery"].get("cached"):
-        shadow = api_predictions.capture(history, scored, api_get, key, now_cst,
+        shadow = api_predictions.capture(history, [r for r in scored if forecast_ready(r,now_cst())], api_get, key, now_cst,
             can_request=lambda: not _api["limited"] and _api["spent"] < 180
                 and (_api["remaining"] is None or _api["remaining"] > 350))
     board_doc["api_prediction_check"] = {**api_predictions.report(history), **shadow}
     print("API predictions shadow:", shadow)
     validation.monitor(board_doc,history,_api,now_cst())
-    save("board.json", board_doc)
     update_daily_poster(history, board_doc)
+    snapshot=iso(now_cst())
+    for doc in (history,ledger,board_doc):doc.update(META,snapshot_id=snapshot)
     save("history.json", history)
     save("ledger.json", ledger)
+    save("board.json", board_doc)
     save("odds_state.json", odds_state)
     if book:
         book.save()

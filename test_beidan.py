@@ -5,7 +5,8 @@ from xml.etree import ElementTree as ET
 import json, unittest
 import beidan as b
 
-NOW=datetime(2026,12,24,9,22,tzinfo=b.CST)
+NOW=datetime(2026,12,24,16,22,tzinfo=b.CST)
+FINAL=NOW+timedelta(hours=4)
 def source(issue,game,state="销售中",score="",half="",values=None,line=-1,cutoff=None,drawed=False):
     k=b.MARKETS[game];opts=b.OPTIONS[k];cutoff=cutoff or b.stamp(NOW+timedelta(hours=3))
     r=ET.Element("info");ET.SubElement(r,"code").text="0";g=ET.SubElement(r,"gameinfos")
@@ -21,6 +22,12 @@ def source(issue,game,state="销售中",score="",half="",values=None,line=-1,cut
     for i,k in enumerate(opts,1):ET.SubElement(sp,f"sp{i}_v").text=str((values or {}).get(k,3 if not drawed else 0))
     return ET.tostring(r)
 
+def confirmed(fid, market, winning=None, draw_sp=None, status="settled"):
+    issue="26128"; cutoff=b.stamp(NOW+timedelta(hours=3))
+    return {"id":fid,"issue":issue,"cutoff":cutoff,"markets":{market:{"fixture_id":fid,"issue":issue,"market":market,"official_confirmation":True,"source":b.xml_url(issue,next(g for g,m in b.MARKETS.items() if m==market)),"confirmed_at":b.stamp(FINAL),"status":status,"winning":winning,"draw_sp":draw_sp}}}
+def locked(fid, market, picks):
+    return {"id":fid,"market":market,"picks":picks,"issue":"26128","cutoff":b.stamp(NOW+timedelta(hours=3)),"locked_at":b.stamp(NOW),"sp_observed_at":b.stamp(NOW),"preclose_sp":{k:"3.0" for k in picks}}
+
 class TestNorth(unittest.TestCase):
     def test_25_score_buckets_and_handicap(self):
         self.assertEqual(len(b.SCORES),25)
@@ -28,12 +35,12 @@ class TestNorth(unittest.TestCase):
         self.assertEqual(b.result_for("handicap",(3,2),-1),"1")
         self.assertEqual(b.result_for("goals",(5,3),-2),"7+")
     def test_official_sign_requires_result_and_award(self):
-        r=next(iter(b.parse_market(source("26128",200,"已开奖","3:2","1:0",{"1":-3.021934},drawed=True),"26128",200,NOW).values()))
+        r=next(iter(b.parse_market(source("26128",200,"已开奖","3:2","1:0",{"1":-3.021934},drawed=True),"26128",200,FINAL).values()))
         self.assertEqual(r["market"]["status"],"settled");self.assertEqual(r["market"]["draw_sp"],"3.021934")
-        bad=next(iter(b.parse_market(source("26128",200,"已停售","3:2","1:0",{"1":-3},drawed=False),"26128",200,NOW).values()))
+        bad=next(iter(b.parse_market(source("26128",200,"已停售","3:2","1:0",{"1":-3},drawed=False),"26128",200,FINAL).values()))
         self.assertEqual(bad["market"]["status"],"pending")
     def test_exact_all_sp_ones_void(self):
-        r=next(iter(b.parse_market(source("26128",200,"已开奖",values={x:-1 for x in b.OPTIONS["handicap"]},drawed=True),"26128",200,NOW).values()))
+        r=next(iter(b.parse_market(source("26128",200,"已开奖",values={x:-1 for x in b.OPTIONS["handicap"]},drawed=True),"26128",200,FINAL).values()))
         self.assertEqual(r["status"],"void")
     def test_freeze_only_selling_future_and_no_backfill(self):
         sources={g:source("26128",g) for g in b.MARKETS}
@@ -47,15 +54,15 @@ class TestNorth(unittest.TestCase):
         board,h,_=b.update({"26129":expired},["26129"],NOW)
         self.assertEqual(board["prediction_count"],0)
     def test_market_sp_only_after_settlement_paper(self):
-        fixture={"a":{"markets":{"handicap":{"status":"settled","winning":"1","draw_sp":"3.0"}}}}
-        leg=[{"id":"a","market":"handicap","picks":["1"]}]
-        self.assertEqual(b.evaluate(leg,fixture)["return"],195)
-        leg[0]["picks"]=["3","1"]
-        self.assertEqual(b.evaluate(leg,fixture)["return"],97.5)
+        fixture={"a":confirmed("a","handicap","1","3.0")}
+        leg=[locked("a","handicap",["1"])]
+        self.assertEqual(b.evaluate(leg,fixture,FINAL)["return"],195)
+        leg=[locked("a","handicap",["3","1"])]
+        self.assertEqual(b.evaluate(leg,fixture,FINAL)["return"],97.5)
         fixture["a"]["markets"]["handicap"]={"status":"pending","ref_sp":{"1":4}}
-        self.assertIsNone(b.evaluate(leg,fixture))
-        fixture["a"]["markets"]["handicap"]={"status":"void"}
-        self.assertEqual(b.evaluate(leg,fixture)["status"],"void")
+        self.assertIsNone(b.evaluate(leg,fixture,FINAL))
+        fixture["a"]=confirmed("a","handicap",status="void")
+        self.assertEqual(b.evaluate(leg,fixture,FINAL)["status"],"void")
     def test_live_snapshot_isolated_no_fake_history(self):
         h=json.loads((b.DATA/"history.json").read_text());board=json.loads((b.DATA/"board.json").read_text())
         self.assertEqual(board["all_count"],len(h["fixtures"]))
@@ -74,12 +81,11 @@ class TestNorth(unittest.TestCase):
         self.assertEqual(board["prediction_count"],0)
         self.assertEqual(len(h["fixtures"]),1)
     def test_combo_void_is_sp_one_and_all_void_excluded(self):
-        fixtures={"a":{"markets":{"score":{"status":"settled","winning":"1:0","draw_sp":"5"}}},
-                  "b":{"markets":{"score":{"status":"void"}}}}
-        legs=[{"id":"a","market":"score","picks":["1:0"]},{"id":"b","market":"score","picks":["1:0","0:0"]}]
-        self.assertEqual(b.evaluate(legs,fixtures)["return"],325)
-        fixtures["a"]["markets"]["score"]={"status":"void"}
-        self.assertEqual(b.evaluate(legs,fixtures)["status"],"void")
+        fixtures={"a":confirmed("a","score","1:0","5"),"b":confirmed("b","score",status="void")}
+        legs=[locked("a","score",["1:0"]),locked("b","score",["1:0","0:0"])]
+        self.assertEqual(b.evaluate(legs,fixtures,FINAL)["return"],325)
+        fixtures["a"]=confirmed("a","score",status="void")
+        self.assertEqual(b.evaluate(legs,fixtures,FINAL)["status"],"void")
     def test_no_model_when_no_full_market_price(self):
         self.assertIsNone(b.devig({"3":2,"1":3},b.OPTIONS["handicap"]))
     def test_api_budget_limits_reads(self):

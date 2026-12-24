@@ -22,7 +22,8 @@ class MixedReplayTests(unittest.TestCase):
                                     [dict(r,scope="listed") for r in rows[:2]],
                        draws=[dict(r,score=f"{score[0]}:{score[1]}") for r,score in zip(rows,scores) if score])
         report=replay.summarize(history,now)
-        self.assertEqual((report["open"]["fixtures"],report["listed"]["fixtures"]),(4,2))
+        self.assertEqual((report["open"]["fixtures"],report["listed"]["fixtures"]),(0,0))
+        self.assertEqual(report["open"]["entries"],[])
         for scope, games in [("open",rows),("listed",rows[:2])]:
             expected=defaultdict(lambda:[0,0,0,0.])
             for width,size in product((1,2),(1,2,3,4)):
@@ -40,13 +41,15 @@ class MixedReplayTests(unittest.TestCase):
                             for v in factors:
                                 gross*=v
                             slot[3]+=gross
-            entries=report[scope]["entries"]
-            self.assertEqual(len(entries),len(expected))
-            for entry in entries:
-                key=(entry["size"],tuple(entry["markets"]),entry["width"])
-                count,done,hit,gross=expected[key]
-                self.assertEqual([entry["count"],entry["done"],entry["hit"]],[count,done,hit])
-                self.assertAlmostEqual(entry["gross"],round(gross,2),places=2)
+            for width in (1,2):
+                actual=defaultdict(replay.counters)
+                replay.apply_day(games,{replay.key(r):scores[rows.index(r)] for r in games},width,actual)
+                for (size,mask),values in actual.items():
+                    key=(size,tuple(m for i,m in enumerate(replay.MARKETS) if mask&(1<<i)),width)
+                    if key not in expected:continue
+                    count,done,hit,gross=expected[key]
+                    self.assertEqual(values[:3],[count,done,hit])
+                    self.assertAlmostEqual(values[3]*100,gross,places=2)
         recs=list(replay.recommendations(rows))
         self.assertEqual(len(recs),6)
         for rec in recs:
@@ -84,12 +87,11 @@ class MixedReplayTests(unittest.TestCase):
                      at=day+"T12:00",scope="open",markets=dict(had=had))
             history["mixed_replay"].extend([row,row])
             history["draws"].append(dict(row,score="1:0" if i<100 else "0:0"))
-        rows={r["names"]:r for r in replay.long_term(history)["open"]}
-        single=rows[("had1",)]
-        self.assertEqual((single["samples"],single["check"],single["train_roi"],single["check_roi"]),(200,100,60,-100))
-        self.assertEqual(rows[("had2",)]["loss"],100)
-        self.assertEqual(rows[("had1",)*5]["done"],40)
-        self.assertEqual(rows[("had1",)*2]["samples"],200)
+        # Old untimestamped/reconstructed results are no longer evidence.
+        report=replay.summarize(history,datetime.fromisoformat("2026-12-24T18:00:00+08:00"))
+        self.assertEqual(report["long_term"],{})
+        self.assertEqual(replay.result_index(history),{})
+        self.assertEqual(report["open"]["entries"],[])
         row["at"]=row["kickoff"]
         self.assertFalse(replay.long_day([row],{replay.key(row):(1,0)},{}))
 
@@ -102,10 +104,7 @@ class MixedReplayTests(unittest.TestCase):
         h=dict(draws=[draw,draw],sale=[dict(r,single="主胜",dual=["主胜","平"])],mixed_replay=[r,r])
         report=replay.summarize(h,now)
         self.assertEqual(report,replay.summarize(h,now))
-        self.assertEqual([(e["width"],e["cost"],e["gross"]) for e in report["open"]["entries"]],[(2,100,200)])
-        self.assertEqual([v["names"] for v in report["long_term"]["open"]],[("ttg2",)])
-        a=report["open"]["accounts"]
-        self.assertEqual((a["one"]["net"],a["two"]["net"]),(-100,50))
-        self.assertEqual(report["listed"]["accounts"]["count"],0)
-        draw["odds_at"]=r["kickoff"]
-        self.assertEqual(replay.historical_accounts(h,"open")["rows"],[])
+        self.assertEqual(report["open"]["entries"],[])
+        self.assertEqual(report["open"]["fixtures"],0)
+        self.assertEqual(report["long_term"],{})
+        self.assertEqual(report["open"]["accounts"],{})

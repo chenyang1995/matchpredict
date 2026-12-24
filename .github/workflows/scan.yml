@@ -35,6 +35,7 @@ jobs:
       - name: Build board from lottery list and API-Football
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          MATCHPREDICT_PUBLIC_DATA_AUTHORIZED: ${{ vars.MATCHPREDICT_PUBLIC_DATA_AUTHORIZED }}
           REFRESH_LOTTERY: ${{ github.event.inputs.refresh_lottery }}
           SETTLE_ONLY: ${{ github.event.inputs.settle_only || (github.event.schedule == '5,25 * * * *' && 'true') || '' }}
         run: python pipeline.py

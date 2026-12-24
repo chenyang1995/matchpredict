@@ -1,22 +1,27 @@
 import unittest
 import os
+from copy import deepcopy
 from contextlib import ExitStack
 from pathlib import Path
 from datetime import timedelta
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import patch,MagicMock
 import pipeline as p
 import comparison as c
 import validation as v
 import build_search
+from research_epoch import START,META
+from sale_fresh import lock_meta
 
 
 class Tests(unittest.TestCase):
     def setUp(self):
-        self.now=p.now_cst().replace(second=0,microsecond=0)
-        self.row=dict(kickoff=(self.now+timedelta(minutes=55)).strftime("%Y-%m-%d %H:%M"),
+        self.now=START+timedelta(minutes=1)
+        self.row=dict(**META,kickoff=(self.now+timedelta(minutes=55)).strftime("%Y-%m-%d %H:%M"),
                       at=self.now.isoformat(),api_fixture_id=1,home="A",away="B",match_no="周一001",
-                      league="联赛",fixture_id="99",handicap="-1",single=True,cutoff="",odds=dict(
+                      league="联赛",fixture_id="99",handicap="-1",single=True,cutoff=(self.now+timedelta(minutes=50)).isoformat(),
+                      official_match_id="99",sale_verified=True,quote_at=self.now.isoformat(),sale_source_at=self.now.isoformat(),
+                      forecast_version=150,forecast_at=self.now.isoformat(),forecast_revision="synthetic-v150",locked_at=self.now.isoformat(),odds=dict(
                           home=1.5,draw=3.5,away=5,handicap_home=2,handicap_draw=3,handicap_away=4),
                       new=[.52,.3,.18],result="平")
 
@@ -35,8 +40,11 @@ class Tests(unittest.TestCase):
 
     def test_goals(self):
         r=dict(self.row,analysis=dict(line=-1,handicap=[55,20,25]),estimate=dict(span=2,low=49,source="model"))
+        r.pop("result",None)
         b=dict(primary=[r],goal_fixtures=[r])
-        h={"draws":[dict(r,score="3:0")]}
+        result=lock_meta(r,self.now)|dict(score="3:0",result="主胜",settled=True,official_confirmation=True,official_issue="synthetic-issue",
+             result_source="https://www.sporttery.cn/",confirmed_at=(self.now+timedelta(hours=3)).isoformat())
+        h={"draws":[result]}
         v.lock_markets(h,b,self.now)
         r["estimate"]["span"]=0
         v.lock_markets(h,b,self.now)
@@ -47,16 +55,24 @@ class Tests(unittest.TestCase):
 
     def test_main(self):
         r=dict(self.row)
-        for field in ("at","new","result","api_fixture_id"):
-            del r[field]
+        for field in ("at","new","result","api_fixture_id","forecast_version","forecast_at","forecast_revision","locked_at"):
+            r.pop(field,None)
         f={"fixture":{"id":1,"status":{"short":"NS"}},"league":{"id":999},"teams":{"home":{"id":2},"away":{"id":3}}}
         rates=dict(home=dict(attack=0,defense=0),away=dict(attack=0,defense=0),lam_h=1.,lam_a=1.8,rho=-.05,home_adv=.1)
         with ExitStack() as stack:
-            tmp=Path(stack.enter_context(TemporaryDirectory()))
-            stack.enter_context(patch.object(p,"DATA",tmp))
-            stack.enter_context(patch.object(build_search,"OUT",tmp/"match-search.json"))
-            stack.enter_context(patch.dict(os.environ,{"API_FOOTBALL_KEY":"mock","SETTLE_ONLY":""}))
-            for name,value in dict(now_cst=self.now,fetch_lottery=([r],{"ok":True}),fetch_fixtures=([f],[]),
+            # In-memory persistence keeps all actual forecast and pre-sale guard logic active.
+            docs={"history.json":{**META,"primary":[],"secondary":[],"parlays":[]},
+                  "ledger.json":{**META,"initial":1000,"balance":1000,"invested":0,"payout":0,"orders":[]},
+                  "board.json":dict(META)}
+            stack.enter_context(patch.object(p,"DATA",MagicMock()))
+            stack.enter_context(patch.object(p,"load",side_effect=lambda name,default:deepcopy(docs.get(name,default))))
+            stack.enter_context(patch.object(p,"save",side_effect=lambda name,obj:docs.update({name:deepcopy(obj)})))
+            stack.enter_context(patch.object(p,"_save_compact"))
+            stack.enter_context(patch.object(build_search,"atomic_json"))
+            stack.enter_context(patch.dict(os.environ,{"API_FOOTBALL_KEY":"mock","SETTLE_ONLY":"","MATCHPREDICT_PUBLIC_DATA_AUTHORIZED":"true","MATCHPREDICT_OFFICIAL_JC_RESULTS_AUTHORIZED":"false"}))
+            had={**r,"match_id":"99","source_at":self.now.isoformat(),"pool_selling":True,"pool_single":True,"pool_combo":True,"had":{"h":1.5,"d":3.5,"a":5}}
+            stack.enter_context(patch.object(p.goals,"fetch_pools",return_value={"had":[had]}))
+            for name,value in dict(now_cst=self.now,fetch_lottery=([r],{"ok":True,"fetched_at":self.now.isoformat()}),fetch_fixtures=([f],[]),
                 choose_fixture=f,api_get={"response":[]},http_get=(500,{},b""),weather_for=(None,""),
                 league_table=[],prematch_adjust=dict(lam_h=1.,lam_a=1.8),squad_roles={},strength_text="",elo_compare=("",0)).items():
                 stack.enter_context(patch.object(p,name,return_value=value))
@@ -68,7 +84,7 @@ class Tests(unittest.TestCase):
             self.assertNotIn("old_pick",pair)
             self.assertEqual(item["points"],p.to_points(pair["new"]))
             self.assertEqual(item["pick"],p.rank_triple(pair["new"])[:2])
-            self.assertEqual(b["validation"]["live"]["dual"]["pending"],1)
+            self.assertEqual(b["validation"]["live"],{})
             self.assertEqual(item["analysis"]["draw"],item["points"]["平"])
             self.assertFalse(item["qualified"])
             self.assertFalse(p.load("ledger.json",{}).get("orders"))

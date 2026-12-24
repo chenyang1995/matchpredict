@@ -30,7 +30,25 @@ let currentDate="",view="schedule",model="all",simMarket="jc",doc=null,busy=fals
 function labelStrategy(s){return s.replace("handicap", "让球").replace("goals","进球数").replace("score","比分")}
 function isLive(row){return row.status==="selling"&&Date.parse(row.cutoff)>Date.now()}
 function rowsFor(day){return Object.values(doc.history.fixtures||{}).filter(r=>r.date===day).sort((a,b)=>a.cutoff.localeCompare(b.cutoff)||a.no-b.no)}
-function predFor(row){return doc.history.predictions?.[row.id]}
+function validNorthPrediction(row,p){
+ if(!row)return null;
+ const base=Date.parse("2026-12-24T14:56:00+08:00"),capture=Date.parse(p?.captured_at),cut=Date.parse(row?.cutoff);
+ if(!isResearchEpoch(p)||p.id!==row.id||p.issue!==row.issue||p.cutoff!==row.cutoff||!Number.isFinite(capture)||!Number.isFinite(cut)||capture<base||capture>=cut)return null;
+ const markets=Object.fromEntries(Object.entries(p.markets||{}).filter(([k,m])=>{
+   const at=Date.parse(m?.sp_observed_at);
+   return Number.isFinite(at)&&at>=base&&at<=capture&&capture-at<=5*60*1000;
+ }));
+ return Object.keys(markets).length?{...p,markets}:null;
+}
+function predFor(row){return validNorthPrediction(row,doc.history.predictions?.[row.id])}
+function validNorthOrder(h,o){
+ const base=Date.parse("2026-12-24T14:56:00+08:00"),created=Date.parse(o?.created_at);
+ return o?.research_epoch==="V150-2026-12-24"&&Number.isFinite(created)&&created>=base&&Array.isArray(o.legs)&&o.legs.length>0&&
+  new Set(o.legs.map(l=>l.id)).size===o.legs.length&&o.legs.every(l=>{
+    const f=h.fixtures?.[l.id],lock=Date.parse(l.locked_at),at=Date.parse(l.sp_observed_at),cut=Date.parse(l.cutoff);
+    return f&&l.issue===f.issue&&l.cutoff===f.cutoff&&[lock,at,cut].every(Number.isFinite)&&at>=base&&at<=lock&&lock<cut&&lock-at<=5*60*1000;
+  });
+}
 function pickLine(row,market,count){
  const data=predFor(row)?.markets?.[market];if(!data)return "";
  const picks=(market==="goals"&&count===2?(data.pair||data.ranked.slice(0,count)):data.ranked.slice(0,count)).map(x=>`<b>${esc(fmt(market,x))}</b> ${spShow(data,x)}`).join(" · ");
@@ -160,7 +178,7 @@ function renderMatches(selected){
  const visible=searchedRows(selected).filter(r=>isUpcoming(r));
  $("bdListTitle").textContent=view==="schedule"?"未开赛场次与预测":label[view];
  $("bdListCount").textContent=visible.length+" 场"+(visible.length>10?" · 滑动查看更多":"");
- $("bdMatches").innerHTML=visible.length?visible.map(fixture).join(""):empty("暂无在售或待开售场次，已结束场次请看下方赛果。");
+ $("bdMatches").innerHTML=visible.length?visible.map(fixture).join(""):empty("暂无符合条件赛前观察。");
  scrollList($("bdMatches"),visible.length);
 }
 function render(){
@@ -183,12 +201,15 @@ async function activate(){
  if(doc&&Date.now()-loadedAt<60000){if(!root.hidden)requestAnimationFrame(refreshScrollCaps);return}
  if(busy)return;busy=true;
  try{
- const results=await Promise.all(["board","history","ledger"].map(async k=>{const r=await fetch("data/beidan/"+k+".json?v=146&t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("load failed");return r.json()}));
- if(results[0].type!=="beidan"||results[2].type!=="beidan-paper-only")throw Error("source mismatch");
+ const results=await Promise.all(["board","history","ledger"].map(async k=>{const r=await fetch("data/beidan/"+k+".json?v=150&t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("load failed");return r.json()}));
+ if(!results.every(isResearchEpoch)||results[0].type!=="beidan"||results[2].type!=="beidan-paper-only")throw Error("new epoch source mismatch");
  const changed=!doc||doc.board.updated_at!==results[0].updated_at||doc.board.has_errors!==results[0].has_errors;
  let comparison=null;
- try {const cr=await fetch("data/beidan_comparison.json?t="+Date.now(),{cache:"no-store"});if(cr.ok){const c=await cr.json();if(c.type==="comparison-only")comparison=c}}catch{}
- doc={board:results[0],history:results[1],ledger:results[2],comparison};loadedAt=Date.now();if(changed)render();else window.NorthPaperCombo?.render(doc.board,currentDate);
+ try {const cr=await fetch("data/beidan_comparison.json?t="+Date.now(),{cache:"no-store"});if(cr.ok){const c=await cr.json();if(isResearchEpoch(c)&&c.type==="comparison-only")comparison=c}}catch{}
+ const h=results[1],raw=results[2];
+ const predictions=Object.fromEntries(Object.entries(h.predictions||{}).map(([id,p])=>[id,validNorthPrediction(h.fixtures?.[id],p)]).filter(([,p])=>p));
+ const records=(Array.isArray(raw.records)?raw.records:[]).filter(o=>validNorthOrder(h,o));
+ doc={board:results[0],history:{...h,predictions},ledger:{...raw,records,summary:records.length===(raw.records||[]).length?(raw.summary||[]):[]},comparison};loadedAt=Date.now();if(changed)render();else window.NorthPaperCombo?.render(doc.board,currentDate);
  }catch(e){$("bdHealth").textContent="数据待同步";if(!doc)$("bdMatches").innerHTML=empty("北单独立数据库暂未读取成功，竞彩数据不受影响。")}finally{busy=false}
 }
 $("bdSearch").addEventListener("input",()=>{if(doc){const rows=rowsFor(currentDate);renderMatches(rows);results(searchedRows(rows))}});

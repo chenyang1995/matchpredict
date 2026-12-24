@@ -264,7 +264,7 @@ def make_pair(row, profiles, now):
         analysis["draw_alert"]="防平" in test["tags"] or analysis["draw"]>=25
     from research_refresh import inputs as research_inputs
     revision = research_inputs(row)
-    return {**{k: row.get(k) for k in ("api_fixture_id","home","away","kickoff","league","odds","analysis","handicap")},
+    return {**{k: row.get(k) for k in ("api_fixture_id","home","away","kickoff","league","odds","analysis","handicap","match_no","cutoff","quote_at","sale_source_at","official_match_id","sale_verified","research_epoch","epoch_started_at")},
             "research_profile_key":revision["profile_key"], "research_input_revision":revision["input_revision"], "research_lineup_revision":revision["lineup_revision"],
             "analysis":analysis, "at": now.isoformat(timespec="seconds"),
             "new": test.pop("prob"), "profiles": profiles, "performance":performance(profiles),
@@ -273,23 +273,22 @@ def make_pair(row, profiles, now):
             **test}
 
 
-def production(row, lock, profiles):
-    """Use the exact seven-dimensional prediction from the pre-game lock when available."""
-    if not row.get("pick") or not row.get("model_points"):
-        return {}
-    if lock and lock.get("kickoff")==row["kickoff"] and not lock.get("result") and not lock.get("void"):
-        return lock
-    base = normalized([row["model_points"][k] for k in LABELS])
-    profiles = profiles or [{},{}]
-    test = forecast(base,row,profiles)
-    test["new"] = test.pop("prob")
-    test["performance"] = performance(profiles)
-    return test
+def production(row, lock, profiles, now=None):
+    from research_refresh import inputs
+    from sale_fresh import fresh_sale, strict_time
+    if now is None or not row.get("pick") or not row.get("model_points") or not lock or not fresh_sale(row,now):return {}
+    if lock.get("version")!=150 or lock.get("research_input_revision")!=inputs(row)["input_revision"] or lock.get("kickoff")!=row["kickoff"] or lock.get("cutoff")!=row.get("cutoff") or lock.get("result") or lock.get("void"):return {}
+    at=strict_time(lock.get("at"))
+    if not at or at>now or now-at>timedelta(minutes=15):return {}
+    # Do not attach current scores to a lock created from different inputs.
+    return lock
 
 
 def capture(rows, history, fixtures, now, request, clock):
+    from sale_fresh import fresh_sale, strict_time
     saved = history.setdefault("comparison", [])
-    seen = {p["api_fixture_id"] for p in saved}
+    revisions = history.setdefault("comparison_revisions", [])
+    seen = {p["api_fixture_id"]:p for p in saved+revisions}
     by_id = {f["fixture"]["id"]: f for f in fixtures}
     budget = 40
     deadline = monotonic() + 120
@@ -313,27 +312,31 @@ def capture(rows, history, fixtures, now, request, clock):
         if budget<=0 or monotonic()>=deadline:
             break
         fid = row.get("api_fixture_id")
-        if not fid or fid in seen or not row.get("model_points") or fid not in by_id or row.get("started"):
+        if not fid or not row.get("model_points") or fid not in by_id or not fresh_sale(row,clock()):
             continue
         status = (by_id[fid]["fixture"].get("status") or {}).get("short")
         if status and status != "NS":
             continue
-        when = datetime.fromisoformat(row["kickoff"]).replace(tzinfo=now.tzinfo)
-        if not now < when <= now + timedelta(minutes=90):
-            continue
+        when = strict_time(row.get("kickoff"))
+        if when is None or not fresh_sale(row,clock()):continue
+        previous=seen.get(fid)
+        if previous and production(row,previous,None,clock()):continue
         try:
             profiles = collect(by_id[fid], row, get, when)
             stamp = clock()
-            if stamp >= when:
+            if not fresh_sale(row,stamp):
                 continue
             local = row.get("_profiles") or [{},{}]
             profiles = [{**a,**b} for a,b in zip(local,profiles)]
-            saved.append(dict(make_pair(row, profiles, stamp),batch=now.isoformat(timespec="seconds"),version=91))
-            seen.add(fid)
+            pair=dict(make_pair(row, profiles, stamp),batch=now.isoformat(timespec="seconds"),version=150,locked_at=stamp.isoformat(timespec="seconds"))
+            pair.update(forecast_at=pair["at"],forecast_version=150,forecast_revision=pair["research_input_revision"])
+            (revisions if fid in seen else saved).append(pair)
+            seen[fid]=pair
         except (ValueError, TypeError, KeyError, OSError, IndexError, AttributeError) as exc:
             print("comparison skipped", fid, type(exc).__name__)
 
 
 def publish(history):
-    rows = history.get("comparison") or []
+    from sale_fresh import valid_lock
+    rows = [r for r in history.get("comparison",[]) if valid_lock(r) and (not r.get("result") or r.get("official_confirmation") is True)]
     return {"recent": rows[-30:][::-1]}

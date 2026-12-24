@@ -7,6 +7,7 @@ from decimal import Decimal
 import json
 import mixed_replay as jc
 from beidan import DATA, ROOT, BASE, read, write
+from official_results import EPOCH,EPOCH_START,active_epoch,when
 
 PAIRS=[
     ("方向单向","had1","方向单向"),
@@ -24,13 +25,16 @@ def metric(entries):
                 roi=round(100*(gross-cost)/cost,2) if cost else None)
 
 def report(jch,bh,bl,updated):
+    if not all(active_epoch(x) for x in (jch,bh,bl)):return dict(type="comparison-only",research_epoch=EPOCH,epoch_started_at=EPOCH_START,state="unavailable",rows=[])
     start=bh.get("start") or bl.get("start")
-    outcomes=jc.result_index(jch)
-    half={jc.key(r):r.get("half") for r in jch.get("draws",[]) if r.get("kickoff") and r.get("match_no")}
+    verified={k:[r for r in jch.get(k,[]) if r.get("official_confirmation") is True] for k in ("draws","sale","comparison","primary","secondary","listed","search")}
+    outcomes=jc.result_index(verified)
+    half={jc.key(r):r.get("half") for r in verified.get("draws",[]) if r.get("kickoff") and r.get("match_no")}
     rows={};seen=set()
     if start:
         for r in jch.get("mixed_replay",[]):
-            if r.get("scope")!="open" or r.get("day","")<start:continue
+            at=when(r.get("at"));kick=when(r.get("kickoff"),True)
+            if r.get("scope")!="open" or r.get("day","")<start or not at or not kick or not when(EPOCH_START)<=at<kick:continue
             try:k=jc.key(r);score=outcomes.get(k)
             except KeyError:continue
             if k in seen or score in (None,"void"):continue
@@ -39,7 +43,8 @@ def report(jch,bh,bl,updated):
                 if name in {p[1] for p in PAIRS}:rows.setdefault(name,[]).append((float(BASE)*factor,int(factor>0)))
     north={}
     for order in bl.get("records",[]):
-        if not start or order.get("date","")<start or len(order.get("legs",[]))!=1:continue
+        at=when(order.get("created_at"))
+        if not at or at<when(EPOCH_START) or order.get("research_epoch")!=EPOCH or not start or order.get("date","")<start or len(order.get("legs",[]))!=1:continue
         s=order.get("settlement")
         if not s or s.get("status")!="settled" or s.get("cost")!=float(BASE):continue
         k=(order["strategy"],order.get("kind"))
@@ -49,7 +54,7 @@ def report(jch,bh,bl,updated):
         a=metric(rows.get(j,[]));b=metric(north.get((n,"dc20_market80"),[]));baseline=metric(north.get((n,"market_baseline"),[]))
         result.append(dict(name=title,jc=a,beidan=b,beidan_baseline=baseline,
                            enough=a["count"]>=100 and b["count"]>=100))
-    return dict(type="comparison-only",start=start,updated_at=updated,unit=100,rows=result)
+    return dict(type="comparison-only",research_epoch=EPOCH,epoch_started_at=EPOCH_START,start=start,updated_at=updated,unit=100,rows=result)
 
 def main():
     j=read(ROOT/"data"/"history.json",{})

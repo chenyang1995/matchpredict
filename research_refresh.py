@@ -31,7 +31,7 @@ def inputs(row):
       "missing":row.get("_missing"),"harsh":row.get("_harsh"),"injury":row.get("injury"),
       "profiles":row.get("_profiles")})
     quote_key=digest({"odds":row.get("odds"),"opening":row.get("_opening"),
-      "books":row.get("book_odds"),"model_points":row.get("model_points"),"kickoff":row.get("kickoff"),
+      "books":row.get("book_odds"),"model_points":row.get("model_points"),"kickoff":row.get("kickoff"), "cutoff":row.get("cutoff"), "official_match_id":row.get("official_match_id"), "quote_at":row.get("quote_at"),
       "profile_key":profile_key})
     return {"profile_key":profile_key,"input_revision":quote_key,"lineup_revision":lineup_revision(row)}
 

@@ -3,7 +3,9 @@ import json
 import math
 import subprocess
 import ssl
+from datetime import datetime,timezone,timedelta
 from match_analysis import percentages
+from pacecal_runtime import provenance
 
 URL = "https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=ttg&channel=c"
 
@@ -19,7 +21,7 @@ def fixtures(doc, code="ttg"):
                                              for x in r["poolList"]):
                 continue
             pool = next((x for x in r.get("poolList") or [] if x.get("poolCode") == code.upper()), {})
-            yield dict(pool_single=pool.get("single") == 1, pool_combo=pool.get("allUp") == 1, match_no=r["matchNumStr"],kickoff=r["matchDate"]+" "+r["matchTime"][:5],
+            yield dict(pool_selling=pool.get("poolStatus")=="Selling", pool_single=pool.get("single") == 1, pool_combo=pool.get("allUp") == 1, match_no=r["matchNumStr"],kickoff=r["matchDate"]+" "+r["matchTime"][:5],
                        home=r["homeTeamAbbName"],away=r["awayTeamAbbName"],league=r["leagueAbbName"],
                        single=any(x.get("single")==1 and x["poolCode"]=="HAD" for x in r.get("poolList") or []),
                        match_id=r.get("matchId"), **{code:r.get(code) or {}})
@@ -35,14 +37,16 @@ def market_totals(ttg):
         return None
     inv=[1/x for x in odds]
     pct=[100*v/sum(inv) for v in inv]
-    span=max(range(6),key=lambda i:pct[i]+pct[i+1])
-    return dict(totals=percentages(inv),span=span,span_pct=round(sum(pct[span:span+2]),1),
-                low=round(sum(pct[:3]),1),source="market")
+    span=max(range(7),key=lambda i:pct[i]+pct[i+1])
+    display=percentages(inv)
+    return dict(totals=display,span=span,span_pct=round(sum(display[span:span+2]),1),
+                low=round(sum(display[:3]),1),source="market",score_total_source="market-eight-outcome",
+                score_model_status="market-only")
 
 
 def build(rows, official):
     # Start from every on-sale game, before any qualification or ranking decisions.
-    fields=("match_no","kickoff","home","away","league","started")
+    fields=("match_no","kickoff","home","away","league","started","cutoff","sale_verified","official_match_id","quote_at","sale_source_at","forecast_at","forecast_version","forecast_revision","research_epoch","epoch_started_at")
     results={}
     for row in rows:
         if row.get("started") or row.get("void") or row.get("result"):
@@ -50,7 +54,14 @@ def build(rows, official):
         item={k:row.get(k) for k in fields}
         a=row.get("analysis")
         if a and a.get("totals"):
-            item["estimate"]={k:a.get(k) for k in ("totals","span","span_pct","low","expected","approx","scores")}
+            labelled=provenance(a)
+            item["estimate"]={k:labelled.get(k) for k in ("totals","span","span_pct","low","approx","scores",
+                "score_model","score_model_sample","score_model_at","score_model_status","score_total_source",
+                "score_expected","direction_expected","direction_source","handicap_source")}
+            # This export represents the score/total distribution, not the old direction model.
+            # Keep the original direction mean in a separately named field for comparison.
+            item["estimate"]["expected"]=labelled.get("score_expected")
+            item["estimate"]["expected_source"]=labelled.get("score_total_source")
             item["estimate"]["source"]="model"
         results[row["kickoff"],row["match_no"]]=item
     for row in official:
@@ -76,7 +87,8 @@ def fetch_pools(request, *, use_system_certs=False):
                     status,_,raw=request(url,headers={"User-Agent":"Mozilla/5.0","Referer":"https://www.sporttery.cn/"},timeout=8)
                     if status!=200:
                         break
-                pools[code]=list(fixtures(json.loads(raw),code))
+                received=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+                pools[code]=[dict(r,source_at=received) for r in fixtures(json.loads(raw),code)]
                 break
             except (ValueError,KeyError,TypeError,AttributeError):
                 break
@@ -161,13 +173,13 @@ def publish(board, pools):
                 if any(enabled):
                     item["lottery_pools"][code] = dict(
                         prices=enabled, labels=[label for _, label in outcomes],
-                        single=fixture["pool_single"], combo=fixture["pool_combo"])
+                        single=fixture["pool_single"], combo=fixture["pool_combo"], at=fixture.get("source_at"), official_match_id=fixture.get("match_id"))
                 continue
             fields = ("h","d","a") if code != "ttg" else tuple(f"s{i}" for i in range(8))
             prices = [price(fixture[code].get(field)) for field in fields]
             if all(prices):
                 item["lottery_pools"][code] = dict(prices=prices, single=fixture["pool_single"],
-                    combo=fixture["pool_combo"], line=fixture[code].get("goalLine") if code=="hhad" else None)
+                    combo=fixture["pool_combo"], line=fixture[code].get("goalLine") if code=="hhad" else None, at=fixture.get("source_at"), official_match_id=fixture.get("match_id"))
         if "ttg" not in pools:
             item["goal_reason"]="进球数开售清单暂未同步"
         elif k not in totals:
@@ -196,7 +208,8 @@ def publish(board, pools):
         else:
             first,second,_=sorted(range(3),key=lambda i:-prob[i])
             gap=round(prob[first]-prob[second],1)
-            item["line_tip"]=dict(value=a["line"],prob=prob,pick=first,prices=prices,gap=gap)
+            item["line_tip"]=dict(value=a["line"],prob=prob,pick=first,prices=prices,gap=gap,
+                source=provenance(a).get("handicap_source"))
             offer = item["lottery_pools"].get("hhad")
             if offer and str(offer.get("line")).lstrip("+") != str(a["line"]):
                 item["line_open"] = False

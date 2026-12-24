@@ -1,3 +1,66 @@
+// Only the new prospective observation epoch is visible. Missing timestamps
+// or official cutoffs are not reconstructed from match results.
+const RESEARCH_EPOCH="V150-2026-12-24";
+const RESEARCH_EPOCH_AT="2026-12-24T14:56:00+08:00";
+function epochTime(value){
+  if(typeof value!=="string"||!value.trim())return NaN;
+  const s=value.trim();
+  return Date.parse(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(s)?s.replace(" ","T")+"+08:00":s);
+}
+function isResearchEpoch(doc){
+  return doc?.research_epoch===RESEARCH_EPOCH && epochTime(doc.epoch_started_at)===epochTime(RESEARCH_EPOCH_AT);
+}
+function researchCutoff(row){
+  return epochTime(row?.official_cutoff??row?.cutoff_at??row?.cutoff??row?.sale_cutoff);
+}
+function researchLock(row,at=row?.locked_at??row?.prediction_at??row?.at){
+  if(!isResearchEpoch(row)||row.sale_verified!==true||!row.official_match_id||row.forecast_version!==150||!row.forecast_revision)return false;
+  const lock=epochTime(at),cutoff=researchCutoff(row),kick=epochTime(row?.kickoff);
+  const times=[row.quote_at,row.sale_source_at,row.forecast_at].map(epochTime);
+  return [lock,cutoff,kick,...times].every(Number.isFinite)&&
+    Math.min(...times)>=epochTime(RESEARCH_EPOCH_AT)&&Math.max(...times)<=lock&&lock<cutoff&&cutoff<=kick&&lock-Math.min(...times)<=15*60*1000;
+}
+function freshResearchOffer(row,now=Date.now()){
+  if(!isResearchEpoch(row)||row.sale_verified!==true||!row.official_match_id||row.forecast_version!==150||!row.forecast_revision)return false;
+  const times=[row.quote_at,row.sale_source_at,row.forecast_at].map(epochTime),cutoff=researchCutoff(row),kick=epochTime(row.kickoff);
+  const prices=row.odds?[row.odds.home,row.odds.draw,row.odds.away]:row.lottery_pools?.had?.prices;
+  return [cutoff,kick,...times].every(Number.isFinite)&&Math.min(...times)>=epochTime(RESEARCH_EPOCH_AT)&&Math.max(...times)<=now&&
+    now<cutoff&&cutoff<=kick&&now-Math.min(...times)<=15*60*1000&&Array.isArray(prices)&&prices.length===3&&prices.every(p=>typeof p==="number"&&Number.isFinite(p)&&p>1);
+}
+function exactResearchMatch(a,b){
+  return Boolean(a&&b&&a.match_no&&a.kickoff&&a.home&&a.away&&
+    a.match_no===b.match_no&&a.kickoff===b.kickoff&&a.home===b.home&&a.away===b.away&&
+    (!a.official_match_id||!b.official_match_id||String(a.official_match_id)===String(b.official_match_id))&&
+    (!a.api_fixture_id||!b.api_fixture_id||String(a.api_fixture_id)===String(b.api_fixture_id)));
+}
+function lockedMarketRecord(r){
+  return researchLock(r,r?.goal?.at??null)||researchLock(r,r?.line?.at??null)||researchLock(r,r?.rank_goal?.at??null)||researchLock(r,r?.rank_line?.at??null);
+}
+function researchTicket(t){
+  return Array.isArray(t?.legs)&&t.legs.length>=2&&t.legs.every(l=>researchLock(l,l.locked_at??l.at??t.locked_at??t.at))&&
+    new Set(t.legs.map(l=>String(l.official_match_id))).size===t.legs.length;
+}
+function cleanResearchHistory(h){
+  if(!isResearchEpoch(h))return null;
+  const c={...h};
+  for(const k of ["sale","listed","primary","secondary","score_locks","api_predictions"]){
+    c[k]=(Array.isArray(h[k])?h[k]:[]).filter(r=>researchLock(r));
+  }
+  c.market_locks=(Array.isArray(h.market_locks)?h.market_locks:[]).filter(lockedMarketRecord).map(r=>({
+    ...r,goal:researchLock(r,r.goal?.at??null)?r.goal:undefined,line:researchLock(r,r.line?.at??null)?r.line:undefined,
+    rank_goal:researchLock(r,r.rank_goal?.at??null)?r.rank_goal:undefined,rank_line:researchLock(r,r.rank_line?.at??null)?r.rank_line:undefined,
+    fallback:undefined
+  }));
+  c.parlays=(Array.isArray(h.parlays)?h.parlays:[]).filter(researchTicket);
+  c.mixed_recommendations=(Array.isArray(h.mixed_recommendations)?h.mixed_recommendations:[]).filter(researchTicket);
+  const locked=[...c.sale,...c.listed,...c.primary,...c.secondary,...c.market_locks,...c.score_locks,...c.mixed_recommendations.flatMap(t=>t.legs),...c.parlays.flatMap(t=>t.legs)];
+  const matched=r=>locked.some(x=>exactResearchMatch(x,r));
+  c.draws=(Array.isArray(h.draws)?h.draws:[]).filter(matched);
+  c.search=(Array.isArray(h.search)?h.search:[]).filter(matched);
+  // Cached generated posters and reconstructed comparison rows are not inputs.
+  c.daily_posters={};c.mixed_replay=[];
+  return c;
+}
 function issueDate(row){
   const day=row.kickoff?.slice(0,10)||row.date;
   const weekday="日一二三四五六".indexOf(row.match_no?.[1]);
@@ -14,8 +77,9 @@ function shiftDay(key, delta) {
 }
 
 function savedRow(group,r,history=storedHistory) {
-  return (history?.[group]||[]).find(x=>x.kickoff===r.kickoff && x.match_no===r.match_no &&
-    x.home===r.home && x.away===r.away && (group!=="mixed_replay" || x.scope==="open"));
+  if(!isResearchEpoch(history)||group==="mixed_replay")return undefined;
+  return (history?.[group]||[]).find(x=>exactResearchMatch(x,r)&&
+    (group==="draws"||group==="market_locks"&&lockedMarketRecord(x)||researchLock(x)));
 }
 
 function reviewData(r,history=storedHistory) {
@@ -26,9 +90,9 @@ function reviewData(r,history=storedHistory) {
   const scores = find("score_locks")?.picks || [];
   const single = typeof sale?.single==="string" ? sale.single : listed?.pick?.[0];
   const dual = sale?.dual || listed?.dual || [];
-  const warn = r.draw_warning ?? find("mixed_replay")?.warn;
-  const line = markets?.line || r.listed_line || markets?.fallback;
-  const span = markets?.goal?.span;
+  const warn = sale?.draw_warning ?? listed?.draw_warning;
+  const line = markets?.line && researchLock(markets,markets.line.at??null)?markets.line:undefined;
+  const span = markets?.goal && researchLock(markets,markets.goal.at??null)?markets.goal.span:undefined;
   const [h,a] = String(r.score||"").split(":").map(Number);
   const done = !r.void && /^\d+:\d+$/.test(r.score);
   const diff = h-a+Number(line?.value);
@@ -42,7 +106,7 @@ function reviewData(r,history=storedHistory) {
   ];
   const settled = fields.filter(f=>done && f[1]);
   const hits = settled.filter(f=>f[2]).length;
-  return {fields,done,hits,total:settled.length,warn,line,listed:Boolean(listed||r.listed_line),scores};
+  return {fields,done,hits,total:settled.length,warn,line,listed:Boolean(listed),scores};
 }
 
 function reviewCounts(reviews){
@@ -67,7 +131,9 @@ function posterPalette(theme){
 // Both the scheduled scan and the in-app image use the same dated, pre-match records.
 function reviewGames(day,history){
   const games=new Map();
-  for(const group of ["sale","draws"]){
+  history=cleanResearchHistory(history);
+  if(!history)return games;
+  for(const group of ["sale","draws","listed","market_locks","score_locks"]){
     for(const r of history[group]||[]){
       if(!r.match_no || !r.kickoff || issueDate(r)!==day)continue;
       const old=games.get(r.match_no);
@@ -77,6 +143,7 @@ function reviewGames(day,history){
   return games;
 }
 function dailyPoster(day,history,theme="amber"){
+  if(!isResearchEpoch(history))return null;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
   const games=reviewGames(day,history);
   const cards=[...games.values()].sort((a,b)=>a.match_no.localeCompare(b.match_no)).map(r=>({r,...reviewData(r,history)}));
@@ -167,7 +234,7 @@ function dailyPoster(day,history,theme="amber"){
     }
     y+=height+27;
   }
-  const tickets=(history.mixed_recommendations||[]).filter(t=>t.day===day);
+  const tickets=(history.mixed_recommendations||[]).filter(t=>t.day===day&&researchTicket(t));
   const settled=tickets.map(t=>t.legs.map(l=>{
     const r=games.get(l.match_no);
     if(!r || l.home!==r.home || l.away!==r.away || r.kickoff!==l.kickoff || r.void || !/^\d+:\d+$/.test(r.score))return null;
@@ -225,14 +292,13 @@ function retainDailyPosters(history,today=reviewToday(),theme="amber"){
   for(let offset=4;offset>=0;offset--){
     const day=shiftDay(today,-offset);
     if(!completedReview(day,history,today))continue;
-    const saved=history.daily_posters?.[day];
-    const poster=saved?.day===day && saved.source?saved:dailyPoster(day,history,theme);
+    const poster=dailyPoster(day,history,theme);
     if(poster)posters[day]={day,...poster};
   }
   return posters;
 }
 
-if(typeof module!=="undefined")module.exports={dailyPoster,reviewData,reviewCounts,issueDate,latestReviewDay,withinReviewDays,showRankHistory,completedReview,retainDailyPosters};
+if(typeof module!=="undefined")module.exports={RESEARCH_EPOCH,RESEARCH_EPOCH_AT,isResearchEpoch,researchLock,researchTicket,freshResearchOffer,cleanResearchHistory,dailyPoster,reviewData,reviewCounts,issueDate,latestReviewDay,withinReviewDays,showRankHistory,completedReview,retainDailyPosters};
 if(typeof module!=="undefined" && require.main===module){
   const history=JSON.parse(require("node:fs").readFileSync(0,"utf8"));
   process.stdout.write(JSON.stringify(retainDailyPosters(history,process.argv[2]||reviewToday(),process.argv[3]||"amber")));

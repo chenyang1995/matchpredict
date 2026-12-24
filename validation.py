@@ -3,6 +3,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from math import isfinite
 from comparison import LABELS, PRICES
+from sale_fresh import forecast_ready,lock_meta,valid_lock
 
 
 STAKE = 100
@@ -84,7 +85,7 @@ def lock_markets(history, board, stamp):
     for g in board.get("goal_fixtures",[]):
         key=g["kickoff"],g["match_no"]
         row=rows.get(key,{})
-        if g["kickoff"]<=stamp.strftime("%Y-%m-%d %H:%M") or g.get("started") or row.get("started"):
+        if not forecast_ready(row,stamp) or g["kickoff"]<=stamp.strftime("%Y-%m-%d %H:%M") or g.get("started") or row.get("started"):
             continue
         a=row.get("analysis") or {}
         estimate=g.get("estimate")
@@ -94,12 +95,12 @@ def lock_markets(history, board, stamp):
         if not valid and not estimate:
             continue
         if key not in index:
-            index[key]=dict(kickoff=key[0],match_no=key[1],home=g["home"],away=g["away"])
+            index[key]=dict(lock_meta(row,stamp),kickoff=key[0],match_no=key[1],home=g["home"],away=g["away"])
             log.append(index[key])
         item=index[key]
         if row.get("api_fixture_id"):
             item.setdefault("api_fixture_id",row["api_fixture_id"])
-        if estimate:
+        if estimate and estimate.get("source")=="model":
             if g.get("goal_ranked"):
                 item.setdefault("rank_goal",dict(span=estimate["span"],at=stamp.isoformat()))
             goal=dict(span=estimate["span"],low=estimate["low"],source=estimate["source"],at=stamp.isoformat(),model_version=a.get("score_model","legacy-dc"))
@@ -119,15 +120,18 @@ def lock_markets(history, board, stamp):
 
 
 def report(history):
-    scores={(r["kickoff"],r["match_no"]):r for r in history.get("draws",[]) if r.get("score") and not r.get("void")}
+    scores={(r["kickoff"],r["match_no"]):r for r in history.get("draws",[]) if valid_lock(r) and r.get("official_confirmation") is True and r.get("score") and not r.get("void")}
     out={k:[0,0] for k in ("range","size","handicap","firm","model","market","rank_goal","rank_line")}
     def add(name,hit):
         out[name][0]+=int(hit)
         out[name][1]+=1
+    seen=set()
     for x in history.get("market_locks",[]):
+        if not valid_lock(x) or x["official_match_id"] in seen:continue
         r=scores.get((x["kickoff"],x["match_no"]))
-        if not r or (x["home"],x["away"])!=(r["home"],r["away"]):
+        if not r or x["official_match_id"]!=r["official_match_id"] or (x["home"],x["away"])!=(r["home"],r["away"]):
             continue
+        seen.add(x["official_match_id"])
         h,a=map(int,r["score"].split(":"))
         if "rank_goal" in x:
             span=x["rank_goal"]["span"]
@@ -163,7 +167,7 @@ def monitor(board, history, api, now):
     board["quota"]["overdue"]=sum(1 for x in history.get("draws",[]) if not x.get("result") and not x.get("void")
         and x.get("kickoff") and x["kickoff"]<(now-timedelta(hours=3)).strftime("%Y-%m-%d %H:%M"))
     board["validation"]={"review":review(rows),"markets":report(history),
-                         "live":replay([x for x in rows if x.get("version")==91])}
+                         "live":{}}
 
 
 def review(rows):
@@ -172,7 +176,10 @@ def review(rows):
     def tally(key,ok):
         stats[key][0]+=int(ok)
         stats[key][1]+=1
+    seen=set()
     for r in rows:
+        if not valid_lock(r) or r.get("official_confirmation") is not True or r["official_match_id"] in seen:continue
+        seen.add(r["official_match_id"])
         result=r.get("result")
         if result not in LABELS or r.get("void"):
             continue
@@ -182,7 +189,7 @@ def review(rows):
             tally("low" if price<1.5 else "other",result==top)
         tally("home",top=="主胜")
         tally("actual_home",result=="主胜")
-        if r.get("version")!=91:
+        if r.get("version")!=150:
             continue
         warn="防平" in r["tags"] or (r.get("analysis") or {}).get("draw_alert")
         if warn:

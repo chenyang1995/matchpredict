@@ -10,6 +10,7 @@ from decimal import Decimal, ROUND_HALF_EVEN
 from xml.etree import ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 import pipeline
+from official_results import EPOCH,EPOCH_START,active_epoch,north_market_result
 
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/"data"/"beidan"
@@ -110,10 +111,10 @@ def parse_market(body,issue,game,now):
                     sp[label]=v
                     shown=number(x.findtext(f"spitem/sp{n}"))
                     if shown is not None and shown!=0:display_sp[label]=str(abs(shown))
-            is_void=any(w in state or w in stop for w in VOID_WORDS) or (drawed and state=="已开奖" and raw_score is None and len(sp)==len(names) and all(v==Decimal("-1") for v in sp.values()))
+            is_void=now>=cutoff and (state in VOID_WORDS or stop in VOID_WORDS or (drawed and state=="已开奖" and raw_score is None and len(sp)==len(names) and all(v==Decimal("-1") for v in sp.values())))
             actual=result_for(market,raw_score,line,half)
             winners=[k for k,v in sp.items() if v<0]
-            settled=drawed and state=="已开奖" and actual is not None and winners==[actual]
+            settled=now>=cutoff and drawed and state=="已开奖" and actual is not None and winners==[actual] and not is_void
             # Official summary can disagree with row. Require the signed winning SP AND matching score.
             if is_void: status="void"
             elif settled: status="settled"
@@ -124,7 +125,9 @@ def parse_market(body,issue,game,now):
                         "winning":actual if settled else None,"draw_sp":str(abs(sp[actual])) if settled else None,
                         "display_draw_sp":display_sp.get(actual) if settled else None,
                         "display_ref_sp":{k:v for k,v in display_sp.items() if sp.get(k,0)>0} if status=="selling" else {},
-                        "source":xml_url(issue,game)}
+                        "source":xml_url(issue,game),"fixture_id":uid,"issue":issue,"market":market,
+                        "official_confirmation":status in ("settled","void"),"confirmed_at":stamp(now) if status in ("settled","void") else None,
+                        "observed_at":stamp(now),"preclose_sp":{k:str(v) for k,v in sp.items() if v>0} if status=="selling" else {}}
             out[uid]={"id":uid,"issue":issue,"no":int(no),"date":date,"cutoff":stamp(cutoff),
                       "league":x.findtext("leagueName") or "","home":home,"away":away,"line":line,
                       "status":status,"score":x.findtext("soccer") if settled else None,
@@ -159,7 +162,7 @@ def merge_issue(sources,issue,now,previous):
                 raise ValueError("official settled score changed; review required")
             r["score"]=r.get("score") or old.get("score");r["half"]=r.get("half") or old.get("half")
             for k,m in old.get("markets",{}).items():
-                if k not in r["markets"] or m.get("status") in ("settled","void"):
+                if k not in r["markets"] or (m.get("status") in ("settled","void") and m.get("official_confirmation") is True):
                     if k in r["markets"] and r["markets"][k].get("status")=="settled" and m.get("status")=="settled" and r["markets"][k].get("draw_sp")!=m.get("draw_sp"):raise ValueError("official SP revised; review required")
                     # Preserve original locked value while allowing additional official display metadata.
                     r["markets"][k]=(r["markets"].get(k,{})|{a:b for a,b in m.items() if b is not None})
@@ -265,8 +268,9 @@ class NorthAPI:
     def save(self):
         if self.calls:write(DATA/"api_cache.json",self.cache)
 
-def capture(row,fixtures,now,rates=None):
-    if row.get("status")!="selling" or not dt(row["cutoff"]) or dt(row["cutoff"])<=now:return None
+def capture(row,fixtures,now,rates=None,observed_round=None):
+    observed_round=observed_round or dt(stamp(now))
+    if now<dt(EPOCH_START) or row.get("status")!="selling" or not dt(row["cutoff"]) or dt(row["cutoff"])<=now:return None
     if rates is None:rates=official_history_rates(row,fixtures,now)
     model=model_distributions(*rates,row["line"]) if rates else {}
     markets={}
@@ -274,6 +278,8 @@ def capture(row,fixtures,now,rates=None):
         mr=row["markets"].get(k,{})
         if mr.get("status")!="selling":continue
         sp=mr.get("ref_sp",{})
+        observed=dt(mr.get("observed_at"));cutoff=dt(row["cutoff"])
+        if observed is None or observed!=observed_round or not dt(EPOCH_START)<=observed<=now<cutoff or now-observed>timedelta(minutes=5):continue
         market=devig(sp,opts)
         if not market:continue
         modeled=model.get(k)
@@ -284,10 +290,10 @@ def capture(row,fixtures,now,rates=None):
             span=max(range(len(opts)-1),key=lambda i:p[opts[i]]+p[opts[i+1]])
             pair=sorted(opts[span:span+2],key=lambda x:-p[x])
         markets[k]={"p":{s:round(v*100,2) for s,v in p.items()},"ranked":ranked,"pair":pair,
-                    "ref_sp":sp,"display_ref_sp":mr.get("display_ref_sp",{}),"kind":"dc20_market80" if modeled else "market_baseline"}
+                    "ref_sp":dict(sp),"preclose_sp":dict(mr.get("preclose_sp",{})),"sp_observed_at":mr["observed_at"],"display_ref_sp":mr.get("display_ref_sp",{}),"kind":"dc20_market80" if modeled else "market_baseline"}
     if not markets:return None
     return {"id":row["id"],"date":row["date"],"issue":row["issue"],"captured_at":stamp(now),"cutoff":row["cutoff"],
-            "version":MODEL_VERSION,"markets":markets,"rates":list(rates) if rates else None,"pre_match_line":row["line"],"research_lineup_revision":row.get("research_lineup_revision")}
+            "research_epoch":EPOCH,"epoch_started_at":EPOCH_START,"version":MODEL_VERSION,"markets":markets,"rates":list(rates) if rates else None,"pre_match_line":row["line"],"research_lineup_revision":row.get("research_lineup_revision")}
 
 def strategy_picks(pred):
     m=pred["markets"];out=[]
@@ -298,19 +304,23 @@ def strategy_picks(pred):
     return out
 
 def amount(value):return value.quantize(Decimal("0.01"),rounding=ROUND_HALF_EVEN)
-def evaluate(legs,fixtures):
+def evaluate(legs,fixtures,now=None):
     # This is a research-only fixed-budget portfolio, not a ticket order.
     if not legs:return None
     units=math.prod(len(l["picks"]) for l in legs)
     if not units:return None
     parts=[]
     for l in legs:
-        row=fixtures.get(l["id"],{});m=row.get("markets",{}).get(l["market"],{})
+        row=fixtures.get(l["id"],{});m=north_market_result(row,l["market"],l["id"],l.get("issue"),l.get("cutoff"),l.get("locked_at"),now or datetime.now(CST))
+        if not m:return None
+        observed=dt(l.get("sp_observed_at"));locked=dt(l.get("locked_at"));pre=l.get("preclose_sp") or {}
+        if not observed or not locked or not dt(EPOCH_START)<=observed<=locked or set(pre)!=set(l["picks"]) or any(number(v) is None or number(v)<=0 for v in pre.values()):return None
+        if l["market"] not in OPTIONS or any(p not in OPTIONS[l["market"]] for p in l["picks"]) or len(set(l["picks"]))!=len(l["picks"]):return None
         if m.get("status")=="void":parts.append((True,Decimal(1),len(l["picks"]),True))
-        elif m.get("status")=="settled" and m.get("winning") and number(m.get("draw_sp")) and number(m["draw_sp"])>0:
+        elif m.get("status")=="settled" and m.get("winning") in OPTIONS[l["market"]] and number(m.get("draw_sp")) and number(m["draw_sp"])>0:
             parts.append((m["winning"] in l["picks"],Decimal(m["draw_sp"]),1,False))
         else:return None
-    if all(v[3] for v in parts):return {"status":"void","cost":0,"return":0,"net":0,"hit":None}
+    if all(v[3] for v in parts):return {"status":"void","cost":float(BASE),"return":float(BASE),"net":0,"hit":None}
     stake=BASE
     win=all(v[0] for v in parts)
     if not win:payout=Decimal(0)
@@ -320,30 +330,46 @@ def evaluate(legs,fixtures):
         payout=amount(stake/Decimal(units)*Decimal(math.prod(v[2] for v in parts))*multiple)
     return {"status":"settled","cost":float(stake),"return":float(payout),"net":float(amount(payout-stake)),"hit":win}
 
-def make_orders(history,now):
+def make_orders(history,now,observed_at=None):
+    observed_at=observed_at or dt(stamp(now))
     preds=history["predictions"];orders=history.setdefault("simulations",{})
+    def current_leg(p,market,picks):
+        row=history["fixtures"].get(p["id"],{})
+        mr=row.get("markets",{}).get(market,{})
+        observed=dt(mr.get("observed_at"));cutoff=dt(row.get("cutoff"));captured=dt(p.get("captured_at"))
+        if not active_epoch(p) or not all((observed,cutoff,captured)) or not dt(EPOCH_START)<=captured<=now<cutoff or not dt(EPOCH_START)<=observed<=now or observed!=observed_at or now-observed>timedelta(minutes=5):return None
+        if row.get("status")!="selling" or mr.get("status")!="selling" or p.get("cutoff")!=row.get("cutoff") or p.get("issue")!=row.get("issue") or p.get("pre_match_line")!=row.get("line"):return None
+        exact=mr.get("preclose_sp") or {}
+        if not picks or any(number(exact.get(k)) is None or number(exact[k])<=0 for k in picks):return None
+        return {"id":p["id"],"market":market,"picks":list(picks),"issue":p["issue"],"cutoff":p["cutoff"],"locked_at":stamp(now),"preclose_sp":{k:exact[k] for k in picks},"sp_observed_at":mr["observed_at"]}
     for uid,p in preds.items():
         for strategy,market,picks,kind in strategy_picks(p):
             key=f"{uid}:{strategy}"
-            orders.setdefault(key,{"id":key,"date":p["date"],"strategy":strategy,"kind":kind,"created_at":p["captured_at"],"legs":[{"id":uid,"market":market,"picks":picks}]})
-    # A paper comparison of same-market 2/3-match groups, only simultaneously captured pre-cutoff.
-    eligible=[p for p in preds.values() if dt(p["cutoff"]) and dt(p["cutoff"])>now and history["fixtures"].get(p["id"],{}).get("status")=="selling"]
-    dates=sorted({p["date"] for p in eligible})
+            if key in orders:continue
+            leg=current_leg(p,market,picks)
+            if leg:orders[key]={"id":key,"date":p["date"],"strategy":strategy,"kind":kind,"created_at":stamp(now),"research_epoch":EPOCH,"legs":[leg]}
+    dates=sorted({p["date"] for p in preds.values() if active_epoch(p)})
     for day in dates:
-        group=sorted((p for p in eligible if p["date"]==day),key=lambda p:p["id"])
+        group=sorted((p for p in preds.values() if p["date"]==day),key=lambda p:p["id"])
         for market in ("handicap","goals","score"):
-            valid=[p for p in group if market in p["markets"]]
+            valid=[(p,current_leg(p,market,p["markets"][market]["ranked"][:1])) for p in group if market in p["markets"]]
+            valid=[(p,l) for p,l in valid if l is not None]
             for size in (2,3):
-                # Freeze one group for each market and size per date, never regenerate after its outcome.
-                if len(valid)<size:continue
-                combo=valid[:size];key=f"{day}:{market}:{size}"
-                orders.setdefault(key,{"id":key,"date":day,"strategy":f"{market} {size}串1","kind":"dc20_market80" if all(p["markets"][market]["kind"]=="dc20_market80" for p in combo) else "market_baseline","created_at":stamp(now),"legs":[{"id":p["id"],"market":market,"picks":p["markets"][market]["ranked"][:1]} for p in combo]})
+                key=f"{day}:{market}:{size}"
+                if key in orders or len(valid)<size:continue
+                combo=valid[:size]
+                if len({p["issue"] for p,l in combo})!=1:continue
+                orders[key]={"id":key,"date":day,"strategy":f"{market} {size}串1","kind":"dc20_market80" if all(p["markets"][market]["kind"]=="dc20_market80" for p,l in combo) else "market_baseline","created_at":stamp(now),"research_epoch":EPOCH,"legs":[l for p,l in combo]}
     return orders
 
-def ledger(history,now):
-    orders=make_orders(history,now); summaries={};records=[]
+def ledger(history,now,observed_at=None):
+    orders=make_orders(history,now,observed_at); summaries={};records=[]
     for order in orders.values():
-        result=evaluate(order["legs"],history["fixtures"])
+        if order.get("research_epoch")!=EPOCH:continue
+        result=order.get("settlement") or evaluate(order["legs"],history["fixtures"],now)
+        if result is not None and not order.get("settlement"):
+            order["settlement"]=result
+            order["official_results"]=[dict(history["fixtures"][l["id"]]["markets"][l["market"]]) for l in order["legs"]]
         resolved=order|{"settlement":result}
         records.append(resolved)
         k=(order["strategy"],order["kind"])
@@ -353,10 +379,13 @@ def ledger(history,now):
         s["count"]+=1;s["hits"]+=int(result["hit"]);s["cost"]+=result["cost"];s["return"]+=result["return"]
     for s in summaries.values():
         s["net"]=round(s["return"]-s["cost"],2);s["roi"]=round(100*s["net"]/s["cost"],2) if s["cost"] else None
-    return {"schema":1,"type":"beidan-paper-only","unit":100,"start":history["start"],"records":records,"summary":list(summaries.values())}
+    return {"research_epoch":EPOCH,"epoch_started_at":EPOCH_START,"schema":1,"type":"beidan-paper-only","unit":100,"start":history["start"],"records":records,"summary":list(summaries.values())}
 
-def update(sources,issues,now,history=None,api_key=None):
-    history=history or {"schema":1,"start":now.date().isoformat(),"fixtures":{},"predictions":{},"simulations":{}}
+def update(sources,issues,now,history=None,api_key=None,clock=None):
+    now=dt(stamp(now))
+    clock=clock or (lambda:now)
+    history=history or {"schema":1,"start":now.date().isoformat(),"fixtures":{},"predictions":{},"simulations":{},"research_epoch":EPOCH,"epoch_started_at":EPOCH_START}
+    if not active_epoch(history):raise ValueError("active North research epoch required; keep legacy archive separate")
     errors=[];ready=set()
     for issue in issues:
         data=sources.get(issue,{})
@@ -371,15 +400,17 @@ def update(sources,issues,now,history=None,api_key=None):
         for row in history["fixtures"].values():
             if row["issue"] not in ready or row["id"] in history["predictions"]:continue
             rates=helper.rates(row) if helper and row["status"]=="selling" and dt(row["cutoff"])>now else None
-            p=capture(row,history["fixtures"],now,rates)
+            if any(dt(m.get("observed_at"))==now for m in row.get("markets",{}).values()):
+                p=capture(row,history["fixtures"],clock(),rates,now)
+            else:p=None
             if p:history["predictions"][row["id"]]=p
     # In a stale cache a former sales state must never appear active after the cutoff.
     for row in history["fixtures"].values():
         if row["status"] in ("selling","scheduled") and dt(row["cutoff"])<=now:row["status"]="pending"
     if helper:helper.save()
-    paper=ledger(history,now)
+    paper=ledger(history,clock(),now)
     current=[r for r in history["fixtures"].values() if r["issue"]==issues[0]]
-    board={"schema":1,"type":"beidan","source":PAGE,"updated_at":stamp(now),"issues":issues,
+    board={"research_epoch":EPOCH,"epoch_started_at":EPOCH_START,"schema":1,"type":"beidan","source":PAGE,"updated_at":stamp(now),"issues":issues,
            "current_issue":issues[0],"current_count":len(current),"on_sale":sum(r["status"]=="selling" and dt(r["cutoff"])>now for r in history["fixtures"].values()),
            "settled":sum(r["status"]=="settled" for r in current),"pending":sum(r["status"]=="pending" for r in current),
            "all_count":len(history["fixtures"]),"all_settled":sum(r["status"]=="settled" for r in history["fixtures"].values()),
@@ -416,7 +447,7 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         for issue,g,b in pool.map(get,[(i,g) for i in issues for g in MARKETS]):
             if b:sources[issue][g]=b
-    board,h,l=update(sources,issues,now,old,os.environ.get("API_FOOTBALL_KEY"))
+    board,h,l=update(sources,issues,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"),clock=lambda:datetime.now(CST))
     missing=[f"{i}/{g}" for i in issues for g in MARKETS if g not in sources[i]]
     if missing:
         board["has_errors"]=True;board["errors"]+=["部分玩法来源未返回："+",".join(missing)]
