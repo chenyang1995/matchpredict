@@ -40,3 +40,26 @@ test('existing exact 3d search routes to authorized public statistics site only'
  assert.match(box.innerHTML,/https:\/\/chenyang1995\.github\.io\/public-statistics\//);
  assert.doesNotMatch(box.innerHTML,/chatgpt\.site/);
 });
+test('six real source-crosschecked 26th facts are display-only, deduplicated and expire at kickoff',()=>{
+ const vm=require('node:vm'),s=fs.readFileSync('app.js','utf8');
+ let now=Date.parse('2026-12-24T17:30:00+08:00');
+ const meta={research_epoch:'V150-2026-12-24',epoch_started_at:'2026-12-24T14:56:00+08:00'};
+ const el={saleCount:{},saleList:{querySelectorAll:()=>[]}};
+ const context={HomeVisual:{...home,beijingDay:(t=now)=>home.beijingDay(t)},Date:class extends Date{static now(){return now}},board:{...meta,published_schedule:[]},
+   isResearchEpoch:r=>r?.research_epoch===meta.research_epoch,
+   epochTime:s=>Date.parse(s?.replace(' ','T')+(s?.includes('+')?'':'+08:00')),RESEARCH_EPOCH_AT:meta.epoch_started_at,
+   issueDate:r=>r.issue_date,issueKey:r=>r.issue_date+'/'+r.match_no,homeRanking:()=>[],archivedFixtures:()=>new Map(),saleRows:()=>[],onHome:()=>false,safeName:String,compactSummary:(r,_,label)=>r.home+' VS '+r.away+label,showRankHistory:()=>false,recordLabel:s=>s,renderDailyHero:()=>{},calendarButtons:(a,b,c)=>home.datePicker(b,c),Option:class{},saleDay:{replaceChildren:()=>{}},dayStrip:{},scoreDays:{},marketOnly:{},onlyListed:{},activeDay:'',currentIssue:'',manualFixtureDate:false,calendarStart:'',shiftDay:s=>s,window:{},document:{getElementById:id=>el[id]}};
+ vm.createContext(context);vm.runInContext(s.slice(s.indexOf('let selectedArchive=[];'),s.indexOf('function calendarButtons(')),context);
+ let rows=context.currentPublishedSchedule();
+ assert.equal(rows.length,6);
+ assert.deepEqual(Array.from(rows,r=>r.match_no),['周六002','周六005','周六006','周六007','周六016','周六017']);
+ assert.equal(rows.every(r=>r.issue_date==='2026-12-26'&&!r.official_match_id&&!r.odds&&!r.pick&&!r.sale_verified&&!r.forecast_version),true);
+ assert.equal(rows.filter(r=>r.kickoff.startsWith('2026-12-27')).length,2);
+ context.renderSaleList();assert.equal(context.activeDay,'2026-12-26');assert.match(el.saleCount.innerHTML,/6 场/);assert.match(el.saleList.innerHTML,/竞彩编号来自用户提供的公开页面截图，未核验在售/);
+ context.board.published_schedule=[{...rows[0],...meta,schedule_status:'published',official_match_id:'synthetic-real-id',schedule_observed_at:'2026-12-24T17:20:00+08:00',source:'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=had&channel=c'}];
+ assert.equal(context.currentPublishedSchedule().length,6);
+ assert.equal(context.currentPublishedSchedule()[0].official_match_id,'synthetic-real-id');
+ context.board.published_schedule=[];now=Date.parse('2026-12-26T20:31:00+08:00');assert.equal(context.currentPublishedSchedule().length,5);
+ now=Date.parse('2026-12-27T00:30:00+08:00');assert.equal(context.currentPublishedSchedule().length,2);
+ now=Date.parse('2026-12-27T04:01:00+08:00');assert.equal(context.currentPublishedSchedule().length,0);
+});

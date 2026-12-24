@@ -274,15 +274,36 @@ let selectedArchive=[];
 function currentPublishedSchedule(now=Date.now()){
   if(!isResearchEpoch(board))return [];
   const today=HomeVisual.beijingDay(now);
-  return (Array.isArray(board.published_schedule)?board.published_schedule:[]).filter(r=>{
+  const official=(Array.isArray(board.published_schedule)?board.published_schedule:[]).filter(r=>{
     const at=epochTime(r.schedule_observed_at),kick=epochTime(r.kickoff);
     return isResearchEpoch(r)&&r.schedule_status==="published"&&r.official_match_id&&r.match_no&&r.home&&r.away&&
       /^https:\/\/webapi\.sporttery\.cn\/gateway\/jc\/football\/getMatchCalculatorV1\.qry\?poolCode=had&channel=c$/.test(r.source||"")&&
       Number.isFinite(at)&&at>=epochTime(RESEARCH_EPOCH_AT)&&at<=now&&kick>now&&r.issue_date===issueDate(r)&&HomeVisual.withinScheduleHorizon(r.issue_date,today);
   });
+  // One-time source-crosschecked DISPLAY facts, not a lottery feed. No prices,
+  // lottery ID, current-sale assertion, forecast or archive/ledger writes.
+  const preparedAt="2026-12-24T17:26:29+08:00";
+  const fallback=now>=epochTime(preparedAt)?[
+    ["周六002","2026-12-26 20:30","维拉","利兹联"],
+    ["周六005","2026-12-26 23:00","埃弗顿","桑德兰"],
+    ["周六006","2026-12-26 23:00","热刺","伯恩茅斯"],
+    ["周六007","2026-12-26 23:00","伊普斯维奇","布伦特福德"],
+    ["周六016","2026-12-27 01:30","赫尔城","利物浦"],
+    ["周六017","2026-12-27 04:00","纽卡斯尔","曼城"]
+  ].map(([match_no,kickoff,home,away])=>({match_no,kickoff,home,away,league:"英超",issue_date:"2026-12-26",
+    schedule_status:"manual_public_schedule",source:"https://www.premierleague.com/en/matches/premier-league/2026-27",
+    secondary_source:"https://www.premierleague.com/en/news/4713230",number_source:"用户提供的公开竞彩页面截图",prepared_at:preparedAt})):[];
+
+  const same=(a,b)=>issueKey(a)===issueKey(b)||(a.kickoff===b.kickoff&&a.home===b.home&&a.away===b.away);
+  // Hide after kick-off, or when the independently verified true source takes precedence.
+  return [...official,...fallback.filter(r=>epochTime(r.kickoff)>now&&(HomeVisual.withinScheduleHorizon(r.issue_date,today)||r.issue_date===HomeVisual.beijingDay(now-86400000))&&
+    r.issue_date===issueDate(r)&&!official.some(v=>same(v,r)))];
 }
 function publishedScheduleLine(row){
-  return `<details class="fixture" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>官方赛程已公布 · 在售未核验</span>','待核验')}<div class="fixture-detail">仅赛程预览；未产生赔率、方向预测或模拟投入。</div></details>`;
+  const manual=row.schedule_status==="manual_public_schedule";
+  const label=manual?"英超赛程已核对 · 竞彩在售未核验":"官方赛程已公布 · 在售未核验";
+  const source=manual?' <p>英超官方赛程核对：<a href="https://www.premierleague.com/en/matches/premier-league/2026-27" rel="noreferrer">赛程</a>、<a href="https://www.premierleague.com/en/news/4713230" rel="noreferrer">公告</a>；竞彩编号来自用户提供的公开页面截图，未核验在售。整理时间 '+safeName(row.prepared_at)+'。</p>':'';
+  return `<details class="fixture" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>'+label+'</span>','待核验')}<div class="fixture-detail">仅赛程预览；未产生赔率、方向预测或模拟投入。${source}</div></details>`;
 }
 function renderSaleList(){
   const keys=new Set(homeRanking().map(issueKey));
@@ -297,7 +318,7 @@ function renderSaleList(){
   const today=HomeVisual.beijingDay();
   const schedule=currentPublishedSchedule();
   const occupied=new Set(rows.map(issueKey));
-  const preview=schedule.filter(r=>!occupied.has(issueKey(r)));
+  const preview=schedule.filter(r=>!occupied.has(issueKey(r))&&!rows.some(v=>v.kickoff===r.kickoff&&v.home===r.home&&v.away===r.away));
   const upcoming=[...saleRows().map(issueDate),...schedule.map(r=>r.issue_date)];
   const latest=HomeVisual.defaultScheduleDate(upcoming,today);
   const days=[...new Set([...rows.map(issueDate).filter(d=>d<=today||HomeVisual.withinScheduleHorizon(d,today)),...schedule.map(r=>r.issue_date),latest])].filter(Boolean).sort();
