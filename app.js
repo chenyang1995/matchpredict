@@ -299,11 +299,15 @@ function currentPublishedSchedule(now=Date.now()){
   return [...official,...fallback.filter(r=>epochTime(r.kickoff)>now&&(HomeVisual.withinScheduleHorizon(r.issue_date,today)||r.issue_date===HomeVisual.beijingDay(now-86400000))&&
     r.issue_date===issueDate(r)&&!official.some(v=>same(v,r)))];
 }
+const manualQuoteReference26={"周六002":{"sp":[2.03,3.2,3.0],"handicap":-1,"handicap_sp":[4.3,3.7,1.57],"snapshot_overround":13.84,"external_overround":4.75,"max_gap_pp":0.14,"source_count":8},"周六005":{"sp":[1.61,3.3,4.65],"handicap":-1,"handicap_sp":[3.12,3.2,1.98],"snapshot_overround":13.92,"external_overround":4.58,"max_gap_pp":3.24,"source_count":8},"周六006":{"sp":[2.05,3.25,2.92],"handicap":-1,"handicap_sp":[4.25,3.8,1.56],"snapshot_overround":13.8,"external_overround":5.27,"max_gap_pp":0.58,"source_count":8},"周六007":{"sp":[4.3,3.85,1.55],"handicap":1,"handicap_sp":[2.1,3.5,2.65],"snapshot_overround":13.75,"external_overround":4.8,"max_gap_pp":0.76,"source_count":8},"周六016":{"sp":[5.9,4.5,1.34],"handicap":1,"handicap_sp":[2.64,3.65,2.06],"snapshot_overround":13.8,"external_overround":4.59,"max_gap_pp":3.43,"source_count":8},"周六017":{"sp":[3.7,3.8,1.65],"handicap":1,"handicap_sp":[1.92,3.75,2.85],"snapshot_overround":13.95,"external_overround":4.7,"max_gap_pp":1.97,"source_count":8}};
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
-  const label=manual?(row.api_coverage_checked_at?"API报价覆盖已核验":"英超赛程已核对"):"官方赛程已公布 · 在售未核验";
+  const label=manual?(row.api_coverage_checked_at?"截图报价 · API对照":"英超赛程已核对"):"官方赛程已公布 · 在售未核验";
+  const ref=manual?manualQuoteReference26[row.match_no]:null;
+  const table=ref?'<p class="manual-quote-row">截图胜平负 ' + ref.sp.map(x=>x.toFixed(2)).join(" / ") + '</p>':"";
+  const audit=ref?'<p>截图让球 ' + (ref.handicap>0?"+":"")+ref.handicap+'：'+ref.handicap_sp.map(x=>x.toFixed(2)).join(" / ")+'</p><p>描述性API八家对照：去水最大差 ' + ref.max_gap_pp.toFixed(2)+' 个百分点；截图超额概率 ' + ref.snapshot_overround.toFixed(2)+'%；外部报价超额概率中位数 ' + ref.external_overround.toFixed(2)+'%。</p><p>截图报价更新时间未知；API快照更新于12月24日10:08，未同步同一时点。不是经核验当前SP或预测。</p>':"";
   const source=manual?' <p>英超官方赛程核对：<a href="https://www.premierleague.com/en/matches/premier-league/2026-27" rel="noreferrer">赛程</a>、<a href="https://www.premierleague.com/en/news/4713230" rel="noreferrer">公告</a>；竞彩编号来自用户提供的公开页面截图；12月24日17:34核验API赛前胜平负报价覆盖，未核验体彩在售及对应SP。整理时间 '+safeName(row.prepared_at)+'。</p>':'';
-  return `<details class="fixture schedule-preview" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>'+label+'</span>',manual?"SP待核验":"待核验")}<div class="fixture-detail">仅赛程预览；未产生赔率、方向预测或模拟投入。${source}</div></details>`;
+  return `<details class="fixture schedule-preview" data-match="${safeName(issueKey(row))}">${compactSummary(row,false,'<span>'+label+'</span>'+table,manual?"截图参考":"待核验")}<div class="fixture-detail">${manual?"仅人工描述性参考，不用于预测或模拟投入。":"仅赛程预览；未产生赔率、方向预测或模拟投入。"}${audit}${source}</div></details>`;
 }
 function renderSaleList(){
   const keys=new Set(homeRanking().map(issueKey));
