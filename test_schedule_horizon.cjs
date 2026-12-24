@@ -10,7 +10,7 @@ test('nearest published date up to five Beijing calendar days, today otherwise',
 });
 test('preview separate from recommendation and manual date preserved',()=>{
  const s=fs.readFileSync('app.js','utf8'),b=fs.readFileSync('beidan.js','utf8');
- assert.match(s,/function currentPublishedSchedule/);
+ assert.match(s,/function currentPublishedSchedule/);assert.match(s,/market_reference\.json/);assert.match(s,/return manualQuoteReference26\[row.match_no\]\?\.rank/);
  assert.match(s,/赛程已公布，数据待更新/);
  assert.match(s,/previewGroup\.filter\(r=>!onlyListed.checked\|\|snapshotRanked\(r\)\)\.map\(publishedScheduleLine\)/);
  assert.match(s,/!manualFixtureDate&&activeDay!==latest/);
@@ -50,6 +50,7 @@ test('six real source-crosschecked 26th facts are display-only, deduplicated and
    epochTime:s=>Date.parse(s?.replace(' ','T')+(s?.includes('+')?'':'+08:00')),RESEARCH_EPOCH_AT:meta.epoch_started_at,
    issueDate:r=>r.issue_date,issueKey:r=>r.issue_date+'/'+r.match_no,homeRanking:()=>[],archivedFixtures:()=>new Map(),saleRows:()=>[],onHome:()=>false,safeName:String,compactSummary:(r,rank,label,state,prices,badge)=>r.home+' VS '+r.away+label+prices+badge,showRankHistory:()=>true,recordLabel:s=>s,renderDailyHero:()=>{},calendarButtons:(a,b,c)=>home.datePicker(b,c),Option:class{},saleDay:{replaceChildren:()=>{}},dayStrip:{},scoreDays:{},marketOnly:{},onlyListed:{},activeDay:'',currentIssue:'',manualFixtureDate:false,calendarStart:'',shiftDay:s=>s,window:{},document:{getElementById:id=>el[id]}};
  vm.createContext(context);vm.runInContext(s.slice(s.indexOf('function homeRowOdds('),s.indexOf('function homeLiveDirections(')),context);vm.runInContext(s.slice(s.indexOf('let selectedArchive=[];'),s.indexOf('function calendarButtons(')),context);
+ context.setMarketReference(JSON.parse(fs.readFileSync("data/market_reference.json","utf8")));
  let rows=context.currentPublishedSchedule();
  assert.equal(rows.length,6);
  assert.deepEqual(Array.from(rows,r=>r.match_no),['周六002','周六005','周六006','周六007','周六016','周六017']);
