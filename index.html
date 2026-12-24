@@ -14,12 +14,12 @@
   }
 </script>
 <link rel="stylesheet" href="layout.css?v=144">
-<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=145"></head>
+<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=144"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=146"><link rel="stylesheet" href="beidan.css?v=146r4"></head>
 <body>
 <div class="topbar">
 <header>
-  <button type="button" class="logo" title="显示或收起足球海报" aria-label="显示或收起足球海报" aria-expanded="false" aria-controls="posterBox"><svg class="brand-ball" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.15" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.8 3.5-1.8 5.6H9l-1.8-5.6Z" fill="currentColor" stroke="none"/><path d="M12 7V2.3m4.8 8.2 4.5-1.6M15 16l2.8 3.9M9 16l-2.8 3.9m1-9.4L2.7 8.9" stroke-width="1.6"/></svg>AI<i>预测</i></button>
-  <nav class="nav" aria-label="赛事导航"><button class="active" aria-current="page" data-page="home" title="主页" aria-label="主页"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button data-page="scores" title="比分与进球数" aria-label="比分与进球数"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 4-2 6H9l-2-6zM12 7V2M7 11 2.5 9M17 11l4.5-2M9 17l-3 3m9-3 3 3"/></svg></button><button data-page="history" title="赛程赛果" aria-label="赛程赛果"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v17H3zM3 9h18M7 2v4m10-4v4M7 15l3 2 6-5"/></svg></button><button data-page="sim" title="模拟投入" aria-label="模拟投入"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8H3V5l14-2v5M3 8v13h18V8m0 5h-6v4h6"/></svg></button></nav>
+  <button type="button" class="logo" title="返回主页" aria-label="返回主页"><svg class="brand-ball" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.15" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.8 3.5-1.8 5.6H9l-1.8-5.6Z" fill="currentColor" stroke="none"/><path d="M12 7V2.3m4.8 8.2 4.5-1.6M15 16l2.8 3.9M9 16l-2.8 3.9m1-9.4L2.7 8.9" stroke-width="1.6"/></svg>AI<i>预测</i></button>
+  <nav class="nav" aria-label="赛事导航"><button class="active" aria-current="page" data-page="home" title="主页" aria-label="主页"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button data-page="scores" title="比分与进球数" aria-label="比分与进球数"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 4-2 6H9l-2-6zM12 7V2M7 11 2.5 9M17 11l4.5-2M9 17l-3 3m9-3 3 3"/></svg></button><button data-page="history" title="赛程赛果" aria-label="赛程赛果"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v17H3zM3 9h18M7 2v4m10-4v4M7 15l3 2 6-5"/></svg></button><button data-page="beidan" title="北单" aria-label="北单"><span class="bd-nav-glyph" aria-hidden="true">北</span></button><button data-page="sim" title="模拟投入" aria-label="模拟投入"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8H3V5l14-2v5M3 8v13h18V8m0 5h-6v4h6"/></svg></button></nav>
   <div class="tools"><button type="button" id="searchToggle" aria-label="搜索与刷新" aria-expanded="false" aria-controls="refreshBar"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"/></svg></button>
   </div>
 </header>
@@ -35,11 +35,6 @@
 </div>
 <main id="homePage">
 <section class="schedule">
-  <div id="posterBox" hidden><div class="home-poster" role="region" aria-label="足球海报" tabindex="0">
-    <div class="poster-slide"><img draggable="false" fetchpriority="high" width="2048" height="961" alt="AI足球预测平台，用数据模型洞察赛事趋势，让赛前判断更有依据"></div>
-  </div>
-  <div class="poster-dots" role="group" aria-label="切换海报"></div></div>
-
 <section id="dailyHomeHero" class="daily-home-hero" aria-label="每日赛事视觉概览"></section>
 <div id="scheduleView">
 <div class="days" id="issueDays" aria-label="体彩编号日"></div>
@@ -148,6 +143,8 @@
 </section>
 <section id="simulationPage" class="sim-page">
   <div class="linehead"><h2>模拟投入</h2></div>
+  <div class="rate-tabs sim-market-tabs" role="group" aria-label="选择模拟账户"><button type="button" data-sim-market="jc" class="active" aria-pressed="true">竞彩</button><button type="button" data-sim-market="beidan" aria-pressed="false">北单</button></div>
+  <div id="jcSimulationPanel">
   <section class="sheet" id="mixedSimulation" aria-labelledby="mixedSimulationTitle">
     <h3 id="mixedSimulationTitle">体彩模拟测试</h3>
     <div class="rate-tabs" role="group" aria-label="测试范围">
@@ -177,7 +174,39 @@
     <p class="game-note">每场或每组等额模拟 100 元，同票选项均分。串关使用同一体彩编号日的不同比赛，按锁定赔率相乘。作废剔除，收益为税前模拟值。各行策略单独核算，投入和收益只计已结算部分。</p>
   </section>
   <section class="sheet" id="directionReference"></section>
+  </div>
+  <section class="sheet bd-paper" id="bdPaper" hidden>
+    <div class="bd-topline"><h3>北单模拟投入</h3></div>
+    <p class="bd-muted">独立账本 · 每场/每组 ¥100 · 税前模拟</p>
+    <div class="rate-tabs bd-tabs" role="group" aria-label="北单模拟类型"><button data-bd-model="all" class="active" aria-pressed="true">全部</button><button data-bd-model="dc20_market80" aria-pressed="false">模型+SP</button><button data-bd-model="market_baseline" aria-pressed="false">市场基线</button></div>
+    <div id="bdPaperTotals"></div><div id="bdPaperRows"></div>
+    <details class="bd-fold"><summary>模拟明细 <span>展开查看</span></summary><div id="bdPaperDetails"></div></details>
+    <details class="bd-fold bd-comparison"><summary>竞彩与北单 · 同期对照 <span>展开查看</span></summary><p id="bdComparePeriod" class="bd-muted"></p><div id="bdCompare"></div><p class="bd-note">仅比较同起始日、每场100元的已结算单场；竞彩固定赔率，北单浮动开奖SP。两边样本和让球规则不同；不足100场不判断哪边更稳定。组合策略仍在各自账户观察。</p></details><p class="bd-note">各策略独立观察，不将重叠场次投入相加。至少100个结算样本后再判断，同起始日、同玩法、同模拟本金比较。未命中与无预测严格分开。</p>
+  </section>
 </section>
+<section id="beidanPage" class="bd-page" hidden aria-labelledby="bdTitle">
+  <div class="linehead bd-heading"><h2 id="bdTitle">北京单场</h2><span id="bdIssue" class="bd-muted"></span></div>
+  <div class="days" id="bdDays" role="group" aria-label="北单编号日"></div>
+  <section class="sheet bd-overview" aria-label="北单场次概况">
+    <div class="bd-topline"><h3>北单赛事</h3><span id="bdHealth" class="bd-muted">读取数据中</span></div>
+    <div id="bdOverview"></div><div id="bdCounts" class="bd-muted"></div>
+  </section>
+  <div class="rate-tabs bd-tabs" role="group" aria-label="北单玩法"><button class="active" data-bd-view="schedule" aria-pressed="true">场次</button><button data-bd-view="handicap" aria-pressed="false">让球</button><button data-bd-view="goals" aria-pressed="false">进球数</button><button data-bd-view="score" aria-pressed="false">比分</button></div>
+  <div class="bd-search"><input type="search" id="bdSearch" placeholder="搜索北单球队、联赛或场次" aria-label="搜索北单当天场次" autocomplete="off"></div>
+  <div class="bd-listhead"><b id="bdListTitle">场次与预测</b><span id="bdListCount" class="bd-muted"></span></div>
+  <div id="bdMatches" class="bd-list"></div>
+  <details class="sheet bd-fold" id="bdCombo"><summary>组合分析 <span>展开查看</span></summary><div id="bdCombos"></div></details>
+  <section class="sheet bd-results">
+    <div class="bd-topline"><h3>北单赛果</h3><span id="bdResultCount" class="bd-muted"></span></div>
+    <div id="bdResults"></div>
+    <details class="bd-fold"><summary>当日复盘 <span id="bdDailyLabel">查看明细</span></summary><div id="bdDailyReview"></div></details>
+  </section>
+  <section class="sheet bd-statistics">
+    <h3>北单独立统计</h3><p id="bdStatPeriod" class="bd-muted"></p><div id="bdStats"></div><details class="bd-fold"><summary>组合、半全场与上下单双统计 <span>展开查看</span></summary><div id="bdExtraStats" class="bd-statgrid"></div></details>
+  </section>
+  <details class="sheet bd-fold"><summary>数据来源与统计口径 <span>展开查看</span></summary><p class="bd-note">参考SP与开奖SP分开保存；实际以北京体彩网公布的逐场彩果和开奖SP为准。北单赛前预测首次锁定，已结束比赛不补造预测。竞彩数据库不参与北单记录。</p><p><a class="bd-source" href="https://www.bjlot.com.cn/ssm/dc200_spf.shtml" target="_blank" rel="noopener">北京体彩网 · 官方数据</a></p></details>
+</section>
+
 <dialog id="storeSlip" aria-labelledby="storeTitle">
   <form method="dialog"><strong id="storeTitle">出票参考单</strong><button aria-label="关闭">×</button></form>
   <div id="storeDetail"></div>
@@ -192,7 +221,8 @@
 </dialog>
 <script src="daily-review.js?v=144"></script>
 <script src="home-visual.js?v=145"></script>
-<script src="app.js?v=144"></script>
-<script src="motion.js?v=145"></script>
+<script src="app.js?v=146r4"></script>
+<script src="beidan.js?v=146r4"></script>
+<script src="motion.js?v=146r4"></script>
 </body>
 </html>

@@ -217,12 +217,7 @@ searchToggle.onclick=()=>{
   searchToggle.setAttribute("aria-expanded",String(show));
   if(show)matchSearch.focus();
 };
-document.querySelector(".logo").onclick=e=>{
-  const box=document.getElementById("posterBox");
-  box.hidden=!box.hidden;
-  e.currentTarget.setAttribute("aria-expanded",String(!box.hidden));
-  if(!box.hidden){document.querySelector('[data-page="home"]').click();loadSlide(posterIndex)}
-};
+document.querySelector(".logo").onclick=()=>document.querySelector('[data-page="home"]').click();
 const saleDay=document.getElementById("saleDay"), onlyListed=document.getElementById("onlyListed");
 let activeDay="", calendarStart="", currentIssue="";
 saleDay.onchange=()=>{activeDay=saleDay.value;calendarStart="";renderSaleList();renderCombos();renderGoals()};
@@ -1226,6 +1221,7 @@ if (matchSearch) matchSearch.addEventListener("input", renderMatchSearch);
 document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll(".nav button").forEach((item) => item.classList.toggle("active", item === btn));
   const page = btn.dataset.page;
+  document.documentElement.classList.toggle("beidan-page-active",page==="beidan");
   // Both secondary pages use the exact same header slot, while preserving their date state.
   document.documentElement.classList.toggle("secondary-calendar-page",["history","scores"].includes(page));
   document.getElementById("secondaryCalendarBar").hidden=!["history","scores"].includes(page);
@@ -1238,6 +1234,9 @@ document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("
   document.getElementById("homePage").style.display = page==="home" ? "" : "none";
   document.getElementById("historyPage").style.display = page === "history" ? "block" : "none";
   document.getElementById("simulationPage").style.display = page === "sim" ? "block" : "none";
+  const beidanPage=document.getElementById("beidanPage");
+  if(beidanPage)beidanPage.hidden=page!=="beidan";
+  if(page==="beidan")window.BeidanUI?.activate();
   const scoresPage=document.getElementById("scoresPage"),analysis=document.getElementById("todayPage"),panel=document.getElementById("analysisPanel");
   if(page==="scores"){
     scoresPage.hidden=false;
@@ -1416,93 +1415,7 @@ document.getElementById("manualRefreshBtn").addEventListener("click", async () =
     button.textContent = "手动刷新";
   }
 });
-const posters = ["football-home-clean", "football-1", "football-2", "football-3"];
-const poster = document.querySelector(".home-poster");
-const posterDots = document.querySelector(".poster-dots");
-let posterIndex = 0;
-let posterDay;
-const slides = [poster.querySelector(".poster-slide")];
-for (const file of posters.slice(1)) {
-  const slide = document.createElement("div");
-  slide.className = "poster-slide";
-  slide.hidden = true;
-  slide.innerHTML = `<img draggable="false" decoding="async" alt=""><div class="poster-title">AI足球预测平台<small>用数据模型洞察赛事趋势，让赛前判断更有依据</small></div>`;
-  poster.append(slide);
-  slides.push(slide);
-}
-function loadSlide(i){
-  const image=slides[i].querySelector("img");
-  if(image.hasAttribute("srcset"))return;
-  image.sizes="(max-width: 700px) 100vw, 720px";
-  image.srcset=`${posters[i]}-800.webp 800w, ${posters[i]}-1440.webp 1440w`;
-  image.src=posters[i]+"-800.webp";
-}
-let preload;
-function showPoster(index) {
-  const previous = posterIndex;
-  posterIndex = (index + posters.length) % posters.length;
-  if(!poster.closest("[hidden]"))loadSlide(posterIndex);
-  clearTimeout(preload);
-  preload=setTimeout(()=>{if(!document.hidden && poster.offsetWidth)loadSlide((posterIndex+1)%posters.length)},4000);
-  const direction = index < previous ? -1 : 1;
-  slides.forEach((slide, i) => {
-    slide.getAnimations().forEach(animation => animation.cancel());
-    slide.hidden = i !== posterIndex;
-  });
-  if (slides[previous].querySelector("img").naturalWidth && previous !== posterIndex && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const old = slides[previous];
-    old.hidden = false;
-    const timing = { duration: 500, easing: "ease-in-out" };
-    const center = { transform: "translateX(0)" };
-    old.animate([center, { transform: `translateX(${-direction * 100}%)` }], timing)
-      .onfinish = () => { old.hidden = previous !== posterIndex; };
-    slides[posterIndex].animate([{ transform: `translateX(${direction * 100}%)` }, center], timing);
-  }
-  Array.from(posterDots.children).forEach((dot, i) => {
-    dot.setAttribute("aria-pressed", String(i === posterIndex));
-  });
-}
-posters.forEach((file, index) => {
-  const dot = document.createElement("button");
-  dot.type = "button";
-  dot.setAttribute("aria-label", "第 " + (index + 1) + " 张海报");
-  dot.addEventListener("click", () => showPoster(index));
-  posterDots.append(dot);
-});
-let dragStart = null;
-poster.addEventListener("pointerdown", event => {
-  if (!event.isPrimary || event.button !== 0 || event.target.closest("button")) return;
-  dragStart = event.clientX;
-  poster.setPointerCapture(event.pointerId);
-});
-poster.addEventListener("pointercancel", () => { dragStart = null; });
-poster.addEventListener("pointerup", event => {
-  if (dragStart === null || !event.isPrimary) return;
-  const distance = event.clientX - dragStart;
-  dragStart = null;
-  if (Math.abs(distance) >= 35) showPoster(posterIndex + (distance < 0 ? 1 : -1));
-});
-poster.addEventListener("keydown", event => {
-  if (event.key === "ArrowRight") showPoster(posterIndex + 1);
-  if (event.key === "ArrowLeft") showPoster(posterIndex - 1);
-});
 setInterval(() => {
-  if (!document.hidden && poster.offsetWidth && dragStart === null) showPoster(posterIndex + 1);
-}, 5000);
-function rotatePoster(now) {
-  const day = Math.floor((now + 8 * 3600000) / 86400000);
-  if (day === posterDay) return;
-  posterDay = day;
-  const firstDay = Date.UTC(2026, 11, 19) / 86400000;
-  showPoster((day - firstDay) % posters.length);
-}
-function applyDailyTheme() {
-  rotatePoster(Date.now());
-
-}
-applyDailyTheme();
-setInterval(() => {
-  applyDailyTheme();
   renderRefresh(board && board.beijing_now);
   if (board && (board.primary || board.board)) {
     renderResults();
@@ -1776,7 +1689,7 @@ function renderGoals(){
 
 let swipeStart;
 document.addEventListener("touchstart",e=>{
-  const skip=e.target.closest("button,input,select,textarea,.home-poster,.nav,.switcher,#custom,.rate-tabs,table,[contenteditable]");
+  const skip=e.target.closest("button,input,select,textarea,.nav,.switcher,#custom,.rate-tabs,table,[contenteditable]");
   swipeStart=!skip && e.touches.length===1?e.touches[0]:null;
 },{passive:true});
 document.addEventListener("touchend",e=>{

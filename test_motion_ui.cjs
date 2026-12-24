@@ -16,9 +16,9 @@ test("Date selector keeps working previous and next controls without dropdown",(
  assert.match(html,/周一 21日/);
  assert.doesNotMatch(html,/<select|<option|▾/);
 });
-test("Four navigation pages preserve IDs, new order home scores history simulation",()=>{
+test("Five navigation pages preserve IDs, North fourth and simulation fifth",()=>{
  const nav=fs.readFileSync("index.html","utf8").match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
- assert.deepEqual([...nav.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),["home","scores","history","sim"]);
+ assert.deepEqual([...nav.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),["home","scores","history","beidan","sim"]);
 });
 test("Page transition uses CSS rather than requiring Web Animations API",()=>{
  const js=fs.readFileSync("motion.js","utf8");
@@ -26,4 +26,27 @@ test("Page transition uses CSS rather than requiring Web Animations API",()=>{
  for(const mode of ["fade","slide","scale"])assert.match(css,new RegExp("mp-page-"+mode));
  assert.match(js,/if\(!button\|\|reduce\.matches\)return/);
  assert.match(css,/animation-duration:380ms/);
+});
+test("North fixtures, results, and stats share a page but simulation accounts stay separate",()=>{
+ const html=fs.readFileSync("index.html","utf8");
+ const start=html.indexOf('<section id="beidanPage"');
+ const dialog=html.indexOf('<dialog id="storeSlip"');
+ assert.ok(start>=0&&dialog>start);
+ const fixture=html.slice(start,dialog);
+ assert.match(fixture,/id="bdMatches"/);
+ assert.match(fixture,/id="bdResults"/);
+ assert.match(fixture,/id="bdStats"/);
+ assert.doesNotMatch(fixture,/id="bdPaper"/);
+ const sim=html.slice(html.indexOf('<section id="simulationPage"'),start);
+ assert.match(sim,/data-sim-market="jc"/);assert.match(sim,/data-sim-market="beidan"/);
+ assert.match(sim,/id="jcSimulationPanel"/);assert.match(sim,/id="bdPaper" hidden/);assert.match(sim,/id="bdCompare"/);
+ assert.doesNotMatch(html,/id="beidanStatsPage"/);
+});
+test("Old photo carousel is removed but daily hero and review poster remain",()=>{
+ const html=fs.readFileSync("index.html","utf8");const js=fs.readFileSync("app.js","utf8");
+ assert.doesNotMatch(html,/id="posterBox"|class="home-poster"/);
+ assert.doesNotMatch(js,/football-home-clean|loadSlide\(/);
+ assert.match(html,/id="dailyHomeHero"/);
+ assert.match(html,/id="reviewPoster"/);
+ assert.match(js,/dailyPoster\(/);
 });

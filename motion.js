@@ -50,7 +50,7 @@
     if(details?.tagName!=="DETAILS"||!canAnimate())return;
     if(toggleDetails(details))e.preventDefault();
   });
-  const pageIds={home:"homePage",history:"historyPage",scores:"scoresPage",sim:"simulationPage"};
+  const pageIds={home:"homePage",history:"historyPage",scores:"scoresPage",sim:"simulationPage",beidan:"beidanPage"};
   let pendingPage=0;
   document.addEventListener("click",e=>{
     const button=e.target.closest?.(".nav button[data-page]");

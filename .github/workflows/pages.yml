@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Hourly Scan"]
+    workflows: ["Hourly Scan", "Beidan Scan"]
     types: [completed]
 permissions:
   contents: read

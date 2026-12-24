@@ -1,0 +1,39 @@
+name: Beidan Scan
+on:
+  push:
+    branches: [main]
+    paths: ['beidan.py', '.github/workflows/beidan.yml']
+  schedule:
+    - cron: "20,50 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: match-data
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update Beijing single-match official data and research simulations
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python beidan.py && python beidan_compare.py
+      - name: Commit independent data only
+        run: |
+          git config user.name "matchpredict-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/beidan/board.json data/beidan/history.json data/beidan/ledger.json data/beidan_comparison.json
+          if test -f data/beidan/api_cache.json; then git add data/beidan/api_cache.json; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "update beidan independent data"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 4
+          done
+          exit 1
