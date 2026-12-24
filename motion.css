@@ -4,7 +4,7 @@
   to{opacity:1;transform:none}
 }
 @keyframes mp-page-slide{
-  from{opacity:.10;transform:translateX(var(--mp-travel,36px))}
+  from{opacity:.25;transform:translateX(var(--mp-travel,36px))}
   to{opacity:1;transform:none}
 }
 @keyframes mp-page-scale{
@@ -32,3 +32,19 @@
   button,summary,.desk-link{transition:none!important}
   .mp-page-enter,.mp-pressed{animation:none!important;will-change:auto}
 }
+
+@keyframes mp-date-slide{from{opacity:.15;transform:translateX(var(--mp-date-travel,28px))}to{opacity:1;transform:none}}
+@keyframes mp-swipe-return{from{transform:translateX(var(--mp-drag-x,0px))}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .mp-date-enter{animation:mp-date-slide 330ms cubic-bezier(.2,.72,.2,1) both}
+ .mp-swipe-drag{transform:translateX(var(--mp-drag-x,0px));transition:none!important;will-change:transform}
+ .mp-swipe-return{animation:mp-swipe-return 180ms ease-out}
+}
+@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+ .mp-page-enter{animation-duration:460ms;animation-timing-function:cubic-bezier(.22,.75,.2,1)}
+ @keyframes mp-page-fade{from{opacity:.08;transform:translateY(20px)}to{opacity:1;transform:none}}
+ @keyframes mp-page-scale{from{opacity:.13;transform:scale(.90)}to{opacity:1;transform:none}}
+ .mp-page-enter[data-mp-motion="slide"]{animation-duration:410ms}
+}
+@media(prefers-reduced-motion:reduce){.mp-date-enter,.mp-swipe-return{animation:none!important}.mp-swipe-drag{transform:none!important}}
+@media(max-width:740px){html{overflow-x:hidden}@supports(overflow:clip){html{overflow-x:clip}}}

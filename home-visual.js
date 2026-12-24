@@ -7,6 +7,12 @@
     // Beijing calendar day, not the latest data snapshot or selected fixture date.
     return Math.floor((now+8*3600000)/86400000)%2===0?"tactical":"overview";
   }
+  function dailyTheme(now=Date.now()){
+    // Color rotation is independent of animation and scans: fixed Beijing 6-hour intervals.
+    const first=Date.UTC(2026,11,24)-8*3600000;
+    const slot=Math.floor((now-first)/(6*3600000));
+    return ["crimson","amber","lime"][((slot%3)+3)%3];
+  }
   function dayLabel(day){
     const [year,month,date]=day.split("-").map(Number);
     return {year,month,date,weekday:week[new Date(day+"T00:00:00Z").getUTCDay()]};
@@ -26,7 +32,7 @@
     const stats=mode==="overview"?`<div class="hero-num">${format(total)}<small>场</small></div><div class="hero-stats"><div><b>${format(listed)}</b><span>${isToday?"上榜场次":"曾上榜"}</span></div><div><b>${format(pending)}</b><span>待开赛</span></div></div>`:'<p class="hero-sub">数据与比赛的连接</p>';
     return `<div class="hero-copy"><div class="hero-kicker">${mode==="overview"?"MATCH DAY / "+label:"MATCH INTELLIGENCE"}</div><h1>${mode==="overview"?(isToday?"今日赛事概览":"赛事概览"):"赛事洞察"}</h1>${stats}</div>${mode==="overview"?overviewArt:pitch+'<div class="hero-badge">TACTICAL VIEW</div>'}<div class="hero-status"><span class="hero-dot"></span><span id="heroSourceStatus">数据待更新</span></div>`;
   }
-  const api={dayMode,datePicker,heroContent};
+  const api={dayMode,dailyTheme,datePicker,heroContent};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else root.HomeVisual=api;
 })(globalThis);

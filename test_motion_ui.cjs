@@ -3,11 +3,15 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const {dailyMotionMode}=require("./motion.js");
 const {datePicker}=require("./home-visual.js");
-test("Daily modes use Beijing midnight and rotate C A B",()=>{
-  assert.equal(dailyMotionMode(Date.parse("2026-12-23T15:59:59Z")),"scale");
-  assert.equal(dailyMotionMode(Date.parse("2026-12-23T16:00:00Z")),"fade");
-  assert.equal(dailyMotionMode(Date.parse("2026-12-24T16:00:00Z")),"slide");
-  assert.equal(dailyMotionMode(Date.parse("2026-12-25T16:00:00Z")),"scale");
+test("Animation rotates A/B/C every 5 hours across Beijing midnight",()=>{
+  const d=s=>Date.parse(s);
+  assert.equal(dailyMotionMode(d("2026-12-23T16:00:00Z")),"fade");
+  assert.equal(dailyMotionMode(d("2026-12-23T20:59:59Z")),"fade");
+  assert.equal(dailyMotionMode(d("2026-12-23T21:00:00Z")),"slide");
+  assert.equal(dailyMotionMode(d("2026-12-24T02:00:00Z")),"scale");
+  assert.equal(dailyMotionMode(d("2026-12-24T07:00:00Z")),"fade");
+  assert.equal(dailyMotionMode(d("2026-12-24T16:00:00Z")),"slide");
+  assert.equal(dailyMotionMode(d("2026-12-24T17:00:00Z")),"scale");
 });
 test("Date selector keeps working previous and next controls without dropdown",()=>{
  const html=datePicker(["2026-12-18","2026-12-21","2026-12-22"],"2026-12-21");

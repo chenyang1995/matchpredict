@@ -1,0 +1,123 @@
+/* V147 visual themes: CSS only. Existing content, font, icon sizes, and data remain unchanged. */
+body .topbar{background-image:linear-gradient(115deg,color-mix(in srgb,var(--accent-depth) 45%,transparent),transparent 52%,color-mix(in srgb,var(--accent-glow) 13%,transparent));}
+body .daily-home-hero{
+ background:radial-gradient(ellipse 75% 85% at 95% 8%,color-mix(in srgb,var(--accent-glow) 38%,var(--bg)),transparent 90%),
+ radial-gradient(ellipse 65% 70% at 0% 100%,color-mix(in srgb,var(--accent-depth) 90%,var(--bg)),transparent 95%),
+ linear-gradient(133deg,color-mix(in srgb,var(--accent-depth) 66%,var(--bg)),var(--bg) 82%);
+ box-shadow:inset 0 1px color-mix(in srgb,var(--accent-edge) 36%,transparent),inset 0 -1px color-mix(in srgb,var(--accent-depth) 80%,transparent);
+}
+body :is(#saleList,#primary,#goalsList) .compact.ranked{
+ background:radial-gradient(ellipse 72% 170% at 0% 45%,color-mix(in srgb,var(--accent-glow) 18%,var(--marked)),transparent 95%),
+ linear-gradient(106deg,var(--marked),color-mix(in srgb,var(--panel) 86%,var(--bg)));
+ box-shadow:inset 4px 0 var(--gold),inset 0 1px color-mix(in srgb,var(--accent-edge) 18%,transparent);
+}
+body :is(.rank-medal-title,.rate-tabs button.active,.switcher button[aria-pressed=true]){
+ background:linear-gradient(135deg,var(--accent-edge),var(--gold) 45%,color-mix(in srgb,var(--gold) 83%,var(--accent-glow)));
+}
+body .rank-medal-value{background:radial-gradient(ellipse at 60% 0%,color-mix(in srgb,var(--accent-glow) 23%,var(--bg)),var(--panel) 95%);}
+body .nav{background-image:linear-gradient(130deg,color-mix(in srgb,var(--accent-depth) 45%,transparent),transparent 65%);}
+@media(max-width:960px){body .nav button.active{background:linear-gradient(135deg,var(--accent-edge),var(--gold) 56%,color-mix(in srgb,var(--gold) 83%,var(--accent-glow)));}}
+body .bd-overview,body .results-panel,body .score-card{
+ background-image:radial-gradient(ellipse 68% 110% at 100% 0%,color-mix(in srgb,var(--accent-glow) 13%,transparent),transparent 100%);
+}
+
+
+/* Bold comparison: large color focal points, untouched component geometry. */
+:root[data-theme="crimson"]{--accent-glow:#ff263e;--accent-edge:#ffb7b9;--accent-depth:#810a1b;--ambient-alt:#e60024}
+:root[data-theme="amber"]{--accent-glow:#29f1c0;--accent-edge:#fff1bb;--accent-depth:#075a61;--ambient-alt:#007dc9}
+:root[data-theme="lime"]{--accent-glow:#bdf700;--accent-edge:#efffa0;--accent-depth:#456b00;--ambient-alt:#58bd00}
+body{
+ background:radial-gradient(ellipse 105% 250px at 100% 0%,color-mix(in srgb,var(--ambient-alt) 63%,var(--bg)),transparent 98%),
+ radial-gradient(ellipse 85% 240px at 2% 0%,color-mix(in srgb,var(--accent-glow) 50%,var(--bg)),transparent 97%),
+ radial-gradient(ellipse 72% 490px at 100% 70%,color-mix(in srgb,var(--accent-depth) 45%,var(--bg)),transparent 96%),var(--bg);
+ background-attachment:fixed;
+}
+[data-theme="crimson"] body .daily-home-hero{
+ background:radial-gradient(ellipse 110% 110% at 98% 0%,#d91b36 0%,#8d1027 29%,#3c0a16 66%,#170c13 100%);
+ box-shadow:inset 0 1px 1px #ffc6c9b5,inset 0 -1px 1px #f7657355,0 6px 30px #ff16352b;
+}
+[data-theme="crimson"] body :is(#saleList,#primary,#goalsList) .compact.ranked{
+ background:radial-gradient(ellipse 95% 175% at 0% 100%,#8d1d33 0%,#4d1d28 55%,transparent 100%),linear-gradient(130deg,#5b252f,#2c151d 68%,#671624);
+ box-shadow:inset 4px 0 var(--gold),inset 0 1px #ff9ba365;
+}
+[data-theme="amber"] body .daily-home-hero{
+ background:radial-gradient(ellipse 110% 110% at 0% 0%,#149c86 0%,#145d72 34%,#102d50 70%,#0b1726 100%);
+ box-shadow:inset 0 1px 1px #8fffe1b0,inset 0 -1px 1px #49dbdf55,0 6px 30px #14c5cf28;
+}
+[data-theme="amber"] body :is(#saleList,#primary,#goalsList) .compact.ranked{
+ background:radial-gradient(ellipse 85% 175% at 96% 100%,#227689 0%,#204457 47%,transparent 100%),linear-gradient(130deg,#29424b,#14232b 70%,#135b6b);
+ box-shadow:inset 4px 0 var(--gold),inset 0 1px #79e7d96b;
+}
+
+[data-theme="lime"] body :is(#saleList,#primary,#goalsList) .compact.ranked{
+ background:radial-gradient(ellipse 90% 160% at 0% 45%,#425c19,transparent 100%),linear-gradient(130deg,#38471e,#1c2513 70%,#355108);
+ box-shadow:inset 4px 0 var(--gold),inset 0 1px #d0ff4366;
+}
+
+
+/* Green alternative: bright emerald light without a solid neon panel. */
+:root[data-theme="lime"]{--accent-glow:#57d88e;--accent-edge:#e7ffad;--accent-depth:#17573b;--ambient-alt:#0c9b5f}
+[data-theme="lime"] body .daily-home-hero{
+ background:radial-gradient(ellipse 82% 100% at 98% 2%,#499c42 0%,#287446 29%,#153b2e 59%,#0a1b17 100%);
+ box-shadow:inset 0 1px #d9ffad8c,inset 0 -1px #96ff6030,0 7px 30px #63cc471f;
+ color:var(--white);
+}
+[data-theme="lime"] body .daily-home-hero :is(.hero-copy h1,.hero-num){color:var(--white)}
+[data-theme="lime"] body .daily-home-hero :is(.hero-kicker,.hero-stats b,.hero-arc,.hero-pitch){color:var(--gold)}
+[data-theme="lime"] body .daily-home-hero :is(.hero-num small,.hero-stats span,.hero-status,.hero-sub){color:var(--soft)}
+[data-theme="lime"] body .daily-home-hero .hero-dot{background:var(--gold)}
+[data-theme="lime"] body .daily-home-hero .hero-badge{color:var(--soft);border-color:var(--line)}
+[data-theme="lime"] body :is(#saleList,#primary,#goalsList) .compact.ranked{
+ background:radial-gradient(ellipse 90% 160% at 0% 45%,#264d29,transparent 100%),linear-gradient(130deg,#28442c,#16291f 70%,#205739);
+ box-shadow:inset 4px 0 var(--gold),inset 0 1px #d0ff434f;
+}
+
+/* Keep ordinary in-page selected options visually subordinate to the main theme. */
+body :is(.rate-tabs button.active,.switcher button[aria-pressed=true]){
+ background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--panel)),color-mix(in srgb,var(--accent-glow) 8%,var(--panel))) padding-box,
+ linear-gradient(125deg,color-mix(in srgb,var(--gold) 65%,var(--line)),color-mix(in srgb,var(--accent-glow) 35%,var(--line))) border-box;
+ border-color:transparent;
+ color:var(--gold);
+ box-shadow:inset 0 1px #ffffff0b;
+}
+
+/* Mobile-only active capsule preview; icon dimensions are unchanged. */
+@media(max-width:960px){
+ body .nav{
+   justify-content:space-evenly;gap:3px;
+ }
+ body .nav button{width:44px;flex:0 0 auto;transition:transform 145ms ease-out,filter 145ms ease-out,width .35s cubic-bezier(.2,.75,.2,1),background .25s ease,color .25s ease;overflow:hidden}
+ body .nav button.active{
+   width:100px;border-radius:999px;
+   background:linear-gradient(125deg,var(--accent-edge),var(--gold) 58%,color-mix(in srgb,var(--gold) 85%,var(--accent-glow)));
+   color:var(--bg);
+   box-shadow:0 3px 15px color-mix(in srgb,var(--gold) 15%,transparent),inset 0 1px #ffffff65;
+ }
+}
+@media(max-width:360px){body .nav button{width:38px}body .nav button.active{width:82px}}
+@media(prefers-reduced-motion:reduce){body .nav button{transition:none!important}}
+
+/* Style-only visual trial, one flowing light per viewport. */
+@property --mp-beam-angle { syntax:"<angle>"; inherits:false; initial-value:42deg; }
+.daily-home-hero {position:relative;isolation:isolate}
+.daily-home-hero::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:3;padding:1.5px;border-radius:inherit;
+ background:conic-gradient(from var(--mp-beam-angle),transparent 0deg,transparent 245deg,color-mix(in srgb,var(--accent-glow) 25%,transparent) 265deg,var(--gold) 302deg,var(--accent-edge) 326deg,var(--accent-glow) 344deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ animation:mp-border-beam 5.8s linear infinite;
+}
+@keyframes mp-border-beam{to{--mp-beam-angle:402deg}}
+@media(prefers-reduced-motion:reduce){.daily-home-hero::after{animation:none}}
+
+/* Only ranked homepage fixtures receive a finer, slower edge light. */
+body #saleList .compact.ranked{position:relative;isolation:isolate}
+body #saleList .compact.ranked::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;padding:1px;border-radius:inherit;
+ background:conic-gradient(from var(--mp-beam-angle),transparent 0deg,transparent 255deg,color-mix(in srgb,var(--accent-glow) 20%,transparent) 272deg,color-mix(in srgb,var(--gold) 70%,transparent) 302deg,var(--accent-edge) 326deg,color-mix(in srgb,var(--accent-glow) 65%,transparent) 344deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ animation:mp-border-beam 8.5s linear infinite;
+}
+body #saleList .compact.ranked:nth-child(even)::after{animation-delay:-3.2s}
+@media(prefers-reduced-motion:reduce){body #saleList .compact.ranked::after{animation:none}}

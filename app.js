@@ -1345,15 +1345,9 @@ function fetchGithubJson(name) {
 function fetchLocalJson(name) {
   return fetch(`data/${name}?t=${Date.now()}`, { cache: "no-store" }).then((res) => res.ok ? res.json() : null).catch(() => null);
 }
-function applyScanTheme(data) {
-  const themes = ["amber", "lime", "crimson"];
-  const theme = themes[(data.scan_number ?? 0) % themes.length];
-  document.documentElement.dataset.theme = theme;
-  try {
-    localStorage.setItem("mp-scan-theme", theme);
-  } catch {
-    // Storage can be disabled in private browsing.
-  }
+function applyDailyTheme() {
+  const theme=HomeVisual.dailyTheme();
+  if(document.documentElement.dataset.theme!==theme)document.documentElement.dataset.theme=theme;
 }
 
 function loadBoard() {
@@ -1361,7 +1355,7 @@ function loadBoard() {
     if (!data || (!history && storedHistory)) throw new Error("刷新未完成");
     if (board.beijing_now && board.beijing_now > data.beijing_now) return;
     board = data;
-    applyScanTheme(board);
+    applyDailyTheme();
     showQuota(data.quota);
     recoveredParlays = Array.isArray(tickets) ? tickets : [];
     storedHistory = history && (history.listed || history.primary || history.parlays) ? history : null;
@@ -1380,7 +1374,7 @@ async function refreshResults() {
   const [history,latest]=await Promise.all(["history.json","board.json"].map(n=>fetchGithubJson(n).catch(()=>null)));
   if(latest?.updated_at && latest.updated_at>board.updated_at){
     board=latest;
-    applyScanTheme(board);
+    applyDailyTheme();
     renderRefresh(board.beijing_now);
     showQuota(board.quota);
   }
@@ -1416,6 +1410,7 @@ document.getElementById("manualRefreshBtn").addEventListener("click", async () =
   }
 });
 setInterval(() => {
+  applyDailyTheme();
   renderRefresh(board && board.beijing_now);
   if (board && (board.primary || board.board)) {
     renderResults();
@@ -1687,19 +1682,55 @@ function renderGoals(){
   }).join("")||(group.length?"当前没有上榜场次":"暂无待开赛场次");
 }
 
-let swipeStart;
-document.addEventListener("touchstart",e=>{
-  const skip=e.target.closest("button,input,select,textarea,.nav,.switcher,#custom,.rate-tabs,table,[contenteditable]");
-  swipeStart=!skip && e.touches.length===1?e.touches[0]:null;
-},{passive:true});
-document.addEventListener("touchend",e=>{
+let swipeStart=null;
+const swipePages={home:"homePage",history:"historyPage",scores:"scoresPage",sim:"simulationPage",beidan:"beidanPage"};
+function swipeTargets(){
+  const page=document.querySelector(".nav button.active")?.dataset.page;
+  const target=document.getElementById(swipePages[page]);
+  return [target,...(["history","scores"].includes(page)?[document.getElementById("secondaryCalendarBar")]:[])].filter(Boolean);
+}
+function releaseSwipe(rebound=false){
   if(!swipeStart)return;
-  const dx=e.changedTouches[0].clientX-swipeStart.clientX,dy=e.changedTouches[0].clientY-swipeStart.clientY;
+  for(const el of swipeStart.targets){
+    el.classList.remove("mp-swipe-drag");
+    if(rebound&&swipeStart.horizontal){el.classList.remove("mp-swipe-return");void el.offsetWidth;el.classList.add("mp-swipe-return")}
+    else el.style.removeProperty("--mp-drag-x");
+  }
   swipeStart=null;
-  if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy))return;
-  const buttons=[...document.querySelectorAll(".nav button")];
-  buttons[buttons.findIndex(b=>b.classList.contains("active"))-Math.sign(dx)]?.click();
+}
+document.addEventListener("touchstart",e=>{
+  releaseSwipe(false);
+  const touch=e.touches[0];
+  const skip=e.target.closest("button,input,select,textarea,.nav,.switcher,#custom,.rate-tabs,table,.mixed-table,[contenteditable],dialog,#mobileMotionTest");
+  if(skip||e.touches.length!==1||!touch||touch.clientX<18||touch.clientX>innerWidth-18)return;
+  swipeStart={x:touch.clientX,y:touch.clientY,targets:swipeTargets(),horizontal:false};
 },{passive:true});
+document.addEventListener("touchmove",e=>{
+  if(!swipeStart||e.touches.length!==1){releaseSwipe(true);return}
+  const dx=e.touches[0].clientX-swipeStart.x,dy=e.touches[0].clientY-swipeStart.y;
+  if(!swipeStart.horizontal){
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){releaseSwipe(false);return}
+    if(Math.abs(dx)<14||Math.abs(dx)<1.5*Math.abs(dy))return;
+    swipeStart.horizontal=true;
+  }
+  if(e.cancelable)e.preventDefault();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const buttons=[...document.querySelectorAll(".nav button")],index=buttons.findIndex(b=>b.classList.contains("active"));
+  const hasNext=Boolean(buttons[index-Math.sign(dx)]);
+  const drag=Math.max(-80,Math.min(80,dx*(hasNext ? .40 : .15)));
+  for(const el of swipeStart.targets){el.classList.remove("mp-page-enter","mp-swipe-return");el.style.setProperty("--mp-drag-x",drag+"px");el.classList.add("mp-swipe-drag")}
+},{passive:false});
+document.addEventListener("touchcancel",()=>releaseSwipe(true),{passive:true});
+document.addEventListener("touchend",e=>{
+  if(!swipeStart||!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;
+  const direction=window.MatchPredictMotion?.swipeIntent(dx,dy)||0;
+  const buttons=[...document.querySelectorAll(".nav button")];
+  const next=direction?buttons[buttons.findIndex(b=>b.classList.contains("active"))+direction]:null;
+  if(!next){releaseSwipe(true);return}
+  if(e.cancelable)e.preventDefault();
+  releaseSwipe(false);next.dataset.mpSwipe="1";next.click();delete next.dataset.mpSwipe;
+},{passive:false});
 
 function showQuota(q){
     document.getElementById("quota").textContent=q?`本轮足球 API ${q.spent+q.results} 次 · 今日脚本已记录 ${q.today??"—"}/7500 · 开球超 3 小时待同步 ${q.overdue??"—"} 场 · 余量 ${q.remaining??"未返回"}${q.limited?" · 已限制采集":""}`:"";
