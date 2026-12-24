@@ -11,7 +11,7 @@ test('nearest published date up to five Beijing calendar days, today otherwise',
 test('preview separate from recommendation and manual date preserved',()=>{
  const s=fs.readFileSync('app.js','utf8'),b=fs.readFileSync('beidan.js','utf8');
  assert.match(s,/function currentPublishedSchedule/);
- assert.match(s,/仅赛程预览；未产生赔率、方向预测或模拟投入/);
+ assert.match(s,/赛程已公布，数据待更新/);
  assert.match(s,/previewGroup\.filter\(r=>!onlyListed.checked\|\|snapshotRanked\(r\)\)\.map\(publishedScheduleLine\)/);
  assert.match(s,/!manualFixtureDate&&activeDay!==latest/);
  assert.match(b,/defaultScheduleDate\(upcoming\.map\(r=>r\.date\),today\)/);
@@ -27,7 +27,7 @@ test('real JC renderSaleList displays 26th price-free preview and preserves manu
  vm.runInContext(text.slice(text.indexOf('let selectedArchive=[];'),text.indexOf('function calendarButtons(')),context);
  context.renderSaleList();
  assert.equal(context.activeDay,'2026-12-26');
- assert.match(el.saleList.innerHTML,/A VS B/);assert.match(el.saleList.innerHTML,/仅赛程预览/);
+ assert.match(el.saleList.innerHTML,/A VS B/);assert.match(el.saleList.innerHTML,/赛程已公布，数据待更新/);
  context.board.published_schedule=[];context.renderSaleList();assert.equal(context.activeDay,'2026-12-24');
 });
 test('existing exact 3d search routes to authorized public statistics site only',()=>{
@@ -55,7 +55,7 @@ test('six real source-crosschecked 26th facts are display-only, deduplicated and
  assert.deepEqual(Array.from(rows,r=>r.match_no),['周六002','周六005','周六006','周六007','周六016','周六017']);
  assert.equal(rows.every(r=>r.issue_date==='2026-12-26'&&!r.official_match_id&&!r.odds&&!r.pick&&!r.sale_verified&&!r.forecast_version),true);
  assert.equal(rows.filter(r=>r.kickoff.startsWith('2026-12-27')).length,2);
- context.renderSaleList();assert.equal(context.activeDay,'2026-12-26');assert.match(el.saleCount.innerHTML,/6 场/);assert.match(el.saleCount.innerHTML,/上榜 4 场/);assert.deepEqual(Array.from(rows.filter(r=>context.marketSnapshotRank(r)),r=>r.match_no),["周六005","周六007","周六016","周六017"]);context.onlyListed.checked=true;context.renderSaleList();assert.equal((el.saleList.innerHTML.match(/schedule-preview/g)||[]).length,4);context.onlyListed.checked=false;context.renderSaleList();assert.match(el.saleList.innerHTML,/体彩官方计算器/);assert.match(el.saleList.innerHTML,/市场单向/);assert.match(el.saleList.innerHTML,/主 <b>2.03<\/b>/);assert.match(el.saleList.innerHTML,/让胜 <b>4.30<\/b>/);assert.match(el.saleList.innerHTML,/rank-medal-scored/);assert.equal((el.saleList.innerHTML.match(/schedule-preview ranked/g)||[]).length,4);assert.match(el.saleList.innerHTML,/市场概率 51.29%/);assert.match(el.saleList.innerHTML,/相差38分01秒/);assert.match(el.saleList.innerHTML,/schedule-preview/);
+ context.renderSaleList();assert.equal(context.activeDay,'2026-12-26');assert.match(el.saleCount.innerHTML,/6 场/);assert.match(el.saleCount.innerHTML,/上榜 4 场/);assert.deepEqual(Array.from(rows.filter(r=>context.marketSnapshotRank(r)),r=>r.match_no),["周六005","周六007","周六016","周六017"]);context.onlyListed.checked=true;context.renderSaleList();assert.equal((el.saleList.innerHTML.match(/schedule-preview/g)||[]).length,4);context.onlyListed.checked=false;context.renderSaleList();assert.doesNotMatch(el.saleList.innerHTML,/体彩官方计算器|API市场概率排序|相差38分01秒/);assert.match(el.saleList.innerHTML,/单向/);assert.match(el.saleList.innerHTML,/主 <b>2.03<\/b>/);assert.match(el.saleList.innerHTML,/让胜 <b>4.30<\/b>/);assert.match(el.saleList.innerHTML,/rank-medal-scored/);assert.equal((el.saleList.innerHTML.match(/schedule-preview ranked/g)||[]).length,4);assert.match(el.saleList.innerHTML,/市场概率 51.29%/);assert.match(el.saleList.innerHTML,/实力模型、综合分、让球方向：待脚本更新/);assert.match(el.saleList.innerHTML,/schedule-preview/);
  context.board.published_schedule=[{...rows[0],...meta,schedule_status:'published',official_match_id:'synthetic-real-id',schedule_observed_at:'2026-12-24T17:20:00+08:00',source:'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=had&channel=c'}];
  assert.equal(context.currentPublishedSchedule().length,6);
  assert.equal(context.currentPublishedSchedule()[0].official_match_id,'synthetic-real-id');

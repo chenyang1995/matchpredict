@@ -318,11 +318,11 @@ function publishedScheduleLine(row){
   const ref=manual?manualQuoteReference26[row.match_no]:null;
   const rank=marketSnapshotRank(row);
   const table=ref?homeRowOdds({odds:{home:ref.sp[0],draw:ref.sp[1],away:ref.sp[2],handicap_home:ref.handicap_sp[0],handicap_draw:ref.handicap_sp[1],handicap_away:ref.handicap_sp[2]}}):"";
-  const choices=ref?(rank?'<b>市场单向 '+rank.direction+'</b><span class="dual">市场双向 '+rank.dual.join(' / ')+'</span>':'<span>API市场未上榜</span>')+'<span class="home-line-direction">让球 '+(ref.handicap>0?'+':'')+ref.handicap+' · 方向待模型</span>':'<span>'+label+'</span>';
+  const choices=ref?(rank?'<b>单向 '+rank.direction+'</b><span class="dual">双向 '+rank.dual.join(' / ')+'</span>':'<span>未上榜</span>')+'<span class="home-line-direction">让球 '+(ref.handicap>0?'+':'')+ref.handicap+' —</span>':'<span>'+label+'</span>';
   const badge=rank?marketRankBadge(rank):"";
-  const audit=ref?'<p>官网让球快照 ' + (ref.handicap>0?"+":"")+ref.handicap+'：'+ref.handicap_sp.map(x=>x.toFixed(2)).join(" / ")+'</p><p>描述性API八家对照：去水最大差 ' + ref.max_gap_pp.toFixed(2)+' 个百分点；截图超额概率 ' + ref.snapshot_overround.toFixed(2)+'%；外部报价超额概率中位数 ' + ref.external_overround.toFixed(2)+'% 。</p><p>去水后胜／平／负：体彩 '+ref.screenshot_probs.map(x=>x.toFixed(2)+'%').join(' / ')+'；API八家中位数 '+ref.external_probs.map(x=>x.toFixed(2)+'%').join(' / ')+'（市场描述，不是赛果预测）。</p><p>官网页面显示更新时间12月24日09:30:15（用户浏览器18:04核对）；API快照10:08:16，相差38分01秒，不是同一时点的实时SP。</p>':"";
-  const source=manual?' <p>英超官方赛程核对：<a href="https://www.premierleague.com/en/matches/premier-league/2026-27" rel="noreferrer">赛程</a>、<a href="https://www.premierleague.com/en/news/4713230" rel="noreferrer">公告</a>；竞彩编号和对应报价来自 <a href="https://www.sporttery.cn/jc/jsq/zqspf/" rel="noreferrer">体彩官方计算器</a>；页面显示报价更新时间09:30:15，18:04在用户已打开的页面核对一致。未核验实时可交易状态。整理时间 '+safeName(row.prepared_at)+'。</p>':'';
-  return `<details class="fixture compact schedule-preview ${rank?"ranked":""}" data-match="${safeName(issueKey(row))}">${compactSummary(row,Boolean(rank),choices,rank?"":manual?"未上榜":"待核验",table,badge)}<div class="fixture-detail">${manual?"API市场概率排序；不是七维模型正式冻结记录，不计入历史收益或自动模拟。":"仅赛程预览；未产生赔率、方向预测或模拟投入。"}${audit}${source}</div></details>`;
+  const detail=ref?'<p>'+safeName(row.kickoff)+'　'+safeName(row.league||"")+'</p><p>实力模型、综合分、让球方向：待脚本更新</p>':'<p>赛程已公布，数据待更新。</p>';
+  return `<details class="fixture compact schedule-preview ${rank?"ranked":""}" data-match="${safeName(issueKey(row))}">${compactSummary(row,Boolean(rank),choices,rank?"":manual?"未上榜":"待核验",table,badge)}<div class="explanation">${detail}</div></details>`;
+
 }
 function renderSaleList(){
   const keys=new Set(homeRanking().map(issueKey));
@@ -392,7 +392,7 @@ function updateHeroStatus(){
   if(!label)return;
   const status=document.getElementById("sourceStatus")?.textContent;
   const coverage=activeDay==="2026-12-26"&&currentPublishedSchedule().some(r=>r.schedule_status==="manual_public_schedule"&&r.api_coverage_checked_at);
-  label.textContent=status==="正常"?"数据状态正常":coverage?"官网快照已核对 · 非同期API":status&&status!=="—"?"数据源 "+status:"数据待更新";
+  label.textContent=status==="正常"?"数据状态正常":coverage?"数据源 官网快照":status&&status!=="—"?"数据源 "+status:"数据待更新";
   label.parentElement.classList.toggle("healthy",status==="正常");
 }
 
@@ -1351,7 +1351,12 @@ function renderRefresh(scriptRaw) {
   document.getElementById("lastRefresh").textContent=dt?.text||"—";
   const status=document.getElementById("sourceStatus");
   const late=dt && Date.now()-dt.ms>3600000;
-  document.getElementById("oddsNotice").textContent="胜平负为采集时赔率，可能与体彩当前值不同。";
+  const notice=document.getElementById("oddsNotice");
+  const reference=currentPublishedSchedule().some(r=>r.schedule_status==="manual_public_schedule"&&r.api_coverage_checked_at);
+  notice.textContent=reference?"12月26日：体彩09:30:15、API10:08:16。市场榜与正式综合分分别显示；模型记录以脚本数据为准。":"胜平负为采集时赔率，可能与体彩当前值不同。";
+  const audit=document.getElementById("quoteAuditDetails");
+  if(audit){audit.hidden=!reference; if(reference) audit.innerHTML='<a href="https://www.sporttery.cn/jc/jsq/zqspf/" rel="noreferrer">体彩官方计算器</a> · '+Object.entries(manualQuoteReference26).map(([no,ref])=>safeName(no)+' '+ref.max_gap_pp.toFixed(2)+'个百分点').join('；')+'（去水后最大差）';}
+
   const snapshot = beijingParts(scriptRaw);
   const weekday = snapshot && new Intl.DateTimeFormat("zh-CN", {weekday:"short",timeZone:"Asia/Shanghai"}).format(snapshot.ms);
   document.getElementById("clock").textContent = snapshot ? `${scriptRaw.slice(0,16)} ${weekday}（北京时间）` : "—";
