@@ -231,17 +231,42 @@ function handicapNotice(row) {
   if (probability * price <= 100) return skip("模型概率未超过保本概率");
   return `让球仅供模拟 · ${["让胜","让平","让负"][index]} ${probability}% · 保本概率 ${(100 / price).toFixed(1)}%`;
 }
-function rankBadge(value=null) {
+function rankSpark(row){
+  const points=row?.points;
+  if(!points) return "";
+  const vals=["主胜","平","客胜"].map(name=>Number(points[name]));
+  if(vals.some(v=>!Number.isFinite(v))) return "";
+  const max=Math.max(...vals), min=Math.min(...vals), span=Math.max(max-min,1);
+  const coords=vals.map((v,i)=>[28+i*72, 36-((v-min)/span)*22]);
+  const line=coords.map(([x,y],i)=>(i?"L":"M")+x+" "+y.toFixed(1)).join(" ");
+  const dots=coords.map(([x,y])=>`<circle cx="${x}" cy="${y.toFixed(1)}" r="2.4"/>`).join("");
+  const labels=["主","平","客"].map((name,i)=>`<text x="${coords[i][0]}" y="45">${name}</text>`).join("");
+  return `<svg class="rank-board-chart" viewBox="0 0 200 50" aria-hidden="true"><path class="rank-board-fill" d="${line} L172 40 L28 40 Z"/><path class="rank-board-line" d="${line}"/>${dots}${labels}</svg>`;
+}
+function rankBadge(value=null, label="上榜", note="综合分") {
   const valid=value!=null && value!=="" && Number.isFinite(Number(value));
   const score=valid ? Number(value) : null;
-  const bolt='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.2 1.2 2.4 9h4.8l-.9 5.8 7.3-8.6H8.8l.4-5Z" fill="currentColor"/></svg>';
-  return '<span class="rank-medal'+(valid?' rank-medal-scored':' rank-medal-simple')+'" aria-label="'+(valid?'上榜，综合 '+score+' 分':'上榜')+'">'+
-    (valid?'<span class="rank-medal-title">上榜</span><span class="rank-medal-value">'+bolt+'<b>'+score+'</b><small>分</small></span>':'<span class="rank-medal-title">'+bolt+'上榜</span>')+'</span>';
+  const shown=valid ? (Number.isInteger(score)?String(score):score.toFixed(1)) : "";
+  const unit=valid && (label==="参考" || /概率$/.test(note)) ? "%" : "";
+  return '<span class="rank-card'+(valid?' rank-card-scored':' rank-card-plain')+'" aria-label="'+(valid?label+'，'+note+' '+shown+unit:label)+'">'+
+    '<span class="rank-card-kicker">'+label+'</span>'+
+    (valid?'<b class="rank-card-score">'+shown+unit+'</b>':'')+
+    '<i class="rank-card-bar" aria-hidden="true"></i>'+
+    (valid?'<small class="rank-card-note">'+note+'</small>':'')+
+    '</span>';
 }
 function compactSummary(r,on,choices,state="",prices="",badge=""){
+  if(on){
+    return `<summary class="rank-board">
+      <span class="rank-board-head"><span class="rank-board-meta">${safeName(r.match_no)} · ${kickTime(r)}</span><strong>${safeName(r.home)} <em>VS</em> ${safeName(r.away)}</strong>${state?'<span class="rank-result">'+safeName(state)+'</span>':""}</span>
+      ${badge||rankBadge(r.confidence,"上榜",r.rank_note||"综合分")}
+      <span class="compactpick">${choices}${prices}</span>
+      ${r.rank_note && r.rank_note!=="综合分" ? "" : rankSpark(r)}
+    </summary>`;
+  }
   return `<summary><span class="clockcode">${r.match_no}<b>${kickTime(r)}</b></span>
     <span class="matchbody"><strong>${safeName(r.home)} <em>VS</em> ${safeName(r.away)}</strong><span class="compactpick">${choices}${prices}</span></span>
-    <span class="resultmark">${on?(state?'<span class="rank-result">'+safeName(state)+'</span>':'')+(badge||rankBadge(r.confidence)):(state|| (r.confidence!=null?r.confidence+"分":""))+'<i>›</i>'}</span></summary>`;
+    <span class="resultmark">${(state|| (r.confidence!=null?r.confidence+"分":""))+'<i>›</i>'}</span></summary>`;
 }
 const searchToggle=document.getElementById("searchToggle");
 searchToggle.onclick=()=>{
@@ -377,7 +402,7 @@ function marketSnapshotRank(row){
   return manualQuoteReference26[row.match_no]?.rank||null;
 }
 function marketRankBadge(rank){
-  return '<span class="rank-medal rank-medal-scored" aria-label="市场参考，市场概率 '+rank.probability.toFixed(2)+'%"><span class="rank-medal-title">参考</span><span class="rank-medal-value"><b>'+rank.probability.toFixed(1)+'%</b></span></span>';
+  return rankBadge(rank.probability,"参考","市场概率");
 }
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
@@ -1821,8 +1846,8 @@ function renderGoals(){
     if(r.archived)return `<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
       ${compactSummary(r,!scores && ranked(r),briefReview(r,[line?2:scores?4:3],true),atHome?"":r.void?"作废":r.score||"已开赛")}
       <div class="explanation">${briefReview(r,[0,1,2,3,4],true)}</div></details>`;
-    const expandable=(summary,details)=>`<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
-      ${compactSummary({...r,confidence:null},!scores && ranked(r),summary)}
+    const expandable=(summary,details,metric=null,note="综合分")=>`<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
+      ${compactSummary({...r,confidence:metric,rank_note:note},!scores && ranked(r),summary)}
       <div class="explanation">${details}</div></details>`;
     if(r.schedulePreview){
       const ref=r.schedule_status==="manual_public_schedule"?manualQuoteReference26[r.match_no]:null;
@@ -1845,7 +1870,8 @@ function renderGoals(){
       const low = Number(estimate?.low);
       const hasEstimate = estimate?.totals && Number.isFinite(low) && low >= 0 && low <= 100;
       return expandable(hasEstimate ? `推荐区间 <b>${estimate.span}–${estimate.span===6?"7+":estimate.span+1} 球</b> · ${estimate.span_pct}%` : "暂无进球数推荐",
-        hasEstimate ? listedGoalDetail(r)||goalSplit(low) : safeName(r.goal_reason||"暂无赛前记录"));
+        hasEstimate ? listedGoalDetail(r)||goalSplit(low) : safeName(r.goal_reason||"暂无赛前记录"),
+        hasEstimate ? estimate.span_pct : null, "区间概率");
     }
     const reason = r.line_reason || "资料待补";
     let choices = safeName(reason);
@@ -1853,7 +1879,7 @@ function renderGoals(){
       const names=["让胜","让平","让负"],signed=tip.value>0?"+"+tip.value:tip.value;
       choices=`<b>主 ${signed} · ${names[tip.pick]} ${tip.prob[tip.pick]}%</b><span>领先 ${tip.gap} 个百分点</span>`;
     }
-    return expandable(choices,handicapAnalysis(r,tip));
+    return expandable(choices,handicapAnalysis(r,tip), tip?tip.prob?.[tip.pick]:null, "让球概率");
   }).join("")||(group.length?"当前没有上榜场次":"暂无待开赛场次");
 }
 
