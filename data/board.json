@@ -1,30 +1,35 @@
 {
   "research_epoch": "V150-2026-12-24",
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
-  "snapshot_id": "2026-12-24T14:56:00+08:00",
-  "scan_number": 0,
-  "ok": false,
-  "updated_at": null,
-  "beijing_now": "2026-12-24 14:56",
+  "scan_number": 1,
+  "ok": true,
+  "updated_at": "2026-12-25T15:27:13+08:00",
+  "beijing_now": "2026-12-25 15:27",
   "on_sale_count": 0,
   "listed_count": 0,
   "sale_dates": [],
+  "published_schedule": [],
+  "external_quote_audits": [],
   "sources": {
     "lottery": {
-      "ok": false,
-      "message": "等待已授权官方数据源及真实赛前记录（新研究周期）"
+      "ok": true,
+      "message": "读取开售名单 13 场 · 无可验证当前官方在售报价",
+      "count": 13,
+      "cached": false,
+      "fetched_at": "2026-12-25T15:27:04+08:00",
+      "active_verified": 0
     },
     "api_football": {
       "ok": false,
-      "message": "等待已授权官方数据源及真实赛前记录（新研究周期）"
+      "message": "仓库 Secret API_FOOTBALL_KEY 还没有配置，实力模型、伤停、首发和自动结算未运行"
     },
     "weather": {
       "ok": false,
-      "message": "等待已授权官方数据源及真实赛前记录（新研究周期）"
+      "message": "没有可用的球场坐标或预报"
     },
-    "results": {
+    "external_quote_audit": {
       "ok": false,
-      "message": "等待已授权官方数据源及真实赛前记录（新研究周期）"
+      "message": "报价可比性核验：可比 0 场，待核验 0 场，价格差异需核验 0 场"
     }
   },
   "primary": [],
@@ -37,9 +42,6 @@
   "singles": [],
   "board": [],
   "comparison": {
-    "research_epoch": "V150-2026-12-24",
-    "epoch_started_at": "2026-12-24T14:56:00+08:00",
-    "snapshot_id": "2026-12-24T14:56:00+08:00",
     "recent": []
   },
   "history": {
@@ -78,10 +80,7 @@
     },
     "listed": [],
     "parlays": [],
-    "recent": [],
-    "research_epoch": "V150-2026-12-24",
-    "epoch_started_at": "2026-12-24T14:56:00+08:00",
-    "snapshot_id": "2026-12-24T14:56:00+08:00"
+    "recent": []
   },
   "ledger": {
     "research_epoch": "V150-2026-12-24",
@@ -91,17 +90,14 @@
     "invested": 0,
     "payout": 0,
     "profit": 0,
-    "orders": [],
-    "snapshot_id": "2026-12-24T14:56:00+08:00"
+    "orders": []
   },
-  "note": "独立概率研究与虚拟记录；不进行真实交易。等待已授权官方数据。",
-  "goal_fixtures": [],
+  "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
   "health": {
-    "status": "等待授权",
+    "status": "异常",
     "count": 0,
     "last_success": null
   },
-  "mixed_recommendations": [],
   "mixed_replay": {
     "open": {
       "accounts": {},
@@ -175,6 +171,18 @@
       0
     ]
   },
+  "paper_combo": {
+    "version": "paper-combo-v2",
+    "at": "2026-12-25T15:27:13.219988+08:00",
+    "state": "empty",
+    "eligible": false,
+    "validated_matches": 0,
+    "minimum_matches": 1000,
+    "stake": 100.0,
+    "audit": {},
+    "reason": "无符合赛前时效、串关资格和模拟筛选的组合",
+    "groups": []
+  },
   "api_prediction_check": {
     "saved": 0,
     "settled": 0,
@@ -205,18 +213,52 @@
     "eligible": 0
   },
   "quota": {
-    "spent": null,
-    "results": null,
+    "spent": 0,
+    "results": 0,
     "remaining": null,
-    "limited": null,
-    "day": "2026-12-24",
-    "today": null,
+    "limited": false,
+    "day": "2026-12-25",
+    "today": 0,
     "budget": 7500,
     "overdue": 0
   },
   "validation": {
     "review": {},
-    "markets": {},
+    "markets": {
+      "range": [
+        0,
+        0
+      ],
+      "size": [
+        0,
+        0
+      ],
+      "handicap": [
+        0,
+        0
+      ],
+      "firm": [
+        0,
+        0
+      ],
+      "model": [
+        0,
+        0
+      ],
+      "market": [
+        0,
+        0
+      ],
+      "rank_goal": [
+        0,
+        0
+      ],
+      "rank_line": [
+        0,
+        0
+      ]
+    },
     "live": {}
-  }
+  },
+  "snapshot_id": "2026-12-25T15:27:13+08:00"
 }
