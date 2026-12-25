@@ -2,7 +2,7 @@ name: Hourly Scan
 on:
   push:
     branches: [main]
-    paths: ['pipeline.py', 'build_search.py', 'sale_fresh.py', 'goals.py']
+    paths: ['pipeline.py', 'comparison.py', 'build_search.py', 'sale_fresh.py', 'goals.py']
   schedule:
     # 每小时第 15、45 分完整扫描，第 5、25 分补结算。
     - cron: "15,45 * * * *"

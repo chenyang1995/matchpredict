@@ -11,7 +11,7 @@ test('nearest published date up to five Beijing calendar days, today otherwise',
 test('preview separate from recommendation and manual date preserved',()=>{
  const s=fs.readFileSync('app.js','utf8'),b=fs.readFileSync('beidan.js','utf8');
  assert.match(s,/function currentPublishedSchedule/);assert.match(s,/market_reference\.json/);assert.match(s,/return manualQuoteReference26\[row.match_no\]\?\.rank/);
- assert.match(s,/赛程已公布，数据待更新/);
+ assert.match(s,/赛程已公布，开售后显示赔率与预测/);
  assert.match(s,/previewGroup\.filter\(r=>!onlyListed.checked\|\|\(referenceOnly&&snapshotRanked\(r\)\)\)\.map\(publishedScheduleLine\)/);
  assert.match(s,/!manualFixtureDate&&activeDay!==latest/);
  assert.match(b,/defaultScheduleDate\(upcoming\.concat\(preview\)\.map\(r=>r\.date\),today\)/);
@@ -27,7 +27,7 @@ test('real JC renderSaleList displays 26th price-free preview and preserves manu
  vm.runInContext(text.slice(text.indexOf('let selectedArchive=[];'),text.indexOf('function calendarButtons(')),context);
  context.renderSaleList();
  assert.equal(context.activeDay,'2026-12-26');
- assert.match(el.saleList.innerHTML,/A VS B/);assert.match(el.saleList.innerHTML,/赛程已公布，数据待更新/);
+ assert.match(el.saleList.innerHTML,/A VS B/);assert.match(el.saleList.innerHTML,/赛程已公布，开售后显示赔率与预测/);
  context.board.published_schedule=[];context.renderSaleList();assert.equal(context.activeDay,'2026-12-24');
 });
 test('existing exact 3d search routes to authorized public statistics site only',()=>{
@@ -79,7 +79,7 @@ test('crosschecked schedule supports any issue day, deduplicates and strips all 
  assert.equal(context.currentPublishedSchedule().length,21);
  assert.equal(context.currentPublishedSchedule().filter(r=>r.issue_date==='2026-12-27').length,6);
  assert.equal(context.currentPublishedSchedule().every(r=>!r.odds&&!r.sale_verified&&!r.pick&&!context.marketSnapshotRank(r)),true);
- assert.match(context.publishedScheduleLine(context.currentPublishedSchedule()[1]),/赔率待补/);
+ assert.match(context.publishedScheduleLine(context.currentPublishedSchedule()[1]),/未开售/);
  assert.equal(context.setMarketReference(JSON.parse(fs.readFileSync('data/market_reference.json','utf8'))),true);
  assert.equal(context.currentPublishedSchedule().length,27);
  assert.equal(context.currentPublishedSchedule().filter(r=>context.marketSnapshotRank(r)).length,4);

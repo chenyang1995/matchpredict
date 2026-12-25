@@ -291,8 +291,8 @@ def capture(rows, history, fixtures, now, request, clock):
     revisions = history.setdefault("comparison_revisions", [])
     seen = {p["api_fixture_id"]:p for p in saved+revisions}
     by_id = {f["fixture"]["id"]: f for f in fixtures}
-    budget = 40
-    deadline = monotonic() + 120
+    budget = 90
+    deadline = monotonic() + 180
 
     def get(path):
         nonlocal budget

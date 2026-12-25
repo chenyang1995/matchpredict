@@ -351,14 +351,14 @@ function marketRankBadge(rank){
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
   const publicFact=row.schedule_status==="crosschecked_public_schedule";
-  const label=manual?(row.api_coverage_checked_at?"官网快照 · API对照":"英超赛程已核对"):publicFact?"赔率待补":"赔率待补";
+  const label=manual?(row.api_coverage_checked_at?"官网快照 · API对照":"英超赛程已核对"):"未开售";
   const ref=manual?manualQuoteReference26[row.match_no]:null;
   const rank=marketSnapshotRank(row);
   const table=ref?homeRowOdds({odds:{home:ref.sp[0],draw:ref.sp[1],away:ref.sp[2],handicap_home:ref.handicap_sp[0],handicap_draw:ref.handicap_sp[1],handicap_away:ref.handicap_sp[2]}}):"";
   const choices=ref?(rank?'<b>单向 '+rank.direction+'</b><span class="dual">双向 '+rank.dual.join(' / ')+'</span>':'<span>未上榜</span>')+'<span class="home-line-direction">让球 '+(ref.handicap>0?'+':'')+ref.handicap+' —</span>':'<span>'+label+'</span>';
   const badge=rank?marketRankBadge(rank):"";
-  const detail=ref?'<p>'+safeName(row.kickoff)+'　'+safeName(row.league||"")+'</p>':publicFact?'<p>公开赛程交叉核对（非体彩官方实时开售证明）。</p><p>核对时间 '+safeName(row.schedule_observed_at.slice(0,16).replace("T"," "))+'</p><p>'+row.sources.map((x,i)=>'<a href="'+safeName(x)+'" rel="noreferrer">来源 '+(i+1)+'</a>').join(' · ')+'</p>':'<p>赛程已公布，数据待更新。</p>';
-  return `<details class="fixture compact schedule-preview ${rank?"ranked":""}" data-match="${safeName(issueKey(row))}">${compactSummary(row,Boolean(rank),choices,rank?"":manual?"未上榜":"待核验",table,badge)}<div class="explanation">${detail}</div></details>`;
+  const detail=ref?'<p>'+safeName(row.kickoff)+'　'+safeName(row.league||"")+'</p>':'<p>赛程已公布，开售后显示赔率与预测。</p>';
+  return `<details class="fixture compact schedule-preview ${rank?"ranked":""}" data-match="${safeName(issueKey(row))}">${compactSummary(row,Boolean(rank),choices,rank?"":manual?"未上榜":"未开售",table,badge)}<div class="explanation">${detail}</div></details>`;
 
 }
 function renderSaleList(){

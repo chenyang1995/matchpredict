@@ -73,7 +73,7 @@ function validNorthPrediction(row,p){
 }
 function predFor(row){
  const revised=validNorthPrediction(row,doc.history.prediction_revisions?.[row.id]);
- if(revised?.rescored_after_lineup)return revised;
+ if(revised?.rescored_after_lineup||revised?.rescored_after_model)return revised;
  return validNorthPrediction(row,doc.history.predictions?.[row.id]);
 }
 function validNorthOrder(h,o){
@@ -118,8 +118,9 @@ function fixture(row) {
  const quoteMarket=view==="schedule"?"handicap":view;
  const quoteSp=row.markets?.[quoteMarket]?.ref_sp||{};
  const quote=Object.keys(quoteSp).length?`${quoteMarket==="handicap"?"让球 "+line+"　":""}${Object.keys(quoteSp).slice(0,quoteMarket==="score"?4:8).map(k=>`${fmt(quoteMarket,k)} ${spShow(row.markets[quoteMarket],k)}`).join(" / ")}`:"";
- const extra=view==="schedule"?"":`<div class="bd-detail">${pick}${info}${details}</div>`;
- return `<details class="bd-fixture"><summary><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em class="${shownScore?"bd-score":""}">${esc(shownScore||"VS")}</em><strong>${esc(row.away)}</strong></span><span class="bd-state" data-state="${esc(status)}">${esc(phase)}</span>${quote?`<span class="bd-sp">${esc(quote)}</span>`:""}</summary>${extra}</details>`;
+ const extra=`<div class="bd-detail">${pick}${info}${details}</div>`;
+ const pickText=pick?pick.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim():"";
+ return `<details class="bd-fixture"><summary><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em class="${shownScore?"bd-score":""}">${esc(shownScore||"VS")}</em><strong>${esc(row.away)}</strong></span><span class="bd-state" data-state="${esc(status)}">${esc(phase)}</span>${pickText?`<span class="bd-sp">${esc(pickText)}</span>`:quote?`<span class="bd-sp">${esc(quote)}</span>`:""}</summary>${extra}</details>`;
 }
 function fixtureScore(row){
  const own=/^\d{1,2}:\d{1,2}$/.test(row.score||"")?row.score:"";
@@ -259,7 +260,7 @@ function render(){
  const b=doc.board;const rows=Object.values(doc.history.fixtures||{});
  const today=HomeVisual.beijingDay();
  const upcoming=rows.filter(r=>isUpcoming(r)&&HomeVisual.withinScheduleHorizon(r.date,today)&&
-   (r.markets?.handicap?.source===("https://www.bjlot.com.cn/data/200ParlayGetGame_"+r.issue+".xml")||r.markets?.handicap?.source==="https://trade.500.com/bjdc/")&&
+   (r.markets?.handicap?.source===("https://www.bjlot.com.cn/data/200ParlayGetGame_"+r.issue+".xml")||r.markets?.handicap?.source==="https://trade.500.com/bjdc/"||r.markets?.handicap?.source==="https://www.okooo.com/danchang/")&&
    Number.isFinite(Date.parse(r.markets.handicap.observed_at))&&Date.parse(r.markets.handicap.observed_at)>=Date.parse("2026-12-24T14:56:00+08:00")&&Date.parse(r.markets.handicap.observed_at)<=Date.now());
  const preview=northPreviewRows(doc.publicRows||[],rows);
  const latest=HomeVisual.defaultScheduleDate(upcoming.concat(preview).map(r=>r.date),today);

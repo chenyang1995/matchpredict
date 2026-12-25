@@ -98,7 +98,13 @@ ALIASES = {
     "本菲卡": ["benfica"], "波尔图": ["porto"], "葡萄牙体育": ["sporting cp"],
     "凯尔特人": ["celtic"], "流浪者": ["rangers"],
     "悉尼FC": ["sydney fc"], "珀斯光荣": ["perth glory"], "墨尔本胜利": ["melbourne victory"],
-    "墨尔本城": ["melbourne city"], "西悉尼": ["western sydney"],
+    "墨尔本城": ["melbourne city"], "西悉尼": ["western sydney"], "西悉尼流浪者": ["western sydney"],
+    "纽卡斯尔喷气机": ["newcastle jets"], "伊维奇": ["ipswich"], "奥克兰FC": ["auckland"],
+    "圣克拉拉": ["santa clara"], "圣塔克拉拉": ["santa clara"], "阿马多拉": ["estrela", "amadora"],
+    "阿马多拉之星": ["estrela", "amadora"], "阿德莱德联": ["adelaide united"],
+    "托特纳姆热刺": ["tottenham"], "AFC伯恩茅斯": ["bournemouth"], "曼彻斯特联": ["manchester united"],
+    "曼彻斯特城": ["manchester city"], "诺丁汉森林": ["nottingham forest"], "西布朗维奇": ["west brom"],
+    "谢菲尔德联": ["sheffield united"], "谢菲尔德星期三": ["sheffield wednesday"],
     "温哥华": ["vancouver whitecaps"], "新英格兰": ["new england"],
     "洛杉矶FC": ["los angeles fc"], "洛杉矶银河": ["la galaxy"],
     "迈阿密国际": ["inter miami"], "纽约城": ["new york city"],
@@ -2175,6 +2181,8 @@ def main():
             reasons.append("数学模型样本不足，不能只用体彩赔率")
         elif not market_points:
             reasons.append("普通胜平负暂无报价，另看让球评估")
+        elif not blended:
+            reasons.append("七维赛前锁定未完成")
         elif not agree:
             reasons.append(f"七维看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif _danger:
@@ -2191,8 +2199,15 @@ def main():
                 f"双选 {ranked[0]}或{ranked[1]}，胜率 {dual_rate}%。"
                 f"单选 {single_name}，胜率 {single_rate}%。"
             )
+        elif model_points and market_points:
+            model_top_now = rank_triple(model)[0] if model else None
+            direction = (
+                f"模型主胜{model_points['主胜']} 平{model_points['平']} 客胜{model_points['客胜']}。"
+                f"市场主胜{market_points['主胜']} 平{market_points['平']} 客胜{market_points['客胜']}。"
+                f"模型看{model_top_now}，市场看{market_top}。七维赛前锁定未完成。"
+            )
         elif model_points:
-            direction = f"普通胜平负暂无报价。"
+            direction = "普通胜平负暂无报价。"
         else:
             direction = "数学模型未算出，不用赔率单独定方向。"
         summary = (
@@ -2449,11 +2464,12 @@ def main():
             "label": f"{item['match_no']} {item['home']} VS {item['away']} {'/'.join(placed['pick'])}",
             "legs": [leg_from(placed)],
         })
-    result_source = {"ok": False,"message":"等待官方赛果核验"}
+    result_source = {"ok": False, "status": "waiting", "message": "等待官方赛果核验"}
     if key:
         try:
             verified=settle(history, ledger, key)
-            result_source={"ok": bool(verified),"message":"已核验官方赛果" if verified else "等待官方赛果核验"}
+            result_source={"ok": bool(verified), "status": "updated" if verified else "waiting",
+                           "message": "已核验官方赛果" if verified else "等待官方赛果核验"}
         except Exception as exc:
             result_source = {"ok": False, "message": str(exc)}
             print("settlement incomplete", type(exc).__name__)

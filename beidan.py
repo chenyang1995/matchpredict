@@ -186,6 +186,19 @@ def model_distributions(lh,la,rho,line):
             for k in out:out[k][result_for(k,(h,a),line)]+=w
     return {k:{s:v/mass for s,v in d.items()} for k,d in out.items()}
 
+def north_alias(chinese, english):
+    target=pipeline.norm_en(english)
+    if "喷气机" in (chinese or "") and "jet" not in target:
+        return False
+    if pipeline.alias_hits(chinese, english):
+        return True
+    # Beidan pages use longer club names than the Jingcai short names.
+    for key in sorted(pipeline.ALIASES, key=len, reverse=True):
+        if len(key) >= 2 and key != chinese and key in (chinese or ""):
+            if pipeline.alias_hits(key, english):
+                return True
+    return False
+
 def official_history_rates(row,fixtures,now):
     cutoff=dt(row["cutoff"])
     # Only official results with a real prior issue time; no future information or same-day post-result leaks.
@@ -233,7 +246,7 @@ class NorthAPI:
             for f in self.candidates(day):
                 t=f.get("teams",{}); raw=dt((f.get("fixture") or {}).get("date"))
                 if not raw or not 0<=(raw-cutoff).total_seconds()<=3600:continue
-                if not (pipeline.alias_hits(row["home"],(t.get("home") or {}).get("name","")) and pipeline.alias_hits(row["away"],(t.get("away") or {}).get("name",""))):continue
+                if not (north_alias(row["home"],(t.get("home") or {}).get("name","")) and north_alias(row["away"],(t.get("away") or {}).get("name",""))):continue
                 candidates.append(f)
         unique={f["fixture"]["id"]:f for f in candidates if f.get("fixture",{}).get("id")}
         return next(iter(unique.values())) if len(unique)==1 else None
@@ -278,6 +291,33 @@ def research_lineup_key(blocks):
     if len(teams)!=2:return None
     import hashlib,json
     return hashlib.sha256(json.dumps(teams,sort_keys=True).encode()).hexdigest()[:24]
+
+def rescore_market_lock(pred,row,rates,now):
+    """Keep the first lock. When the model later matches, publish a separate revision."""
+    if not pred or not rates or not row:
+        return None
+    markets_in=pred.get("markets") or {}
+    if markets_in and all((item or {}).get("kind")=="dc20_market80" for item in markets_in.values()):
+        return None
+    model=model_distributions(*rates,row["line"])
+    markets={}
+    for k,old in markets_in.items():
+        opts=OPTIONS.get(k)
+        sp=old.get("ref_sp") or {}
+        market=devig(sp,opts) if opts else None
+        modeled=model.get(k)
+        if not opts or not market or not modeled:
+            continue
+        p={s:.2*modeled[s]+.8*market[s] for s in opts}
+        ranked=sorted(opts,key=lambda s:-p[s])
+        pair=None
+        if k=="goals":
+            span=max(range(len(opts)-1),key=lambda i:p[opts[i]]+p[opts[i+1]])
+            pair=sorted(opts[span:span+2],key=lambda x:-p[x])
+        markets[k]={**old,"p":{s:round(v*100,2) for s,v in p.items()},"ranked":ranked,"pair":pair,"kind":"dc20_market80"}
+    if not markets:
+        return None
+    return {**pred,"markets":markets,"rates":list(rates),"rescored_after_model":True,"rescored_at":stamp(now)}
 
 def revise_prediction(pred,row,rates,now):
     """Rescore a pre-lineup lock after the published XI. The original lock stays for settlement."""
@@ -541,6 +581,14 @@ def update_public(pages,now,history=None,api_key=None):
         except ValueError as exc:
             errors.append(MARKETS.get(game,str(game))+" "+str(exc))
     if 200 not in parsed:raise ValueError("public handicap market missing")
+    return update_public_rows(parsed,issue,now,history,api_key,PUBLIC_PAGES[200],errors)
+
+def update_public_rows(parsed,issue,now,history=None,api_key=None,source=None,errors=None):
+    now=dt(stamp(now))
+    history=history or {"schema":1,"start":now.date().isoformat(),"fixtures":{},"predictions":{},"simulations":{},"research_epoch":EPOCH,"epoch_started_at":EPOCH_START}
+    if not active_epoch(history):raise ValueError("active North research epoch required; keep legacy archive separate")
+    errors=list(errors or [])
+    if 200 not in parsed:raise ValueError("public handicap market missing")
     merged={}
     for uid,base in parsed[200].items():
         row={k:v for k,v in base.items() if k!="market"}
@@ -570,7 +618,10 @@ def update_public(pages,now,history=None,api_key=None):
         rates=helper.rates(row) if helper and selling else None
         previous=history["predictions"].get(row["id"])
         if previous:
-            revised=revise_prediction(revisions.get(row["id"]) or previous,row,rates,now) if selling else None
+            current=revisions.get(row["id"]) or previous
+            revised=revise_prediction(current,row,rates,now) if selling else None
+            if not revised and selling:
+                revised=rescore_market_lock(current,row,rates,now)
             if revised:revisions[row["id"]]=revised
             continue
         if selling and any(m.get("observed_at")==stamp(now) for m in row.get("markets",{}).values()):
@@ -581,7 +632,7 @@ def update_public(pages,now,history=None,api_key=None):
     if helper:helper.save()
     paper=ledger(history,now,now)
     current=[r for r in history["fixtures"].values() if r["issue"]==issue]
-    board={"research_epoch":EPOCH,"epoch_started_at":EPOCH_START,"schema":1,"type":"beidan","source":PUBLIC_PAGES[200],"updated_at":stamp(now),"issues":[issue],
+    board={"research_epoch":EPOCH,"epoch_started_at":EPOCH_START,"schema":1,"type":"beidan","source":source or PUBLIC_PAGES[200],"updated_at":stamp(now),"issues":[issue],
            "current_issue":issue,"current_count":len(current),"on_sale":sum(r["status"]=="selling" and dt(r["cutoff"])>now for r in history["fixtures"].values()),
            "settled":sum(r["status"]=="settled" for r in current),"pending":sum(r["status"]=="pending" for r in current),
            "all_count":len(history["fixtures"]),"all_settled":sum(r["status"]=="settled" for r in history["fixtures"].values()),
@@ -611,9 +662,91 @@ def save_north(board,history,paper,now):
     write(DATA/"history.json",history);write(DATA/"ledger.json",paper);write(DATA/"board.json",board)
 
 
+OKOOO_PAGE="https://www.okooo.com/danchang/"
+
+def fetch_okooo():
+    req=urllib.request.Request(OKOOO_PAGE,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36","Referer":OKOOO_PAGE,"Cache-Control":"no-cache"})
+    with urllib.request.urlopen(req,timeout=15) as r:
+        raw=r.read(8*1024*1024+1)
+    if len(raw)>8*1024*1024:raise ValueError("oversize source")
+    return raw.decode("gb18030","replace")
+
+def parse_okooo_handicap(html,now):
+    issue_m=re.search(r'<option[^>]*value="(\d{5})"[^>]*selected',html)
+    if not issue_m:raise ValueError("okooo issue missing")
+    issue=issue_m.group(1)
+    out={}
+    for block in re.split(r'<tr class="alltrObj',html)[1:]:
+        no_m=re.search(r'<span class="xh"><i>(\d+)</i>',block)
+        league_m=re.search(r'class="ls"[^>]*title="([^"]*)"',block)
+        time_m=re.search(r'title="比赛时间：(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})',block)
+        end_m=re.search(r'endTime="(\d{2}-\d{2}) (\d{2}:\d{2})"',block)
+        home_m=re.search(r'class="homenameobj homename"[^>]*>([^<]+)<',block)
+        away_m=re.search(r'class="awaynameobj awayname"[^>]*>([^<]+)<',block)
+        line_m=re.search(r'class="handicapobj[^"]*">\(([+-]?\d+)\)<',block)
+        if not (no_m and time_m and home_m and away_m):continue
+        day,clock=time_m.group(1),time_m.group(2)
+        kickoff=f"{day}T{clock}:00+08:00"
+        if end_m:
+            cutoff=dt(f"{day[:4]}-{end_m.group(1)}T{end_m.group(2)}:00+08:00")
+        else:
+            cutoff=dt(kickoff)
+        if not cutoff:continue
+        sp={}
+        for key,label in (("3","c1"),("1","c3"),("0","c5")):
+            anchor=re.search(rf'name="{label}"[\s\S]*?</a>',block)
+            piece=None
+            if anchor:
+                piece=re.search(r'<em class="pltxt">([^<]*)</em>',anchor.group(0)) or re.search(r'<em>(\d+\.\d+)</em>',anchor.group(0))
+            value=number(piece.group(1)) if piece else None
+            if value is not None and value>1:sp[key]=value
+        no=int(no_m.group(1))
+        status="selling" if cutoff>now and len(sp)==3 else "pending" if cutoff<=now else "scheduled"
+        uid=f"{issue}-{no:04d}"
+        out[uid]={"id":uid,"issue":issue,"no":no,"date":day,"cutoff":stamp(cutoff),"kickoff":kickoff,
+                  "league":(league_m.group(1).strip() if league_m else ""),"home":home_m.group(1).strip(),"away":away_m.group(1).strip(),
+                  "line":int(line_m.group(1)) if line_m else 0,"status":status,"score":None,"half":None,"source_kind":"public",
+                  "market":{"status":"selling" if status=="selling" else status,"ref_sp":{k:float(v) for k,v in sp.items()} if status=="selling" else {},
+                            "display_ref_sp":{k:str(v) for k,v in sp.items()} if status=="selling" else {},
+                            "source":OKOOO_PAGE,"fixture_id":uid,"issue":issue,"market":"handicap",
+                            "official_confirmation":False,"confirmed_at":None,"observed_at":stamp(now),
+                            "preclose_sp":{k:str(v) for k,v in sp.items()} if status=="selling" and len(sp)==3 else {}}}
+    if not out:raise ValueError("okooo market empty")
+    return issue,out
+
+def collect_public_pages():
+    pages={}
+    def get_public(game):
+        try:return game,fetch_public(PUBLIC_PAGES[game])
+        except Exception:return game,None
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for game,html in pool.map(get_public,MARKETS):
+            if html:pages[game]=html
+    return pages
+
 def main():
     now=datetime.now(CST)
     old=read(DATA/"history.json",None)
+    # Public pages are the regular source. The official site is only a fallback.
+    pages=collect_public_pages()
+    if 200 in pages:
+        try:
+            board,h,l=update_public(pages,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"))
+            save_north(board,h,l,datetime.now(CST))
+            print("Beidan", {k:board[k] for k in ("current_issue","current_count","on_sale","prediction_count","has_errors","errors")})
+            return
+        except Exception as exc:
+            print("Beidan 500 markets unavailable:",type(exc).__name__)
+    try:
+        issue,rows=parse_okooo_handicap(fetch_okooo(),datetime.now(CST))
+        html_rows=rows
+        # Reuse the public updater by presenting okooo rows as an already parsed handicap page.
+        board,h,l=update_public_rows({200:html_rows},issue,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"),OKOOO_PAGE)
+        save_north(board,h,l,datetime.now(CST))
+        print("Beidan", {k:board[k] for k in ("current_issue","current_count","on_sale","prediction_count","has_errors","errors")})
+        return
+    except Exception as exc:
+        print("Beidan okooo unavailable:",type(exc).__name__)
     official=False
     try:
         txt=fetch(INDEX).decode("utf-8-sig").strip()

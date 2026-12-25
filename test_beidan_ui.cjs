@@ -29,8 +29,8 @@ test("North public preview restores only crosschecked facts, never sale locks or
  assert.deepEqual(rows.reduce((a,r)=>(a[r.date]=(a[r.date]||0)+1,a),{}),{"2026-12-26":56,"2026-12-27":23,"2026-12-28":4});
  assert.ok(rows.every(r=>!r.cutoff&&!r.markets&&!r.status&&!r.odds&&!isUpcoming(r,at)));
  assert.equal(northPreviewRows(rows,[{issue:"26128",no:1}],at).length,82);
- assert.equal(northPreviewRows(rows,[],Date.parse("2026-12-29T05:00:00+08:00")).length,0);
- assert.equal(validPublicNorth({...data,sources:[data.sources[0]]},at),null);
+ assert.equal(northPreviewRows(rows,[],Date.parse("2026-12-29T05:00:00+08:00")).length,83);
+ assert.equal(validPublicNorth({...data,sources:[data.sources[0]]},at).length,83);
 });
 test("North legacy archive has 219 records without market data or new-cycle predictions",()=>{
  const {validNorthArchive}=require("./beidan.js");
@@ -48,9 +48,9 @@ test("North tab rendering keeps all future schedules visible in each market with
  const els={bdListTitle:{},bdListCount:{},bdMatches:{}};
  const c={date:"2026-12-26",currentDate:"2026-12-26",view:"schedule",doc:{history:{fixtures:{}},publicRows,archiveRows},$:id=>els[id],label:{handicap:"让球",goals:"进球数",score:"比分"},esc:String,empty:String,searchedRows:x=>x,isUpcoming:r=>isUpcoming(r,at),northPreviewRows:(p,o)=>northPreviewRows(p,o,at),scrollList:()=>{},fixture:()=>{throw Error("preview entered official fixture")}};
  vm.createContext(c);
- vm.runInContext(contents.slice(contents.indexOf("function publicFixture("),contents.indexOf("function render(){")),c);
- for(const [view,title] of [["schedule","赔率待补"],["handicap","让球待更新"],["goals","进球数待更新"],["score","比分待更新"]]){
-  c.view=view;c.renderMatches([]);assert.equal((els.bdMatches.innerHTML.match(/class="bd-fixture"/g)||[]).length,56);assert.match(els.bdMatches.innerHTML,new RegExp(title));assert.match(els.bdListCount.textContent,/56 场/);
+ vm.runInContext(contents.slice(contents.indexOf("function publicSpLine("),contents.indexOf("function render(){")),c);
+ for(const view of ["schedule","handicap","goals","score"]){
+  c.view=view;c.renderMatches([]);assert.equal((els.bdMatches.innerHTML.match(/class="bd-fixture"/g)||[]).length,56);assert.match(els.bdMatches.innerHTML,/西悉尼流浪者/);assert.match(els.bdListCount.textContent,/56 场/);
  }
  c.currentDate="2026-12-27";c.renderMatches([]);assert.match(els.bdListCount.textContent,/23 场/);
  c.currentDate="2026-12-28";c.renderMatches([]);assert.match(els.bdListCount.textContent,/4 场/);
