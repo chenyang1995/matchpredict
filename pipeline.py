@@ -1915,7 +1915,8 @@ def settle_only():
     board_doc["updated_at"] = iso(now_cst())
     board_doc["beijing_now"] = now_cst().strftime("%Y-%m-%d %H:%M")
     board_doc["sources"]={**board_doc.get("sources", {}), "results": source}
-    update_health(board_doc, previous, count, board_doc["sources"])
+    shown=(previous.get("health") or {}).get("count") or previous.get("on_sale_count") or 0
+    update_health(board_doc, previous, shown, board_doc["sources"])
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())
