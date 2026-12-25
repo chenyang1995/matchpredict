@@ -118,8 +118,16 @@ CRS_FIELDS.update({"胜其他": "s1sh", "平其他": "s1sd", "负其他": "s1sa"
 def _reachable_html(url):
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://trade.500.com/"})
-    with urllib.request.urlopen(req, timeout=12) as response:
-        body = response.read(4 * 1024 * 1024 + 1)
+    last = None
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=12) as response:
+                body = response.read(4 * 1024 * 1024 + 1)
+            break
+        except OSError as exc:
+            last = exc
+    else:
+        raise last
     if len(body) > 4 * 1024 * 1024:
         raise ValueError("oversize source")
     return body.decode("gbk", "replace")

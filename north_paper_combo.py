@@ -128,11 +128,13 @@ def report(board,history,now,options,model_fn,audit=None):
     at=when(board.get("updated_at"))
     if not active_epoch(board) or not active_epoch(history) or board.get("has_errors") is not False or at is None or at>now or now-at>MAX_CURRENT_AGE:
         result.update(state="stale",reason="北单数据或即时SP未确认实时同步，暂停组合筛选");return result
-    fixtures=history.get("fixtures",{});preds=history.get("predictions",{})
+    fixtures=history.get("fixtures",{});preds=history.get("predictions",{});revs=history.get("prediction_revisions",{})
     groups=defaultdict(list);reject=defaultdict(int)
     for uid,row in fixtures.items():
         if row.get("status")!="selling":continue
-        legs,r=leg_candidates(row,preds.get(uid),at,now,options,model_fn)
+        revised=revs.get(uid) if isinstance(revs,dict) else None
+        lock=revised if isinstance(revised,dict) and (revised.get("rescored_after_model") or revised.get("rescored_after_lineup")) else preds.get(uid)
+        legs,r=leg_candidates(row,lock,at,now,options,model_fn)
         if not legs:reject[r]+=1;continue
         for l in legs:groups[(l["day"],l["issue"],l["market"])].append(l)
     result["rejections"]=dict(reject)

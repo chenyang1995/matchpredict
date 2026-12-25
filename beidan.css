@@ -33,7 +33,9 @@
 .bd-teams em{font-style:normal;color:var(--muted);font-size:11px;padding:0 3px}
 .bd-pick{font-size:12px;line-height:1.55;color:var(--muted);display:block;margin-top:3px}
 .bd-pick b{color:var(--gold);font-size:12px}
-.bd-sp{grid-column:1/-1;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;padding:1px 0 0 60px}
+.bd-sp{grid-column:1/-1;color:var(--white);font-size:12px;font-variant-numeric:tabular-nums;padding:1px 0 0 60px}
+.bd-mark{justify-self:end;font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.bd-fixture.bd-recommended{background:color-mix(in srgb,var(--gold) 8%,transparent)}
 .bd-state{font-size:11px;white-space:nowrap;color:var(--muted)}
 .bd-state[data-state="selling"]{color:var(--gold)}
 .bd-detail{padding:10px 0 3px 65px;font-size:12px;color:var(--muted);display:grid;gap:7px}
@@ -62,7 +64,7 @@
 .bd-source{color:var(--gold);font-size:13px}
 .bd-positive{color:#75d5aa!important}.bd-negative{color:#fa929d!important}
 .bd-note{margin:12px 0 0}
-@media(max-width:740px){.bd-page{width:calc(100% - 24px);margin:12px auto 90px}.bd-page .sheet{padding:12px}.bd-fixture summary{grid-template-columns:46px minmax(0,1fr) 40px;gap:6px}.bd-board{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:4px}.bd-board strong{font-size:12px}.bd-sp{padding-left:52px;font-size:11px}.bd-detail{padding-left:8px}.bd-tabs button{padding-inline:5px}}
+@media(max-width:740px){.bd-page{width:calc(100% - 24px);margin:12px auto 90px}.bd-page .sheet{padding:12px}.bd-fixture summary{grid-template-columns:46px minmax(0,1fr) 40px auto;gap:6px}.bd-board{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:4px}.bd-board strong{font-size:12px}.bd-sp{padding-left:52px;font-size:11px}.bd-detail{padding-left:8px}.bd-tabs button{padding-inline:5px}}
 
 html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{display:none!important}
 .bd-search input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:11px;font:inherit;font-size:13px;padding:8px 12px;min-height:36px;outline:none}

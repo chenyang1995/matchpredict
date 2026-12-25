@@ -89,6 +89,19 @@ function pickLine(row,market,count){
  const picks=(market==="goals"&&count===2?(data.pair||data.ranked.slice(0,count)):data.ranked.slice(0,count)).map(x=>`<b>${esc(fmt(market,x))}</b> ${spShow(data,x)}`).join(" · ");
  return picks;
 }
+function recommendMark(row){
+ const pred=predFor(row);
+ const market=pred?.markets?.handicap;
+ if(!market?.ranked?.length)return "";
+ return market.kind==="dc20_market80"?"推荐":"市场";
+}
+function schedulePick(row){
+ const line=(row.line>0?"+":"")+row.line;
+ const single=pickLine(row,"handicap",1),dual=pickLine(row,"handicap",2);
+ const goals=pickLine(row,"goals",2),score=pickLine(row,"score",1);
+ if(!single)return "";
+ return `让球 ${line}　单向 ${single.replace(/<[^>]+>/g,"")}　双向 ${dual.replace(/<[^>]+>/g,"")}${goals?"　进球 "+goals.replace(/<[^>]+>/g,""):""}${score?"　比分 "+score.replace(/<[^>]+>/g,""):""}`;
+}
 function fixture(row) {
  const pred=predFor(row);
  const live=isLive(row);
@@ -119,8 +132,9 @@ function fixture(row) {
  const quoteSp=row.markets?.[quoteMarket]?.ref_sp||{};
  const quote=Object.keys(quoteSp).length?`${quoteMarket==="handicap"?"让球 "+line+"　":""}${Object.keys(quoteSp).slice(0,quoteMarket==="score"?4:8).map(k=>`${fmt(quoteMarket,k)} ${spShow(row.markets[quoteMarket],k)}`).join(" / ")}`:"";
  const extra=`<div class="bd-detail">${pick}${info}${details}</div>`;
- const pickText=pick?pick.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim():"";
- return `<details class="bd-fixture"><summary><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em class="${shownScore?"bd-score":""}">${esc(shownScore||"VS")}</em><strong>${esc(row.away)}</strong></span><span class="bd-state" data-state="${esc(status)}">${esc(phase)}</span>${pickText?`<span class="bd-sp">${esc(pickText)}</span>`:quote?`<span class="bd-sp">${esc(quote)}</span>`:""}</summary>${extra}</details>`;
+ const mark=recommendMark(row);
+ const pickText=view==="schedule"?schedulePick(row):(pick?pick.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim():"");
+ return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}"><summary><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em class="${shownScore?"bd-score":""}">${esc(shownScore||"VS")}</em><strong>${esc(row.away)}</strong></span><span class="bd-state" data-state="${esc(status)}">${esc(phase)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}${pickText?`<span class="bd-sp">${esc(pickText)}</span>`:quote?`<span class="bd-sp">${esc(quote)}</span>`:""}</summary>${extra}</details>`;
 }
 function fixtureScore(row){
  const own=/^\d{1,2}:\d{1,2}$/.test(row.score||"")?row.score:"";

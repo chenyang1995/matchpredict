@@ -142,7 +142,8 @@ function homeLiveDirections(row,pick) {
   const direction=labels[line?.pick];
   if(line && direction && Number.isFinite(value) && value===Number(row.handicap)){
     const signed=value>0?"+"+value:String(value);
-    bits.push('<span class="home-line-direction">让球 '+safeName(signed)+' '+direction+'</span>');
+    const ranked=Boolean(related?.line_ranked||row.line_fallback?.ranked);
+    bits.push('<span class="home-line-direction">'+(ranked?"让球推荐 ":"让球 ")+safeName(signed)+' '+direction+'</span>');
   }
   return bits.join("")||"暂无赛前推荐";
 }

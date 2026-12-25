@@ -8,7 +8,7 @@
   function view(board,day,now=Date.now()){
     const p=board?.paper_filter;
     const empty={groups:[],observations:[],reason:"北单暂未保存有效的两次赛前SP快照，暂无可靠组合",n:0,min:1000};
-    if(!p||p.version!=="north-paper-combo-v2")return empty;
+    if(!p||!["north-paper-combo-v2","north-paper-combo-v3-V150"].includes(p.version))return empty;
     const age=now-parse(p.at);
     if(board.has_errors!==false||p.state==="stale"||!Number.isFinite(age)||age<0||age>75*60*1000)return {...empty,reason:"北单数据或即时SP未确认实时同步，暂停筛选"};
     const leg=l=>l?.fixture_id&&(!day||day===l.day)&&Number.isFinite(parse(l.cutoff))&&parse(l.cutoff)>now+20*60*1000&&
