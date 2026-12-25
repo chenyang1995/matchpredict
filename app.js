@@ -1456,7 +1456,7 @@ async function readBoardBundle(){
   if(![data,history,ledger].every(isResearchEpoch)||
      !data.snapshot_id||history.snapshot_id!==data.snapshot_id||ledger.snapshot_id!==data.snapshot_id||
      (board.snapshot_id&&epochTime(data.snapshot_id)<epochTime(board.snapshot_id))){
-    if(scheduleOk&&typeof renderSaleList==="function")renderSaleList();
+    if(scheduleOk&&typeof renderSaleList==="function"){renderSaleList();renderGoals();}
     throw new Error("竞彩数据读取不完整或版本不同，保留上次有效记录");
   }
   const beforeReference=marketReference;
@@ -1727,6 +1727,11 @@ function renderGoals(){
     const lock=savedRow("market_locks",r);
     fixtures.set(issueKey(r),{...r,line_ranked:!!lock?.rank_line,goal_ranked:!!lock?.rank_goal});
   }
+  // The three analytical tabs share the current factual schedule, without
+  // assigning a model value or lock to a display-only fixture.
+  if(!mixed)for(const r of currentPublishedSchedule()){
+    if(!fixtures.has(issueKey(r)))fixtures.set(issueKey(r),{...r,schedulePreview:true});
+  }
   const all=Array.from(fixtures.values()).sort((a,b)=>issueKey(a).localeCompare(issueKey(b)));
   const day=activeDay;
   if (mixed) {
@@ -1753,6 +1758,12 @@ function renderGoals(){
     const expandable=(summary,details)=>`<details class="compact ${ranked(r)?"ranked":""}" data-id="${id}" ${open.has(id)?"open":""}>
       ${compactSummary({...r,confidence:null},!scores && ranked(r),summary)}
       <div class="explanation">${details}</div></details>`;
+    if(r.schedulePreview){
+      const ref=r.schedule_status==="manual_public_schedule"?manualQuoteReference26[r.match_no]:null;
+      const title=scores?"比分待更新":line?(ref?"让球 "+(ref.handicap>0?"+":"")+safeName(ref.handicap)+" · 报价已读取":"让球分析待更新"):"进球数分析待更新";
+      const prices=line&&ref?'<p>官网历史报价 · 让球 '+safeName(ref.handicap)+' · '+ref.handicap_sp.map(x=>Number(x).toFixed(2)).join(" / ")+'</p>':"";
+      return expandable(title,prices+"<p>赛程已读取；暂无真实赛前模型记录。</p>");
+    }
     if (scores) {
       const model = r.analysis?.scores ? r.analysis : a?.source === "model" ? a : r.analysis;
       const predictions=(model?.scores || []).slice(0,3);

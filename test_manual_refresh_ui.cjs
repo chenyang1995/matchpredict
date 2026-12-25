@@ -37,6 +37,6 @@ test('north forced read refreshes all three documents and comparison, and skips 
  const north=fs.readFileSync('beidan.js','utf8');
  assert.match(north,/const results=await Promise\.all\(\["board","history","ledger"\]/);
  assert.match(north,/beidan_comparison\.json\?t="\+Date\.now\(\),\{cache:"no-store"\}/);
- assert.match(north,/if\(changed\|\|force\)render\(\)/);
+ assert.match(north,/if\(changed\|\|force\|\|auxChanged\)render\(\)/);
  assert.doesNotMatch(north,/if\(busy\)return false/);
 });

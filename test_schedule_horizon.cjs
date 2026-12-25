@@ -14,7 +14,7 @@ test('preview separate from recommendation and manual date preserved',()=>{
  assert.match(s,/赛程已公布，数据待更新/);
  assert.match(s,/previewGroup\.filter\(r=>!onlyListed.checked\|\|\(referenceOnly&&snapshotRanked\(r\)\)\)\.map\(publishedScheduleLine\)/);
  assert.match(s,/!manualFixtureDate&&activeDay!==latest/);
- assert.match(b,/defaultScheduleDate\(upcoming\.map\(r=>r\.date\),today\)/);
+ assert.match(b,/defaultScheduleDate\(upcoming\.concat\(preview\)\.map\(r=>r\.date\),today\)/);
 });
 test('real JC renderSaleList displays 26th price-free preview and preserves manual earlier date',()=>{
  const vm=require('node:vm');
@@ -90,4 +90,16 @@ test('crosschecked schedule supports any issue day, deduplicates and strips all 
  assert.equal(context.currentPublishedSchedule().length,27);
  assert.equal(context.setPublicSchedule({...later,rows:[{...data.rows[0],issue_date:'2026-12-27'}]}),false);
  now=Date.parse('2026-12-27T15:01:00+08:00');assert.equal(context.currentPublishedSchedule().length,9);
+});
+
+test("all three analytical market pages merge price-free schedule without manufacturing predictions",()=>{
+ const vm=require("node:vm"),s=fs.readFileSync("app.js","utf8");
+ const source=s.slice(s.indexOf("function renderGoals()"),s.indexOf("let swipeStart=null"));
+ const day="2026-12-26",row={issue_date:day,match_no:"周六001",home:"A",away:"B",kickoff:"2026-12-26 20:00",schedule_status:"crosschecked_public_schedule"};
+ const el={combosView:{},marketCards:{},goalsList:{querySelectorAll:()=>[]},goalCount:{}};
+ const c={marketKind:"line",showResults:()=>true,document:{getElementById:k=>el[k]},saleRows:()=>[],onHome:()=>true,board:{goal_fixtures:[]},selectedArchive:[],currentPublishedSchedule:()=>[row],issueKey:r=>r.match_no,issueDate:r=>r.issue_date,activeDay:day,showRankHistory:()=>true,marketOnly:{parentElement:{},checked:false},recordLabel:String,compactSummary:(r,rank,title)=>r.home+" vs "+r.away+" "+title,safeName:String,manualQuoteReference26:{}};
+ vm.createContext(c);vm.runInContext(source,c);
+ for(const [kind,title] of [["line","让球分析待更新"],["goals","进球数分析待更新"],["scores","比分待更新"]]){
+   c.marketKind=kind;c.renderGoals();assert.match(el.goalsList.innerHTML,/A vs B/);assert.ok(el.goalsList.innerHTML.includes(title));assert.match(el.goalCount.innerHTML,/共 1 场/);assert.doesNotMatch(el.goalsList.innerHTML,/首选/);
+ }
 });
