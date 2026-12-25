@@ -49,22 +49,26 @@ def settle(db,official_results,now):
     rows=db.execute("""SELECT l.version,l.day,l.issue,l.market,l.size,l.locked_at,l.payload FROM north_locks l WHERE version=? AND NOT EXISTS
         (SELECT 1 FROM north_settlements s WHERE s.version=l.version AND s.day=l.day AND s.issue=l.issue AND s.market=l.market AND s.size=l.size)""",(VERSION,)).fetchall()
     for ver,day,issue,m,size,locked_at,payload in rows:
-        g=json.loads(payload);payout=Decimal(".65");void=False;valid=True;details=[]
+        g=json.loads(payload);payout=Decimal(".65");voids=0;valid=True;details=[]
         for l in g["legs"]:
             fid=l["fixture_id"];r=official_results.get(fid,{})
-            actual=north_market_result(r,m,fid,issue,l["cutoff"],locked_at,now)
+            market=l.get("market") or m
+            actual=north_market_result(r,market,fid,issue,l["cutoff"],locked_at,now)
             if actual is None:valid=False;break
             picks=l.get("selections") or []
             from beidan import OPTIONS
-            if not picks or len(set(picks))!=len(picks) or any(p not in OPTIONS[m] for p in picks):valid=False;break
-            if actual["status"]=="void":hit=None;void=True
+            if market not in OPTIONS or not picks or len(set(picks))!=len(picks) or any(p not in OPTIONS[market] for p in picks):valid=False;break
+            if actual["status"]=="void":
+                # Parlay void leg counts as SP=1. The rest of the ticket still settles.
+                hit=None;voids+=1
             else:
-                if actual["winning"] not in OPTIONS[m]:valid=False;break
+                if actual["winning"] not in OPTIONS[market]:valid=False;break
                 hit=int(actual["winning"] in picks)
                 payout*=Decimal(str(actual["draw_sp"]))/Decimal(len(picks)) if hit else Decimal(0)
-            details.append((ver,day,issue,m,size,fid,l.get("route","未分类"),hit,actual["status"],actual["confirmed_at"],actual.get("draw_sp"),actual["source"],actual.get("winning"),json.dumps(l["preclose_sp"],ensure_ascii=False),l["snapshot_at"],locked_at))
+            details.append((ver,day,issue,market,size,fid,l.get("route","未分类"),hit,actual["status"],actual["confirmed_at"],actual.get("draw_sp"),actual["source"],actual.get("winning"),json.dumps(l["preclose_sp"],ensure_ascii=False),l["snapshot_at"],locked_at))
         if valid:
-            cursor=db.execute("INSERT OR IGNORE INTO north_settlements VALUES(?,?,?,?,?,?,?)",(ver,day,issue,m,size,"void"if void else "settled",None if void else float((Decimal(str(UNIT))*(payout-1)).quantize(Decimal(".01"),rounding=ROUND_HALF_EVEN))))
+            all_void=voids==len(g["legs"])
+            cursor=db.execute("INSERT OR IGNORE INTO north_settlements VALUES(?,?,?,?,?,?,?)",(ver,day,issue,m,size,"void" if all_void else "settled",None if all_void else float((Decimal(str(UNIT))*(payout-1)).quantize(Decimal(".01"),rounding=ROUND_HALF_EVEN))))
             if cursor.rowcount:
                 db.executemany("INSERT OR IGNORE INTO north_leg_replays(version,day,issue,market,size,fixture_id,route,hit,state,confirmed_at,final_draw_sp,source,winning,preclose_sp,snapshot_at,locked_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",details)
                 count+=1

@@ -15,7 +15,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=144">
-<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=150h3"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=165"><link rel="stylesheet" href="theme-glow.css?v=149r6"><link rel="stylesheet" href="paper-combo.css?v=149r6"></head>
+<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=150h4"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=170"><link rel="stylesheet" href="theme-glow.css?v=149r6"><link rel="stylesheet" href="paper-combo.css?v=149r6"></head>
 <body>
 <div class="topbar">
 <header>
@@ -181,15 +181,16 @@
     <h4>近 15 日 · 分类明细</h4>
     <p id="mixedCoverage"></p>
     <div id="mixedResults"></div>
-    <p class="game-note">每场或每组等额模拟 100 元，同票选项均分。串关使用同一体彩编号日的不同比赛，按锁定赔率相乘。作废剔除，收益为税前模拟值。各行策略单独核算，投入和收益只计已结算部分。</p>
+    <p class="game-note">竞彩按锁定的固定奖金结算，不乘北单的 65%。每场或每组等额模拟 100 元，同票选项均分。串关使用同一体彩编号日的不同比赛，按锁定赔率相乘。收益为税前模拟值。各行策略单独核算，投入和收益只计已结算部分。</p>
   </section>
   <section class="sheet" id="directionReference"></section>
   </div>
   <section class="sheet bd-paper" id="bdPaper" hidden>
     <div class="bd-topline"><h3>北单模拟投入</h3></div>
-    <p class="bd-muted">独立账本 · 每场/每组 ¥100 · 税前模拟</p>
+    <p class="bd-muted">独立账本 · 每场/每组 ¥100 · 北单按开奖SP×65%，无效场过关按SP=1 · 多选均分 · 税前模拟</p>
     <div class="rate-tabs bd-tabs" role="group" aria-label="北单模拟类型"><button data-bd-model="all" class="active" aria-pressed="true">全部</button><button data-bd-model="dc20_market80" aria-pressed="false">模型+SP</button><button data-bd-model="market_baseline" aria-pressed="false">市场基线</button></div>
     <div id="bdPaperTotals"></div><div id="bdPaperRows"></div>
+    <details class="bd-fold" open><summary>混买模拟 <span>每组 100</span></summary><div id="bdMixedPaper"></div></details>
     <details class="bd-fold" id="bdComboAudit"><summary>组合筛选 · 模拟复盘</summary><div id="bdComboAuditBody"></div></details>
     <details class="bd-fold"><summary>模拟明细 <span>展开查看</span></summary><div id="bdPaperDetails"></div></details>
     <details class="bd-fold bd-comparison"><summary>竞彩与北单 · 同期对照 <span>展开查看</span></summary><p id="bdComparePeriod" class="bd-muted"></p><div id="bdCompare"></div><p class="bd-note">仅比较同起始日、每场100元的已结算单场；竞彩固定赔率，北单浮动开奖SP。两边样本和让球规则不同；不足100场不判断哪边更稳定。组合策略仍在各自账户观察。</p></details><p class="bd-note">各策略独立观察，不将重叠场次投入相加。至少100个结算样本后再判断，同起始日、同玩法、同模拟本金比较。未命中与无预测严格分开。</p>
@@ -202,10 +203,10 @@
     <div class="bd-topline"><h3>北单赛事</h3><span id="bdHealth" class="bd-muted">读取数据中</span></div>
     <div id="bdOverview"></div><div id="bdCounts" class="bd-muted"></div>
   </section>
-  <div class="rate-tabs bd-tabs" role="group" aria-label="北单玩法"><button class="active" data-bd-view="schedule" aria-pressed="true">场次</button><button data-bd-view="handicap" aria-pressed="false">让球</button><button data-bd-view="goals" aria-pressed="false">进球数</button><button data-bd-view="score" aria-pressed="false">比分</button></div>
   <div class="bd-search"><input type="search" id="bdSearch" placeholder="搜索北单球队、联赛或场次" aria-label="搜索北单当天场次" autocomplete="off"></div>
-  <div class="bd-listhead"><b id="bdListTitle">场次与预测</b><span id="bdListCount" class="bd-muted"></span></div>
+  <div class="bd-listhead"><b id="bdListTitle">场次与比分</b><span id="bdListCount" class="bd-muted"></span></div>
   <div id="bdMatches" class="bd-list"></div>
+  <section class="sheet" id="bdSlipBox"><div class="bd-topline"><h3>混买</h3><span class="bd-muted">不同场可混玩法，只保存或记入模拟</span></div><p class="bd-note">北单按本场停售，通常在开赛前。赛程和彩果以北京体彩网为准，延期看官方公告。线上不能买票。</p><div class="rate-tabs bd-tabs" id="bdSlipSizes" role="group" aria-label="北单混买串关"><button type="button" class="active" data-bd-size="2" aria-pressed="true">2串1</button><button type="button" data-bd-size="3" aria-pressed="false">3串1</button></div><div id="bdSlip"></div></section>
   <details class="sheet bd-fold" id="bdPaperFilter" open><summary><b>北单组合推荐</b><span>独立模拟</span></summary><div id="bdPaperFilterBody" aria-live="polite"><p class="game-note">等待北单赛前SP留档</p></div></details>
   <details class="sheet bd-fold" id="bdCombo"><summary>组合分析 <span>展开查看</span></summary><div id="bdCombos"></div></details>
   <section class="sheet bd-results">
@@ -216,7 +217,7 @@
   <section class="sheet bd-statistics">
     <h3>北单独立统计</h3><p id="bdStatPeriod" class="bd-muted"></p><div id="bdStats"></div><details class="bd-fold" id="bdComboStat"><summary>组合筛选命中统计</summary><div id="bdComboStatBody"></div></details><details class="bd-fold"><summary>组合、半全场与上下单双统计 <span>展开查看</span></summary><div id="bdExtraStats" class="bd-statgrid"></div></details>
   </section>
-  <details class="sheet bd-fold"><summary>数据来源与统计口径 <span>展开查看</span></summary><p class="bd-note">参考SP与开奖SP分开保存；实际以北京体彩网公布的逐场彩果和开奖SP为准。北单赛前预测首次锁定，已结束比赛不补造预测。竞彩数据库不参与北单记录。</p><p><a class="bd-source" href="https://www.bjlot.com.cn/ssm/dc200_spf.shtml" target="_blank" rel="noopener">北京体彩网 · 官方数据</a></p></details>
+  <details class="sheet bd-fold"><summary>数据来源与统计口径 <span>展开查看</span></summary><p class="bd-note">北单是彩池浮动SP，赛前SP只作参考，结算用赛后开奖SP，单注按开奖SP连乘再乘65%。无效场次：单场退回，过关该场按SP=1，其余场次继续。赛果按90分钟加伤停补时，不含加时和点球。竞彩是固定奖金，不套用北单65%。赛程、逐场停售和彩果以北京体彩网为准。官方页暂时读不到时，才用公开赛程对照。北单赛前预测首次锁定，已结束比赛不补造预测。竞彩数据库不参与北单记录。没有线上购票，只能到实体店。</p><p><a class="bd-source" href="https://www.bjlot.com.cn/ssm/dc200_spf.shtml" target="_blank" rel="noopener">北京体彩网 · 官方数据</a> · <a class="bd-source" href="https://www.lottery.gov.cn" target="_blank" rel="noopener">中国体彩网</a></p></details>
 </section>
 
 <dialog id="storeSlip" aria-labelledby="storeTitle">
@@ -231,13 +232,13 @@
   <div class="poster-scroll"><img id="reviewImage" alt="赛前预测与实际赛果对照"></div>
   <div class="poster-actions"><a id="savePoster">保存长图</a><button type="button" id="sharePoster">分享海报</button></div>
 </dialog>
-<script src="daily-review.js?v=155"></script>
+<script src="daily-review.js?v=156"></script>
 <script src="home-visual.js?v=150h1"></script>
 <script src="combo-audit-ui.js?v=150"></script>
-<script src="paper-combo.js?v=154"></script>
-<script src="app.js?v=170"></script>
-<script src="north-paper-combo.js?v=151"></script>
-<script src="beidan.js?v=166"></script>
+<script src="paper-combo.js?v=155"></script>
+<script src="app.js?v=173"></script>
+<script src="north-paper-combo.js?v=153"></script>
+<script src="beidan.js?v=171"></script>
 <script src="motion.js?v=148"></script>
 </body>
 </html>

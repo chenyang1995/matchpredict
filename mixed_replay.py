@@ -260,16 +260,36 @@ def summarize(history, now):
     for scope in ("open","listed"):
         days = defaultdict(list)
         for row in history.get("mixed_replay", []):
-            if row["scope"] == scope and 0 <= (now.date()-date.fromisoformat(row["day"])).days < 15:
+            if row["scope"] == scope and (now.date()-date.fromisoformat(row["day"])).days < 15:
                 days[row["day"]].append(row)
         rows = [r for games in days.values() for r in games]
         entries = []
+        for width in (1,2,3):
+            stats = defaultdict(counters)
+            daily = defaultdict(list)
+            for day in sorted(days):
+                batch = defaultdict(counters)
+                apply_day(days[day],outcomes,width,batch)
+                for k,values in batch.items():
+                    add(stats[k],values)
+                    if values[1]:
+                        daily[k].append(round(STAKE*(values[3]-values[1]),2))
+            for (size,mask), (count,done,hit,gross) in sorted(stats.items()):
+                if not count:
+                    continue
+                gross = round(gross * STAKE, 2)
+                cost = done * STAKE
+                net = round(gross-cost,2)
+                entries.append(dict(size=size,markets=[m for i,m in enumerate(MARKETS) if mask & (1<<i)],
+                                    width=width,count=count,done=done,hit=hit,cost=cost,gross=gross,
+                                    **risk(daily[(size,mask)]),net=net,roi=round(net/cost*100,2) if cost else None))
         report[scope] = dict(accounts={},fixtures=len(rows),priced=sum(bool(r["markets"]) for r in rows),entries=entries)
     for t in ticket_report(history,now):
         report[t["scope"]].setdefault("selected",[]).append(t)
     report["draw_audit"]=draw_audit(history,now)
-    report["reference"]={}
-    report["long_term"]={}
+    report["reference"]=direction_reference(history,now)
+    settled=long_term(history)
+    report["long_term"]=settled if any(settled.get(scope) for scope in ("open","listed")) else {}
     for scope in ("open","listed"):
         alerts=[r for r in history.get("mixed_replay",[]) if r["scope"]==scope and r.get("warn")]
         report[scope]["routes"]={(m or "missing"):sum(r.get("switches",{}).get("single",{}).get("autoAlt",{}).get("market")==m for r in alerts)
@@ -367,7 +387,7 @@ def ticket_report(history, now):
     groups = defaultdict(lambda: defaultdict(counters))
     for ticket in history.get("mixed_recommendations", []):
         day = ticket["day"]
-        if not 0 <= (now.date()-date.fromisoformat(day)).days < 15:
+        if (now.date()-date.fromisoformat(day)).days >= 15:
             continue
         legs=ticket["legs"]
         if not all(valid_lock(l) for l in legs) or ticket.get("research_epoch")!=META["research_epoch"]:continue

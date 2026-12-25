@@ -33,12 +33,12 @@
 .bd-teams em{font-style:normal;color:var(--muted);font-size:11px;padding:0 3px}
 .bd-pick{font-size:12px;line-height:1.55;color:var(--muted);display:block;margin-top:3px}
 .bd-pick b{color:var(--gold);font-size:12px}
-.bd-sp{grid-column:1/-1;color:var(--white);font-size:12px;font-variant-numeric:tabular-nums;padding:1px 0 0 60px}
+.bd-sp{grid-column:1/-1;color:var(--white);font-size:12px;font-variant-numeric:tabular-nums;padding:1px 0 0 60px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.bd-odds-pick{color:var(--white)}.bd-odds-line,.bd-pick.bd-odds-line{color:var(--gold)}.bd-odds-split{color:var(--muted);font-weight:700}
 .bd-mark{justify-self:end;font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 6px;white-space:nowrap}
 .bd-fixture.bd-recommended{background:color-mix(in srgb,var(--gold) 8%,transparent)}
 .bd-state{font-size:11px;white-space:nowrap;color:var(--muted)}
 .bd-state[data-state="selling"]{color:var(--gold)}
-.bd-detail{padding:10px 0 3px 65px;font-size:12px;color:var(--muted);display:grid;gap:7px}
+.bd-detail{padding:10px 0 3px 65px;font-size:12px;color:var(--muted);display:grid;gap:7px}.bd-bets{display:flex;flex-wrap:wrap;gap:4px;padding:4px 0 2px 52px}.bd-bets button,.bd-bet{border:1px solid var(--line);background:transparent;color:var(--white);border-radius:8px;font:inherit;font-size:12px;padding:2px 6px;line-height:1.4}.bd-bets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.bd-bets small,.bd-bet small{color:var(--muted);margin-right:2px}.bd-bets b,.bd-bet b{font-variant-numeric:tabular-nums;font-weight:650}#bdSlipBox{margin-top:10px}#bdSlip p{margin:4px 0;font-size:13px}.bd-time{margin:2px 0 0 52px;color:var(--muted);font-size:12px}.sale-window{display:block;margin-top:4px;color:var(--muted);font-weight:400}
 .bd-odds{display:flex;gap:6px;flex-wrap:wrap}
 .bd-odds span{border:1px solid var(--line);padding:4px 7px;border-radius:8px;font-size:12px}
 .bd-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:13px;font-weight:650}

@@ -57,6 +57,9 @@ class TestNorth(unittest.TestCase):
         fixture={"a":confirmed("a","handicap","1","3.0")}
         leg=[locked("a","handicap",["1"])]
         self.assertEqual(b.evaluate(leg,fixture,FINAL)["return"],195)
+        fixture["a"]=confirmed("a","handicap","1","1.2")
+        self.assertEqual(b.evaluate([locked("a","handicap",["1"])],fixture,FINAL)["return"],78)
+        fixture["a"]=confirmed("a","handicap","1","3.0")
         leg=[locked("a","handicap",["3","1"])]
         self.assertEqual(b.evaluate(leg,fixture,FINAL)["return"],97.5)
         fixture["a"]["markets"]["handicap"]={"status":"pending","ref_sp":{"1":4}}

@@ -14,26 +14,28 @@
     const leg=l=>l?.fixture_id&&(!day||day===l.day)&&Number.isFinite(parse(l.cutoff))&&parse(l.cutoff)>now+20*60*1000&&
       Number.isFinite(parse(l.snapshot_at))&&parse(l.snapshot_at)<=now&&now-parse(l.snapshot_at)<=75*60*1000&&
       Array.isArray(l.selection_labels)&&l.selection_labels.length&&Array.isArray(l.current_sp)&&l.current_sp.length===l.selection_labels.length;
-    const groups=(Array.isArray(p.groups)?p.groups:[]).filter(g=>g?.research_only===true&&g.floating_sp===true&&g.stake===100&&[2,3].includes(g.size)&&
+    const cap=legs=>{let n=15;if(legs.some(l=>l.market==="goals"))n=Math.min(n,6);if(legs.some(l=>l.market==="score"))n=Math.min(n,3);return n};
+    const groups=(Array.isArray(p.groups)?p.groups:[]).filter(g=>g?.research_only===true&&g.floating_sp===true&&g.stake===100&&g.size>=2&&g.size<=6&&
      Array.isArray(g.legs)&&g.legs.length===g.size&&new Set(g.legs.map(l=>l.fixture_id)).size===g.size&&
-     ["handicap","goals","score"].includes(g.market)&&g.legs.every(l=>l.market===g.market&&leg(l)));
+     g.legs.every(l=>["handicap","goals","score"].includes(l.market)&&leg(l))&&g.size<=cap(g.legs)&&
+     (g.market==="mixed"?new Set(g.legs.map(l=>l.market)).size>1:["handicap","goals","score"].includes(g.market)&&g.legs.every(l=>l.market===g.market)));
     const observations=(Array.isArray(p.independent_observations)?p.independent_observations:[]).filter(leg);
     return {groups,observations,reason:groups.length?"同玩法观察候选 · SP浮动，未通过长期收益验证":p.reason||empty.reason,n:p.validated_matches||0,min:p.minimum_matches||1000};
   }
   function markup(board,day,now){
     const d=view(board,day,now),sorted=d.groups.slice().sort((a,b)=>b.score-a.score||a.size-b.size);
     const row=l=>`<div class="paper-combo-leg"><div><b>${esc(l.home)} vs ${esc(l.away)}</b><small>${esc(l.market_name)}${l.line==null?"":" ("+esc(l.line)+")"}</small></div><div><span>${l.selection_labels.map(esc).join(" / ")}</span></div></div>`;
-    const card=(g,highlight)=>`<div class="paper-combo-candidate"><div class="paper-combo-group-title"><strong>${g.size}串1 · ${esc(g.market_name)}</strong><small>${highlight?"优先观察":"其他候选"}</small></div>
+    const card=(g,highlight)=>`<div class="paper-combo-candidate"><div class="paper-combo-group-title"><strong>${g.size}串1 · ${esc(g.market_name)}</strong><small>${highlight?"优先观察":"其他候选"} · 组合分 ${Number(g.score??g.illustrative_cover??0).toFixed(1)}</small></div>
         ${g.legs.map(row).join("")}<details class="paper-combo-why"><summary>筛选依据</summary>${g.legs.map(l=>`<p class="game-note">${esc(l.route||"")} · ${esc(l.route_reason||"")} ${esc(l.lineup_status||"")}</p>`).join("")}<div class="paper-combo-metrics"><div>即时SP假设情景<b>${money(g.hypothetical_sp_net)}</b></div><div>SP下浮压力情景<b>${money(g.adverse_sp_net)}</b></div><div>独立假设覆盖<b>${pct(g.illustrative_cover)}</b></div></div><p class="game-note">即时SP为浮动奖池参考，不是固定赔率。赛后须以官方开奖SP核对。</p></details></div>`;
     const featured=sorted.filter(g=>g.featured===true).sort((a,b)=>b.illustrative_cover-a.illustrative_cover||a.size-b.size).slice(0,3);
     const primary=featured.length?featured.map(g=>card(g,true)).join(""):'<p class="game-note">暂无合格观察组合</p>';
-    const sizes=[2,3].map(size=>{
+    const sizes=[2,3,4,5,6].filter(size=>sorted.some(g=>g.size===size)||size<=3).map(size=>{
       const rows=sorted.filter(g=>g.size===size&&g.featured!==true).sort((a,b)=>b.illustrative_cover-a.illustrative_cover);
       const cards=rows.map(g=>card(g,false)).join("");
       return `<details class="paper-combo-size"><summary><strong>${size}串1 · 其他组合</strong><small>${rows.length?rows.length+"组":"暂无"}</small></summary>${cards||'<p class="game-note">没有其他合格组合。</p>'}</details>`;
     }).join("");
     return `<div class="paper-combo-status"><small>${esc(d.reason)}</small></div>
-      ${primary}${sizes}${d.observations.length?`<details class="paper-combo-size"><summary><strong>不同维度独立观察</strong><small>不作混玩法串关</small></summary>${d.observations.map(row).join("")}<p class="game-note">独立观察，不计算跨玩法组合收益。</p></details>`:""}
+      ${primary}${sizes}${d.observations.length?`<details class="paper-combo-size"><summary><strong>不同维度独立观察</strong><small>可再组成混买</small></summary>${d.observations.map(row).join("")}<p class="game-note">同一场只取一个玩法。不同场可以混让球、进球数、比分。</p></details>`:""}
       <details class="paper-combo-why"><summary>模拟规则</summary><p class="game-note">${esc(d.n)}/${esc(d.min)} 场真实验证。固定每组虚拟 ¥100，独立记账，不追亏、不翻倍、不实际出票。</p></details>`;
   }
   if(typeof module!=="undefined"&&module.exports){module.exports={view,markup};return;}

@@ -63,7 +63,8 @@ test("live offers require fresh official quote, verified source and forecast rev
  const {freshResearchOffer}=require("./daily-review.js");
  const live={...row,result:null,score:null,official_confirmation:false,odds:{home:1.5,draw:4,away:5}};
  assert.equal(freshResearchOffer(live,Date.parse("2026-12-24T15:05:00+08:00")),true);
- assert.equal(freshResearchOffer(live,Date.parse("2026-12-24T15:16:00+08:00")),false);
+ assert.equal(freshResearchOffer(live,Date.parse("2026-12-24T15:40:00+08:00")),true);
+ assert.equal(freshResearchOffer(live,Date.parse("2026-12-24T15:41:00+08:00")),false);
  assert.equal(freshResearchOffer({...live,sale_verified:false},Date.parse("2026-12-24T15:05:00+08:00")),false);
  assert.equal(freshResearchOffer({...live,forecast_revision:null},Date.parse("2026-12-24T15:05:00+08:00")),false);
 });

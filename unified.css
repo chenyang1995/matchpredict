@@ -102,7 +102,7 @@ body #historyPage{max-width:1250px!important}
 
 #saleList .home-line-direction{white-space:nowrap;color:var(--soft)}#saleList .compactpick{row-gap:3px} #saleList .compactpick .brief-pick{white-space:nowrap}
 
-#saleList .home-row-odds{display:flex;flex-basis:100%;flex-wrap:wrap;gap:4px 12px;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.5}#saleList .home-odds-part{display:flex;flex-wrap:wrap;gap:2px 7px}#saleList .home-row-odds b{color:var(--white);font-weight:600;font-variant-numeric:tabular-nums}
+#saleList .home-row-odds{display:flex;flex-basis:100%;flex-wrap:wrap;gap:4px 12px;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.5}#saleList .home-odds-part{display:flex;flex-wrap:wrap;gap:2px 7px}#saleList .home-row-odds b{color:var(--white);font-weight:600;font-variant-numeric:tabular-nums}#saleList .home-odds-main,#saleList .home-odds-main span{color:var(--soft)}#saleList .home-odds-main b{color:var(--white)}#saleList .home-odds-line,#saleList .home-odds-line span,#saleList .home-odds-line b{color:var(--gold)}#saleList .home-odds-split{color:var(--muted);padding:0 4px;font-weight:700}
 #analysisPanel .fold-hint::before {content:"展开查看"}
 #analysisPanel[open] .fold-hint::before {content:"收起"}
 #historyPage .results-panel .linehead {justify-content:space-between}

@@ -393,15 +393,8 @@ def evaluate(legs,fixtures,now=None):
         elif m.get("status")=="settled" and m.get("winning") in OPTIONS[l["market"]] and number(m.get("draw_sp")) and number(m["draw_sp"])>0:
             parts.append((m["winning"] in l["picks"],Decimal(m["draw_sp"]),1,False))
         else:return None
-    if all(v[3] for v in parts):return {"status":"void","cost":float(BASE),"return":float(BASE),"net":0,"hit":None}
-    stake=BASE
-    win=all(v[0] for v in parts)
-    if not win:payout=Decimal(0)
-    else:
-        multiple=math.prod(v[1] for v in parts)*Decimal(".65")
-        if len(parts)==1:multiple=max(Decimal(1),multiple)
-        payout=amount(stake/Decimal(units)*Decimal(math.prod(v[2] for v in parts))*multiple)
-    return {"status":"settled","cost":float(stake),"return":float(payout),"net":float(amount(payout-stake)),"hit":win}
+    from beidan_ticket import paper_settle
+    return paper_settle(parts, BASE, units)
 
 def make_orders(history,now,observed_at=None):
     observed_at=observed_at or dt(stamp(now))
@@ -433,6 +426,38 @@ def make_orders(history,now,observed_at=None):
                 combo=valid[:size]
                 if len({p["issue"] for p,l in combo})!=1:continue
                 orders[key]={"id":key,"date":day,"strategy":f"{market} {size}串1","kind":"dc20_market80" if all(p["markets"][market]["kind"]=="dc20_market80" for p,l in combo) else "market_baseline","created_at":stamp(now),"research_epoch":EPOCH,"legs":[l for p,l in combo]}
+    # Model revisions stay separate from the first market-baseline lock.
+    def saved_leg(p,market,picks):
+        row=history["fixtures"].get(p["id"],{})
+        saved=(p.get("markets") or {}).get(market) or {}
+        mr=row.get("markets",{}).get(market,{})
+        cutoff=dt(row.get("cutoff"));locked=dt(p.get("rescored_at") or p.get("captured_at"))
+        observed=dt(saved.get("sp_observed_at") or mr.get("observed_at"))
+        if not active_epoch(p) or not all((cutoff,locked,observed)) or not dt(EPOCH_START)<=observed<=locked<cutoff or now>=cutoff:return None
+        if row.get("status")!="selling" or p.get("cutoff")!=row.get("cutoff") or p.get("issue")!=row.get("issue") or p.get("pre_match_line")!=row.get("line"):return None
+        exact=saved.get("preclose_sp") or {}
+        if not picks or any(number(exact.get(k)) is None or number(exact[k])<=0 for k in picks):return None
+        return {"id":p["id"],"market":market,"picks":list(picks),"issue":p["issue"],"cutoff":p["cutoff"],"locked_at":stamp(locked),"preclose_sp":{k:exact[k] for k in picks},"sp_observed_at":saved.get("sp_observed_at") or mr.get("observed_at")}
+    revisions=history.get("prediction_revisions") or {}
+    for uid,rev in revisions.items():
+        if not isinstance(rev,dict) or not rev.get("rescored_after_model"):continue
+        if (rev.get("markets") or {}).get("handicap",{}).get("kind")!="dc20_market80":continue
+        for strategy,market,picks,kind in strategy_picks(rev):
+            key=f"{uid}:{strategy}:dc20_market80"
+            if key in orders:continue
+            leg=saved_leg(rev,market,picks)
+            if leg:orders[key]={"id":key,"date":rev["date"],"strategy":strategy,"kind":"dc20_market80","created_at":stamp(now),"research_epoch":EPOCH,"legs":[leg]}
+    for day in sorted({rev.get("date") for rev in revisions.values() if isinstance(rev,dict) and active_epoch(rev)}):
+        group=sorted((rev for rev in revisions.values() if isinstance(rev,dict) and rev.get("date")==day and rev.get("rescored_after_model") and (rev.get("markets") or {}).get("handicap",{}).get("kind")=="dc20_market80"),key=lambda p:p["id"])
+        for market in ("handicap","goals","score"):
+            valid=[(p,saved_leg(p,market,p["markets"][market]["ranked"][:1])) for p in group if market in p.get("markets",{})]
+            valid=[(p,l) for p,l in valid if l is not None]
+            for size in (2,3):
+                key=f"{day}:{market}:{size}:dc20_market80"
+                if key in orders or len(valid)<size:continue
+                combo=valid[:size]
+                if len({p["issue"] for p,l in combo})!=1:continue
+                orders[key]={"id":key,"date":day,"strategy":f"{market} {size}串1","kind":"dc20_market80","created_at":stamp(now),"research_epoch":EPOCH,"legs":[l for p,l in combo]}
     return orders
 
 def ledger(history,now,observed_at=None):
@@ -724,10 +749,45 @@ def collect_public_pages():
             if html:pages[game]=html
     return pages
 
+def collect_official(old):
+    try:
+        txt=fetch(INDEX).decode("utf-8-sig").strip()
+        issues=list(dict.fromkeys(x.strip() for x in txt.split(",") if re.fullmatch(r"\d{5}",x.strip())))[:2]
+        if not issues:raise ValueError("no official issue number")
+    except Exception as exc:
+        print("Beidan official index unavailable:",type(exc).__name__)
+        return None
+    older=sorted({r["issue"] for r in (old or {}).get("fixtures",{}).values() if r.get("status")=="pending" and r["issue"] not in issues},reverse=True)[:2]
+    issues+=older
+    sources={i:{} for i in issues}
+    def get(pair):
+        issue,game=pair
+        try:return issue,game,fetch(xml_url(issue,game))
+        except Exception:return issue,game,None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for issue,g,b in pool.map(get,[(i,g) for i in issues for g in MARKETS]):
+            if b:sources[issue][g]=b
+    if not any(200 in sources[i] for i in issues):
+        print("Beidan official markets unavailable")
+        return None
+    board,h,l=update(sources,issues,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"),clock=lambda:datetime.now(CST))
+    adopt_public_locks(h)
+    missing=[f"{i}/{g}" for i in issues for g in MARKETS if g not in sources[i]]
+    if missing:
+        board["has_errors"]=True;board["errors"]+=["部分玩法来源未返回："+",".join(missing)]
+    board["source"]=SITE
+    return board,h,l
+
 def main():
     now=datetime.now(CST)
     old=read(DATA/"history.json",None)
-    # Public pages are the regular source. The official site is only a fallback.
+    # Official Beijing Sports Lottery first. Public pages only if that source has no data.
+    official=collect_official(old)
+    if official:
+        board,h,l=official
+        save_north(board,h,l,datetime.now(CST))
+        print("Beidan official", {k:board.get(k) for k in ("current_issue","current_count","on_sale","prediction_count","has_errors")})
+        return
     pages=collect_public_pages()
     if 200 in pages:
         try:
@@ -739,59 +799,15 @@ def main():
             print("Beidan 500 markets unavailable:",type(exc).__name__)
     try:
         issue,rows=parse_okooo_handicap(fetch_okooo(),datetime.now(CST))
-        html_rows=rows
-        # Reuse the public updater by presenting okooo rows as an already parsed handicap page.
-        board,h,l=update_public_rows({200:html_rows},issue,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"),OKOOO_PAGE)
+        board,h,l=update_public_rows({200:rows},issue,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"),OKOOO_PAGE)
         save_north(board,h,l,datetime.now(CST))
         print("Beidan", {k:board[k] for k in ("current_issue","current_count","on_sale","prediction_count","has_errors","errors")})
         return
     except Exception as exc:
         print("Beidan okooo unavailable:",type(exc).__name__)
-    official=False
-    try:
-        txt=fetch(INDEX).decode("utf-8-sig").strip()
-        issues=list(dict.fromkeys(x.strip() for x in txt.split(",") if re.fullmatch(r"\d{5}",x.strip())))[:2]
-        if not issues:raise ValueError("no official issue number")
-        official=True
-    except Exception as exc:
-        print("Beidan index unavailable:",type(exc).__name__)
-        issues=[]
-    if official:
-        older=sorted({r["issue"] for r in (old or {}).get("fixtures",{}).values() if r.get("status")=="pending" and r["issue"] not in issues},reverse=True)[:2]
-        issues+=older
-        sources={i:{} for i in issues}
-        def get(pair):
-            issue,game=pair
-            try:return issue,game,fetch(xml_url(issue,game))
-            except Exception:return issue,game,None
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            for issue,g,b in pool.map(get,[(i,g) for i in issues for g in MARKETS]):
-                if b:sources[issue][g]=b
-        if any(200 in sources[i] for i in issues):
-            board,h,l=update(sources,issues,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"),clock=lambda:datetime.now(CST))
-            adopt_public_locks(h)
-            missing=[f"{i}/{g}" for i in issues for g in MARKETS if g not in sources[i]]
-            if missing:
-                board["has_errors"]=True;board["errors"]+=["部分玩法来源未返回："+",".join(missing)]
-            save_north(board,h,l,datetime.now(CST))
-            print("Beidan",board)
-            return
-        print("Beidan official markets unavailable")
-    pages={}
-    def get_public(game):
-        try:return game,fetch_public(PUBLIC_PAGES[game])
-        except Exception:return game,None
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        for game,html in pool.map(get_public,MARKETS):
-            if html:pages[game]=html
-    try:
-        board,h,l=update_public(pages,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"))
-    except Exception as exc:
-        oldboard=read(DATA/"board.json",{})
-        oldboard.update(has_errors=True,errors=["公开北单盘口暂未返回，保留上一份场次"],checked_at=stamp(now))
-        if oldboard.get("schema"):write(DATA/"board.json",oldboard)
-        print("Beidan public markets unavailable:",type(exc).__name__);return
-    save_north(board,h,l,datetime.now(CST))
-    print("Beidan", {k:board[k] for k in ("current_issue","current_count","on_sale","prediction_count","has_errors","errors")})
+    oldboard=read(DATA/"board.json",{})
+    oldboard.update(has_errors=True,errors=["官方北单和公开盘口暂未返回，保留上一份场次"],checked_at=stamp(now))
+    if oldboard.get("schema"):write(DATA/"board.json",oldboard)
+    print("Beidan markets unavailable")
 
 if __name__=="__main__":main()

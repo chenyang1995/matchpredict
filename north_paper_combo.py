@@ -1,6 +1,6 @@
 """North-only paper observation. Floating SP is not a fixed price.
-Same-market 2/3-fixture groups only; cross-market alternatives are separate
-research observations, not mixed official tickets. No orders/write/network.
+Same-market groups stay separate. Mixed groups use different matches and
+one market per match. No orders/write/network.
 Existing 20/80 model remains unchanged; the current snapshot is evaluated
 only as a sensitivity scenario, never written back into its first lock.
 """
@@ -185,6 +185,28 @@ def report(board,history,now,options,model_fn,audit=None):
             if used&ids:continue
             g["featured"]=True;used.update(ids);count+=1
             if count>=3:break
+    # Mixed paper groups: different fixtures, one market each, cap by the lowest market.
+    mixed_pool=[]
+    seen=set()
+    for row in result["independent_observations"]:
+        if row["fixture_id"] in seen:continue
+        seen.add(row["fixture_id"]);mixed_pool.append(row)
+    mixed_pool=sorted(mixed_pool,key=lambda l:(-l["model_coverage"],-l["stress_factor"],l["fixture_id"]))[:12]
+    for size in (2,3):
+        valid=[]
+        for g in combinations(mixed_pool,size):
+            if len({l["market"] for l in g})<2:continue
+            if size> (3 if any(l["market"]=="score" for l in g) else 6 if any(l["market"]=="goals" for l in g) else 15):continue
+            teams=[team_key(t) for l in g for t in (l["home"],l["away"])]
+            if len(teams)!=len(set(teams)):continue
+            model=.65*prod(l["scenario_factor"] for l in g)
+            stress=.65*prod(l["stress_factor"] for l in g)
+            if model<=1 or stress<=1:continue
+            valid.append((stress,model,prod(l["model_coverage"] for l in g),g))
+        if valid:
+            stress,model,cover,legs=max(valid,key=lambda x:(x[2],x[0],x[1]))
+            day=legs[0]["day"];issue=legs[0]["issue"]
+            result["groups"].append({"day":day,"issue":issue,"market":"mixed","market_name":"混买","size":size,"legs":list(legs),"stake":UNIT,"research_only":True,"floating_sp":True,"featured":False,"hypothetical_sp_net":round(UNIT*(model-1),2),"adverse_sp_net":round(UNIT*(stress-1),2),"illustrative_cover":round(100*cover,2),"score":round(100*(stress**(1/size)-1),3)})
     if not result["groups"]:
         result.update(state="empty",reason="暂没有同时满足北单SP时点、稳定性、模型一致性及研究情景的跨场组合")
     return result

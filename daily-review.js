@@ -36,7 +36,7 @@ function freshResearchOffer(row,now=Date.now()){
   const times=[row.quote_at,row.sale_source_at,row.forecast_at].map(epochTime),cutoff=researchCutoff(row),kick=epochTime(row.kickoff);
   const prices=row.odds?[row.odds.home,row.odds.draw,row.odds.away]:row.lottery_pools?.had?.prices;
   return [cutoff,kick,...times].every(Number.isFinite)&&Math.min(...times)>=epochTime(RESEARCH_EPOCH_AT)&&Math.max(...times)<=now&&
-    now<cutoff&&cutoff<=kick&&now-Math.min(...times)<=15*60*1000&&Array.isArray(prices)&&prices.length===3&&prices.every(p=>typeof p==="number"&&Number.isFinite(p)&&p>1);
+    now<cutoff&&cutoff<=kick&&now-Math.min(...times)<=40*60*1000&&Array.isArray(prices)&&prices.length===3&&prices.every(p=>typeof p==="number"&&Number.isFinite(p)&&p>1);
 }
 function exactResearchMatch(a,b){
   return Boolean(a&&b&&a.match_no&&a.kickoff&&a.home&&a.away&&

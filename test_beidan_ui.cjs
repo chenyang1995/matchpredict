@@ -46,12 +46,10 @@ test("North tab rendering keeps all future schedules visible in each market with
  const at=Date.parse("2026-12-25T13:10:00+08:00");
  const publicRows=validPublicNorth(require("./data/beidan/public_schedule.json"),at),archiveRows=validNorthArchive(require("./data/beidan/archive_results.json"));
  const els={bdListTitle:{},bdListCount:{},bdMatches:{}};
- const c={date:"2026-12-26",currentDate:"2026-12-26",view:"schedule",doc:{history:{fixtures:{}},publicRows,archiveRows},$:id=>els[id],label:{handicap:"让球",goals:"进球数",score:"比分"},esc:String,empty:String,searchedRows:x=>x,isUpcoming:r=>isUpcoming(r,at),northPreviewRows:(p,o)=>northPreviewRows(p,o,at),scrollList:()=>{},fixture:()=>{throw Error("preview entered official fixture")}};
+ const c={date:"2026-12-26",currentDate:"2026-12-26",view:"schedule",matchSearch:"",openMatches:new Set(),doc:{history:{fixtures:{}},publicRows,archiveRows},$:id=>els[id],label:{handicap:"让球",goals:"进球数",score:"比分"},esc:String,empty:String,searchedRows:x=>x,isUpcoming:r=>isUpcoming(r,at),northPreviewRows:(p,o)=>northPreviewRows(p,o,at),scrollList:()=>{},fixture:()=>{throw Error("preview entered official fixture")}};
  vm.createContext(c);
- vm.runInContext(contents.slice(contents.indexOf("function publicSpLine("),contents.indexOf("function render(){")),c);
- for(const view of ["schedule","handicap","goals","score"]){
-  c.view=view;c.renderMatches([]);assert.equal((els.bdMatches.innerHTML.match(/class="bd-fixture"/g)||[]).length,56);assert.match(els.bdMatches.innerHTML,/西悉尼流浪者/);assert.match(els.bdListCount.textContent,/56 场/);
- }
+ vm.runInContext(contents.slice(contents.indexOf("function publicFixture("),contents.indexOf("function render(){")),c);
+ c.renderMatches([]);assert.equal((els.bdMatches.innerHTML.match(/class="bd-fixture"/g)||[]).length,56);assert.match(els.bdMatches.innerHTML,/西悉尼流浪者/);assert.match(els.bdListCount.textContent,/56 场/);assert.doesNotMatch(els.bdMatches.innerHTML,/SP /);
  c.currentDate="2026-12-27";c.renderMatches([]);assert.match(els.bdListCount.textContent,/23 场/);
  c.currentDate="2026-12-28";c.renderMatches([]);assert.match(els.bdListCount.textContent,/4 场/);
  assert.equal(c.doc.history.fixtures.length,undefined);

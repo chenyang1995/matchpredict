@@ -223,6 +223,7 @@ def shortlist(rows,now):
                     stake=STAKE,research_only=True,independence_assumption=True,
                     model_net=round(100*(eg-1),2),stress_net=round(100*(sg-1),2),
                     illustrative_cover=round(100*cover,2),
+                    score=round(100*cover,2),
                     per_leg_stress=round(100*(exp(log(sg)/size)-1),3)))
     # Prominently show up to four independent groups. Prefer one reliable
     # 2-, 3-, 4-leg example when available; do not feature 5-leg or fill slots.
