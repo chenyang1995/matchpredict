@@ -20,7 +20,8 @@ body .switcher button:hover{color:var(--gold)}
 .days button:disabled{opacity:.48;cursor:default}
 .days [aria-pressed=true],.days [aria-pressed=true] b{background:var(--gold);color:#081722;border-color:var(--gold)}
 #saleCount b{color:var(--white)}
-#saleCount,#goalCount{font-size:14px;white-space:nowrap}
+#saleCount,#goalCount{font-size:14px;white-space:normal}
+#saleCount .sale-window{white-space:normal}
 #marketRate,#goalCount b,.compact.ranked .compactpick b{color:var(--gold)}
 #scheduleView .linehead{justify-content:space-between;margin:14px 0}
 .schedule-filters label,#goalsPage label{white-space:nowrap}
