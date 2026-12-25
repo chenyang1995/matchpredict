@@ -127,8 +127,12 @@ function cleanResearchHistory(h){
   const matched=r=>locked.some(x=>exactResearchMatch(x,r));
   c.draws=(Array.isArray(h.draws)?h.draws:[]).filter(matched).map(safeResearchResult);
   c.search=(Array.isArray(h.search)?h.search:[]).filter(matched).map(safeResearchResult);
-  // Cached generated posters and reconstructed comparison rows are not inputs.
-  c.daily_posters={};c.mixed_replay=[];
+  // Keep a previously saved SVG poster. Reconstructed comparison rows are not inputs.
+  c.daily_posters={};
+  for(const [day,poster] of Object.entries(h.daily_posters||{})){
+    if(poster&&poster.day===day&&typeof poster.source==="string"&&poster.source.includes("<svg"))c.daily_posters[day]=poster;
+  }
+  c.mixed_replay=[];
   return c;
 }
 function issueDate(row){
@@ -354,17 +358,24 @@ function completedReview(day,history,today=reviewToday()){
   return games.some(r=>!r.void && /^\d+:\d+$/.test(r.score)) &&
     games.every(r=>r.void || /^\d+:\d+$/.test(r.score));
 }
+function savedReviewPoster(day,history,today=reviewToday()){
+  const poster=history?.daily_posters?.[day];
+  return Boolean(withinReviewDays(day,5,today) && poster?.day===day && typeof poster.source==="string" && poster.source.includes("<svg"));
+}
 function latestReviewDay(history,today=reviewToday()){
-  const days=[...new Set([...(history.draws||[]),...(history.sale||[])].map(issueDate))];
-  return days.filter(day=>completedReview(day,history,today)).sort().at(-1);
+  const days=[...new Set([...(history.draws||[]),...(history.sale||[]),...Object.keys(history.daily_posters||{})].map(day=>typeof day==="string"?day:issueDate(day)))];
+  return days.filter(day=>completedReview(day,history,today)||savedReviewPoster(day,history,today)).sort().at(-1);
 }
 function retainDailyPosters(history,today=reviewToday(),theme="amber"){
   const posters={};
+  const previous=history?.daily_posters||{};
   for(let offset=4;offset>=0;offset--){
     const day=shiftDay(today,-offset);
-    if(!completedReview(day,history,today))continue;
-    const poster=dailyPoster(day,history,theme);
-    if(poster)posters[day]={day,...poster};
+    if(completedReview(day,history,today)){
+      const poster=dailyPoster(day,history,theme);
+      if(poster){posters[day]={day,...poster};continue;}
+    }
+    if(savedReviewPoster(day,{daily_posters:previous},today))posters[day]=previous[day];
   }
   return posters;
 }

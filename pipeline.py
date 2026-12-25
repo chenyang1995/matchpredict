@@ -2586,6 +2586,18 @@ def main():
     print("API predictions shadow:", shadow)
     validation.monitor(board_doc,history,_api,now_cst())
     update_daily_poster(history, board_doc)
+    kept=("primary","secondary","board","goal_fixtures","published_schedule","sale_dates","combos","singles","mixed_recommendations","on_sale_count","listed_count")
+    previous_open=any(previous_board.get(key) for key in ("primary","secondary","board","goal_fixtures"))
+    current_open=any(board_doc.get(key) for key in ("primary","secondary","board","goal_fixtures"))
+    previous_listed=bool(previous_board.get("listed_count") or previous_board.get("primary") or previous_board.get("board"))
+    current_listed=bool(board_doc.get("listed_count") or board_doc.get("primary") or board_doc.get("board"))
+    scan_incomplete=(not sources["lottery"].get("ok")) or (not key) or (not sources["api_football"].get("ok"))
+    if previous_open and ((not sources["lottery"].get("ok") and not current_open) or (scan_incomplete and previous_listed and not current_listed)):
+        for key_name in kept:
+            if key_name in previous_board:
+                board_doc[key_name]=previous_board[key_name]
+        board_doc["ok"]=False
+        print("incomplete scan; kept the previous match board")
     snapshot=iso(now_cst())
     for doc in (history,ledger,board_doc):doc.update(META,snapshot_id=snapshot)
     save("history.json", history)

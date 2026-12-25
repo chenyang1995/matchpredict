@@ -27,6 +27,9 @@
 .bd-odds-handicap,.bd-odds-half_full{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bd-odds-goals,.bd-odds-odd_even{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bd-odds-score{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bd-score-group{display:grid;grid-template-columns:22px minmax(0,1fr);gap:5px;align-items:stretch;margin-top:5px}
+.bd-score-side{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:12px;font-weight:700}
+.bd-matchhead .bd-market{grid-column:1/-1;margin:6px 0 0}
 .bd-odd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:42px;border:1px solid var(--line);background:transparent;color:var(--white);border-radius:8px;font:inherit;font-size:12px;padding:4px 2px}
 .bd-odd b{font-variant-numeric:tabular-nums;font-weight:650;color:var(--gold)}
 button.bd-odd[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
@@ -52,7 +55,7 @@ button.bd-odd[aria-pressed=true]{border-color:var(--gold);background:color-mix(i
 .bd-pick b{color:var(--gold);font-size:12px}
 .bd-sp{grid-column:1/-1;color:var(--white);font-size:12px;font-variant-numeric:tabular-nums;padding:1px 0 0 60px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.bd-odds-pick{color:var(--white)}.bd-odds-line,.bd-pick.bd-odds-line{color:var(--gold)}.bd-odds-split{color:var(--muted);font-weight:700}
 .bd-mark{justify-self:end;font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 6px;white-space:nowrap}
-.bd-fixture.bd-recommended{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.bd-fixture.bd-recommended{background:linear-gradient(106deg,color-mix(in srgb,var(--gold) 22%,var(--panel)),color-mix(in srgb,var(--panel) 88%,var(--bg)));box-shadow:inset 4px 0 var(--gold)}
 .bd-state{font-size:11px;white-space:nowrap;color:var(--muted)}
 .bd-state[data-state="selling"]{color:var(--gold)}
 .bd-detail{padding:10px 0 3px 65px;font-size:12px;color:var(--muted);display:grid;gap:7px}.bd-bets{display:flex;flex-wrap:wrap;gap:4px;padding:4px 0 2px 52px}.bd-bets button,.bd-bet{border:1px solid var(--line);background:transparent;color:var(--white);border-radius:8px;font:inherit;font-size:12px;padding:2px 6px;line-height:1.4}.bd-bets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.bd-bets small,.bd-bet small{color:var(--muted);margin-right:2px}.bd-bets b,.bd-bet b{font-variant-numeric:tabular-nums;font-weight:650}#bdSlipBox{margin-top:10px}#bdSlip p{margin:4px 0;font-size:13px}.bd-time{margin:2px 0 0 52px;color:var(--muted);font-size:12px}.sale-window{display:block;margin-top:4px;color:var(--muted);font-weight:400}

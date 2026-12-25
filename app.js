@@ -71,8 +71,18 @@ function issueKey(row) {
   return issueDate(row) + "/" + row.match_no;
 }
 let closedMatches = new Set();
+function savedPrematchOffer(row){
+  if(freshResearchOffer(row))return true;
+  if(!isResearchEpoch(row)||row.sale_verified!==true||!row.official_match_id||row.forecast_version!==150||!row.forecast_revision)return false;
+  const prices=row.odds?[row.odds.home,row.odds.draw,row.odds.away]:row.lottery_pools?.had?.prices;
+  return Array.isArray(prices)&&prices.length===3&&prices.every(p=>typeof p==="number"&&Number.isFinite(p)&&p>1);
+}
 function onHome(row) {
-  return isResearchEpoch(board) && freshResearchOffer(row) && !row.started && !kickoffStarted(row) && !row.result && !row.void && !closedMatches.has(issueKey(row));
+  return isResearchEpoch(board) && savedPrematchOffer(row) && !row.started && !kickoffStarted(row) && !row.result && !row.void && !closedMatches.has(issueKey(row));
+}
+function savedReviewPoster(day,history){
+  const poster=history?.daily_posters?.[day];
+  return Boolean(withinReviewDays(day,5) && poster?.day===day && typeof poster.source==="string" && poster.source.includes("<svg"));
 }
 function homeRanking(){
   return [...fullListing(),...(board.board||[]).filter(r=>r.line_fallback?.ranked)].filter(onHome)
@@ -567,7 +577,7 @@ function renderResults(){
   const root=document.getElementById("resultsList");
   const posterButton=document.getElementById("showReviewPoster");
   const inWindow=withinReviewDays(resultDate,5);
-  posterButton.disabled=!completedReview(resultDate,h);
+  posterButton.disabled=!(completedReview(resultDate,h)||savedReviewPoster(resultDate,h));
   posterButton.textContent=inWindow?"复盘海报":"海报仅保留近5天";
   const displayed=[...selected,...historical].sort((a,b)=>a.match_no.localeCompare(b.match_no));
   root.innerHTML=displayed.length?displayed.map(r=>`<div class="simple-result">
@@ -2239,7 +2249,7 @@ function validSlipPreview(legs,multiple,past){
 }
 function storeButton(legs,multiple,past=false){
   if(!validSlipPreview(legs,multiple,past))return past?"历史核对单需完整赛果及赔率":"请核对场次和开售状态";
-  return `<div class="ticket-preview-action"><button type="button" data-store="${storePayload(legs,multiple,past)}">生成模拟核对单</button><small>${past?"历史复盘核对 · 不可实际出票":"仅生成模拟核对单 · 不实际出票、不扣余额"}</small></div>`;
+  return `<div class="ticket-preview-action"><button type="button" data-store="${storePayload(legs,multiple,past)}">一键出票</button><small>${past?"历史复盘核对 · 不可实际出票":"仅生成模拟核对单 · 不实际出票、不扣余额"}</small></div>`;
 }
 function quoteOutput(legs,multiple,past){
   if(!Number.isInteger(multiple)||multiple<1||multiple>999)return "请输入 1–999 的整数倍数";
@@ -2448,7 +2458,8 @@ function showScoredCombos(){
   body.insertAdjacentHTML("beforeend",`<div class="paper-combo-status"><small>稳定性筛选暂无合格组。下面是已锁定的模型组合，并保留组合分。</small></div>`+
     tickets.map(ticket=>{
       const legs=ticket.legs.map(ticketLeg);
-      return `<article class="paper-combo-candidate paper-combo-featured"><div class="paper-combo-group-title"><strong>${ticket.size}串1 · ${ticket.scope==="listed"?"上榜":"全场"}</strong><small class="paper-feature-badge">组合分 ${Number(ticket.score).toFixed(1)}</small></div>${legs.map(leg=>`<div class="paper-combo-leg"><div><b>${safeName(leg.home)} vs ${safeName(leg.away)}</b><small>${safeName(leg.match_no)} · ${safeName(ticketMarket(leg))}</small></div><span>${safeName(leg.names.join(" / "))}</span></div>`).join("")}</article>`;
+      const key=["home",ticket.day,ticket.scope,ticket.strategy,ticket.size,ticket.width,...legs.map(l=>l.match_no+l.market+l.names)].join("|");
+      return `<details class="paper-combo-candidate paper-combo-featured"><summary><div class="paper-combo-group-title"><strong>${ticket.size}串1 · ${ticket.scope==="listed"?"上榜":"全场"}</strong><small class="paper-feature-badge">组合分 ${Number(ticket.score).toFixed(1)}</small></div>${legs.map(leg=>`<div class="paper-combo-leg"><div><b>${safeName(leg.home)} vs ${safeName(leg.away)}</b><small>${safeName(leg.match_no)} · ${safeName(ticketMarket(leg))}</small></div><span>${safeName(leg.names.join(" / "))}</span></div>`).join("")}</summary>${ticketPanel(legs,false,key)}</details>`;
     }).join(""));
 }
 function renderMixedRecommendations() {
@@ -2525,8 +2536,8 @@ async function showDailyPoster(latest){
   const history=storedHistory||{};
   const day=latest?latestReviewDay(history):resultDate;
   if(!withinReviewDays(day,5)){showToast("复盘海报仅保留近5天");return}
-  if(!completedReview(day,history)){showToast("全部赛果确认后生成每日海报");return}
   const cached=history.daily_posters?.[day];
+  if(!completedReview(day,history)&&!savedReviewPoster(day,history)){showToast("全部赛果确认后生成每日海报");return}
   const theme=document.documentElement.dataset.theme||"amber";
   const poster=cached?.day===day && cached.source ? cached : dailyPoster(day,history,theme);
   if(!poster){showToast("该日暂无完场赛果");return}

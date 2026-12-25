@@ -46,6 +46,8 @@ test("Daily retention: only five dates, complete issues, and fresh verified post
   assert.equal(withinReviewDays("2026-12-26",5,today),false);
   assert.equal(showRankHistory("2026-12-17",today),true);
   assert.equal(showRankHistory("2026-12-16",today),false);
+  const keptPoster=retainDailyPosters({...epoch,draws:[],sale:[],daily_posters:{"2026-12-30":{day:"2026-12-30",source:"<svg>saved</svg>",height:100,theme:"lime"}}},today,"lime");
+  assert.equal(keptPoster["2026-12-30"].source,"<svg>saved</svg>");
 });
 test("old epoch, missing cutoff, late lock and duplicate fixture combinations fail closed",()=>{
  const old={...history,research_epoch:"old"};
@@ -57,6 +59,9 @@ test("old epoch, missing cutoff, late lock and duplicate fixture combinations fa
  assert.equal(researchTicket({at,legs:[row,row]}),false);
  const cleaned=cleanResearchHistory({...epoch,sale:[{...row,at:"2026-12-24T13:00:00+08:00"}],draws:[row]});
  assert.deepEqual(cleaned.draws,[]);
+ const kept=cleanResearchHistory({...epoch,daily_posters:{"2026-12-22":{day:"2026-12-22",source:"<svg>saved</svg>"},"2026-12-21":{day:"2026-12-21",source:"old cached"}}});
+ assert.equal(kept.daily_posters["2026-12-22"].source,"<svg>saved</svg>");
+ assert.equal(kept.daily_posters["2026-12-21"],undefined);
 });
 
 test("live offers require fresh official quote, verified source and forecast revision",()=>{

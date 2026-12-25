@@ -51,7 +51,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const label={handicap:"让球胜平负",goals:"进球数",score:"比分",odd_even:"上下单双",half_full:"半全场"};
 const stateText={selling:"在售",scheduled:"待开售",settled:"已开奖",pending:"待开奖",void:"作废"};
 const dir={"3":"胜","1":"平","0":"负"};
-const fmt=(market,value)=>market==="handicap"?(dir[value]||value):market==="goals"?value+"球":market==="half_full"?String(value).split("-").map(x=>dir[x]||x).join("/"):value;
+const fmt=(market,value)=>market==="handicap"?(dir[value]||value):market==="goals"?value+"球":market==="half_full"?String(value).split("-").map(x=>dir[x]||x).join(""):value;
 const money=n=>"¥"+Number(n||0).toFixed(2);
 const signed=n=>Number(n)>0?"+"+money(n):Number(n)<0?"-"+money(-Number(n)):money(0);
 const netClass=n=>Number(n)>0?"bd-positive":Number(n)<0?"bd-negative":"";
@@ -95,22 +95,39 @@ function recommendMark(row){
  return market.kind==="dc20_market80"?"推荐":"市场";
 }
 function quoteSp(row,market,key){
- const saved=predFor(row)?.markets?.[market],live=row.markets?.[market];
- const n=Number(live?.ref_sp?.[key]??saved?.preclose_sp?.[key]??saved?.ref_sp?.[key]);
+ const current=predFor(row)?.markets?.[market];
+ const saved=validNorthPrediction(row,doc.history.predictions?.[row.id])?.markets?.[market];
+ const live=row.markets?.[market];
+ const n=Number(live?.ref_sp?.[key]??current?.preclose_sp?.[key]??current?.ref_sp?.[key]??saved?.preclose_sp?.[key]??saved?.ref_sp?.[key]);
  return Number.isFinite(n)&&n>1?n:null;
+}
+function oddCell(row,market,key,live){
+ const sp=quoteSp(row,market,key);
+ const selected=bdSlip.get(row.id);
+ const on=!!(selected&&selected.market===market&&selected.picks.some(p=>p.key===key));
+ const text=`<span>${esc(fmt(market,key))}</span><b>${sp.toFixed(2)}</b>`;
+ if(!live)return `<span class="bd-odd">${text}</span>`;
+ return `<button type="button" class="bd-odd" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(key)}" aria-pressed="${on}">${text}</button>`;
+}
+function scoreSide(key){
+ if(key==="胜其它")return "胜";
+ if(key==="平其它")return "平";
+ if(key==="负其它")return "负";
+ const [home,away]=String(key).split(":").map(Number);
+ return home>away?"胜":home<away?"负":"平";
 }
 function marketBlock(row,market,live){
  const keys=(marketKeys[market]||[]).filter(key=>quoteSp(row,market,key));
  if(!keys.length)return "";
  const title=market==="handicap"?`让球胜平负 ${row.line>0?"+":""}${row.line}`:label[market];
- const selected=bdSlip.get(row.id);
- const buttons=keys.map(key=>{
-  const sp=quoteSp(row,market,key);
-  const on=!!(selected&&selected.market===market&&selected.picks.some(p=>p.key===key));
-  const text=`<span>${esc(fmt(market,key))}</span><b>${sp.toFixed(2)}</b>`;
-  if(!live)return `<span class="bd-odd">${text}</span>`;
-  return `<button type="button" class="bd-odd" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(key)}" aria-pressed="${on}">${text}</button>`;
- }).join("");
+ if(market==="score"){
+  const groups=["胜","平","负"].map(side=>{
+   const list=keys.filter(key=>scoreSide(key)===side);
+   return list.length?`<div class="bd-score-group"><span class="bd-score-side">${side}</span><div class="bd-odds-grid bd-odds-score">${list.map(key=>oddCell(row,market,key,live)).join("")}</div></div>`:"";
+  }).join("");
+  return `<div class="bd-market"><div class="bd-market-name">${esc(title)}</div>${groups}</div>`;
+ }
+ const buttons=keys.map(key=>oddCell(row,market,key,live)).join("");
  return `<div class="bd-market"><div class="bd-market-name">${esc(title)}</div><div class="bd-odds-grid bd-odds-${market}">${buttons}</div></div>`;
 }
 function choiceList(row,market,count){
@@ -136,10 +153,11 @@ function fixture(row) {
  const phase=shownScore?"完场":startedAt(row)?"已开赛":saleClosed?"已停售":(kickoff||cutoff);
  const mark=recommendMark(row);
  const markets=marketView==="mixed"?marketOrder:[marketView];
- const blocks=live?markets.map(market=>marketBlock(row,market,live)).join(""):"";
+ const rowOdds=live&&(marketView==="mixed"||marketView==="handicap")?marketBlock(row,"handicap",live):"";
+ const blocks=live?markets.filter(market=>!(rowOdds&&market==="handicap")).map(market=>marketBlock(row,market,live)).join(""):"";
  const picked=bdSlip.get(row.id);
- const pickedText=picked?`${label[picked.market]||picked.market} ${picked.picks.map(p=>p.label).join("/")}`:"展开玩法";
- return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}<span class="bd-picked">${esc(pickedText)}</span></summary><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p>${blocks}</details>`;
+ const pickedText=picked?`${label[picked.market]||picked.market} ${picked.picks.map(p=>p.label).join("")}`:"展开玩法";
+ return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}<span class="bd-picked">${esc(pickedText)}</span>${rowOdds}</summary><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p>${blocks}</details>`;
 }
 function closedFixture(row){
  const shownScore=fixtureScore(row);
@@ -350,16 +368,10 @@ async function readNorth(force){
  }catch(e){$("bdHealth").textContent="数据待同步";if(!doc)$("bdMatches").innerHTML=empty("北单独立数据库暂未读取成功，竞彩数据不受影响。");return false}
 }
 function slipCap(legs){
- let cap=15;
+ let cap=14;
  if(legs.some(l=>l.market==="goals"||l.market==="odd_even"||l.market==="half_full"))cap=Math.min(cap,6);
  if(legs.some(l=>l.market==="score"))cap=Math.min(cap,3);
  return cap;
-}
-function syncSlipSizes(cap){
- const box=$("bdSlipSizes");
- if(!box)return;
- if(bdSize>cap)bdSize=Math.max(2,cap);
- box.innerHTML=[2,3,4,5,6].filter(n=>n<=Math.max(cap,2)).map(n=>`<button type="button" data-bd-size="${n}" class="${n===bdSize?"active":""}" aria-pressed="${n===bdSize}">${n}串1</button>`).join("");
 }
 function toggleBet(id,market,key){
  const row=doc.history.fixtures?.[id];
@@ -380,10 +392,10 @@ function renderSlip(){
  if(!box)return;
  const legs=[...bdSlip.entries()].map(([id,leg])=>({id,...leg}));
  const cap=slipCap(legs);
- syncSlipSizes(legs.length?cap:6);
- const ready=legs.length>=2&&legs.length<=cap&&legs.length===bdSize;
+ bdSize=legs.length;
+ const ready=legs.length>=2&&legs.length<=cap;
  const product=legs.reduce((n,leg)=>n*(leg.picks[0]?.sp||0),1);
- box.innerHTML=`<div class="bd-slip-legs">${legs.length?legs.map(leg=>`<p>${String(leg.no).padStart(3,"0")} ${esc(leg.home)} vs ${esc(leg.away)} · ${esc(label[leg.market]||leg.market)} · ${esc(leg.picks.map(p=>p.label+(p.sp?" "+p.sp.toFixed(2):"")).join(" / "))}</p>`).join(""):"<p>点上面的参考SP。不同场可以混玩法。</p>"}</div>${legs.length?`<p class="bd-muted">${legs.length} 场 · 本单上限 ${cap} 关。${ready&&product>1?" 参考SP乘积 "+product.toFixed(2)+"，开奖按官方SP。":""}</p>`:""}<button type="button" id="bdSlipSave" ${ready?"":"disabled"}>确定组合</button> <button type="button" id="bdSlipPaper" ${ready?"":"disabled"}>记入模拟</button> <button type="button" id="bdSlipClear">清空</button><div id="bdSlipSaved"></div>`;
+ box.innerHTML=`<div class="bd-slip-legs">${legs.length?legs.map(leg=>`<p>${String(leg.no).padStart(3,"0")} ${esc(leg.home)} vs ${esc(leg.away)} · ${esc(label[leg.market]||leg.market)} · ${esc(leg.picks.map(p=>p.label+(p.sp?" "+p.sp.toFixed(2):"")).join(" / "))}</p>`).join(""):"<p>点让球胜平负或展开后的玩法。不同场可以混玩法。</p>"}</div>${legs.length?`<p class="bd-muted">${legs.length}串1 · 本单上限 ${cap} 关。${ready&&product>1?" 参考SP乘积 "+product.toFixed(2)+"，开奖按官方SP。":""}</p>`:""}<button type="button" id="bdSlipSave" ${ready?"":"disabled"}>确定组合</button> <button type="button" id="bdSlipPaper" ${ready?"":"disabled"}>记入模拟</button> <button type="button" id="bdSlipClear">清空</button><div id="bdSlipSaved"></div>`;
  try{
   const saved=JSON.parse(sessionStorage.getItem("bd-paper-slips-v1")||"[]");
   if(Array.isArray(saved)&&saved.length)$("bdSlipSaved").innerHTML=saved.slice(-5).reverse().map(item=>`<p>${esc(item.text)}</p>`).join("");
@@ -437,7 +449,7 @@ function renderMixedPaper(){
 }
 function saveSlip(){
  const legs=[...bdSlip.values()];
- if(legs.length!==bdSize||legs.length<2||legs.length>slipCap(legs))return;
+ if(legs.length<2||legs.length>slipCap(legs))return;
  const text=slipText(legs);
  let saved=[];
  try{saved=JSON.parse(sessionStorage.getItem("bd-paper-slips-v1")||"[]")}catch{}
@@ -450,7 +462,7 @@ function saveSlip(){
 }
 function paperSlip(){
  const legs=[...bdSlip.values()];
- if(legs.length!==bdSize||legs.length<2||legs.length>slipCap(legs))return;
+ if(legs.length<2||legs.length>slipCap(legs))return;
  let rows=[];
  try{rows=JSON.parse(localStorage.getItem("bd-mixed-paper-v1")||"[]")}catch{}
  if(!Array.isArray(rows))rows=[];
@@ -478,8 +490,7 @@ $("bdMatches").addEventListener("touchend",e=>{
 },{passive:true});
 for(const page of [root,simRoot])page.addEventListener("click",e=>{
  const date=e.target.closest("#bdDays button[data-issue]");if(date){manualNorthDate=true;currentDate=date.dataset.issue;render();return}
- const bet=e.target.closest("[data-bd-bet]");if(bet&&doc){toggleBet(bet.dataset.bdBet,bet.dataset.bdMarket,bet.dataset.bdKey);return}
- const size=e.target.closest("[data-bd-size]");if(size){bdSize=Number(size.dataset.bdSize);for(const b of root.querySelectorAll("[data-bd-size]")){b.classList.toggle("active",b===size);b.setAttribute("aria-pressed",String(b===size))}renderSlip();return}
+ const bet=e.target.closest("[data-bd-bet]");if(bet&&doc){e.preventDefault();toggleBet(bet.dataset.bdBet,bet.dataset.bdMarket,bet.dataset.bdKey);return}
  if(e.target.id==="bdSlipSave"){saveSlip();return}
  if(e.target.id==="bdSlipPaper"){paperSlip();return}
  if(e.target.id==="bdSlipClear"){bdSlip.clear();renderMatches(rowsFor(currentDate));renderSlip();return}
