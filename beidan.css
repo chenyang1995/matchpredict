@@ -123,3 +123,29 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 .bd-fixture>summary.bd-matchhead .bd-current-status{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px;min-width:0;max-width:100%;grid-column:3;grid-row:1}
 .bd-current-status>.bd-state,.bd-current-status>.bd-mark{flex:0 0 auto;min-width:0;position:static}
 @media(max-width:740px){.bd-fixture>summary.bd-matchhead .bd-current-status{grid-column:2/-1;grid-row:2;justify-content:flex-end;gap:4px 8px}}
+
+
+/* North sale cards keep team, status, tip and quotes compact; choices stay under disclosure. */
+.bd-fixture>summary.bd-compact-head{display:grid;grid-template-columns:42px minmax(0,1fr) max-content 10px;grid-template-areas:"code board status chevron" "code tip tip chevron" "code odds odds chevron";align-items:center;gap:3px 6px}
+.bd-fixture>summary.bd-compact-head .bd-code{grid-area:code;min-width:0;overflow-wrap:anywhere}
+.bd-fixture>summary.bd-compact-head .bd-board{grid-area:board;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:3px}
+.bd-fixture>summary.bd-compact-head .bd-board strong{font-weight:650}
+.bd-fixture>summary.bd-compact-head .bd-current-status{grid-area:status;min-width:0;max-width:100%;gap:3px 6px}
+.bd-fixture>summary.bd-compact-head .bd-picked-compact{grid-area:tip;min-width:0;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-inline-odds{grid-area:odds;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-width:0;font-size:11px;line-height:1.45;color:var(--muted)}
+.bd-inline-quote{white-space:nowrap}
+.bd-inline-quote>b{font-variant-numeric:tabular-nums;font-weight:650;color:var(--white)}
+.bd-inline-quote.bd-inline-recommended,.bd-inline-quote.bd-inline-recommended>b{color:var(--gold)}
+.bd-inline-quote.bd-inline-selected{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--gold);text-underline-offset:2px}
+.bd-fixture>summary.bd-compact-head .bd-compact-chevron{grid-area:chevron;color:var(--muted);font-size:18px;line-height:1;text-align:center}
+.bd-fixture[open]>summary .bd-compact-chevron{transform:rotate(90deg)}
+.bd-expanded-market{border-top:1px solid var(--line);padding:7px 2px 2px;margin-top:8px}
+.bd-expanded-market .bd-time,.bd-expanded-tip{margin:2px 0 4px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.bd-expanded-market .bd-market{margin-left:0}
+@media(max-width:740px){
+ .bd-fixture>summary.bd-compact-head{grid-template-columns:34px minmax(0,1fr) 10px;grid-template-areas:"code board chevron" "code status chevron" "code tip chevron" "code odds chevron";gap:2px 5px}
+ .bd-fixture>summary.bd-compact-head .bd-current-status{justify-content:flex-start}
+ .bd-fixture>summary.bd-compact-head .bd-board strong{font-size:12px}
+ .bd-fixture>summary.bd-compact-head .bd-board strong:first-child{text-align:left}
+ .bd-fixture>summary.bd-compact-head .bd-board strong:last-child{text-align:right}
+}

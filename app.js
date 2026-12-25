@@ -2441,12 +2441,13 @@ function showScoredCombos(){
   const tickets=(board.mixed_recommendations||[]).filter(row=>researchTicket(row)&&(!activeDay||row.day===activeDay)&&row.legs.every(leg=>Date.parse(String(leg.kickoff||"").replace(" ","T")+"+08:00")>Date.now()))
     .sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,4);
   if(!tickets.length)return;
-  body.insertAdjacentHTML("beforeend",`<div class="paper-combo-status"><small>稳定性筛选暂无合格组。下面是已锁定的模型组合，并保留组合分。</small></div>`+
-    tickets.map(ticket=>{
+  const cards=tickets.map(ticket=>{
       const legs=ticket.legs.map(ticketLeg);
       const key=["home",ticket.day,ticket.scope,ticket.strategy,ticket.size,ticket.width,...legs.map(l=>l.match_no+l.market+l.names)].join("|");
-      return `<details class="paper-combo-candidate paper-combo-featured"><summary><div class="paper-combo-group-title"><strong>${ticket.size}串1 · ${ticket.scope==="listed"?"上榜":"全场"}</strong><small class="paper-feature-badge">组合分 ${Number(ticket.score).toFixed(1)}</small></div>${legs.map(leg=>`<div class="paper-combo-leg"><div><b>${safeName(leg.home)} vs ${safeName(leg.away)}</b><small>${safeName(leg.match_no)} · ${safeName(ticketMarket(leg))}</small></div><span>${safeName(leg.names.join(" / "))}</span></div>`).join("")}</summary>${ticketPanel(legs,false,key)}</details>`;
-    }).join(""));
+      return `<details class="paper-combo-candidate paper-combo-featured paper-combo-compact"><summary><div class="paper-compact-main"><div class="paper-combo-group-title"><strong>${ticket.size}串1 · ${ticket.scope==="listed"?"上榜":"全场"}</strong><small class="paper-feature-badge">组合分 ${Number(ticket.score).toFixed(1)}</small></div><div class="paper-compact-legs">${legs.map(leg=>`<div class="paper-compact-leg"><b class="paper-compact-teams">${safeName(leg.home)} vs ${safeName(leg.away)}</b></div>`).join("")}</div></div><i class="paper-compact-chevron">›</i></summary><div class="paper-compact-detail">${legs.map(leg=>`<div class="paper-combo-leg"><div><b>${safeName(leg.home)} vs ${safeName(leg.away)}</b><small>${safeName(leg.match_no)} · ${safeName(ticketMarket(leg))}</small></div><span>${safeName(ticketOptions(leg))}</span></div>`).join("")}${ticketPanel(legs,false,key)}</div></details>`;
+    });
+  body.insertAdjacentHTML("beforeend",`<div class="paper-combo-status"><small>稳定性筛选暂无合格组。下面是已锁定的模型组合，并保留组合分。</small></div>`+
+    cards[0]+(cards.length>1?`<details class="paper-combo-others"><summary>其他观察组合 <small>${cards.length-1} 组</small></summary>${cards.slice(1).join("")}</details>`:""));
 }
 function renderMixedRecommendations() {
   renderMixedBuilder();

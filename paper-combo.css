@@ -31,28 +31,24 @@
 #paperComboPanel .paper-combo-others>summary{display:flex;justify-content:space-between;padding:10px 0;font-size:13px;color:var(--white,var(--text));font-weight:600}
 #paperComboPanel .paper-combo-others>summary small{color:var(--muted);font-weight:400}
 
-/* Collapsed featured groups have the same footprint and rhythm as ranked fixtures. */
+/* Ranked-height summaries show every matchup, never controls or direction labels. */
 #paperComboPanel .paper-combo-featured.paper-combo-compact{border:0;border-radius:9px;box-shadow:inset 4px 0 var(--gold);padding:0;margin:2px 0;overflow:hidden}
-#paperComboPanel .paper-combo-compact>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;min-height:88px;padding:9px 12px;box-sizing:border-box;align-items:center}
-.paper-compact-main{min-width:0}
-#paperComboPanel .paper-combo-compact .paper-combo-group-title strong{font-size:15px;letter-spacing:-.2px}
-.paper-compact-legs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;margin-top:4px}
-.paper-compact-leg{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12px;line-height:1.4}
-.paper-compact-leg b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
-.paper-compact-leg span{flex:none;color:var(--gold);font-weight:550;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.paper-compact-chevron{font-size:19px;color:var(--muted);font-style:normal}
-.paper-combo-compact[open] .paper-compact-chevron{transform:rotate(90deg)}
-.paper-compact-detail{padding:8px 12px 10px;border-top:1px solid var(--line)}
-@media(max-width:600px){.paper-compact-legs{grid-template-columns:minmax(0,1fr);gap:2px}.paper-compact-leg{justify-content:space-between}}
-
-/* All collapsed sizes use a single ranked-row footprint, even 4/5 legs. */
 #paperComboPanel .paper-combo-compact{padding:0;margin:3px 0;overflow:hidden;border-radius:9px}
-#paperComboPanel .paper-combo-compact>summary{height:88px;min-height:88px;overflow:hidden}
-.paper-compact-legs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:16px;gap:2px 10px;max-height:34px;overflow:hidden}
-.paper-compact-no{display:none}
-@media(max-width:600px){.paper-compact-legs{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 7px}.paper-compact-teams{display:none}.paper-compact-no{display:block}.paper-compact-leg{justify-content:flex-start;gap:4px}.paper-compact-leg span{max-width:57%}}
-/* The actual closed ranked row controls height on each viewport. Fallback when no ranked row exists. */
-#paperComboPanel .paper-combo-compact>summary{height:var(--paper-ranked-height,93px);min-height:var(--paper-ranked-height,93px)}
+#paperComboPanel .paper-combo-compact>summary{display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:5px;min-height:var(--paper-ranked-height,93px);padding:6px 10px;box-sizing:border-box;align-items:center}
+.paper-compact-main{min-width:0;width:100%}
+#paperComboPanel .paper-combo-compact .paper-combo-group-title{min-width:0;gap:5px}
+#paperComboPanel .paper-combo-compact .paper-combo-group-title strong{font-size:14px;letter-spacing:-.2px;white-space:nowrap}
+#paperComboPanel .paper-combo-compact .paper-combo-group-title small{white-space:nowrap;font-size:11px;padding:2px 5px}
+.paper-compact-legs{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;margin-top:3px}
+.paper-compact-leg{min-width:0;font-size:12px;line-height:14px}
+.paper-compact-leg b{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+.paper-compact-chevron{font-size:19px;color:var(--muted);font-style:normal;text-align:center}
+.paper-combo-compact[open]>.paper-compact-chevron,.paper-combo-compact[open]>summary .paper-compact-chevron{transform:rotate(90deg)}
+.paper-compact-detail{padding:8px 12px 10px;border-top:1px solid var(--line)}
+.paper-compact-detail .paper-combo-leg>div{min-width:0;overflow-wrap:anywhere}
+.paper-compact-detail .paper-combo-leg>span{max-width:48%;overflow-wrap:anywhere}
+@media(min-width:601px){.paper-compact-legs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+@media(max-width:360px){#paperComboPanel .paper-combo-compact>summary{padding-inline:8px;gap:4px}#paperComboPanel .paper-combo-compact .paper-combo-group-title strong{font-size:13px}#paperComboPanel .paper-combo-compact .paper-combo-group-title small{font-size:10px}}
 #paperComboPanel .paper-feature-badge.paper-history-hit{background:var(--gold);color:#171b22}
 #paperComboPanel .paper-feature-badge.paper-history-miss{background:#733b46;color:#ffe1e1}
 #paperComboPanel .paper-feature-badge.paper-history-pending,#paperComboPanel .paper-feature-badge.paper-history-void{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
