@@ -420,6 +420,7 @@ function saveSlip(){
  sessionStorage.setItem("bd-paper-slips-v1",JSON.stringify(saved.slice(-20)));
  bdSlip.clear();
  renderMatches(rowsFor(currentDate));renderSlip();
+ if(typeof showToast==="function")showToast("组合已保存");
 }
 function paperSlip(){
  const legs=[...bdSlip.values()];
@@ -431,6 +432,7 @@ function paperSlip(){
  localStorage.setItem("bd-mixed-paper-v1",JSON.stringify(rows.slice(-40)));
  bdSlip.clear();
  renderMatches(rowsFor(currentDate));renderSlip();
+ if(typeof showToast==="function")showToast("已记入北单模拟");
 }
 $("bdSearch").addEventListener("input",()=>{if(!doc)return;matchSearch=$("bdSearch").value;const rows=rowsFor(currentDate);renderMatches(rows);results(searchedRows(rows));renderSlip()});
 let northSwipe=null;

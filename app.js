@@ -5,6 +5,26 @@ function kickTime(row) {
   const hit = text.match(/(\d{1,2}:\d{2})/);
   return hit ? hit[1] : text;
 }
+function jingcaiSaleStop(row) {
+  const text = String(row?.match_no || "");
+  const weekend = /周六|周日/.test(text);
+  let day = String(row?.issue_date || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+    day = String(row?.kickoff || "").slice(0, 10);
+    const names = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+    const want = names.findIndex((name) => text.includes(name));
+    if (want >= 0 && /^\d{4}-\d{2}-\d{2}$/.test(day)) {
+      const [year, month, date] = day.split("-").map(Number);
+      const utc = new Date(Date.UTC(year, month - 1, date));
+      if (utc.getUTCDay() !== want) {
+        utc.setUTCDate(utc.getUTCDate() - 1);
+        day = utc.toISOString().slice(0, 10);
+      }
+    }
+  }
+  const clock = weekend ? "23:00" : "22:00";
+  return day ? day + " " + clock : clock;
+}
 function head(row) {
   return `${row.league || ""} ${kickTime(row)} · ${row.home} VS ${row.away}`;
 }
@@ -176,7 +196,7 @@ function fixtureLine(r,on,rankVisible=true) {
   return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}">
     ${compactSummary(r,on,choices,"",homeRowOdds(r))}
     <div class="explanation">
-      <p>开赛 ${r.kickoff}　停售 ${r.cutoff||"—"}　${r.league||""}　${rankVisible?(on?"上榜":"未上榜"):"历史场次"}</p>
+      <p>开赛 ${r.kickoff}　当日停售 ${jingcaiSaleStop(r)}　${r.league||""}　${rankVisible?(on?"上榜":"未上榜"):"历史场次"}</p>
       ${rankVisible?`<p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?fallback?.reason||r.why_out||r.reason||"当时未保存理由":reason}</p>`:""}
       ${r.archived?"":riskLine(r)+stats+drawBadge+singleBadge}
       ${r.archived?"":`      ${oddsLine(r)}${handicap}<br>${r.move||""}
@@ -360,7 +380,7 @@ function publishedScheduleLine(row){
   const table=ref?homeRowOdds({odds:{home:ref.sp[0],draw:ref.sp[1],away:ref.sp[2],handicap_home:ref.handicap_sp[0],handicap_draw:ref.handicap_sp[1],handicap_away:ref.handicap_sp[2]}}):"";
   const choices=ref?(rank?'<b>单向 '+rank.direction+'</b><span class="dual">双向 '+rank.dual.join(' / ')+'</span>':'<span>未上榜</span>')+'<span class="home-line-direction">让球 '+(ref.handicap>0?'+':'')+ref.handicap+' —</span>':'<span>'+label+'</span>';
   const badge=rank?marketRankBadge(rank):"";
-  const detail=ref?'<p>'+safeName(row.kickoff)+'　'+safeName(row.league||"")+'</p>':'<p>赛程已公布，开售后显示赔率与预测。</p>';
+  const detail='<p>开赛 '+safeName(row.kickoff)+'　当日停售 '+safeName(jingcaiSaleStop(row))+'　'+safeName(row.league||"")+'</p>'+(ref?'':'<p>赛程已公布，开售后显示赔率与预测。</p>');
   return `<details class="fixture compact schedule-preview ${rank?"ranked":""}" data-match="${safeName(issueKey(row))}">${compactSummary(row,Boolean(rank),choices,rank?"":manual?"未上榜":"未开售",table,badge)}<div class="explanation">${detail}</div></details>`;
 
 }
