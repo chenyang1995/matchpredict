@@ -15,7 +15,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=144">
-<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=150h4"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=170"><link rel="stylesheet" href="theme-glow.css?v=149r6"><link rel="stylesheet" href="paper-combo.css?v=149r6"></head>
+<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=144"><link rel="stylesheet" href="unified.css?v=150h4"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=177"><link rel="stylesheet" href="theme-glow.css?v=149r6"><link rel="stylesheet" href="paper-combo.css?v=149r6"></head>
 <body>
 <div class="topbar">
 <header>
@@ -197,27 +197,46 @@
   </section>
 </section>
 <section id="beidanPage" class="bd-page" hidden aria-labelledby="bdTitle">
-  <div class="linehead bd-heading"><h2 id="bdTitle">北京单场</h2><span id="bdIssue" class="bd-muted"></span></div>
+  <div class="linehead bd-heading"><h2 id="bdTitle">北单混合过关</h2><span id="bdIssue" class="bd-muted"></span></div>
+  <p class="bd-note">只列出还能下注的场次。参考SP，开奖按官方SP。不同场可混玩法，同一场只选一个玩法。</p>
   <div class="days" id="bdDays" role="group" aria-label="北单编号日"></div>
-  <section class="sheet bd-overview" aria-label="北单场次概况">
-    <div class="bd-topline"><h3>北单赛事</h3><span id="bdHealth" class="bd-muted">读取数据中</span></div>
-    <div id="bdOverview"></div><div id="bdCounts" class="bd-muted"></div>
-  </section>
-  <div class="bd-search"><input type="search" id="bdSearch" placeholder="搜索北单球队、联赛或场次" aria-label="搜索北单当天场次" autocomplete="off"></div>
-  <div class="bd-listhead"><b id="bdListTitle">场次与比分</b><span id="bdListCount" class="bd-muted"></span></div>
+  <div class="bd-topline"><span id="bdHealth" class="bd-muted">读取数据中</span><span id="bdListCount" class="bd-muted"></span></div>
+  <label class="bd-market-pick">玩法
+    <select id="bdMarketSelect" aria-label="北单玩法">
+      <option value="mixed">混合</option>
+      <option value="handicap">让球胜平负</option>
+      <option value="goals">总进球</option>
+      <option value="score">比分</option>
+      <option value="half_full">半全场</option>
+      <option value="odd_even">上下单双</option>
+    </select>
+  </label>
+  <div class="bd-search"><input type="search" id="bdSearch" placeholder="搜索球队、联赛或场次" aria-label="搜索北单当天场次" autocomplete="off"></div>
+  <div class="bd-listhead"><b id="bdListTitle">可下注</b></div>
   <div id="bdMatches" class="bd-list"></div>
-  <section class="sheet" id="bdSlipBox"><div class="bd-topline"><h3>混买</h3><span class="bd-muted">不同场可混玩法，只保存或记入模拟</span></div><p class="bd-note">北单按本场停售，通常在开赛前。赛程和彩果以北京体彩网为准，延期看官方公告。线上不能买票。</p><div class="rate-tabs bd-tabs" id="bdSlipSizes" role="group" aria-label="北单混买串关"><button type="button" class="active" data-bd-size="2" aria-pressed="true">2串1</button><button type="button" data-bd-size="3" aria-pressed="false">3串1</button></div><div id="bdSlip"></div></section>
-  <details class="sheet bd-fold" id="bdPaperFilter" open><summary><b>北单组合推荐</b><span>独立模拟</span></summary><div id="bdPaperFilterBody" aria-live="polite"><p class="game-note">等待北单赛前SP留档</p></div></details>
-  <details class="sheet bd-fold" id="bdCombo"><summary>组合分析 <span>展开查看</span></summary><div id="bdCombos"></div></details>
-  <section class="sheet bd-results">
-    <div class="bd-topline"><h3>北单赛果</h3><span id="bdResultCount" class="bd-muted"></span></div>
+  <details class="sheet bd-fold" id="bdClosedBox">
+    <summary>已开赛和已结束 <span id="bdClosedCount">0 场</span></summary>
+    <div id="bdClosed"></div>
+  </details>
+  <details class="sheet bd-fold bd-results">
+    <summary>北单赛果 <span id="bdResultCount"></span></summary>
     <div id="bdResults"></div>
     <details class="bd-fold"><summary>当日复盘 <span id="bdDailyLabel">查看明细</span></summary><div id="bdDailyReview"></div></details>
+  </details>
+  <details class="sheet bd-fold bd-statistics">
+    <summary>北单独立统计</summary>
+    <p id="bdStatPeriod" class="bd-muted"></p>
+    <div id="bdStats"></div>
+    <details class="bd-fold" id="bdComboStat"><summary>组合筛选命中统计</summary><div id="bdComboStatBody"></div></details>
+    <details class="bd-fold"><summary>组合、半全场与上下单双统计 <span>展开查看</span></summary><div id="bdExtraStats" class="bd-statgrid"></div></details>
+    <details class="bd-fold" id="bdCombo"><summary>组合分析 <span>展开查看</span></summary><div id="bdCombos"></div></details>
+  </details>
+  <details class="sheet bd-fold"><summary>数据来源与统计口径 <span>展开查看</span></summary><p class="bd-note">北单是彩池浮动SP，赛前SP只作参考，结算用赛后开奖SP。无效场次：单场退回，过关该场按SP=1。赛果按90分钟加伤停补时。竞彩固定奖金不套用北单65%。赛前预测首次锁定，已结束比赛不补造预测。模拟投入只在模拟页的北单账本。</p></details>
+  <section class="sheet bd-slipbar" id="bdSlipBox">
+    <div class="bd-topline"><h3>已选</h3><span class="bd-muted">过关方式</span></div>
+    <div class="rate-tabs bd-tabs" id="bdSlipSizes" role="group" aria-label="北单混买串关"><button type="button" class="active" data-bd-size="2" aria-pressed="true">2串1</button><button type="button" data-bd-size="3" aria-pressed="false">3串1</button></div>
+    <div id="bdSlip"></div>
   </section>
-  <section class="sheet bd-statistics">
-    <h3>北单独立统计</h3><p id="bdStatPeriod" class="bd-muted"></p><div id="bdStats"></div><details class="bd-fold" id="bdComboStat"><summary>组合筛选命中统计</summary><div id="bdComboStatBody"></div></details><details class="bd-fold"><summary>组合、半全场与上下单双统计 <span>展开查看</span></summary><div id="bdExtraStats" class="bd-statgrid"></div></details>
-  </section>
-  <details class="sheet bd-fold"><summary>数据来源与统计口径 <span>展开查看</span></summary><p class="bd-note">北单是彩池浮动SP，赛前SP只作参考，结算用赛后开奖SP，单注按开奖SP连乘再乘65%。无效场次：单场退回，过关该场按SP=1，其余场次继续。赛果按90分钟加伤停补时，不含加时和点球。竞彩是固定奖金，不套用北单65%。赛程、逐场停售和彩果以北京体彩网为准。官方页暂时读不到时，才用公开赛程对照。北单赛前预测首次锁定，已结束比赛不补造预测。竞彩数据库不参与北单记录。没有线上购票，只能到实体店。</p><p><a class="bd-source" href="https://www.bjlot.com.cn/ssm/dc200_spf.shtml" target="_blank" rel="noopener">北京体彩网 · 官方数据</a> · <a class="bd-source" href="https://www.lottery.gov.cn" target="_blank" rel="noopener">中国体彩网</a></p></details>
 </section>
 
 <dialog id="storeSlip" aria-labelledby="storeTitle">
@@ -238,7 +257,7 @@
 <script src="paper-combo.js?v=155"></script>
 <script src="app.js?v=174"></script>
 <script src="north-paper-combo.js?v=153"></script>
-<script src="beidan.js?v=172"></script>
+<script src="beidan.js?v=176"></script>
 <script src="motion.js?v=148"></script>
 </body>
 </html>

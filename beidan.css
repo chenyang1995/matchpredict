@@ -1,6 +1,6 @@
 /* Fifth page only: inherit the existing color, typography, and spacing tokens. */
 .bd-page[hidden]{display:none!important}
-.bd-page{max-width:1206px;width:calc(100% - 44px);margin:22px auto 90px;color:var(--white);padding-bottom:25px}
+.bd-page{max-width:1206px;width:calc(100% - 44px);margin:22px auto 90px;color:var(--white);padding-bottom:180px}
 .bd-page .bd-heading{display:flex;align-items:center;justify-content:space-between;height:32px;margin:0 0 10px;padding:0}
 .bd-page .bd-heading h2{margin:0}
 .bd-page .days{width:100%;margin:0 0 14px}
@@ -15,10 +15,27 @@
 .bd-overview #bdOverview small{font-size:12px;color:var(--muted)}
 .bd-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
 .bd-tabs button{flex:1;min-width:0;white-space:nowrap}
+#bdMarketTabs{flex-wrap:nowrap;overflow-x:auto;margin:8px 0}
+#bdMarketTabs button{flex:0 0 auto;padding-inline:12px}
 .bd-list{border-radius:15px}
 .bd-listhead{display:flex;align-items:center;justify-content:space-between;margin:9px 0}
-.bd-fixture{border-bottom:1px solid var(--line);padding:8px 3px}
-.bd-fixture summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) 42px;gap:8px;align-items:center}
+.bd-fixture{border-bottom:1px solid var(--line);padding:10px 3px 12px}
+.bd-matchhead{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.bd-market{margin:8px 0 0 52px}
+.bd-market-name{font-size:12px;color:var(--muted);margin:0 0 5px}
+.bd-odds-grid{display:grid;gap:5px}
+.bd-odds-handicap,.bd-odds-half_full{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bd-odds-goals,.bd-odds-odd_even{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bd-odds-score{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bd-odd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:42px;border:1px solid var(--line);background:transparent;color:var(--white);border-radius:8px;font:inherit;font-size:12px;padding:4px 2px}
+.bd-odd b{font-variant-numeric:tabular-nums;font-weight:650;color:var(--gold)}
+button.bd-odd[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.bd-slipbar{margin-top:12px}
+.bd-fixture summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 8px;align-items:center}
+.bd-picked{grid-column:2/-1;color:var(--muted);font-size:12px}
+.bd-market-pick{display:flex;align-items:center;gap:8px;margin:8px 0;color:var(--muted);font-size:13px}
+.bd-market-pick select{flex:1;min-height:36px;border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:11px;font:inherit;padding:6px 10px}
+.bd-closed .bd-matchhead{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center}
 .bd-board{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);align-items:center;gap:6px;min-width:0}
 .bd-board strong{font-size:13px;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bd-board strong:first-child{text-align:right}
@@ -64,7 +81,7 @@
 .bd-source{color:var(--gold);font-size:13px}
 .bd-positive{color:#75d5aa!important}.bd-negative{color:#fa929d!important}
 .bd-note{margin:12px 0 0}
-@media(max-width:740px){.bd-page{width:calc(100% - 24px);margin:12px auto 90px}.bd-page .sheet{padding:12px}.bd-fixture summary{grid-template-columns:46px minmax(0,1fr) 40px auto;gap:6px}.bd-board{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:4px}.bd-board strong{font-size:12px}.bd-sp{padding-left:52px;font-size:11px}.bd-detail{padding-left:8px}.bd-tabs button{padding-inline:5px}}
+@media(max-width:740px){.bd-page{width:calc(100% - 24px);margin:12px auto 90px;padding-bottom:210px}.bd-page .sheet{padding:12px}.bd-fixture summary{grid-template-columns:46px minmax(0,1fr) 40px auto;gap:6px}.bd-board{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:4px}.bd-board strong{font-size:12px}.bd-sp{padding-left:52px;font-size:11px}.bd-detail{padding-left:8px}.bd-tabs button{padding-inline:5px}.bd-market{margin-left:0}.bd-odds-score{grid-template-columns:repeat(4,minmax(0,1fr))}.bd-slipbar{margin-top:12px}}
 
 html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{display:none!important}
 .bd-search input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:11px;font:inherit;font-size:13px;padding:8px 12px;min-height:36px;outline:none}

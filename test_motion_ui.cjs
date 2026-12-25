@@ -32,15 +32,21 @@ test("Page transition uses CSS rather than requiring Web Animations API",()=>{
  assert.match(js,/element\.animate\(/);assert.match(js,/pulse\(element,"mp-page-enter"\)/);
  assert.match(css,/animation-duration:380ms/);
 });
-test("North fixtures, results, and stats share a page but simulation accounts stay separate",()=>{
+test("North page is the mixed purchase list and simulation accounts stay separate",()=>{
  const html=fs.readFileSync("index.html","utf8");
  const start=html.indexOf('<section id="beidanPage"');
  const dialog=html.indexOf('<dialog id="storeSlip"');
  assert.ok(start>=0&&dialog>start);
  const fixture=html.slice(start,dialog);
  assert.match(fixture,/id="bdMatches"/);
+ assert.match(fixture,/id="bdSlip"/);
+ assert.match(fixture,/id="bdMarketSelect"/);
+ assert.match(fixture,/id="bdClosed"/);
+ assert.match(fixture,/<option value="score">比分<\/option>/);
  assert.match(fixture,/id="bdResults"/);
  assert.match(fixture,/id="bdStats"/);
+ assert.match(fixture,/<details class="sheet bd-fold bd-statistics">/);
+ assert.doesNotMatch(fixture,/id="bdPaperFilter"/);
  assert.doesNotMatch(fixture,/id="bdPaper"/);
  const sim=html.slice(html.indexOf('<section id="simulationPage"'),start);
  assert.match(sim,/data-sim-market="jc"/);assert.match(sim,/data-sim-market="beidan"/);
