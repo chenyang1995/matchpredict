@@ -34,6 +34,42 @@ class Official(unittest.TestCase):
         with patch("official_results.load_jc_results",return_value={"123":r}),patch.object(pipeline,"now_cst",return_value=FINAL):
             self.assertEqual(pipeline.settle(h,ledger,None),1);self.assertEqual(pipeline.settle(h,ledger,None),0)
         self.assertTrue(h["draws"][0]["official_confirmation"]);self.assertEqual(h["draws"][0]["score"],"1:1")
+    def test_unverified_archive_gets_corrected_only_by_official_evidence(self):
+        row,r=self.jc()
+        stale=dict(row,score="9:0",result="主胜",settled=True,void=False,official_confirmation=False,hit=True)
+        h={"draws":[dict(stale)],"primary":[dict(stale,pick=["平"])]}
+        with patch("official_results.load_jc_results",return_value={"123":r}),patch.object(pipeline,"now_cst",return_value=FINAL):
+            self.assertEqual(pipeline.settle(h,{"orders":[]},None),1)
+            self.assertEqual(pipeline.settle(h,{"orders":[]},None),0)
+            self.assertEqual(h["primary"][0]["score"],"1:1")
+            self.assertTrue(h["primary"][0]["hit"])
+            self.assertTrue(pipeline.stored_jc_result_valid(h["draws"][0]))
+        clean=pipeline.safe_public_history_result(stale)
+        self.assertFalse(clean["settled"])
+        self.assertNotIn("score",clean)
+        self.assertEqual(stale["score"],"9:0")
+
+    def test_waiting_results_do_not_claim_failure_or_new_data(self):
+        board={"beijing_now":"2026-12-25 12:00"}
+        pipeline.update_health(board,{"health":{"last_success":"2026-12-25 10:00"}},0,{"results":{"ok":False,"status":"waiting","message":"no new result"}})
+        self.assertEqual(board["health"]["status"],"等待赛果")
+        self.assertEqual(board["health"]["last_success"],"2026-12-25 10:00")
+
+    def test_public_parlay_provenance_rejects_missing_and_duplicate_identity(self):
+        row,r=self.jc()
+        def leg(i):
+            return {**row,**EPOCH,"api_fixture_id":str(i),"official_match_id":str(i),
+                    "sale_verified":True,"quote_at":NOW.isoformat(),"sale_source_at":NOW.isoformat(),"forecast_at":NOW.isoformat(),
+                    "forecast_version":150,"forecast_revision":"synthetic","locked_at":NOW.isoformat()}
+        legs=[leg(123),leg(124)]
+        proof=[{**o.provenance(r),"api_fixture_id":l["api_fixture_id"]} for l in legs]
+        ticket={**EPOCH,"legs":legs,"settled":True,"hit":True,"official_confirmation":True,"official_results":proof}
+        self.assertTrue(pipeline.stored_ticket_valid(ticket,FINAL))
+        bad=dict(ticket,official_results=[proof[0],proof[0]])
+        self.assertFalse(pipeline.stored_ticket_valid(bad,FINAL))
+        self.assertFalse(pipeline.safe_public_ticket(bad)["settled"])
+        self.assertTrue(bad["settled"])
+
     def test_north_raw_observation_and_no_backfill(self):
         issue="26128";sources={g:source(issue,g,cutoff=b.stamp(CUT)) for g in b.MARKETS}
         board,h,ledger=b.update({issue:sources},[issue],NOW)

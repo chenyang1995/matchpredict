@@ -1599,9 +1599,10 @@ def capture_slip_prices(history, board, now):
 
 
 def update_health(board, old, count, sources):
-    failures = [str(v.get("message", "")) for v in sources.values() if not v.get("ok")]
+    failures = [str(v.get("message", "")) for v in sources.values() if not v.get("ok") and v.get("status")!="waiting"]
+    waiting = any(v.get("status")=="waiting" for v in sources.values())
     message = " ".join(failures).lower()
-    status = "正常"
+    status = "等待赛果" if waiting else "正常"
     if failures:
         status = "异常"
         if any(x in message for x in ("429", "limit", "requests", "quota", "限流")):
@@ -1612,7 +1613,7 @@ def update_health(board, old, count, sources):
     if not old.get("health") and old.get("sources") and all(v.get("ok") for v in old["sources"].values()):
         last = old.get("beijing_now")
     board["health"] = {"status": status, "count": count,
-                       "last_success": last if failures else board["beijing_now"]}
+                       "last_success": last if failures or waiting else board["beijing_now"]}
 
 
 def settle(history, ledger, key):
@@ -1646,6 +1647,9 @@ def settle(history, ledger, key):
         return candidates[0] if len(candidates)==1 else None
     verified=set()
     def apply(row,r,track):
+        # Previously imported/unverified outcomes must not survive a verified correction.
+        for field in ("result","score","half","void","hit","hit_dual","settled"):
+            row.pop(field,None)
         row.update(provenance(r))
         verified.add(r["api_fixture_id"])
         if r["status"]=="void":
@@ -1658,7 +1662,7 @@ def settle(history, ledger, key):
             row.update(hit=r["result"] in (row.get("pick") or []),hit_dual=r["result"] in (row.get("dual") or row.get("pick") or []))
     for track in ("draws","sale","comparison","comparison_revisions","primary","secondary","listed"):
         for row in history.get(track) or []:
-            if row.get("settled") or row.get("result") or row.get("void"):continue
+            if (row.get("settled") or row.get("result") or row.get("void")) and stored_jc_result_valid(row,now):continue
             r=resolve(row)
             if r:apply(row,r,track)
     for order in ledger.get("orders") or []:
@@ -1679,11 +1683,12 @@ def settle(history, ledger, key):
         ledger["payout"]=round(ledger.get("payout",0)+payout,2)
         verified.update(r["api_fixture_id"] for r in found)
     for row in history.get("parlays") or []:
-        if row.get("settled"):continue
+        if row.get("settled") and stored_ticket_valid(row,now):continue
         ids=row.get("api_fixture_ids") or [];legs=row.get("legs") or [];picks=row.get("picks") or []
         if not ids or not len(ids)==len(legs)==len(picks) or not all(valid_lock(l) for l in legs):continue
         found=[resolve(dict(leg,api_fixture_id=fid)) for fid,leg in zip(ids,legs)]
         if not all(found):continue
+        row.pop("void",None);row.pop("hit",None)
         row["official_confirmation"]=True
         row["official_results"]=[provenance(r)|{"api_fixture_id":r["api_fixture_id"]} for r in found]
         row["settled"]=True
@@ -1744,11 +1749,48 @@ def backfill_dual_hits(history):
                 row["hit"] = result in pick
 
 
+def stored_jc_result_valid(row,now=None):
+    from official_results import normalized_jc
+    return normalized_jc({**row,"issue":row.get("official_issue"),"status":"void" if row.get("void") or row.get("result")=="void" else "settled"},now or now_cst()) is not None
+
+
+def safe_public_history_result(row):
+    if not (row.get("result") or row.get("score") or row.get("void") or row.get("settled")) or stored_jc_result_valid(row):return dict(row)
+    out=dict(row)
+    for field in ("result","score","half","void","hit","hit_dual","official_confirmation","result_source","confirmed_at","settled_at"):
+        out.pop(field,None)
+    out["settled"]=False
+    return out
+
+
+def stored_ticket_valid(ticket,now=None):
+    from official_results import when,official_url
+    now=now or now_cst()
+    legs=ticket.get("legs") or [];results=ticket.get("official_results") or []
+    if not legs or not all(valid_lock(l) for l in legs) or ticket.get("official_confirmation") is not True or len(legs)!=len(results):return False
+    ids=[str(r.get("api_fixture_id") or "") for r in results]
+    if not all(ids) or len(set(ids))!=len(ids):return False
+    for leg in legs:
+        matches=[r for r in results if str(r.get("api_fixture_id"))==str(leg.get("api_fixture_id"))]
+        if len(matches)!=1:return False
+        r=matches[0];at=when(r.get("confirmed_at"));cut=when(leg.get("cutoff"),True);kick=when(leg.get("kickoff"),True)
+        if r.get("official_confirmation") is not True or not r.get("official_issue") or not official_url(r.get("result_source"),"sporttery.cn"):return False
+        if not all((at,cut,kick)) or not cut<=at<=now or (not ticket.get("void") and at<kick):return False
+    return True
+
+
+def safe_public_ticket(ticket):
+    if not (ticket.get("settled") or ticket.get("void") or ticket.get("hit") is not None) or stored_ticket_valid(ticket):return dict(ticket)
+    cleaned=dict(ticket,settled=False)
+    for key in ("void","hit","official_confirmation","official_results","settled_at"):cleaned.pop(key,None)
+    return cleaned
+
+
 def history_public(history, ledger):
-    history={**history,**{k:[r for r in history.get(k,[]) if valid_lock(r) and (not r.get("settled") or r.get("official_confirmation") is True)] for k in ("primary","secondary","listed")}}
+    history={**history,**{k:[safe_public_history_result(r) for r in history.get(k,[]) if valid_lock(r)] for k in ("primary","secondary","listed")}}
     ledger={**ledger,"orders":[r for r in ledger.get("orders",[]) if r.get("research_epoch")==META["research_epoch"] and all(valid_lock(l) for l in r.get("legs",[]))]}
     backfill_dual_hits(history)
-    parlay_rows = [r for r in history.get("parlays",[]) if r.get("research_epoch")==META["research_epoch"] and r.get("legs") and all(valid_lock(l) for l in r["legs"]) and (not r.get("settled") or r.get("official_confirmation") is True)]
+    parlay_rows = [safe_public_ticket(r) for r in history.get("parlays",[]) if r.get("research_epoch")==META["research_epoch"] and r.get("legs") and all(valid_lock(l) for l in r["legs"])]
     parlay_settled = [row for row in parlay_rows if row.get("settled") and not row.get("void")]
     return {
         "history": {
@@ -1811,7 +1853,8 @@ def settle_only():
     previous = dict(board_doc)
     try:
         count = settle(history, ledger, key)
-        source = {"ok": bool(count), "message": "已核验官方赛果" if count else "等待官方赛果核验"}
+        source = {"ok": bool(count), "status": "updated" if count else "waiting",
+                  "message": "已核验官方赛果" if count else "等待官方赛果核验或暂无新增"}
     except (ValueError, OSError) as exc:
         count = 0
         source = {"ok": False, "message": str(exc)}
@@ -1820,7 +1863,8 @@ def settle_only():
     board_doc["comparison"] = comparison.publish(history)
     board_doc["updated_at"] = iso(now_cst())
     board_doc["beijing_now"] = now_cst().strftime("%Y-%m-%d %H:%M")
-    update_health(board_doc, previous, count, {**board_doc.get("sources", {}), "results": source})
+    board_doc["sources"]={**board_doc.get("sources", {}), "results": source}
+    update_health(board_doc, previous, count, board_doc["sources"])
     import build_search
     history["search"] = build_search.record_current(board_doc, history)
     board_doc["mixed_replay"] = mixed_replay.summarize(history,now_cst())

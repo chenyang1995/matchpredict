@@ -20,8 +20,19 @@ function researchLock(row,at=row?.locked_at??row?.prediction_at??row?.at){
   return [lock,cutoff,kick,...times].every(Number.isFinite)&&
     Math.min(...times)>=epochTime(RESEARCH_EPOCH_AT)&&Math.max(...times)<=lock&&lock<cutoff&&cutoff<=kick&&lock-Math.min(...times)<=15*60*1000;
 }
+function explicitTime(value){
+  return typeof value==="string"&&/(?:Z|[+-]\d{2}:\d{2})$/.test(value)?epochTime(value):NaN;
+}
+function externalQuoteReady(a,now=Date.now()){
+  if(!a||a.schema!=="v150-external-quote-audit-v1"||a.eligible!==true||a.status!=="comparable"||
+     !Number.isInteger(a.source_count)||a.source_count<2||!Number.isFinite(a.max_age_seconds)||a.max_age_seconds<0)return false;
+  const at=explicitTime(a.checked_at);
+  return Number.isFinite(at)&&at<=now&&now-at+1000*a.max_age_seconds<=48*3600000;
+}
 function freshResearchOffer(row,now=Date.now()){
   if(!isResearchEpoch(row)||row.sale_verified!==true||!row.official_match_id||row.forecast_version!==150||!row.forecast_revision)return false;
+  if(row.started||row.result||row.void)return false;
+  if(Object.prototype.hasOwnProperty.call(row,"external_quote_audit")&&!externalQuoteReady(row.external_quote_audit,now))return false;
   const times=[row.quote_at,row.sale_source_at,row.forecast_at].map(epochTime),cutoff=researchCutoff(row),kick=epochTime(row.kickoff);
   const prices=row.odds?[row.odds.home,row.odds.draw,row.odds.away]:row.lottery_pools?.had?.prices;
   return [cutoff,kick,...times].every(Number.isFinite)&&Math.min(...times)>=epochTime(RESEARCH_EPOCH_AT)&&Math.max(...times)<=now&&
@@ -40,23 +51,82 @@ function researchTicket(t){
   return Array.isArray(t?.legs)&&t.legs.length>=2&&t.legs.every(l=>researchLock(l,l.locked_at??l.at??t.locked_at??t.at))&&
     new Set(t.legs.map(l=>String(l.official_match_id))).size===t.legs.length;
 }
+function confirmationMetadata(r,anchor=r,now=Date.now()){
+  if(r?.official_confirmation!==true||typeof r.official_issue!=="string"||!r.official_issue.trim())return false;
+  let src;try{src=new URL(r.result_source)}catch{return false;}
+  if(src.protocol!=="https:"||!["sporttery.cn","www.sporttery.cn"].includes(src.hostname)||src.username||src.password||src.port&&src.port!=="443")return false;
+  const at=explicitTime(r.confirmed_at),cut=researchCutoff(anchor),kick=epochTime(anchor?.kickoff);
+  if(anchor?.official_issue&&anchor.official_issue!==r.official_issue)return false;
+  return [at,cut,kick].every(Number.isFinite)&&cut<=kick&&cut<=at&&at<=now;
+}
+function officialResultEvidence(r,now=Date.now()){
+  if(!confirmationMetadata(r,r,now))return false;
+  if(r.void===true||r.result==="void")return (r.result==null||r.result==="void")&&!r.score;
+  if(explicitTime(r.confirmed_at)<epochTime(r.kickoff)||!/^\d{1,2}:\d{1,2}$/.test(r.score||""))return false;
+  const [h,a]=r.score.split(":").map(Number);
+  return r.result===(h>a?"主胜":h===a?"平":"客胜");
+}
+function safeResearchResult(r){
+  if(!r||officialResultEvidence(r)||!["score","result","void","settled","hit","hit_dual"].some(k=>r[k]!=null&&r[k]!==false))return r;
+  const clean={...r};
+  for(const key of ["score","result","half","void","hit","hit_dual","official_confirmation","result_source","confirmed_at","settled_at"])delete clean[key];
+  if("settled" in clean)clean.settled=false;
+  return clean;
+}
+function officialTicketEvidence(t,now=Date.now()){
+  if(!researchTicket(t)||t.official_confirmation!==true||!Array.isArray(t.official_results)||t.official_results.length!==t.legs.length)return false;
+  const ids=new Set(t.official_results.map(r=>String(r.api_fixture_id)));
+  return ids.size===t.legs.length&&t.legs.every(l=>l.api_fixture_id&&t.official_results.some(r=>String(r.api_fixture_id)===String(l.api_fixture_id)&&confirmationMetadata(r,l,now)&&(t.void===true||explicitTime(r.confirmed_at)>=epochTime(l.kickoff))));
+}
+function safeResearchTicket(t){
+  if((t.settled||t.hit!=null||t.void)&&!officialTicketEvidence(t)){
+    const clean={...t,settled:false};
+    for(const key of ["hit","hit_dual","void","official_confirmation","official_results","settled_at"])delete clean[key];
+    return clean;
+  }
+  return t;
+}
+// Only display ledger totals that reconcile to valid locks and confirmed results.
+// Preserve original ledger data; do not silently reconstruct balances.
+function auditedResearchLedger(ledger,now=Date.now()){
+  if(!isResearchEpoch(ledger)||!Array.isArray(ledger.orders))return {orders:[],totalsOk:false};
+  const good=ledger.orders.filter(o=>{
+    if(!isResearchEpoch(o)||!Array.isArray(o.legs)||!o.legs.length||!o.legs.every(l=>researchLock(l))||
+       new Set(o.legs.map(l=>String(l.official_match_id))).size!==o.legs.length||
+       ![o.stake,o.payout].every(Number.isFinite)||o.stake<=0||o.payout<0)return false;
+    const at=epochTime(o.time??o.locked_at),lock=Math.max(...o.legs.map(l=>epochTime(l.locked_at))),cut=Math.min(...o.legs.map(researchCutoff));
+    if(![at,lock,cut].every(Number.isFinite)||lock>at||at>=cut||at>now)return false;
+    if(o.status==="待结算")return o.payout===0;
+    if(!o.legs.every(l=>officialResultEvidence(l,now)))return false;
+    if(o.status==="未中")return o.payout===0;
+    if(o.status==="退回")return o.legs.every(l=>l.void===true||l.result==="void")&&Math.round(o.payout*100)===Math.round(o.stake*100);
+    return o.status==="中奖"&&o.payout>0;
+  });
+  const cents=x=>Math.round(x*100);
+  const amounts=["initial","balance","invested","payout"].every(k=>Number.isFinite(ledger[k])&&ledger[k]>=0);
+  const totalsOk=amounts&&good.length===ledger.orders.length&&
+      cents(ledger.balance)===cents(ledger.initial)-cents(ledger.invested)+cents(ledger.payout)&&
+      good.reduce((n,o)=>n+cents(o.stake),0)===cents(ledger.invested)&&
+      good.reduce((n,o)=>n+cents(o.payout),0)===cents(ledger.payout);
+  return {orders:good,totalsOk};
+}
 function cleanResearchHistory(h){
   if(!isResearchEpoch(h))return null;
   const c={...h};
   for(const k of ["sale","listed","primary","secondary","score_locks","api_predictions"]){
-    c[k]=(Array.isArray(h[k])?h[k]:[]).filter(r=>researchLock(r));
+    c[k]=(Array.isArray(h[k])?h[k]:[]).filter(r=>researchLock(r)).map(safeResearchResult);
   }
   c.market_locks=(Array.isArray(h.market_locks)?h.market_locks:[]).filter(lockedMarketRecord).map(r=>({
     ...r,goal:researchLock(r,r.goal?.at??null)?r.goal:undefined,line:researchLock(r,r.line?.at??null)?r.line:undefined,
     rank_goal:researchLock(r,r.rank_goal?.at??null)?r.rank_goal:undefined,rank_line:researchLock(r,r.rank_line?.at??null)?r.rank_line:undefined,
     fallback:undefined
-  }));
-  c.parlays=(Array.isArray(h.parlays)?h.parlays:[]).filter(researchTicket);
-  c.mixed_recommendations=(Array.isArray(h.mixed_recommendations)?h.mixed_recommendations:[]).filter(researchTicket);
+  })).map(safeResearchResult);
+  c.parlays=(Array.isArray(h.parlays)?h.parlays:[]).filter(researchTicket).map(safeResearchTicket);
+  c.mixed_recommendations=(Array.isArray(h.mixed_recommendations)?h.mixed_recommendations:[]).filter(researchTicket).map(safeResearchTicket);
   const locked=[...c.sale,...c.listed,...c.primary,...c.secondary,...c.market_locks,...c.score_locks,...c.mixed_recommendations.flatMap(t=>t.legs),...c.parlays.flatMap(t=>t.legs)];
   const matched=r=>locked.some(x=>exactResearchMatch(x,r));
-  c.draws=(Array.isArray(h.draws)?h.draws:[]).filter(matched);
-  c.search=(Array.isArray(h.search)?h.search:[]).filter(matched);
+  c.draws=(Array.isArray(h.draws)?h.draws:[]).filter(matched).map(safeResearchResult);
+  c.search=(Array.isArray(h.search)?h.search:[]).filter(matched).map(safeResearchResult);
   // Cached generated posters and reconstructed comparison rows are not inputs.
   c.daily_posters={};c.mixed_replay=[];
   return c;
@@ -66,7 +136,8 @@ function issueDate(row){
   const weekday="日一二三四五六".indexOf(row.match_no?.[1]);
   if(!day||weekday<0)return day||"";
   const delta=(new Date(day+"T00:00:00Z").getUTCDay()-weekday+7)%7;
-  return delta===1?shiftDay(day,-1):day;
+  if(!Number.isFinite(delta))return "";
+  return delta===0?day:delta===1?shiftDay(day,-1):"";
 }
 
 function shiftDay(key, delta) {
@@ -94,7 +165,7 @@ function reviewData(r,history=storedHistory) {
   const line = markets?.line && researchLock(markets,markets.line.at??null)?markets.line:undefined;
   const span = markets?.goal && researchLock(markets,markets.goal.at??null)?markets.goal.span:undefined;
   const [h,a] = String(r.score||"").split(":").map(Number);
-  const done = !r.void && /^\d+:\d+$/.test(r.score);
+  const done = !r.void && officialResultEvidence(r);
   const diff = h-a+Number(line?.value);
   const result = h>a?"主胜":h===a?"平":"客胜";
   const fields = [
@@ -298,7 +369,7 @@ function retainDailyPosters(history,today=reviewToday(),theme="amber"){
   return posters;
 }
 
-if(typeof module!=="undefined")module.exports={RESEARCH_EPOCH,RESEARCH_EPOCH_AT,isResearchEpoch,researchLock,researchTicket,freshResearchOffer,cleanResearchHistory,dailyPoster,reviewData,reviewCounts,issueDate,latestReviewDay,withinReviewDays,showRankHistory,completedReview,retainDailyPosters};
+if(typeof module!=="undefined")module.exports={RESEARCH_EPOCH,RESEARCH_EPOCH_AT,isResearchEpoch,researchLock,researchTicket,freshResearchOffer,externalQuoteReady,officialResultEvidence,officialTicketEvidence,auditedResearchLedger,cleanResearchHistory,dailyPoster,reviewData,reviewCounts,issueDate,latestReviewDay,withinReviewDays,showRankHistory,completedReview,retainDailyPosters};
 if(typeof module!=="undefined" && require.main===module){
   const history=JSON.parse(require("node:fs").readFileSync(0,"utf8"));
   process.stdout.write(JSON.stringify(retainDailyPosters(history,process.argv[2]||reviewToday(),process.argv[3]||"amber")));

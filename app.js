@@ -272,6 +272,11 @@ function drawWarning(row) {
 }
 let selectedArchive=[];
 let publicSchedule=null;
+function validCalendarDay(day){
+  if(typeof day!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(day))return false;
+  const t=Date.parse(day+"T00:00:00Z");
+  return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===day;
+}
 // Audited public fixture facts are separate from any market/forecast snapshot.
 // No odds, sale verification, model data or recommendation can enter this path.
 function setPublicSchedule(data,now=Date.now()){
@@ -284,7 +289,7 @@ function setPublicSchedule(data,now=Date.now()){
        !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.kickoff||"")||
        !/^\d{4}-\d{2}-\d{2}$/.test(r.issue_date||"")||
        ![r.home,r.away,r.league].every(v=>typeof v==="string"&&v.trim()&&v.length<=60)||
-       !Number.isFinite(epochTime(r.kickoff))||r.issue_date!==issueDate(r)||
+       !Number.isFinite(epochTime(r.kickoff))||!validCalendarDay(r.issue_date)||!validCalendarDay(r.kickoff.slice(0,10))||!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.kickoff.slice(11))||r.issue_date!==issueDate(r)||
        !Array.isArray(r.sources)||r.sources.length<2)return false;
     const sources=r.sources.filter(x=>typeof x==="string"&& !/["<>\s]/.test(x) && /^https:\/\/(?:m\.dongqiudi\.com|cp\.zgzcw\.com|app-live-m\.500\.com|www\.qinghemc\.com|www\.jingcai\.com|www\.sporttery\.cn)\//.test(x));
     const hosts=new Set(sources.map(x=>new URL(x).hostname));
@@ -300,9 +305,8 @@ function setPublicSchedule(data,now=Date.now()){
   return true;
 }
 function currentPublishedSchedule(now=Date.now()){
-  if(!isResearchEpoch(board))return [];
   const today=HomeVisual.beijingDay(now);
-  const official=(Array.isArray(board.published_schedule)?board.published_schedule:[]).filter(r=>{
+  const official=(isResearchEpoch(board)&&Array.isArray(board.published_schedule)?board.published_schedule:[]).filter(r=>{
     const at=epochTime(r.schedule_observed_at),kick=epochTime(r.kickoff);
     return isResearchEpoch(r)&&r.schedule_status==="published"&&r.official_match_id&&r.match_no&&r.home&&r.away&&
       /^https:\/\/webapi\.sporttery\.cn\/gateway\/jc\/football\/getMatchCalculatorV1\.qry\?poolCode=had&channel=c$/.test(r.source||"")&&
@@ -994,9 +998,7 @@ function archiveParlays() {
   return (storedHistory?.parlays||[]).filter(researchTicket);
 }
 function beijingToday() {
-  const hit = String((board && board.beijing_now) || "").match(/^(\d{4}-\d{2}-\d{2})/);
-  if (hit) return hit[1];
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
+  return HomeVisual.beijingDay(Date.now());
 }
 function recentDate(key, days = 10) {
   if (!key) return false;
@@ -1005,10 +1007,10 @@ function recentDate(key, days = 10) {
 }
 function historyRate(mode, rows) {
   if (mode === "2" || mode === "3" || mode === "4") {
-    const settled = rows.filter((row) => row.settled);
+    const settled = rows.filter((row) => row.settled && !row.void && officialTicketEvidence(row));
     return { settled: settled.length, hits: settled.filter((row) => row.hit).length, unit: "张" };
   }
-  const settled = rows.filter((row) => row.result && matchHit(row, mode) != null);
+  const settled = rows.filter((row) => row.result && officialResultEvidence(row) && !row.void && matchHit(row, mode) != null);
   return { settled: settled.length, hits: settled.filter((row) => matchHit(row, mode)).length, unit: "场" };
 }
 function historyRateLine(rate) {
@@ -1454,6 +1456,7 @@ async function readBoardBundle(){
   if(![data,history,ledger].every(isResearchEpoch)||
      !data.snapshot_id||history.snapshot_id!==data.snapshot_id||ledger.snapshot_id!==data.snapshot_id||
      (board.snapshot_id&&epochTime(data.snapshot_id)<epochTime(board.snapshot_id))){
+    if(scheduleOk&&typeof renderSaleList==="function")renderSaleList();
     throw new Error("竞彩数据读取不完整或版本不同，保留上次有效记录");
   }
   const beforeReference=marketReference;
@@ -1509,7 +1512,8 @@ setInterval(() => {
   }
 }, 60000);
 loadBoard().then(openAccountLink).catch(() => {
-  document.getElementById("saleList").innerHTML = `<div class="analysis">暂无符合条件赛前观察 · 新研究周期数据待同步</div>`;
+  if(currentPublishedSchedule().length)renderSaleList();
+  else document.getElementById("saleList").innerHTML = `<div class="analysis">暂无符合条件赛前观察 · 新研究周期数据待同步</div>`;
 });
 
 
@@ -1892,17 +1896,14 @@ function simulationTable(entries) {
 function renderAccountReview(){
   const box=document.getElementById("accountReview"),ledger=board.ledger;
   if(!isResearchEpoch(ledger)){box.innerHTML="<p>暂无新周期模拟账本。</p>";return}
-  const orders=Array.isArray(ledger.orders)?ledger.orders.filter(o=>{
-    const at=epochTime(o.time??o.at??o.locked_at);
-    return Number.isFinite(at)&&at>=epochTime(RESEARCH_EPOCH_AT);
-  }):[];
+  const audited=auditedResearchLedger(ledger);
+  const orders=audited.orders;
   const fixtureIds=new Set(orders.flatMap(o=>(o.legs||[]).map(l=>l.api_fixture_id).filter(Boolean).map(String)));
   const pending=orders.filter(o=>o.status==="待结算").reduce((n,o)=>n+(Number(o.stake)||0),0);
   const settled=orders.filter(o=>o.status!=="待结算");
-  const amounts=["initial","balance","invested","payout"].every(k=>Number.isFinite(ledger[k]));
-  const safeTotals=amounts&&orders.length===(ledger.orders||[]).length;
+  const safeTotals=audited.totalsOk;
   box.innerHTML=`<h4>新周期独立模拟账本</h4><p>锁定模拟 ${orders.length} 笔 · 独立比赛 ${fixtureIds.size} 场 · 已结算 ${settled.length} 笔</p>`+
-    (safeTotals?`<p>初始 ${money(ledger.initial)} · 余额 ${money(ledger.balance)} · 已投入 ${money(ledger.invested)} · 待结算 ${money(pending)} · 返奖 ${money(ledger.payout)}</p>`:"")+
+    (safeTotals?`<p>初始 ${money(ledger.initial)} · 余额 ${money(ledger.balance)} · 已投入 ${money(ledger.invested)} · 待结算 ${money(pending)} · 返奖 ${money(ledger.payout)}</p>`:"<p>账本合计待核验，原始记录保留。</p>")+
     (orders.length?`<details><summary>查看已锁定模拟记录</summary>${orders.map(o=>`<p>${safeName(o.label||o.id||"锁定组")} · ${safeName(o.status||"待结算")}</p>`).join("")}</details>`:"<p>暂无符合条件赛前观察。</p>");
 }
 function renderMixedResults() {
