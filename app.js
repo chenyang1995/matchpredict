@@ -1346,9 +1346,9 @@ function renderRefresh(scriptRaw) {
   const late=dt && Date.now()-dt.ms>3600000;
   const notice=document.getElementById("oddsNotice");
   const reference=currentPublishedSchedule().some(r=>r.schedule_status==="manual_public_schedule"&&r.api_coverage_checked_at);
-  notice.textContent=reference?"12月26日：体彩09:30:15、API10:08:16。市场榜与正式综合分分别显示；模型记录以脚本数据为准。":"胜平负为采集时赔率，可能与体彩当前值不同。";
+  notice.textContent=reference?"体彩官网快照 "+String(marketReference.official_quote_at).slice(5,19).replace("T"," ")+"；API "+String(marketReference.api_quote_at).slice(5,19).replace("T"," ")+"。两个来源独立更新，正式综合分以脚本实际输出为准。":"胜平负为采集时赔率，可能与体彩当前值不同。";
   const audit=document.getElementById("quoteAuditDetails");
-  if(audit){audit.hidden=!reference; if(reference) audit.innerHTML='<a href="https://www.sporttery.cn/jc/jsq/zqspf/" rel="noreferrer">体彩官方计算器</a> · '+Object.entries(manualQuoteReference26).map(([no,ref])=>safeName(no)+' '+ref.max_gap_pp.toFixed(2)+'个百分点').join('；')+'（去水后最大差）';}
+  if(audit){audit.hidden=!reference; if(reference) {const refs=Object.entries(manualQuoteReference26);const probability=refs.map(([no,ref])=>safeName(no)+' '+ref.max_gap_pp.toFixed(2)+'pp').join('；');const price=refs.filter(([,ref])=>ref.price_comparison).map(([no,ref])=>{const p=ref.price_comparison;return safeName(no)+' '+p.official_overround_percent.toFixed(2)+'% / '+p.external_median_overround_percent.toFixed(2)+'%（返还指数 '+p.official_return_index_percent.toFixed(2)+'% / '+p.external_return_index_from_median_percent.toFixed(2)+'%）'}).join('；');audit.innerHTML='<a href="https://www.sporttery.cn/jc/jsq/zqspf/" rel="noreferrer">体彩官方计算器</a><p>去水后概率最大差：'+probability+'</p><p>超额概率和理论返还指数（体彩／外部）：'+price+'</p>'; }}
 
   const snapshot = beijingParts(scriptRaw);
   const weekday = snapshot && new Intl.DateTimeFormat("zh-CN", {weekday:"short",timeZone:"Asia/Shanghai"}).format(snapshot.ms);
@@ -1415,14 +1415,16 @@ document.getElementById("manualRefreshBtn").addEventListener("click", async () =
   const button = document.getElementById("manualRefreshBtn");
   button.disabled = true;
   button.textContent = "更新中";
-  const before = board.beijing_now;
+  const before = board.updated_at;
   try {
-    await loadBoard();
+    const [jc,north]=await Promise.allSettled([loadBoard(),window.BeidanUI?.activate(true)]);
+    if(jc.status!=="fulfilled")throw new Error("竞彩数据读取失败");
     lastResultRead = Date.now();
     try { localStorage.setItem("mp-manual-refresh", nowBeijingText()); } catch {}
     renderRefresh(board.beijing_now);
-    const message = board.beijing_now === before ? "后台暂无新一轮数据" : "已读取新一轮数据";
-    showToast(message + " · " + board.beijing_now);
+    const message = board.updated_at && board.updated_at !== before ? "已读取竞彩新数据" : "已重新读取竞彩，源端暂无新数据";
+    const northText=north.status==="fulfilled"&&north.value===true?"北单已读取":"北单暂未更新";
+    showToast(message+" · "+northText);
   } catch {
     showToast("刷新失败，请稍后重试");
   } finally {

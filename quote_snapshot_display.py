@@ -29,14 +29,18 @@ def generate(official, comparison):
         sp=[r["odds"][k] for k in ("home","draw","away")]
         hsp=[r["handicap_odds"][k] for k in ("home","draw","away")]
         if any(v<=1 for v in sp+hsp):raise ValueError("invalid odds")
+        official_water=q["screenshot_overround_percent"];external_water=q["api_median_overround_percent"]
+        price_comparison={"official_overround_percent":official_water,"external_median_overround_percent":external_water,
+                          "overround_gap_pp":round(official_water-external_water,2),"official_return_index_percent":round(100/(1+official_water/100),2),
+                          "external_return_index_from_median_percent":round(100/(1+external_water/100),2)}
         rows.append({"match_no":r["number"],"kickoff":r["kickoff_beijing"],"home":r["home"],"away":r["away"],"league":"英超","issue_date":r["issue_date"],
                      "reference":{"sp":sp,"handicap":r["handicap"],"handicap_sp":hsp,"snapshot_overround":q["screenshot_overround_percent"],
                                   "external_overround":q["api_median_overround_percent"],"max_gap_pp":q["max_absolute_difference_pp"],"source_count":q["books"],
-                                  "screenshot_probs":own,"external_probs":ext,"rank":rank}})
+                                  "screenshot_probs":own,"external_probs":ext,"rank":rank,"price_comparison":price_comparison}})
     if len(rows)!=6 or len({r["match_no"] for r in rows})!=6:
         raise ValueError("unexpected fixture count")
-    return {"schema":"market-reference-v1","issue_date":"2026-12-26","prepared_at":"2026-12-24T17:26:29+08:00",
-            "api_coverage_checked_at":"2026-12-24T17:34:00+08:00","official_quote_at":official["source_quote_at"],"api_quote_at":comparison["rows"][0]["api_snapshot_update"],"rows":rows}
+    return {"schema":"market-reference-v1","issue_date":"2026-12-26","prepared_at":official["official_page_observed_at"],
+            "api_coverage_checked_at":comparison["checked_at"],"official_quote_at":official["source_quote_at"],"api_quote_at":comparison["rows"][0]["api_snapshot_update"],"rows":rows}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()

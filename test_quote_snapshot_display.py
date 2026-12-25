@@ -13,6 +13,8 @@ class DisplaySnapshotTest(unittest.TestCase):
             self.assertNotIn("confidence",row)
             self.assertNotIn("forecast_version",row)
             self.assertNotIn("sale_verified",row)
+            self.assertIn("price_comparison",row["reference"])
+            self.assertNotEqual(row["reference"]["price_comparison"]["overround_gap_pp"],row["reference"]["max_gap_pp"])
     def test_unverified_source_rejected(self):
         with self.assertRaises(ValueError):
             generate({"source_verified":False},{})

@@ -202,9 +202,9 @@ function render(){
  window.ComboAudit?.north(b);
  results(searchedRows(selected));combos();stats();paper();
 }
-async function activate(){
- if(doc&&Date.now()-loadedAt<60000){if(!root.hidden)requestAnimationFrame(refreshScrollCaps);return}
- if(busy)return;busy=true;
+async function activate(force=false){
+ if(doc&&Date.now()-loadedAt<60000&&!force){if(!root.hidden)requestAnimationFrame(refreshScrollCaps);return true}
+ if(busy)return false;busy=true;
  try{
  const results=await Promise.all(["board","history","ledger"].map(async k=>{const r=await fetch("data/beidan/"+k+".json?v=150&t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("load failed");return r.json()}));
  if(!results.every(isResearchEpoch)||results[0].type!=="beidan"||results[2].type!=="beidan-paper-only")throw Error("new epoch source mismatch");
@@ -214,8 +214,8 @@ async function activate(){
  const h=results[1],raw=results[2];
  const predictions=Object.fromEntries(Object.entries(h.predictions||{}).map(([id,p])=>[id,validNorthPrediction(h.fixtures?.[id],p)]).filter(([,p])=>p));
  const records=(Array.isArray(raw.records)?raw.records:[]).filter(o=>validNorthOrder(h,o));
- doc={board:results[0],history:{...h,predictions},ledger:{...raw,records,summary:records.length===(raw.records||[]).length?(raw.summary||[]):[]},comparison};loadedAt=Date.now();if(changed)render();else window.NorthPaperCombo?.render(doc.board,currentDate);
- }catch(e){$("bdHealth").textContent="数据待同步";if(!doc)$("bdMatches").innerHTML=empty("北单独立数据库暂未读取成功，竞彩数据不受影响。")}finally{busy=false}
+ doc={board:results[0],history:{...h,predictions},ledger:{...raw,records,summary:records.length===(raw.records||[]).length?(raw.summary||[]):[]},comparison};loadedAt=Date.now();if(changed)render();else window.NorthPaperCombo?.render(doc.board,currentDate);return true;
+ }catch(e){$("bdHealth").textContent="数据待同步";if(!doc)$("bdMatches").innerHTML=empty("北单独立数据库暂未读取成功，竞彩数据不受影响。");return false}finally{busy=false}
 }
 $("bdSearch").addEventListener("input",()=>{if(doc){const rows=rowsFor(currentDate);renderMatches(rows);results(searchedRows(rows))}});
 for(const page of [root,simRoot])page.addEventListener("click",e=>{

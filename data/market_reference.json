@@ -1,10 +1,10 @@
 {
   "schema": "market-reference-v1",
   "issue_date": "2026-12-26",
-  "prepared_at": "2026-12-24T17:26:29+08:00",
-  "api_coverage_checked_at": "2026-12-24T17:34:00+08:00",
+  "prepared_at": "2026-12-24T18:04:01+08:00",
+  "api_coverage_checked_at": "2026-12-25T09:18:41+08:00",
   "official_quote_at": "2026-12-24T09:30:15+08:00",
-  "api_quote_at": "2026-12-24T10:08:16+08:00",
+  "api_quote_at": "2026-12-24T20:30:27+08:00",
   "rows": [
     {
       "match_no": "周六002",
@@ -26,8 +26,8 @@
           1.57
         ],
         "snapshot_overround": 13.84,
-        "external_overround": 4.75,
-        "max_gap_pp": 0.14,
+        "external_overround": 5.28,
+        "max_gap_pp": 0.16,
         "source_count": 8,
         "screenshot_probs": [
           43.27,
@@ -35,11 +35,18 @@
           29.28
         ],
         "external_probs": [
-          43.41,
-          27.45,
-          29.14
+          43.12,
+          27.61,
+          29.27
         ],
-        "rank": null
+        "rank": null,
+        "price_comparison": {
+          "official_overround_percent": 13.84,
+          "external_median_overround_percent": 5.28,
+          "overround_gap_pp": 8.56,
+          "official_return_index_percent": 87.84,
+          "external_return_index_from_median_percent": 94.98
+        }
       }
     },
     {
@@ -62,8 +69,8 @@
           1.98
         ],
         "snapshot_overround": 13.92,
-        "external_overround": 4.58,
-        "max_gap_pp": 3.24,
+        "external_overround": 5.09,
+        "max_gap_pp": 3.61,
         "source_count": 8,
         "screenshot_probs": [
           54.52,
@@ -71,9 +78,9 @@
           18.88
         ],
         "external_probs": [
-          51.29,
-          27.4,
-          21.31
+          50.91,
+          27.54,
+          21.55
         ],
         "rank": {
           "direction": "主胜",
@@ -81,7 +88,14 @@
             "主胜",
             "平"
           ],
-          "probability": 51.29
+          "probability": 50.91
+        },
+        "price_comparison": {
+          "official_overround_percent": 13.92,
+          "external_median_overround_percent": 5.09,
+          "overround_gap_pp": 8.83,
+          "official_return_index_percent": 87.78,
+          "external_return_index_from_median_percent": 95.16
         }
       }
     },
@@ -105,8 +119,8 @@
           1.56
         ],
         "snapshot_overround": 13.8,
-        "external_overround": 5.27,
-        "max_gap_pp": 0.58,
+        "external_overround": 5.14,
+        "max_gap_pp": 0.74,
         "source_count": 8,
         "screenshot_probs": [
           42.87,
@@ -114,11 +128,18 @@
           30.09
         ],
         "external_probs": [
-          42.34,
-          26.98,
-          30.68
+          42.24,
+          26.92,
+          30.84
         ],
-        "rank": null
+        "rank": null,
+        "price_comparison": {
+          "official_overround_percent": 13.8,
+          "external_median_overround_percent": 5.14,
+          "overround_gap_pp": 8.66,
+          "official_return_index_percent": 87.87,
+          "external_return_index_from_median_percent": 95.11
+        }
       }
     },
     {
@@ -141,8 +162,8 @@
           2.65
         ],
         "snapshot_overround": 13.75,
-        "external_overround": 4.8,
-        "max_gap_pp": 0.76,
+        "external_overround": 4.52,
+        "max_gap_pp": 0.9,
         "source_count": 8,
         "screenshot_probs": [
           20.45,
@@ -150,9 +171,9 @@
           56.72
         ],
         "external_probs": [
-          20.89,
-          23.15,
-          55.96
+          20.98,
+          23.2,
+          55.82
         ],
         "rank": {
           "direction": "客胜",
@@ -160,7 +181,14 @@
             "客胜",
             "平"
           ],
-          "probability": 55.96
+          "probability": 55.82
+        },
+        "price_comparison": {
+          "official_overround_percent": 13.75,
+          "external_median_overround_percent": 4.52,
+          "overround_gap_pp": 9.23,
+          "official_return_index_percent": 87.91,
+          "external_return_index_from_median_percent": 95.68
         }
       }
     },
@@ -184,8 +212,8 @@
           2.06
         ],
         "snapshot_overround": 13.8,
-        "external_overround": 4.59,
-        "max_gap_pp": 3.43,
+        "external_overround": 4.77,
+        "max_gap_pp": 3.7,
         "source_count": 8,
         "screenshot_probs": [
           14.89,
@@ -193,9 +221,9 @@
           65.58
         ],
         "external_probs": [
-          16.51,
-          21.33,
-          62.15
+          16.93,
+          21.19,
+          61.88
         ],
         "rank": {
           "direction": "客胜",
@@ -203,7 +231,14 @@
             "客胜",
             "平"
           ],
-          "probability": 62.15
+          "probability": 61.88
+        },
+        "price_comparison": {
+          "official_overround_percent": 13.8,
+          "external_median_overround_percent": 4.77,
+          "overround_gap_pp": 9.03,
+          "official_return_index_percent": 87.87,
+          "external_return_index_from_median_percent": 95.45
         }
       }
     },
@@ -227,8 +262,8 @@
           2.85
         ],
         "snapshot_overround": 13.95,
-        "external_overround": 4.7,
-        "max_gap_pp": 1.97,
+        "external_overround": 4.74,
+        "max_gap_pp": 2.09,
         "source_count": 8,
         "screenshot_probs": [
           23.72,
@@ -236,9 +271,9 @@
           53.19
         ],
         "external_probs": [
-          25.05,
-          23.74,
-          51.21
+          25.14,
+          23.76,
+          51.1
         ],
         "rank": {
           "direction": "客胜",
@@ -246,7 +281,14 @@
             "客胜",
             "主胜"
           ],
-          "probability": 51.21
+          "probability": 51.1
+        },
+        "price_comparison": {
+          "official_overround_percent": 13.95,
+          "external_median_overround_percent": 4.74,
+          "overround_gap_pp": 9.21,
+          "official_return_index_percent": 87.76,
+          "external_return_index_from_median_percent": 95.47
         }
       }
     }

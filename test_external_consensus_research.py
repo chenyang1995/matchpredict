@@ -34,7 +34,8 @@ class Research(unittest.TestCase):
         a["eligible"]=False
         self.assertIsNone(consensus(a,b,now))
         a,b,now=evidence()
-        self.assertIsNone(consensus(a,b,now+timedelta(minutes=6)))
+        self.assertIsNotNone(consensus(a,b,now+timedelta(minutes=6)))
+        self.assertIsNone(consensus(a,b,now+timedelta(hours=49)))
     def test_same_lock_separate_archive_permissions_and_no_backfill(self):
         row,result,diag,now=sample()
         at=datetime_from(row["locked_at"]);audit,books,_=evidence()

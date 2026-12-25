@@ -8,12 +8,13 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 from math import isfinite
+from statistics import median
 import json,os
 from sale_fresh import fresh_sale,strict_time
 
 SIDES=("home","draw","away")
-MAX_AGE=timedelta(minutes=5)
-MAX_SKEW=timedelta(minutes=2)
+MAX_AGE=timedelta(hours=48)
+# Sources update on independent schedules; record the difference, do not require simultaneous quotes.
 DIFF_LIMIT_PP=15.0 # conservative descriptive quality threshold; not a betting rule
 SCHEMA="v150-external-quote-audit-v1"
 
@@ -35,6 +36,15 @@ def prices(row):
     if not isinstance(q,dict):return None
     v=tuple(q.get(k) for k in SIDES)
     return v if all(type(x) in (int,float) and isfinite(x) and x>1 for x in v) else None
+
+def price_comparison(official,external):
+    """Overround and theoretical inverse-sum indices, not actual payout or probabilities."""
+    def overround(values):return (sum(1/v for v in values)-1)*100
+    own=overround(official);other=median(overround(v) for v in external)
+    return {"official_overround_percent":round(own,3),"external_median_overround_percent":round(other,3),
+            "overround_gap_pp":round(own-other,3),
+            "official_return_index_percent":round(100/(1+own/100),3),
+            "external_return_index_from_median_percent":round(100/(1+other/100),3)}
 
 def devig(values):
     inv=[1/v for v in values];total=sum(inv)
@@ -63,7 +73,7 @@ def evaluate(match,fixture,records,now):
     """
     out={'schema':SCHEMA,'status':'pending','label':'报价待核验','checked_at':now.isoformat(),'eligible':False,
          'source_count':0,'max_age_seconds':None,'max_skew_seconds':None,'max_absolute_difference_pp':None,
-         'mean_absolute_difference_pp':None,'external_spread_max_pp':None,'comparison_limit_pp':DIFF_LIMIT_PP,'reason':'缺少经授权且同时间的可比报价'}
+         'mean_absolute_difference_pp':None,'external_spread_max_pp':None,'comparison_limit_pp':DIFF_LIMIT_PP,'reason':'缺少经授权的赛前可比报价'}
     if not fresh_sale(match,now) or not isinstance(fixture,dict) or not isinstance(records,list):return out,None
     f=fixture.get('fixture') or {};teams=fixture.get('teams') or {}
     fid=f.get('id');home=(teams.get('home') or {}).get('id');away=(teams.get('away') or {}).get('id')
@@ -74,7 +84,7 @@ def evaluate(match,fixture,records,now):
     if len(matches)!=1:return out,None
     record=matches[0]
     def quote(q,official=False):
-        if not isinstance(q,dict) or q.get('market')!='1X2' or q.get('phase')!='prematch' or q.get('timestamp_kind')!='provider_quote_update' or not valid_url(q.get('source_url'),official):return None
+        if not isinstance(q,dict) or q.get('market')!='1X2' or q.get('phase')!='prematch' or q.get('timestamp_kind') not in (('provider_quote_update',) if official else ('provider_quote_update','provider_snapshot_update')) or not valid_url(q.get('source_url'),official):return None
         if str(q.get('official_match_id') if official else q.get('api_fixture_id'))!=str(match.get('official_match_id') if official else fid):return None
         t=source_time(q.get('source_at'));v=prices(q)
         if t is None or v is None or not timedelta(0)<=now-t<=MAX_AGE or t>=cut:return None
@@ -90,7 +100,7 @@ def evaluate(match,fixture,records,now):
         if not isinstance(bookmaker,str) or not bookmaker.strip() or not isinstance(operator,str) or not operator.strip():continue
         seen[bookmaker]+=1;groups[operator]+=1
         item=quote(q)
-        if item and abs(item[0]-official[0])<=MAX_SKEW:eligible.append((bookmaker,operator,item))
+        if item:eligible.append((bookmaker,operator,item))
     # Duplicate IDs/ownership groups are not independent evidence.
     eligible=[(name,group,item) for name,group,item in eligible if seen[name]==1 and groups[group]==1]
     out['source_count']=len(eligible)
@@ -99,16 +109,15 @@ def evaluate(match,fixture,records,now):
     skew=(max(times)-min(times)).total_seconds()
     age=(now-min(times)).total_seconds()
     out.update(max_age_seconds=age,max_skew_seconds=skew)
-    if skew>MAX_SKEW.total_seconds():return out,None
     ref=devig(official[1]);vectors=[devig(item[1]) for _,_,item in eligible]
     diffs=[abs(a-b)*100 for vec in vectors for a,b in zip(ref,vec)]
     max_delta=max(diffs);mean_delta=sum(diffs)/len(diffs)
     spread=max((max(col)-min(col))*100 for col in zip(*vectors))
-    out.update(max_absolute_difference_pp=round(max_delta,3),mean_absolute_difference_pp=round(mean_delta,3),external_spread_max_pp=round(spread,3))
+    out.update(max_absolute_difference_pp=round(max_delta,3),mean_absolute_difference_pp=round(mean_delta,3),external_spread_max_pp=round(spread,3),price_comparison=price_comparison(official[1],[item[1] for _,_,item in eligible]))
     if max(max_delta,spread)>=DIFF_LIMIT_PP:
         out.update(status='review',label='价格差异需核验',reason='同一玩法去水概率存在明显差异；不证明操控或异常定价')
         return out,None
-    out.update(status='comparable',label='报价可比性已核验',eligible=True,reason='报价来源、时点及玩法可比；不证明赛果真实性或预测优势')
+    out.update(status='comparable',label='报价可比性已核验',eligible=True,reason='赛前分别获取的来源、玩法和报价时间已核对；时间差只记录，不证明预测优势')
     # Internal-only values; no provider names or quotes in the public aggregate.
     return out,{'books':[dict(zip(SIDES,item[1])) for _,_,item in eligible]}
 
