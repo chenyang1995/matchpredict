@@ -286,7 +286,7 @@ function setPublicSchedule(data,now=Date.now()){
        ![r.home,r.away,r.league].every(v=>typeof v==="string"&&v.trim()&&v.length<=60)||
        !Number.isFinite(epochTime(r.kickoff))||r.issue_date!==issueDate(r)||
        !Array.isArray(r.sources)||r.sources.length<2)return false;
-    const sources=r.sources.filter(x=>typeof x==="string"&& !/["<>\s]/.test(x) && /^https:\/\/(?:m\.dongqiudi\.com|cp\.zgzcw\.com|app-live-m\.500\.com|www\.sporttery\.cn)\//.test(x));
+    const sources=r.sources.filter(x=>typeof x==="string"&& !/["<>\s]/.test(x) && /^https:\/\/(?:m\.dongqiudi\.com|cp\.zgzcw\.com|app-live-m\.500\.com|www\.qinghemc\.com|www\.jingcai\.com|www\.sporttery\.cn)\//.test(x));
     const hosts=new Set(sources.map(x=>new URL(x).hostname));
     if(hosts.size<2)return false;
     const key=issueKey(r);if(keys.has(key))return false;keys.add(key);
@@ -342,18 +342,18 @@ function marketSnapshotRank(row){
   return manualQuoteReference26[row.match_no]?.rank||null;
 }
 function marketRankBadge(rank){
-  return '<span class="rank-medal rank-medal-scored" aria-label="API市场上榜，市场概率 '+rank.probability.toFixed(2)+'%"><span class="rank-medal-title">上榜</span><span class="rank-medal-value"><b>'+rank.probability.toFixed(1)+'%</b></span></span>';
+  return '<span class="rank-medal rank-medal-scored" aria-label="市场参考，市场概率 '+rank.probability.toFixed(2)+'%"><span class="rank-medal-title">参考</span><span class="rank-medal-value"><b>'+rank.probability.toFixed(1)+'%</b></span></span>';
 }
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
   const publicFact=row.schedule_status==="crosschecked_public_schedule";
-  const label=manual?(row.api_coverage_checked_at?"官网快照 · API对照":"英超赛程已核对"):publicFact?"多源赛程已核对 · 在售未核验":"官方赛程已公布 · 在售未核验";
+  const label=manual?(row.api_coverage_checked_at?"官网快照 · API对照":"英超赛程已核对"):publicFact?"赔率待补":"赔率待补";
   const ref=manual?manualQuoteReference26[row.match_no]:null;
   const rank=marketSnapshotRank(row);
   const table=ref?homeRowOdds({odds:{home:ref.sp[0],draw:ref.sp[1],away:ref.sp[2],handicap_home:ref.handicap_sp[0],handicap_draw:ref.handicap_sp[1],handicap_away:ref.handicap_sp[2]}}):"";
   const choices=ref?(rank?'<b>单向 '+rank.direction+'</b><span class="dual">双向 '+rank.dual.join(' / ')+'</span>':'<span>未上榜</span>')+'<span class="home-line-direction">让球 '+(ref.handicap>0?'+':'')+ref.handicap+' —</span>':'<span>'+label+'</span>';
   const badge=rank?marketRankBadge(rank):"";
-  const detail=ref?'<p>'+safeName(row.kickoff)+'　'+safeName(row.league||"")+'</p><p>实力模型、综合分、让球方向：待脚本更新</p>':publicFact?'<p>公开赛程交叉核对（非体彩官方实时开售证明）。</p><p>核对时间 '+safeName(row.schedule_observed_at.slice(0,16).replace("T"," "))+'</p><p>'+row.sources.map((x,i)=>'<a href="'+safeName(x)+'" rel="noreferrer">来源 '+(i+1)+'</a>').join(' · ')+'</p>':'<p>赛程已公布，数据待更新。</p>';
+  const detail=ref?'<p>'+safeName(row.kickoff)+'　'+safeName(row.league||"")+'</p>':publicFact?'<p>公开赛程交叉核对（非体彩官方实时开售证明）。</p><p>核对时间 '+safeName(row.schedule_observed_at.slice(0,16).replace("T"," "))+'</p><p>'+row.sources.map((x,i)=>'<a href="'+safeName(x)+'" rel="noreferrer">来源 '+(i+1)+'</a>').join(' · ')+'</p>':'<p>赛程已公布，数据待更新。</p>';
   return `<details class="fixture compact schedule-preview ${rank?"ranked":""}" data-match="${safeName(issueKey(row))}">${compactSummary(row,Boolean(rank),choices,rank?"":manual?"未上榜":"待核验",table,badge)}<div class="explanation">${detail}</div></details>`;
 
 }
@@ -395,12 +395,15 @@ function renderSaleList(){
   const ranked=r=>rankVisible && (r.archived?Boolean(r.listed):keys.has(issueKey(r)));
   const snapshotRanked=r=>rankVisible&&Boolean(marketSnapshotRank(r));
   const snapshotCount=previewGroup.filter(snapshotRanked).length;
-  const count=rankVisible?group.filter(ranked).length+snapshotCount:null;
+  const count=rankVisible?group.filter(ranked).length:null;
+  const referenceOnly=rankVisible&&count===0&&snapshotCount>0;
+  const filterLabel=document.getElementById("onlyListedLabel");
+  if(filterLabel)filterLabel.textContent=referenceOnly?"只看参考":"只看上榜";
   renderDailyHero(activeDay,group.length+previewGroup.length,count,group.filter(r=>!r.archived && onHome(r)).length+previewGroup.length);
-  document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length+previewGroup.length} 场</b>　${rankVisible?(activeDay<today?"曾上榜":"上榜")+" "+count+" 场"+(snapshotCount?"（API市场 "+snapshotCount+"）":""):"上榜仅展示近15天"}`;
+  document.getElementById("saleCount").innerHTML=`<b>${recordLabel(activeDay)}　${group.length+previewGroup.length} 场</b>　${rankVisible?(activeDay<today?"曾上榜":"上榜")+" "+count+" 场"+(snapshotCount?" · 市场参考 "+snapshotCount:""):"上榜仅展示近15天"}`;
   const box=document.getElementById("saleList");
   const expanded=new Set([...box.querySelectorAll(".fixture[open]")].map(x=>x.dataset.match));
-  box.innerHTML=(group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")+previewGroup.filter(r=>!onlyListed.checked||snapshotRanked(r)).map(publishedScheduleLine).join(""))||"未来5天暂无已核实公布赛程或符合条件的赛前观察";
+  box.innerHTML=(group.filter(r=>!onlyListed.checked||ranked(r)).map(r=>fixtureLine(r,ranked(r),rankVisible)).join("")+previewGroup.filter(r=>!onlyListed.checked||(referenceOnly&&snapshotRanked(r))).map(publishedScheduleLine).join(""))||"未来5天暂无已核实公布赛程或符合条件的赛前观察";
   box.querySelectorAll(".fixture").forEach(x=>x.open=expanded.has(x.dataset.match));
   window.PaperCombo?.render(board,activeDay);
 }
@@ -427,7 +430,7 @@ function updateHeroStatus(){
   const matches=currentPublishedSchedule().filter(r=>r.issue_date===activeDay);
   const coverage=matches.some(r=>r.schedule_status==="manual_public_schedule"&&r.api_coverage_checked_at);
   const publicFacts=matches.some(r=>r.schedule_status==="crosschecked_public_schedule");
-  label.textContent=status==="正常"?"数据状态正常":coverage?"数据源 官网快照":publicFacts?"数据源 多源赛程核对":status&&status!=="—"?"数据源 "+status:"数据待更新";
+  label.textContent=status==="正常"?"数据状态正常":coverage?"数据源 官网快照":publicFacts?"数据源 赛程已核对":status&&status!=="—"?"数据源 "+status:"数据待更新";
   label.parentElement.classList.toggle("healthy",status==="正常");
 }
 
@@ -1388,7 +1391,7 @@ function renderRefresh(scriptRaw) {
   const late=dt && Date.now()-dt.ms>3600000;
   const notice=document.getElementById("oddsNotice");
   const reference=currentPublishedSchedule().some(r=>r.schedule_status==="manual_public_schedule"&&r.api_coverage_checked_at);
-  notice.textContent=reference?"体彩官网快照 "+String(marketReference.official_quote_at).slice(5,19).replace("T"," ")+"；API "+String(marketReference.api_quote_at).slice(5,19).replace("T"," ")+"。两个来源独立更新，正式综合分以脚本实际输出为准。":"胜平负为采集时赔率，可能与体彩当前值不同。";
+  notice.textContent=reference?"体彩官网快照 "+String(marketReference.official_quote_at).slice(5,19).replace("T"," ")+"；API "+String(marketReference.api_quote_at).slice(5,19).replace("T"," ")+"。市场参考百分比不是正式模型综合分；来源及模型审计独立记录。":"胜平负为采集时赔率，可能与体彩当前值不同。";
   const audit=document.getElementById("quoteAuditDetails");
   if(audit){audit.hidden=!reference; if(reference) {const refs=Object.entries(manualQuoteReference26);const probability=refs.map(([no,ref])=>safeName(no)+' '+ref.max_gap_pp.toFixed(2)+'pp').join('；');const price=refs.filter(([,ref])=>ref.price_comparison).map(([no,ref])=>{const p=ref.price_comparison;return safeName(no)+' '+p.official_overround_percent.toFixed(2)+'% / '+p.external_median_overround_percent.toFixed(2)+'%（返还指数 '+p.official_return_index_percent.toFixed(2)+'% / '+p.external_return_index_from_median_percent.toFixed(2)+'%）'}).join('；');audit.innerHTML='<a href="https://www.sporttery.cn/jc/jsq/zqspf/" rel="noreferrer">体彩官方计算器</a><p>去水后概率最大差：'+probability+'</p><p>超额概率和理论返还指数（体彩／外部）：'+price+'</p>'; }}
 

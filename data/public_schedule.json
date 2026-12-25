@@ -2,7 +2,7 @@
   "schema": "public-schedule-v1",
   "research_epoch": "V150-2026-12-24",
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
-  "checked_at": "2026-12-25T12:36:30+08:00",
+  "checked_at": "2026-12-25T12:47:10+08:00",
   "rows": [
     {
       "issue_date": "2026-12-26",
@@ -14,6 +14,126 @@
       "sources": [
         "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
         "https://cp.zgzcw.com/lottery/jchtplayvsForJsp.action?lotteryId=47&type=jcrxy"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六003",
+      "kickoff": "2026-12-26 20:30",
+      "home": "谢菲尔德联",
+      "away": "米德尔斯堡",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六004",
+      "kickoff": "2026-12-26 20:30",
+      "home": "博尔顿",
+      "away": "伯恩利",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六008",
+      "kickoff": "2026-12-26 23:00",
+      "home": "普雷斯顿",
+      "away": "德比郡",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六009",
+      "kickoff": "2026-12-26 23:00",
+      "home": "斯托克城",
+      "away": "雷克瑟姆",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六010",
+      "kickoff": "2026-12-26 23:00",
+      "home": "西汉姆联",
+      "away": "诺维奇",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六011",
+      "kickoff": "2026-12-26 23:00",
+      "home": "狼队",
+      "away": "斯旺西",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六012",
+      "kickoff": "2026-12-26 23:00",
+      "home": "卡迪夫城",
+      "away": "米尔沃尔",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六013",
+      "kickoff": "2026-12-26 23:00",
+      "home": "布莱克本",
+      "away": "伯明翰",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六014",
+      "kickoff": "2026-12-26 23:00",
+      "home": "林肯城",
+      "away": "西布罗姆维奇",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-26",
+      "match_no": "周六015",
+      "kickoff": "2026-12-26 23:00",
+      "home": "查尔顿",
+      "away": "南安普顿",
+      "league": "英冠",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-26",
+        "https://www.qinghemc.com/"
       ]
     },
     {
@@ -86,6 +206,54 @@
       "sources": [
         "https://m.dongqiudi.com/jingcai/riqi/2026-12-27",
         "https://cp.zgzcw.com/lottery/jchtplayvsForJsp.action?lotteryId=47&type=jcrxy"
+      ]
+    },
+    {
+      "issue_date": "2026-12-28",
+      "match_no": "周一001",
+      "kickoff": "2026-12-28 16:00",
+      "home": "悉尼FC",
+      "away": "麦克阿瑟FC",
+      "league": "澳超",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-28",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-28",
+      "match_no": "周一002",
+      "kickoff": "2026-12-29 02:00",
+      "home": "马里迪莫",
+      "away": "布拉加",
+      "league": "葡超",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-28",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-28",
+      "match_no": "周一003",
+      "kickoff": "2026-12-29 02:45",
+      "home": "吉维森特",
+      "away": "阿罗卡",
+      "league": "葡超",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-28",
+        "https://www.qinghemc.com/"
+      ]
+    },
+    {
+      "issue_date": "2026-12-28",
+      "match_no": "周一004",
+      "kickoff": "2026-12-29 04:45",
+      "home": "波尔图",
+      "away": "马德拉国民",
+      "league": "葡超",
+      "sources": [
+        "https://m.dongqiudi.com/jingcai/riqi/2026-12-28",
+        "https://www.qinghemc.com/"
       ]
     }
   ]

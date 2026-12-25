@@ -26,3 +26,5 @@ test('missing epoch, historical timestamps and after-close lock rejected',()=>{
  d=structuredClone(good);d.paper_combo.groups[0].legs[0].at='2026-12-24T14:55:59+08:00';assert.equal(displayData(d,'2026-12-24',now).groups.length,0);
  d=structuredClone(good);d.paper_combo.groups[0].legs[0].cutoff='2026-12-24T15:55:00+08:00';assert.equal(displayData(d,'2026-12-24',now).groups.length,0);
 });
+
+test('empty state has one notice and no empty group selector',()=>{const s=markup({},'2026-12-24',now);assert.equal((s.match(/暂无符合条件赛前观察/g)||[]).length,1);assert.doesNotMatch(s,/其他观察组合/);assert.match(s,/模拟规则/);});
