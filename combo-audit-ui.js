@@ -21,7 +21,10 @@
    for(const [ver,m]of Object.entries(data?.models||{})){
      for(const [kind,v]of Object.entries(m||{})){
        const name=ver==="legacy-dc"?"旧DC":ver.startsWith("pacecal")?"PaceCal-DC":ver;
-       rows.push(`<div class="paper-combo-leg"><b>${esc(name)} · ${esc(kind)}</b><span>命中观察 ${esc(v.hits)}/${esc(v.settled)}${Number.isInteger(v.unique_fixtures)?" · 独立场次 "+esc(v.unique_fixtures):""}${v.pending?" · 待 "+esc(v.pending):""}</span></div>`);
+       const settled=Number.isInteger(v?.settled)&&v.settled>=0?v.settled:0;
+       const pending=Number.isInteger(v?.pending)&&v.pending>=0?v.pending:0;
+       const status=settled>0?`命中观察 ${esc(v.hits)}/${settled}`:'尚无已结算样本';
+       rows.push(`<div class="paper-combo-leg"><b>${esc(name)} · ${esc(kind)}</b><span>${status}${pending?` · 待赛果 ${pending} 场`:''}${Number.isInteger(v.unique_fixtures)?' · 独立场次 '+esc(v.unique_fixtures):''}</span></div>`);
      }
    }
    const paired=Object.entries(data?.paired||{}).map(([kind,v])=>`<p class="game-note">${esc(kind)} 同场 ${esc(v.n)}：旧 ${esc(v.old_hits)} · 新 ${esc(v.new_hits)}</p>`).join("");

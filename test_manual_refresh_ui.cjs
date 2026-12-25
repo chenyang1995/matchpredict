@@ -35,8 +35,8 @@ test('a forced board refresh really rereads all six published datasets and rejec
 });
 test('north forced read refreshes all three documents and comparison, and skips no-store cache',()=>{
  const north=fs.readFileSync('beidan.js','utf8');
- assert.match(north,/const results=await Promise\.all\(\["board","history","ledger"\]/);
- assert.match(north,/beidan_comparison\.json\?t="\+Date\.now\(\),\{cache:"no-store"\}/);
+ assert.match(north,/const results=await Promise\.all\(\["beidan\/board\.json","beidan\/history\.json","beidan\/ledger\.json"\]\.map\(readNorthJson\)\)/);
+ assert.match(north,/readNorthJson\("beidan_comparison\.json"\)/);assert.match(north,/fetch\(url,\{cache:"no-store"/);
  assert.match(north,/if\(changed\|\|force\|\|auxChanged\)render\(\)/);
  assert.doesNotMatch(north,/if\(busy\)return false/);
 });
@@ -52,3 +52,5 @@ test('old JC result archive validates 50 factual records without importing new-e
  assert.equal(c.setLegacyResults({...a,rows:[{...a.rows[0],score:"bad"}]},Date.parse("2026-12-25T13:30:00+08:00")),false);
  assert.equal(vm.runInContext('legacyResults.length',c),50);
 });
+
+test('static refresh never sends workflow write API anonymously',()=>{const app=fs.readFileSync('app.js','utf8'),html=fs.readFileSync('index.html','utf8');assert.doesNotMatch(app,/workflows\/.*\/dispatches|requestGithubScan/);assert.match(html,/actions\/workflows\/scan\.yml/);assert.match(html,/actions\/workflows\/beidan\.yml/);});

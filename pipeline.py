@@ -1664,7 +1664,7 @@ def update_health(board, old, count, sources):
     if not old.get("health") and old.get("sources") and all(v.get("ok") for v in old["sources"].values()):
         last = old.get("beijing_now")
     board["health"] = {"status": status, "count": count,
-                       "last_success": last if failures else board["beijing_now"]}
+                       "last_success": last if failures or (waiting and not any(v.get("ok") for v in sources.values())) else board["beijing_now"]}
 
 
 def settle(history, ledger, key):
@@ -1942,6 +1942,11 @@ def settle_only():
     print(f"settle-only pending_recent={pending} beijing={board_doc['beijing_now']}")
 
 
+def rank_qualified(rows, now):
+    """Rank every already-qualified fresh research record; no list quota."""
+    return sorted((item for item in rows if item.get("qualified") and forecast_ready(item,now)), key=lambda item:-item["confidence"])
+
+
 def main():
     reset_budget()
     DATA.mkdir(exist_ok=True)
@@ -2020,7 +2025,8 @@ def main():
     audit_required=os.environ.get("MATCHPREDICT_EXTERNAL_ODDS_AUDIT_AUTHORIZED")=="true"
     for match in pool:
         fixture = choose_fixture(match, fixtures) if fixtures else None
-        audit,verified_books=quote_audit.evaluate(match,fixture,external_records,now_cst())
+        audit,_comparison_books=quote_audit.evaluate(match,fixture,external_records,now_cst())
+        verified_books=quote_audit.verified_external_books(match,fixture,external_records,now_cst())
         review={"official_match_id":match.get("official_match_id"),"match_no":match.get("match_no"),"kickoff":match.get("kickoff"),"quote_at":match.get("quote_at"),**audit}
         quote_reviews.append(review)
         audit_ident=(review["official_match_id"],review["quote_at"],review["status"])
@@ -2128,9 +2134,10 @@ def main():
         market_points = to_points(market) if market else None
         baseline = blend_triple(model, market) if model and market else None
         baseline_pick = rank_triple(baseline)[:2] if baseline else []
+        direction_market=comparison.external_market(book_odds)
         raw = dict(match, api_fixture_id=api_fixture_id, model_points=model_points, market_points=market_points, **({"external_quote_audit":audit} if audit_required else {}),
                    points=to_points(baseline) if baseline else {}, pick=baseline_pick, single_pick=baseline_pick[:1],
-                   agree=bool(baseline and rank_triple(model)[0]==rank_triple(market)[0]),
+                   agree=bool(model and direction_market and rank_triple(model)[0]==rank_triple(direction_market)[0]),
                    started=bool(match.get("started") or match_started(match)), injury=injury_note, book_odds=book_odds,
                    _opening=opening, _lineups=ready, _needs=needs, _harsh=weather.get("harsh"),
                    _missing={side:[pid for tid,pid,name in missing if tid==team and pid]
@@ -2180,9 +2187,12 @@ def main():
         single_rate = shown.get(single_name,0)
         dual_rate = sum(shown[k] for k in ranked)
         model_top = single_name
-        market_top = rank_triple(market)[0] if market else None
+        external_market = comparison.external_market(book_odds)
+        market_top = rank_triple(external_market)[0] if external_market else None
         agree = bool(single_name and single_name==market_top)
-        move_text, _danger = move_label(LABEL_ODDS[single_name], state) if single_name else ("没有合成方向", False)
+        move_text, _official_danger = move_label(LABEL_ODDS[single_name], state) if single_name else ("没有合成方向", False)
+        # Official price changes are recorded, not used to determine direction or stability points.
+        _danger = "报价分歧" in signals.get("tags", [])
         motive_adj, context = 0, "未取到赛事阶段和积分榜"
         if fixture and key and single_name:
             try:
@@ -2218,7 +2228,7 @@ def main():
             context += elo_note
             context += f"首发：{'已确认' if lineup_confirmed else '未公布'}。伤停按门将、后卫、中场、前锋分开计。"
         strength = min(40, round(single_rate * 0.55))
-        grade = max(0, min(100, strength + (15 if agree else 0) + (10 if move_text.startswith("稳定已核实") and not _danger else 0) + motive_adj + (4 if lineup_confirmed else 0) + form_adj))
+        grade = max(0, min(100, strength + (15 if agree else 0) + motive_adj + (4 if lineup_confirmed else 0) + form_adj))
         confidence = grade
         reasons = []
         if not fixture:
@@ -2229,10 +2239,12 @@ def main():
             reasons.append("普通胜平负暂无报价，另看让球评估")
         elif not blended:
             reasons.append("七维赛前锁定未完成")
+        elif not external_market:
+            reasons.append("外部市场资料不足，不用体彩报价代替方向")
         elif not agree:
             reasons.append(f"七维看{model_top}，市场看{market_top}，第一方向相反，不进推荐")
         elif _danger:
-            reasons.append("报价出现明显波动，稳定性不足，不上榜")
+            reasons.append("外部报价分歧，稳定性不足，不上榜")
         elif grade < 50:
             reasons.append(f"综合分 {grade}，未到 50")
         if weather.get("harsh"):
@@ -2241,7 +2253,7 @@ def main():
         if model_points and market_points and single_name:
             direction = (
                 f"七维主胜{shown['主胜']} 平{shown['平']} 客胜{shown['客胜']}。"
-                f"七维看{model_top}，市场看{market_top}。"
+                f"七维看{model_top}，外部市场看{market_top or '资料待补'}。"
                 f"双选 {ranked[0]}或{ranked[1]}，胜率 {dual_rate}%。"
                 f"单选 {single_name}，胜率 {single_rate}%。"
             )
@@ -2293,6 +2305,8 @@ def main():
             "agree": agree,
             "model_points": model_points,
             "market_points": market_points,
+            "external_market_points": to_points(external_market) if external_market else None,
+            "market_direction_source": "external_independent_devig_median_v2",
             "reason": summary,
             "blockers": reasons,
             "qualified": qualified,
@@ -2324,18 +2338,17 @@ def main():
     quote_counts=Counter(r["status"] for r in quote_reviews)
     sources["external_quote_audit"]={"ok": (not audit_required) or (bool(quote_reviews) and quote_counts["comparable"]==len(quote_reviews)),
         "message":f"报价可比性核验：可比 {quote_counts['comparable']} 场，待核验 {quote_counts['pending']} 场，价格差异需核验 {quote_counts['review']} 场"}
-    qualified_rows = sorted([item for item in scored if item["qualified"] and forecast_ready(item,now_cst())], key=lambda item: -item["confidence"])
-    primary = qualified_rows[:4]
-    secondary = qualified_rows[4:10]
+    qualified_rows = rank_qualified(scored, now_cst())
+    # All qualifying research observations are listed, with no fixed slots.
+    primary = qualified_rows
+    secondary = []
     chosen = {item["match_no"] for item in primary + secondary}
     board = []
     for item in sorted(scored, key=lambda row: -row["confidence"]):
         if item["match_no"] in chosen:
             continue
         item = dict(item)
-        item["why_out"] = "；".join(item["blockers"]) or "名额已满，分数靠后"
-        if item["secondary_ok"] and item["match_no"] not in {row["match_no"] for row in secondary}:
-            item["why_out"] = "上榜最多 10 场，分数靠后"
+        item["why_out"] = "；".join(item["blockers"]) or "缺少有效赛前锁定"
         board.append(item)
 
     carried = {"primary": [] if not scored else [], "secondary": [], "board": []}
@@ -2348,7 +2361,7 @@ def main():
             "points": item["points"], "pick": item["pick"], "single_pick": item.get("single_pick") or [],
             "single_rate": item.get("single_rate") or 0, "dual_rate": item.get("dual_rate") or 0,
             "context": item.get("context") or "", "confidence": item["confidence"],
-            "model_points": item.get("model_points"), "market_points": item.get("market_points"), "seven":item.get("seven"),
+            "model_points": item.get("model_points"), "market_points": item.get("market_points"), "external_market_points": item.get("external_market_points"), "market_direction_source": item.get("market_direction_source"), "seven":item.get("seven"),
             "research_needs": {k:v for k,v in (item.get("_needs") or {}).items() if k in ("home","away") and v in ("must_win","must_draw","doomed")},
             "paper_observation":item.get("paper_observation"),
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
@@ -2527,7 +2540,7 @@ def main():
         "updated_at": iso(now_cst()),
         "beijing_now": now_cst().strftime("%Y-%m-%d %H:%M"),
         "on_sale_count": len(pool),
-        "listed_count": len(primary),
+        "listed_count": len(primary)+len(secondary),
         "sale_dates": sorted({r["issue_date"][5:7]+"月"+r["issue_date"][8:]+"日" for r in published_schedule}),
         "published_schedule":published_schedule,
         "external_quote_audits":quote_reviews,
@@ -2587,7 +2600,7 @@ def main():
     validation.monitor(board_doc,history,_api,now_cst())
     update_daily_poster(history, board_doc)
     kept=("primary","secondary","board","goal_fixtures","published_schedule","sale_dates","combos","singles","mixed_recommendations","on_sale_count","listed_count")
-    previous_open=any(previous_board.get(key) for key in ("primary","secondary","board","goal_fixtures"))
+    previous_open=any(isinstance(row,dict) and row.get("sale_verified") is True and row.get("official_match_id") for key in ("primary","secondary","board","goal_fixtures") for row in previous_board.get(key,[]))
     current_open=any(board_doc.get(key) for key in ("primary","secondary","board","goal_fixtures"))
     previous_listed=bool(previous_board.get("listed_count") or previous_board.get("primary") or previous_board.get("board"))
     current_listed=bool(board_doc.get("listed_count") or board_doc.get("primary") or board_doc.get("board"))

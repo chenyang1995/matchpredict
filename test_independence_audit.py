@@ -5,6 +5,7 @@ class IndependenceAudit(unittest.TestCase):
         s=quote_perturbation_test()
         self.assertGreater(s["legacy_max_probability_shift_pp"],0)
         self.assertAlmostEqual(s["market_removed_max_probability_shift_pp"],0)
+        self.assertAlmostEqual(s["current_external_only_max_probability_shift_pp"],0)
     def test_missing_is_not_unoffered(self):
         self.assertEqual(classify_pool({}),"unknown")
         self.assertEqual(classify_pool({"roster_complete":True,"pre_kickoff_verified":True,"had_offered":False}),"unknown")

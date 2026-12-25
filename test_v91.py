@@ -87,6 +87,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(p.load("history.json",{})["external_quote_audits"][0]["label"],"报价待核验")
             self.assertTrue(opened["primary"]+opened["secondary"]+opened["board"])
             self.assertNotIn("external_quote_audit",(opened["primary"]+opened["secondary"]+opened["board"])[0])
+            first_locked=deepcopy(p.load("history.json",{})["sale"][0])
             quote_loader.return_value=[evidence(r,f,self.now)]
             p.main()
             history=p.load("history.json",{})
@@ -101,7 +102,9 @@ class Tests(unittest.TestCase):
             self.assertEqual(locked["probability_archive"]["schema"],"v150-public-three-vectors-v1")
             self.assertEqual(locked["model_points"],item["model_points"])
             self.assertEqual(locked["market_points"],item["market_points"])
-            self.assertEqual(locked["points"],item["points"])
+            self.assertEqual(locked,first_locked)
+            self.assertEqual(item["market_direction_source"],"external_independent_devig_median_v2")
+            self.assertIsNotNone(item["external_market_points"])
             self.assertEqual(b["validation"]["live"],{})
             self.assertEqual(item["analysis"]["draw"],item["points"]["平"])
             self.assertFalse(item["qualified"])

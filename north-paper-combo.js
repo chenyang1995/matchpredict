@@ -14,7 +14,7 @@
     const leg=l=>l?.fixture_id&&(!day||day===l.day)&&Number.isFinite(parse(l.cutoff))&&parse(l.cutoff)>now+20*60*1000&&
       Number.isFinite(parse(l.snapshot_at))&&parse(l.snapshot_at)<=now&&now-parse(l.snapshot_at)<=75*60*1000&&
       Array.isArray(l.selection_labels)&&l.selection_labels.length&&Array.isArray(l.current_sp)&&l.current_sp.length===l.selection_labels.length;
-    const cap=legs=>{let n=15;if(legs.some(l=>l.market==="goals"))n=Math.min(n,6);if(legs.some(l=>l.market==="score"))n=Math.min(n,3);return n};
+    const cap=legs=>{let n=14;if(legs.some(l=>l.market==="goals"))n=Math.min(n,6);if(legs.some(l=>l.market==="score"))n=Math.min(n,3);return n};
     const groups=(Array.isArray(p.groups)?p.groups:[]).filter(g=>g?.research_only===true&&g.floating_sp===true&&g.stake===100&&g.size>=2&&g.size<=6&&
      Array.isArray(g.legs)&&g.legs.length===g.size&&new Set(g.legs.map(l=>l.fixture_id)).size===g.size&&
      g.legs.every(l=>["handicap","goals","score"].includes(l.market)&&leg(l))&&g.size<=cap(g.legs)&&

@@ -16,7 +16,11 @@ class Refresh(unittest.TestCase):
         b=r.refresh(x,prior,NOW,comparison.forecast)
         self.assertTrue(a['available'] and b['available'])
         self.assertNotEqual(a['input_revision'],b['input_revision'])
-        self.assertNotEqual(a['points'],b['points'])
+        self.assertEqual(a['points'],b['points'])
+        x['book_odds']={'books':[{'home':1.8,'draw':3.5,'away':5.},{'home':1.9,'draw':3.6,'away':4.9}]}
+        c=r.refresh(x,prior,NOW,comparison.forecast)
+        self.assertTrue(c['available'])
+        self.assertNotEqual(a['points'],c['points'])
         self.assertEqual(prior,before)
     def test_lineup_change_invalid_until_current_profile(self):
         x=row();prior=frozen(x)

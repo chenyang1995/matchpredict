@@ -25,12 +25,14 @@ def quote_perturbation_test():
         v=comparison.forecast(base,r,profiles)["prob"]
         # Remove all market fields, not only the current official quote.
         pure=comparison.forecast(base,{"_needs":r["_needs"],"_harsh":r["_harsh"]},profiles)["prob"]
-        results.append((v,pure))
+        legacy=[.2*a+.8*b for a,b in zip(base,comparison.market(r["odds"]))]
+        results.append((v,pure,legacy))
     def delta(vs):
         return round(100*max(max(s)-min(s) for s in zip(*vs)),6)
     return {"test":"synthetic price perturbation only (not predictive accuracy)",
             "scenarios":len(results),
-            "legacy_max_probability_shift_pp":delta([v[0] for v in results]),
+            "legacy_max_probability_shift_pp":delta([v[2] for v in results]),
+            "current_external_only_max_probability_shift_pp":delta([v[0] for v in results]),
             "market_removed_max_probability_shift_pp":delta([v[1] for v in results])}
 
 def classify_pool(r):
@@ -62,8 +64,8 @@ def report(history,training,reference):
         v=[x for x in v if type(x) in (float,int) and isfinite(x)]
         return [min(v),max(v)] if v else None
     return {"synthetic":quote_perturbation_test(),"structural":{"seven_market_weight":comparison.WEIGHTS["市场"],
-              "legacy_blend_market_weight":.8,"agreement_score_points":15,"verified_quote_stability_score_points":10,
-              "independence_gate":"official comparable quote imposed before standalone strength computation; complete cohort currently unavailable"},
+              "legacy_blend_market_weight":.8,"agreement_score_points":15,"verified_quote_stability_score_points":0,
+              "independence_gate":"verified external market vectors only; official prices retained as settlement and audit comparison; complete cohort currently unavailable"},
             "existing_locked_counts":existing["counts"],"paired_errors":existing["same_lock_paired_errors"],
             "external_baseline":existing["external_consensus_research"],
             "selection_bias":{**existing["selection_bias"],"category_counts":roster_counts([]),

@@ -32,7 +32,9 @@ def judge(play, home, away, line=0, half=None):
 
 def winning_sps(bet, actual):
     """Return draw SP values that hit. A void match returns [1]. A miss returns []."""
-    if not actual or actual.get("valid") is False or actual.get("void"):
+    if not isinstance(actual,dict) or not actual:
+        raise ValueError("赛果待核验，不得视为作废")
+    if actual.get("valid") is False or actual.get("void"):
         return [Decimal("1")]
     play = bet.get("play") or bet.get("play_type")
     play = {"rangqiu": "handicap", "total": "goals", "halffull": "half_full", "updown": "odd_even"}.get(play, play)

@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from time import monotonic
 from itertools import combinations
 from math import exp
-from statistics import mean
+from statistics import mean, median
 
 LABELS = ("主胜", "平", "客胜")
 PRICES = ("home", "draw", "away")
@@ -169,6 +169,18 @@ def chemistry(p):
     return (mean(terms) if terms else 0) - p.get("lost", 0)
 
 
+def external_book_vectors(book_odds):
+    """The pipeline supplies provenance-checked independent books; no official odds fallback."""
+    return [v for b in (book_odds or {}).get("books", []) if isinstance(b,dict) and (v:=market(b))]
+
+
+def external_market(book_odds):
+    books=external_book_vectors(book_odds)
+    if len(books)<2:
+        return None
+    return normalized([median(col) for col in zip(*books)])
+
+
 def forecast(base, row, profiles):
     home, away = profiles
     parts = {"实力": base}
@@ -180,23 +192,17 @@ def forecast(base, row, profiles):
                             .3 * clip(2.4 - home["xg"] - away["xg"]))
     if any(p.get("confirmed") or "lost" in p or p.get("coach_days") is not None for p in profiles):
         parts["阵容"] = tilt(base, .65 * clip(chemistry(home) - chemistry(away)))
-    prices = market(row.get("odds"))
-    opening = market(row.get("_opening"))
-    books = [market(b) for b in (row.get("book_odds") or {}).get("books", [])]
-    books = [b for b in books if b]
+    books = external_book_vectors(row.get("book_odds"))
+    prices = external_market(row.get("book_odds"))
     favorite = None
+    spread = 0
     if prices:
         favorite = prices.index(max(prices))
-        spread = max(b[favorite] for b in books) - min(b[favorite] for b in books) if len(books) > 1 else 0
-        consensus = [mean(col) for col in zip(prices, *books)]
+        spread = max(max(col)-min(col) for col in zip(*books))
         weight = max(.4, 1 - 4 * spread)
-        parts["市场"] = normalized([max(.001, (1-weight)*base[i] + weight*consensus[i]
-                                       + (.25*(prices[i]-opening[i]) if opening else 0)) for i in range(3)])
-        notes.append(f"市场热门{LABELS[favorite]}，较实力模型高{(prices[favorite]-base[favorite])*100:+.1f}个百分点")
-        if opening:
-            notes.append(f"首次记录至当前 {opening[favorite]:.1%} → {prices[favorite]:.1%}")
-        if len(books) > 1:
-            notes.append(f"{len(books)}家公司概率极差 {spread:.1%}")
+        parts["市场"] = normalized([max(.001, (1-weight)*base[i] + weight*prices[i]) for i in range(3)])
+        notes.append(f"外部市场热门{LABELS[favorite]}，较实力模型高{(prices[favorite]-base[favorite])*100:+.1f}个百分点")
+        notes.append(f"{len(books)}家外部报价去水后最大极差 {spread:.1%}")
     needs = row.get("_needs") or {}
     both = all(needs.get(s) == "must_draw" for s in ("home","away"))
     if any(v in ("must_win","must_draw","doomed") for v in needs.values()):
@@ -269,7 +275,8 @@ def make_pair(row, profiles, now):
             "analysis":analysis, "at": now.isoformat(timespec="seconds"),
             "new": test.pop("prob"), "profiles": profiles, "performance":performance(profiles),
             "model_pick":LABELS[base.index(max(base))],
-            "market_pick":max(row["market_points"],key=row["market_points"].get) if row.get("market_points") else None,
+            "market_pick":LABELS[ext.index(max(ext))] if (ext:=external_market(row.get("book_odds"))) else None,
+            "market_direction_source":"external_independent_devig_median_v2",
             **test}
 
 

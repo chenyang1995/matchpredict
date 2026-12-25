@@ -63,6 +63,36 @@ def load_authorized():
         return rows if isinstance(rows,list) else []
     except (OSError,ValueError):return []
 
+def verified_external_books(match,fixture,records,now):
+    """Verify the external direction inputs independently of the official SP.
+
+    Preserve the same authorized-record and independent-operator provenance contract.
+    Official price comparison is a separate audit; no comparison result supplies a probability.
+    """
+    if not isinstance(match,dict) or not isinstance(fixture,dict) or not isinstance(records,list):return None
+    f=fixture.get("fixture") or {};teams=fixture.get("teams") or {}
+    fid=f.get("id");home=(teams.get("home") or {}).get("id");away=(teams.get("away") or {}).get("id")
+    kick=strict_time(match.get("kickoff"));cut=strict_time(match.get("cutoff"))
+    if not all((match.get("official_match_id"),fid,home,away,kick,cut)) or home==away or now>=cut or (f.get("status")or{}).get("short")!="NS":return None
+    matches=[r for r in records if isinstance(r,dict) and str(r.get("official_match_id"))==str(match.get("official_match_id")) and str(r.get("api_fixture_id"))==str(fid)
+      and str(r.get("home_team_id"))==str(home) and str(r.get("away_team_id"))==str(away) and source_time(r.get("kickoff_at"))==kick]
+    if len(matches)!=1:return None
+    raw=matches[0].get("external_quotes")
+    if not isinstance(raw,list):return None
+    eligible=[];seen=Counter();groups=Counter()
+    for q in raw:
+        if not isinstance(q,dict):continue
+        book=q.get("bookmaker_id");operator=q.get("independent_operator_id")
+        if not isinstance(book,str) or not book.strip() or not isinstance(operator,str) or not operator.strip():continue
+        seen[book]+=1;groups[operator]+=1
+        if q.get("market")!="1X2" or q.get("phase")!="prematch" or q.get("timestamp_kind") not in ("provider_quote_update","provider_snapshot_update") or not valid_url(q.get("source_url")) or str(q.get("api_fixture_id"))!=str(fid):continue
+        t=source_time(q.get("source_at"));v=prices(q)
+        if t is not None and v is not None and timedelta(0)<=now-t<=MAX_AGE and t<cut:
+            eligible.append((book,operator,v))
+    vectors=[dict(zip(SIDES,v)) for book,operator,v in eligible if seen[book]==1 and groups[operator]==1]
+    return {"books":vectors} if len(vectors)>=2 else None
+
+
 def evaluate(match,fixture,records,now):
     """Return a public-safe aggregate and internal comparable book vectors.
 

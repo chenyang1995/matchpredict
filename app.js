@@ -147,10 +147,10 @@ function oddsLine(row) {
 }
 function listingReason(r,on,pick) {
   if(!on) return r.why_out || (r.qualified ? "本轮未进入推荐名单" : "暂无明确的未上榜原因");
-  const model = (r.seven?.tags?r.points:r.model_points)?.[pick], market = r.market_points?.[pick];
+  const model = (r.seven?.tags?r.points:r.model_points)?.[pick], market = (r.external_market_points || (r.market_direction_source ? null : r.market_points))?.[pick];
   if(model == null || market == null) return r.reason?.split("。")[0] || "缺少赛前概率记录";
-  const stable = r.move?.endsWith("正常") ? "，赔率变动正常" : "";
-  return `${r.seven?.tags?"七维":"模型"}与市场均看${pick}（${model}% / ${market}%）${stable}`;
+  const stable = !r.market_direction_source && r.move?.endsWith("正常") ? "，赔率变动正常" : "";
+  return `${r.seven?.tags?"七维":"模型"}与${r.market_direction_source?"外部市场":"当时记录的市场"}均看${pick}（${model}% / ${market}%）${stable}`;
 }
 // The homepage is a pre-match recommendation view, even for archived issue days.
 function homeRowOdds(row) {
@@ -187,7 +187,7 @@ function fixtureLine(r,on,rankVisible=true) {
   const odds = r.odds || {};
 
   const other = ["主胜","平","客胜"].find(name=>!(r.pick||[]).includes(name));
-  const stats = on && pick ? `<span class="core-stats">基础 ${r.model_points?.[pick]??"—"}%　市场 ${r.market_points?.[pick]??"—"}%　${other||""} ${r.points?.[other]??"—"}%</span>` : "";
+  const stats = on && pick ? `<span class="core-stats">基础 ${r.model_points?.[pick]??"—"}%　外部市场 ${r.external_market_points?.[pick]??"—"}%　${other||""} ${r.points?.[other]??"—"}%</span>` : "";
 
   const handicap = odds.handicap_home ? `让球（${r.handicap||""}） ${odds.handicap_home} / ${odds.handicap_draw} / ${odds.handicap_away}` : "";
 
@@ -231,18 +231,6 @@ function handicapNotice(row) {
   if (probability * price <= 100) return skip("模型概率未超过保本概率");
   return `让球仅供模拟 · ${["让胜","让平","让负"][index]} ${probability}% · 保本概率 ${(100 / price).toFixed(1)}%`;
 }
-function rankSpark(row){
-  const points=row?.points;
-  if(!points) return "";
-  const vals=["主胜","平","客胜"].map(name=>Number(points[name]));
-  if(vals.some(v=>!Number.isFinite(v))) return "";
-  const max=Math.max(...vals), min=Math.min(...vals), span=Math.max(max-min,1);
-  const coords=vals.map((v,i)=>[28+i*72, 36-((v-min)/span)*22]);
-  const line=coords.map(([x,y],i)=>(i?"L":"M")+x+" "+y.toFixed(1)).join(" ");
-  const dots=coords.map(([x,y])=>`<circle cx="${x}" cy="${y.toFixed(1)}" r="2.4"/>`).join("");
-  const labels=["主","平","客"].map((name,i)=>`<text x="${coords[i][0]}" y="45">${name}</text>`).join("");
-  return `<svg class="rank-board-chart" viewBox="0 0 200 50" aria-hidden="true"><path class="rank-board-fill" d="${line} L172 40 L28 40 Z"/><path class="rank-board-line" d="${line}"/>${dots}${labels}</svg>`;
-}
 function rankBadge(value=null, label="上榜", note="综合分") {
   const valid=value!=null && value!=="" && Number.isFinite(Number(value));
   const score=valid ? Number(value) : null;
@@ -251,22 +239,14 @@ function rankBadge(value=null, label="上榜", note="综合分") {
   return '<span class="rank-card'+(valid?' rank-card-scored':' rank-card-plain')+'" aria-label="'+(valid?label+'，'+note+' '+shown+unit:label)+'">'+
     '<span class="rank-card-kicker">'+label+'</span>'+
     (valid?'<b class="rank-card-score">'+shown+unit+'</b>':'')+
-    '<i class="rank-card-bar" aria-hidden="true"></i>'+
+    '<span class="rank-card-bar" aria-hidden="true"></span>'+
     (valid?'<small class="rank-card-note">'+note+'</small>':'')+
     '</span>';
 }
 function compactSummary(r,on,choices,state="",prices="",badge=""){
-  if(on){
-    return `<summary class="rank-board">
-      <span class="rank-board-head"><span class="rank-board-meta">${safeName(r.match_no)} · ${kickTime(r)}</span><strong>${safeName(r.home)} <em>VS</em> ${safeName(r.away)}</strong>${state?'<span class="rank-result">'+safeName(state)+'</span>':""}</span>
-      ${badge||rankBadge(r.confidence,"上榜",r.rank_note||"综合分")}
-      <span class="compactpick">${choices}${prices}</span>
-      ${r.rank_note && r.rank_note!=="综合分" ? "" : rankSpark(r)}
-    </summary>`;
-  }
-  return `<summary><span class="clockcode">${r.match_no}<b>${kickTime(r)}</b></span>
+  return `<summary><span class="clockcode">${safeName(r.match_no)}<b>${kickTime(r)}</b></span>
     <span class="matchbody"><strong>${safeName(r.home)} <em>VS</em> ${safeName(r.away)}</strong><span class="compactpick">${choices}${prices}</span></span>
-    <span class="resultmark">${(state|| (r.confidence!=null?r.confidence+"分":""))+'<i>›</i>'}</span></summary>`;
+    <span class="resultmark">${on?(state?'<span class="rank-result">'+safeName(state)+'</span>':'')+(badge||rankBadge(r.confidence,"上榜",r.rank_note||"综合分")):(state||(r.confidence!=null?r.confidence+"分":""))+'<i>›</i>'}</span></summary>`;
 }
 const searchToggle=document.getElementById("searchToggle");
 searchToggle.onclick=()=>{
@@ -402,7 +382,7 @@ function marketSnapshotRank(row){
   return manualQuoteReference26[row.match_no]?.rank||null;
 }
 function marketRankBadge(rank){
-  return rankBadge(rank.probability,"参考","市场概率");
+  return '<span class="rank-medal rank-medal-scored" aria-label="市场参考，市场概率 '+rank.probability.toFixed(2)+'%"><span class="rank-medal-title">参考</span><span class="rank-medal-value"><b>'+rank.probability.toFixed(1)+'%</b></span></span>';
 }
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
@@ -1556,30 +1536,12 @@ async function refreshResults(){
   try{await loadBoard()}catch{}
 }
 setInterval(()=>{if(!document.hidden)refreshResults()},300000);
-async function requestGithubScan(){
-  if(!["chenyang1995.github.io"].includes(location.hostname))return false;
-  const send=(name,inputs)=>fetch("https://api.github.com/repos/chenyang1995/matchpredict/actions/workflows/"+name+"/dispatches",{
-    method:"POST",
-    headers:{Accept:"application/vnd.github+json","Content-Type":"application/json"},
-    body:JSON.stringify(inputs?{ref:"main",inputs}:{ref:"main"})
-  }).then(res=>res.status===204).catch(()=>false);
-  const started=await Promise.all([send("scan.yml",{refresh_lottery:true,settle_only:false}),send("beidan.yml")]);
-  return started.every(Boolean);
-}
 document.getElementById("manualRefreshBtn").addEventListener("click",async()=>{
   const button=document.getElementById("manualRefreshBtn");
   button.disabled=true;
   button.textContent="更新中";
   const before=board.snapshot_id;
   try{
-    const triggered=await requestGithubScan();
-    if(triggered){
-      for(let i=0;i<8;i++){
-        await new Promise(resolve=>setTimeout(resolve,4000));
-        try{await loadBoard(true)}catch{}
-        if(board.snapshot_id&&board.snapshot_id!==before)break;
-      }
-    }
     const [jc,north]=await Promise.allSettled([loadBoard(true),window.BeidanUI?.activate(true)]);
     if(jc.status!=="fulfilled")throw new Error("竞彩数据读取失败");
     lastResultRead=Date.now();
@@ -1590,7 +1552,7 @@ document.getElementById("manualRefreshBtn").addEventListener("click",async()=>{
     }
     renderRefresh(board.beijing_now);
     const changed=board.snapshot_id!==before||jc.value.marketChanged||jc.value.scheduleChanged;
-    showToast(changed?"已更新":triggered?"已触发更新，数据稍后到达":"已重新读取");
+    showToast(!northOk||!marketOk?"部分资料未更新，保留上次有效数据":changed?"已更新":"已重新读取竞彩，源端暂无新数据");
   }catch{showToast("刷新未完成，保留上次有效数据")}
   finally{button.disabled=false;button.textContent="手动刷新"}
 });
@@ -1736,7 +1698,7 @@ function goalSplit(low) {
 }
 
 function scoreModelLabel(source){
-  return source==="pacecal-dc-conditional-shadow-v1"?"PaceCal-DC（独立比分/进球）":source==="market-eight-outcome"?"体彩八项进球赔率":source==="legacy-direction-conditioned-dc"?"旧方向约束 DC":"来源待核";
+  return source==="pacecal-dc-conditional-shadow-v1"?"PaceCal-DC（独立比分/进球研究）":source==="market-eight-outcome"?"体彩八项进球赔率":source==="legacy-direction-conditioned-dc"?"旧方向约束 DC":"来源待核";
 }
 function listedGoalDetail(row) {
   const market = (board.goal_fixtures || []).find(item => issueKey(item) === issueKey(row));

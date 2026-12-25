@@ -107,8 +107,7 @@ function rowTip(row){
  const score=pred?.markets?.score?.ranked?.[0];
  if(score)bits.push("比分 "+score);
  if(!bits.length)return "展开玩法";
- const mark=recommendMark(row);
- return (mark?mark+" ":"")+bits.join(" · ");
+ return bits.join(" · ");
 }
 function quoteSp(row,market,key){
  const current=predFor(row)?.markets?.[market];
@@ -173,7 +172,7 @@ function fixture(row) {
  const rowOdds=live&&(marketView==="mixed"||marketView==="handicap")?marketBlock(row,"handicap",live):"";
  const blocks=live?markets.filter(market=>!(rowOdds&&market==="handicap")).map(market=>marketBlock(row,market,live)).join(""):"";
  const pickedText=rowTip(row);
- return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}<span class="bd-picked">${esc(pickedText)}</span>${rowOdds}</summary><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p>${blocks}</details>`;
+ return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-current-status"><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}</span><span class="bd-picked">${esc(pickedText)}</span>${rowOdds}</summary><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p>${blocks}</details>`;
 }
 function closedFixture(row){
  const shownScore=fixtureScore(row);
@@ -411,7 +410,7 @@ function renderSlip(){
  bdSize=legs.length;
  const ready=legs.length>=1&&legs.length<=cap;
  const product=legs.reduce((n,leg)=>n*(leg.picks[0]?.sp||0),1);
- box.innerHTML=`<div class="bd-slip-legs">${legs.length?legs.map(leg=>`<p>${String(leg.no).padStart(3,"0")} ${esc(leg.home)} vs ${esc(leg.away)} · ${esc(label[leg.market]||leg.market)} · ${esc(leg.picks.map(p=>p.label+(p.sp?" "+p.sp.toFixed(2):"")).join(" / "))}</p>`).join(""):"<p>点选项即可。选几场就是几关，最多 14 关。</p>"}</div>${legs.length?`<p class="bd-muted">已选 ${legs.length} · ${legs.length}关${legs.length>cap?" · 超过本单上限 "+cap+" 关":""}${ready&&product>1?" · 参考SP乘积 "+product.toFixed(2):""}</p>`:""}<button type="button" id="bdSlipSave" ${ready?"":"disabled"}>确定组合</button> <button type="button" id="bdSlipPaper" ${ready?"":"disabled"}>记入模拟</button> <button type="button" id="bdSlipClear">清空</button><div id="bdSlipSaved"></div>`;
+ box.innerHTML=`<div class="bd-slip-legs">${legs.length?legs.map(leg=>`<p>${String(leg.no).padStart(3,"0")} ${esc(leg.home)} vs ${esc(leg.away)} · ${esc(label[leg.market]||leg.market)} · ${esc(leg.picks.map(p=>p.label+(p.sp?" "+p.sp.toFixed(2):"")).join(" / "))}</p>`).join(""):"<p>纸面模拟：选几场就是几关。比分暂按已知规则最多3关，进球数等最多6关。</p>"}</div>${legs.length?`<p class="bd-muted">已选 ${legs.length} · ${legs.length}关${legs.length>cap?" · 超过本单上限 "+cap+" 关":""}${ready&&product>1?" · 参考SP乘积 "+product.toFixed(2):""}</p>`:""}<button type="button" id="bdSlipSave" ${ready?"":"disabled"}>确定组合</button> <button type="button" id="bdSlipPaper" ${ready?"":"disabled"}>记入模拟</button> <button type="button" id="bdSlipClear">清空</button><div id="bdSlipSaved"></div>`;
  try{
   const saved=JSON.parse(sessionStorage.getItem("bd-paper-slips-v1")||"[]");
   if(Array.isArray(saved)&&saved.length)$("bdSlipSaved").innerHTML=saved.slice(-5).reverse().map(item=>`<p>${esc(item.text)}</p>`).join("");

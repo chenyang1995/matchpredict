@@ -118,3 +118,8 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 #jcSimulationPanel[hidden],#bdPaper[hidden]{display:none!important}
 .sim-market-tabs{display:flex;gap:6px;margin:0 0 12px}.sim-market-tabs button{flex:1}
 @media(max-width:740px){.bd-page{padding-bottom:120px}.bd-scroll-list{max-height:min(40vh,var(--bd-row-cap,300px))}.bd-review-head{gap:5px}.bd-review-picks{gap:4px}.bd-paper .bd-topline{display:flex;align-items:center;justify-content:space-between}}
+
+/* Keep current sale status and badge in one grid cell, wrapping without overlap. */
+.bd-fixture>summary.bd-matchhead .bd-current-status{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px;min-width:0;max-width:100%;grid-column:3;grid-row:1}
+.bd-current-status>.bd-state,.bd-current-status>.bd-mark{flex:0 0 auto;min-width:0;position:static}
+@media(max-width:740px){.bd-fixture>summary.bd-matchhead .bd-current-status{grid-column:2/-1;grid-row:2;justify-content:flex-end;gap:4px 8px}}

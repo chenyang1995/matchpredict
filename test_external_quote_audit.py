@@ -4,7 +4,7 @@ import unittest
 from copy import deepcopy
 from research_epoch import START,META
 from sale_fresh import forecast_ready
-from external_quote_audit import evaluate,ready,SCHEMA
+from external_quote_audit import evaluate,ready,SCHEMA,verified_external_books
 
 
 def evidence(row,f,now):
@@ -26,6 +26,15 @@ class TestQuotes(unittest.TestCase):
         self.f={'fixture':{'id':1,'status':{'short':'NS'}},'teams':{'home':{'id':2},'away':{'id':3}}}
         self.doc=evidence(self.row,self.f,self.now)
     def audit(self,x=None):return evaluate(self.row,self.f,[x or self.doc],self.now)
+    def test_external_direction_inputs_survive_official_price_change(self):
+        books=verified_external_books(self.row,self.f,[self.doc],self.now)
+        self.assertIsNotNone(books)
+        changed=deepcopy(self.row);changed["odds"]["home"]=8.0
+        self.assertEqual(books,verified_external_books(changed,self.f,[self.doc],self.now))
+        self.assertFalse(ready(evaluate(changed,self.f,[self.doc],self.now)[0],self.now))
+        duplicate=deepcopy(self.doc);duplicate["external_quotes"][1]["independent_operator_id"]=duplicate["external_quotes"][0]["independent_operator_id"]
+        self.assertIsNone(verified_external_books(self.row,self.f,[duplicate],self.now))
+
     def test_comparable_aggregate_only_and_expires(self):
         a,b=self.audit();self.assertTrue(ready(a,self.now));self.assertEqual(a['source_count'],2)
         self.assertEqual(a['max_absolute_difference_pp'],0);self.assertEqual(a['max_age_seconds'],0)

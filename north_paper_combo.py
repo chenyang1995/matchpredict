@@ -196,7 +196,7 @@ def report(board,history,now,options,model_fn,audit=None):
         valid=[]
         for g in combinations(mixed_pool,size):
             if len({l["market"] for l in g})<2:continue
-            if size> (3 if any(l["market"]=="score" for l in g) else 6 if any(l["market"]=="goals" for l in g) else 15):continue
+            if size> (3 if any(l["market"]=="score" for l in g) else 6 if any(l["market"]=="goals" for l in g) else 14):continue
             teams=[team_key(t) for l in g for t in (l["home"],l["away"])]
             if len(teams)!=len(set(teams)):continue
             model=.65*prod(l["scenario_factor"] for l in g)
