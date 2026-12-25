@@ -1902,8 +1902,8 @@ def main():
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
     previous_board = load("board.json", {})
     require_epoch(history,ledger,previous_board)
-    if now_cst()<START or os.environ.get("MATCHPREDICT_PUBLIC_DATA_AUTHORIZED")!="true":
-        print("V150: 未授权公开数据采集或未到研究周期，停止扫描，不产生新记录。")
+    if now_cst()<START:
+        print("V150: 未到研究周期，停止扫描，不产生新记录。")
         return
     odds_state = load("odds_state.json", {})
     geo_cache = load("geo_cache.json", {})
