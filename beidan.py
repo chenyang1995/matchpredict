@@ -44,11 +44,12 @@ def write(path,value):
 
 def fetch(url):
     sep="&" if "?" in url else "?"
-    req=urllib.request.Request(url+sep+"dt="+str(int(time.time()*1000)),headers={"User-Agent":"Mozilla/5.0","Referer":PAGE,"Cache-Control":"no-cache"})
-    with urllib.request.urlopen(req,timeout=25) as r:
+    # One short try. A slow official page must not hold up the faster fixture lists.
+    req=urllib.request.Request(url+sep+"dt="+str(int(time.time()*1000)),headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36","Referer":PAGE,"Cache-Control":"no-cache","Accept":"application/xml,text/xml,text/plain,*/*"})
+    with urllib.request.urlopen(req,timeout=8) as r:
         body=r.read(8*1024*1024+1)
-        if len(body)>8*1024*1024:raise ValueError("oversize source")
-        return body
+    if len(body)>8*1024*1024:raise ValueError("oversize source")
+    return body
 
 def xml_url(issue,game):return f"{SITE}/data/{game}ParlayGetGame_{issue}.xml"
 def number(v):
@@ -268,6 +269,38 @@ class NorthAPI:
     def save(self):
         if self.calls:write(DATA/"api_cache.json",self.cache)
 
+def research_lineup_key(blocks):
+    teams={}
+    for block in blocks or []:
+        tid=(block.get("team") or {}).get("id")
+        players=sorted(str((p.get("player") or {}).get("id")) for p in block.get("startXI") or [] if (p.get("player") or {}).get("id"))
+        if tid is not None and len(players)==11:teams[str(tid)]=players
+    if len(teams)!=2:return None
+    import hashlib,json
+    return hashlib.sha256(json.dumps(teams,sort_keys=True).encode()).hexdigest()[:24]
+
+def revise_prediction(pred,row,rates,now):
+    """Rescore a pre-lineup lock after the published XI. The original lock stays for settlement."""
+    if not pred or not rates or not row.get("research_lineup_revision"):return None
+    if pred.get("research_lineup_revision")==row.get("research_lineup_revision"):return None
+    model=model_distributions(*rates,row["line"])
+    markets={}
+    for k,old in (pred.get("markets") or {}).items():
+        opts=OPTIONS.get(k)
+        sp=old.get("ref_sp") or {}
+        market=devig(sp,opts) if opts else None
+        modeled=model.get(k)
+        if not opts or not market:continue
+        p={s:.2*modeled[s]+.8*market[s] for s in opts} if modeled else market
+        ranked=sorted(opts,key=lambda s:-p[s])
+        pair=None
+        if k=="goals":
+            span=max(range(len(opts)-1),key=lambda i:p[opts[i]]+p[opts[i+1]])
+            pair=sorted(opts[span:span+2],key=lambda x:-p[x])
+        markets[k]={**old,"p":{s:round(v*100,2) for s,v in p.items()},"ranked":ranked,"pair":pair,"kind":"dc20_market80" if modeled else old.get("kind")}
+    if not markets:return None
+    return {**pred,"markets":markets,"rates":list(rates),"research_lineup_revision":row.get("research_lineup_revision"),"rescored_after_lineup":True,"rescored_at":stamp(now)}
+
 def capture(row,fixtures,now,rates=None,observed_round=None):
     observed_round=observed_round or dt(stamp(now))
     if now<dt(EPOCH_START) or row.get("status")!="selling" or not dt(row["cutoff"]) or dt(row["cutoff"])<=now:return None
@@ -424,34 +457,208 @@ def update(sources,issues,now,history=None,api_key=None,clock=None):
     board["paper_filter"]=north_research_report(board,history,now,OPTIONS,model_distributions,audit=research_audit)
     return board,history,paper
 
+PUBLIC_PAGES={200:"https://trade.500.com/bjdc/",230:"https://trade.500.com/bjdc/project_fq_jq.php",250:"https://trade.500.com/bjdc/project_fq_bf.php",210:"https://trade.500.com/bjdc/project_fq_ds.php",240:"https://trade.500.com/bjdc/project_fq_bq.php"}
+PUBLIC_LABELS={
+    "handicap":{"胜":"3","平":"1","负":"0"},
+    "goals":{**{str(i):str(i) for i in range(7)},"7+":"7+"},
+    "score":{**{s:s for s in SCORES},"胜其他":"胜其它","平其他":"平其它","负其他":"负其它"},
+    "odd_even":{"上+单":"上单","上+双":"上双","下+单":"下单","下+双":"下双","上单":"上单","上双":"上双","下单":"下单","下双":"下双"},
+    "half_full":{"胜-胜":"3-3","胜-平":"3-1","胜-负":"3-0","平-胜":"1-3","平-平":"1-1","平-负":"1-0","负-胜":"0-3","负-平":"0-1","负-负":"0-0"},
+}
+
+def fetch_public(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36","Referer":"https://trade.500.com/bjdc/","Cache-Control":"no-cache"})
+    with urllib.request.urlopen(req,timeout=15) as r:
+        raw=r.read(8*1024*1024+1)
+    if len(raw)>8*1024*1024:raise ValueError("oversize source")
+    return raw.decode("gb18030","replace")
+
+def public_issue(html):
+    found=re.search(r'<option[^>]*value="(\d{5})"[^>]*selected',html) or re.search(r"第\s*(\d{5})\s*期",html)
+    return found.group(1) if found else None
+
+def parse_public_market(html,game,now):
+    market=MARKETS[game]
+    labels=PUBLIC_LABELS[market]
+    issue=public_issue(html)
+    if not issue:raise ValueError("public issue missing")
+    out={}
+    for block in re.split(r"value=\"\{index:'",html)[1:]:
+        head=re.match(r"(\d+)',leagueName:'([^']*)',homeTeam:'([^']*)',guestTeam:'([^']*)'",block)
+        if not head:continue
+        end=re.search(r"endTime:'([^']*)'",block)
+        day=re.search(r"scheduleDate:'([^']*)'",block)
+        line_m=re.search(r"rangqiuNum:'?(-?\d+)'?",block)
+        cutoff=dt((end.group(1) if end else "").replace(" ","T")+":00+08:00") if end and re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}",end.group(1) or "") else None
+        if not cutoff or not day or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",day.group(1) or ""):continue
+        home,away=head.group(3).strip(),head.group(4).strip()
+        if not home or not away:continue
+        no=int(head.group(1))
+        kick=re.search(r'title="比赛时间：(\d{2}:\d{2})"',block)
+        kickoff=f"{day.group(1)}T{kick.group(1)}:00+08:00" if kick else stamp(cutoff)
+        sp={}
+        for label,raw in re.findall(r'<input[^>]*class="chbox"[^>]*value="([^"]+)"[\s\S]*?<span class="sp_value[^"]*">([^<]*)</span>',block):
+            key=labels.get(label)
+            value=number(re.sub(r"\s+","",raw))
+            if key and value is not None and value>1:sp[key]=value
+        disabled="disabled:'yes'" in block[:240]
+        status="scheduled" if disabled and cutoff>now else "selling" if cutoff>now and sp else "pending" if cutoff<=now else "scheduled"
+        uid=f"{issue}-{no:04d}"
+        out[uid]={"id":uid,"issue":issue,"no":no,"date":day.group(1),"cutoff":stamp(cutoff),"kickoff":kickoff,
+                  "league":head.group(2).strip(),"home":home,"away":away,"line":int(line_m.group(1)) if line_m else 0,
+                  "status":status,"score":None,"half":None,"source_kind":"public",
+                  "market":{"status":"selling" if status=="selling" and sp else status,"ref_sp":{k:float(v) for k,v in sp.items()} if status=="selling" else {},
+                            "display_ref_sp":{k:str(v) for k,v in sp.items()} if status=="selling" else {},
+                            "source":PUBLIC_PAGES[game],"fixture_id":uid,"issue":issue,"market":market,
+                            "official_confirmation":False,"confirmed_at":None,"observed_at":stamp(now),
+                            "preclose_sp":{k:str(v) for k,v in sp.items()} if status=="selling" and set(sp)==set(OPTIONS[market]) else {}}}
+    if not out:raise ValueError("public market empty")
+    return issue,out
+
+def attach_public_scores(fixtures):
+    public=read(DATA/"public_schedule.json",{})
+    scores={(r.get("issue"),r.get("no")):r for r in public.get("rows") or [] if isinstance(r,dict)}
+    for row in fixtures.values():
+        hit=scores.get((row["issue"],row["no"])) or {}
+        if hit.get("kickoff"):row["kickoff"]=hit["kickoff"]
+        score=hit.get("score")
+        if isinstance(score,str) and re.fullmatch(r"\d{1,2}:\d{1,2}",score) and dt(row["cutoff"]) and dt(row["cutoff"])<=datetime.now(CST):
+            row["score"]=score
+
+def update_public(pages,now,history=None,api_key=None):
+    now=dt(stamp(now))
+    history=history or {"schema":1,"start":now.date().isoformat(),"fixtures":{},"predictions":{},"simulations":{},"research_epoch":EPOCH,"epoch_started_at":EPOCH_START}
+    if not active_epoch(history):raise ValueError("active North research epoch required; keep legacy archive separate")
+    parsed={}
+    errors=[]
+    issue=None
+    for game,html in pages.items():
+        try:
+            got,rows=parse_public_market(html,game,now)
+            issue=issue or got
+            if got!=issue:raise ValueError("public issue mismatch")
+            parsed[game]=rows
+        except ValueError as exc:
+            errors.append(MARKETS.get(game,str(game))+" "+str(exc))
+    if 200 not in parsed:raise ValueError("public handicap market missing")
+    merged={}
+    for uid,base in parsed[200].items():
+        row={k:v for k,v in base.items() if k!="market"}
+        row["markets"]={"handicap":base["market"]}
+        for game,rows in parsed.items():
+            if game==200 or uid not in rows:continue
+            other=rows[uid]
+            if any(other[k]!=row[k] for k in ("issue","no","home","away","date")):
+                errors.append(f"{row['no']} 玩法场次不一致")
+                continue
+            row["markets"][MARKETS[game]]=other["market"]
+            if other.get("line") and not row.get("line"):row["line"]=other["line"]
+        old=history["fixtures"].get(uid,{})
+        if old.get("score") and not row.get("score"):row["score"]=old["score"]
+        if old.get("half"):row["half"]=old["half"]
+        for market,prev in (old.get("markets") or {}).items():
+            if prev.get("official_confirmation") is True and prev.get("status") in ("settled","void"):
+                row["markets"][market]=prev
+        merged[uid]=row
+    history["fixtures"].update(merged)
+    attach_public_scores(history["fixtures"])
+    helper=NorthAPI(api_key,history,now) if api_key else None
+    revisions=history.setdefault("prediction_revisions",{})
+    for row in history["fixtures"].values():
+        if row.get("source_kind")!="public" or row["issue"]!=issue:continue
+        selling=row["status"]=="selling" and dt(row["cutoff"])>now
+        rates=helper.rates(row) if helper and selling else None
+        previous=history["predictions"].get(row["id"])
+        if previous:
+            revised=revise_prediction(revisions.get(row["id"]) or previous,row,rates,now) if selling else None
+            if revised:revisions[row["id"]]=revised
+            continue
+        if selling and any(m.get("observed_at")==stamp(now) for m in row.get("markets",{}).values()):
+            pred=capture(row,history["fixtures"],now,rates,now)
+            if pred:history["predictions"][row["id"]]=pred
+    for row in history["fixtures"].values():
+        if row["status"] in ("selling","scheduled") and dt(row["cutoff"])<=now:row["status"]="pending"
+    if helper:helper.save()
+    paper=ledger(history,now,now)
+    current=[r for r in history["fixtures"].values() if r["issue"]==issue]
+    board={"research_epoch":EPOCH,"epoch_started_at":EPOCH_START,"schema":1,"type":"beidan","source":PUBLIC_PAGES[200],"updated_at":stamp(now),"issues":[issue],
+           "current_issue":issue,"current_count":len(current),"on_sale":sum(r["status"]=="selling" and dt(r["cutoff"])>now for r in history["fixtures"].values()),
+           "settled":sum(r["status"]=="settled" for r in current),"pending":sum(r["status"]=="pending" for r in current),
+           "all_count":len(history["fixtures"]),"all_settled":sum(r["status"]=="settled" for r in history["fixtures"].values()),
+           "void":sum(r["status"]=="void" for r in current),"all_void":sum(r["status"]=="void" for r in history["fixtures"].values()),
+           "has_errors":bool(errors),"errors":errors,"model_version":MODEL_VERSION,"prediction_count":len(history["predictions"]),"api_calls":helper.calls if helper else 0}
+    from north_paper_combo import report as north_research_report
+    board["paper_filter"]=north_research_report(board,history,now,OPTIONS,model_distributions,audit={})
+    return board,history,paper
+
+def adopt_public_locks(history):
+    official={(row.get("issue"),row.get("no")):uid for uid,row in history.get("fixtures",{}).items() if row.get("source_kind")!="public"}
+    for uid,row in list(history.get("fixtures",{}).items()):
+        if row.get("source_kind")!="public":continue
+        target=official.get((row.get("issue"),row.get("no")))
+        if not target:continue
+        pred=history.get("predictions",{}).pop(uid,None)
+        if pred and target not in history["predictions"]:
+            history["predictions"][target]={**pred,"id":target}
+        history["fixtures"].pop(uid,None)
+
+def save_north(board,history,paper,now):
+    snapshot=stamp(now)
+    for doc in (board,history,paper):
+        doc["snapshot_id"]=snapshot
+        doc["research_epoch"]=EPOCH
+        doc["epoch_started_at"]=EPOCH_START
+    write(DATA/"history.json",history);write(DATA/"ledger.json",paper);write(DATA/"board.json",board)
+
+
 def main():
     now=datetime.now(CST)
     old=read(DATA/"history.json",None)
+    official=False
     try:
         txt=fetch(INDEX).decode("utf-8-sig").strip()
         issues=list(dict.fromkeys(x.strip() for x in txt.split(",") if re.fullmatch(r"\d{5}",x.strip())))[:2]
         if not issues:raise ValueError("no official issue number")
+        official=True
+    except Exception as exc:
+        print("Beidan index unavailable:",type(exc).__name__)
+        issues=[]
+    if official:
+        older=sorted({r["issue"] for r in (old or {}).get("fixtures",{}).values() if r.get("status")=="pending" and r["issue"] not in issues},reverse=True)[:2]
+        issues+=older
+        sources={i:{} for i in issues}
+        def get(pair):
+            issue,game=pair
+            try:return issue,game,fetch(xml_url(issue,game))
+            except Exception:return issue,game,None
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for issue,g,b in pool.map(get,[(i,g) for i in issues for g in MARKETS]):
+                if b:sources[issue][g]=b
+        if any(200 in sources[i] for i in issues):
+            board,h,l=update(sources,issues,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"),clock=lambda:datetime.now(CST))
+            adopt_public_locks(h)
+            missing=[f"{i}/{g}" for i in issues for g in MARKETS if g not in sources[i]]
+            if missing:
+                board["has_errors"]=True;board["errors"]+=["部分玩法来源未返回："+",".join(missing)]
+            save_north(board,h,l,datetime.now(CST))
+            print("Beidan",board)
+            return
+        print("Beidan official markets unavailable")
+    pages={}
+    def get_public(game):
+        try:return game,fetch_public(PUBLIC_PAGES[game])
+        except Exception:return game,None
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for game,html in pool.map(get_public,MARKETS):
+            if html:pages[game]=html
+    try:
+        board,h,l=update_public(pages,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"))
     except Exception as exc:
         oldboard=read(DATA/"board.json",{})
-        oldboard.update(has_errors=True,errors=["官方期号更新失败"],checked_at=stamp(now))
+        oldboard.update(has_errors=True,errors=["公开北单盘口暂未返回，保留上一份场次"],checked_at=stamp(now))
         if oldboard.get("schema"):write(DATA/"board.json",oldboard)
-        print("Beidan index unavailable:",type(exc).__name__);return
-    # Recheck older still-unsettled issues if they have fallen out of the current/previous list.
-    older=sorted({r["issue"] for r in (old or {}).get("fixtures",{}).values() if r.get("status")=="pending" and r["issue"] not in issues},reverse=True)[:2]
-    issues+=older
-    sources={i:{} for i in issues}
-    def get(pair):
-        issue,game=pair
-        try:return issue,game,fetch(xml_url(issue,game))
-        except Exception:return issue,game,None
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for issue,g,b in pool.map(get,[(i,g) for i in issues for g in MARKETS]):
-            if b:sources[issue][g]=b
-    board,h,l=update(sources,issues,datetime.now(CST),old,os.environ.get("API_FOOTBALL_KEY"),clock=lambda:datetime.now(CST))
-    missing=[f"{i}/{g}" for i in issues for g in MARKETS if g not in sources[i]]
-    if missing:
-        board["has_errors"]=True;board["errors"]+=["部分玩法来源未返回："+",".join(missing)]
-    write(DATA/"history.json",h);write(DATA/"ledger.json",l);write(DATA/"board.json",board)
-    print("Beidan",board)
+        print("Beidan public markets unavailable:",type(exc).__name__);return
+    save_north(board,h,l,datetime.now(CST))
+    print("Beidan", {k:board[k] for k in ("current_issue","current_count","on_sale","prediction_count","has_errors","errors")})
 
 if __name__=="__main__":main()

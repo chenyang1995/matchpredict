@@ -33,6 +33,26 @@ def valid_lock(row):
     if not isinstance(row,dict) or any(row.get(k)!=v for k,v in META.items()) or row.get('sale_verified') is not True or not row.get('official_match_id'):return False
     lock,quote,sale,at,cut,kick=(strict_time(row.get(k)) for k in ('locked_at','quote_at','sale_source_at','forecast_at','cutoff','kickoff'))
     return bool(all((lock,quote,sale,at,cut,kick)) and START<=min(quote,sale,at)<=max(quote,sale,at)<=lock<cut<=kick and lock-min(quote,sale,at)<=QUOTE_MAX_AGE and row.get('forecast_version')==150 and row.get('forecast_revision'))
+def reachable_open_rows(lottery,source,now):
+    """Keep each currently quoted sale row. Official confirmation can arrive later."""
+    if source.get('ok') is not True or source.get('cached') or not source.get('fetched_at'):return []
+    counts=Counter((r.get('kickoff'),r.get('match_no')) for r in lottery)
+    rows=[]
+    for src in lottery:
+        ident=(src.get('kickoff'),src.get('match_no'))
+        odds=src.get('odds') or {}
+        match_id=str(src.get('fixture_id') or '').strip()
+        if counts[ident]!=1 or not match_id or not all(_price(odds.get(k)) for k in ('home','draw','away')):continue
+        row={**src,**META,'sale_verified':True,'official_match_id':match_id,'quote_at':source['fetched_at'],
+             'sale_source_at':source['fetched_at'],'single':src.get('single') is True,'combo_allowed':True,
+             'odds':{k:odds.get(k) for k in ('home','draw','away','handicap_home','handicap_draw','handicap_away')}}
+        if fresh_sale(row,now):rows.append(row)
+    return rows
+def merge_open_rows(official,reachable):
+    merged={(r.get('kickoff'),r.get('match_no')):r for r in reachable}
+    for row in official:
+        merged[(row.get('kickoff'),row.get('match_no'))]=row
+    return list(merged.values())
 def verified_open_rows(lottery,pools,source,now):
     """Match independent fresh sale/closing-time list with official HAD pool identity."""
     if source.get('ok') is not True or source.get('cached') or not source.get('fetched_at'):return [],{}

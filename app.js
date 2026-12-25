@@ -1459,8 +1459,7 @@ function acceptEpochData(data,history){
   renderResults();renderBoard();renderMatchSearch();renderRate();renderRefresh(data.beijing_now);
   return true;
 }
-// Read the currently published data files, not a browser cache. Github Pages
-// cannot dispatch the protected upstream ingestion workflow from a public page.
+// Read the currently published data files, not a browser cache.
 let boardReadPromise=null;
 async function readBoardBundle(){
   const names=["board.json","history.json","ledger.json","market_reference.json","public_schedule.json","legacy_results.json"];
@@ -1500,12 +1499,30 @@ async function refreshResults(){
   try{await loadBoard()}catch{}
 }
 setInterval(()=>{if(!document.hidden)refreshResults()},300000);
+async function requestGithubScan(){
+  if(!["chenyang1995.github.io"].includes(location.hostname))return false;
+  const send=(name,inputs)=>fetch("https://api.github.com/repos/chenyang1995/matchpredict/actions/workflows/"+name+"/dispatches",{
+    method:"POST",
+    headers:{Accept:"application/vnd.github+json","Content-Type":"application/json"},
+    body:JSON.stringify(inputs?{ref:"main",inputs}:{ref:"main"})
+  }).then(res=>res.status===204).catch(()=>false);
+  const started=await Promise.all([send("scan.yml",{refresh_lottery:true,settle_only:false}),send("beidan.yml")]);
+  return started.every(Boolean);
+}
 document.getElementById("manualRefreshBtn").addEventListener("click",async()=>{
   const button=document.getElementById("manualRefreshBtn");
   button.disabled=true;
   button.textContent="更新中";
   const before=board.snapshot_id;
   try{
+    const triggered=await requestGithubScan();
+    if(triggered){
+      for(let i=0;i<8;i++){
+        await new Promise(resolve=>setTimeout(resolve,4000));
+        try{await loadBoard(true)}catch{}
+        if(board.snapshot_id&&board.snapshot_id!==before)break;
+      }
+    }
     const [jc,north]=await Promise.allSettled([loadBoard(true),window.BeidanUI?.activate(true)]);
     if(jc.status!=="fulfilled")throw new Error("竞彩数据读取失败");
     lastResultRead=Date.now();
@@ -1516,8 +1533,7 @@ document.getElementById("manualRefreshBtn").addEventListener("click",async()=>{
     }
     renderRefresh(board.beijing_now);
     const changed=board.snapshot_id!==before||jc.value.marketChanged||jc.value.scheduleChanged;
-    const message=changed?"已读取竞彩新发布数据":"已重新读取竞彩，源端暂无新数据";
-    showToast(message+" · "+(jc.value.scheduleOk?"赛程已读取":"赛程暂未同步")+" · "+(marketOk?"报价对照已读取":"报价对照暂未同步")+" · "+(northOk?"北单已读取":"北单暂未同步")+"（未触发源端采集）");
+    showToast(changed?"已更新":triggered?"已触发更新，数据稍后到达":"已重新读取");
   }catch{showToast("刷新未完成，保留上次有效数据")}
   finally{button.disabled=false;button.textContent="手动刷新"}
 });

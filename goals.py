@@ -105,6 +105,166 @@ def fetch_pools(request, *, use_system_certs=False, schedule_out=None):
     return pools
 
 
+REACHABLE_PAGES = (
+    ("had", "https://trade.500.com/jczq/"),
+    ("ttg", "https://trade.500.com/jczq/?playid=270&g=2"),
+    ("crs", "https://trade.500.com/jczq/?playid=271&g=2"),
+)
+CRS_FIELDS = {f"{home}:{away}": f"s{home:02d}s{away:02d}" for home, away in
+              [(h, a) for h in range(6) for a in range(6) if h == a <= 3 or (h != a and min(h, a) <= 2)]}
+CRS_FIELDS.update({"胜其他": "s1sh", "平其他": "s1sd", "负其他": "s1sa"})
+
+
+def _reachable_html(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://trade.500.com/"})
+    with urllib.request.urlopen(req, timeout=12) as response:
+        body = response.read(4 * 1024 * 1024 + 1)
+    if len(body) > 4 * 1024 * 1024:
+        raise ValueError("oversize source")
+    return body.decode("gbk", "replace")
+
+
+def _flag(subactive, name):
+    found = re_search_flag(subactive, name)
+    return found == "1"
+
+
+def re_search_flag(subactive, name):
+    import re
+    found = re.search(rf"(?:^|,){name}:([01])", subactive or "")
+    return found.group(1) if found else ""
+
+
+def parse_reachable_page(html, code):
+    import re
+    rows = []
+    chunks = re.split(r'(?=<tr class="bet-tb-tr")', html or "")
+    for chunk in chunks:
+        if 'class="bet-tb-tr"' not in chunk:
+            continue
+        ident = re.search(r'data-id="(\d+)"', chunk)
+        date = re.search(r'data-matchdate="([^"]+)"', chunk)
+        clock = re.search(r'data-matchtime="([^"]+)"', chunk)
+        if not ident or not date or not clock:
+            continue
+        subactive_match = re.search(r'data-subactive="([^"]*)"', chunk)
+        handicap_match = re.search(r'data-rangqiu="([^"]*)"', chunk)
+        subactive = subactive_match.group(1) if subactive_match else ""
+        number = re.search(r'data-matchnum="([^"]+)"', chunk)
+        home = re.search(r'data-homesxname="([^"]+)"', chunk)
+        away = re.search(r'data-awaysxname="([^"]+)"', chunk)
+        league = re.search(r'data-simpleleague="([^"]*)"', chunk)
+        cutoff = re.search(r'data-buyendtime="([^"]+)"', chunk)
+        row = {
+            "match_id": ident.group(1),
+            "kickoff": f"{date.group(1)} {clock.group(1)[:5]}",
+            "handicap": handicap_match.group(1) if handicap_match else "",
+            "match_no": number.group(1) if number else "",
+            "home": home.group(1) if home else "",
+            "away": away.group(1) if away else "",
+            "league": league.group(1) if league else "",
+            "cutoff": (cutoff.group(1)[:16] if cutoff else f"{date.group(1)} {clock.group(1)[:5]}"),
+        }
+        if code == "had":
+            had = { {"3": "h", "1": "d", "0": "a"}[value]: price(sp)
+                    for value, sp in re.findall(r'data-type="nspf"[^>]*data-value="([310])"[^>]*data-sp="([^"]+)"', chunk) }
+            hhad = { {"3": "h", "1": "d", "0": "a"}[value]: price(sp)
+                     for value, sp in re.findall(r'data-type="spf"[^>]*data-value="([310])"[^>]*data-sp="([^"]+)"', chunk) }
+            had = {k: v for k, v in had.items() if v}
+            hhad = {k: v for k, v in hhad.items() if v}
+            if len(had) == 3:
+                row["had"] = had
+                row["had_single"] = _flag(subactive, "nspfdg")
+                row["had_combo"] = _flag(subactive, "nspfgg")
+            if len(hhad) == 3:
+                row["hhad"] = {**hhad, "goalLine": row["handicap"]}
+                row["hhad_single"] = _flag(subactive, "spfdg")
+                row["hhad_combo"] = _flag(subactive, "spfgg")
+        elif code == "ttg":
+            ttg = {f"s{value}": price(sp) for value, sp in re.findall(r'data-type="jqs"[^>]*data-value="([0-7])"[^>]*data-sp="([^"]+)"', chunk)}
+            if len(ttg) == 8 and all(ttg.values()):
+                row["ttg"] = ttg
+                row["ttg_single"] = _flag(subactive, "jqdg")
+                row["ttg_combo"] = _flag(subactive, "jqgg")
+        elif code == "crs":
+            crs = {}
+            for label, sp in re.findall(r'data-type="bf"[^>]*data-value="([^"]+)"[^>]*data-sp="([^"]+)"', chunk):
+                field = CRS_FIELDS.get(label)
+                if field and price(sp):
+                    crs[field] = price(sp)
+            if crs:
+                row["crs"] = crs
+                row["crs_single"] = _flag(subactive, "bfdg")
+                row["crs_combo"] = _flag(subactive, "bfgg")
+        if any(key in row for key in ("had", "hhad", "ttg", "crs")):
+            rows.append(row)
+    return rows
+
+
+def _sale_index(lottery):
+    by_id, by_key = {}, {}
+    for row in lottery or []:
+        if row.get("fixture_id"):
+            by_id[str(row["fixture_id"])] = row
+        by_key[(row.get("match_no"), str(row.get("kickoff") or "")[:16])] = row
+    return by_id, by_key
+
+
+def pools_from_sale_rows(lottery, source_at):
+    pools = {"had": [], "hhad": []}
+    for row in lottery or []:
+        odds = row.get("odds") or {}
+        if not all(price(odds.get(name)) for name in ("home", "draw", "away")):
+            continue
+        base = dict(match_no=row.get("match_no"), kickoff=row.get("kickoff"), home=row.get("home"), away=row.get("away"),
+                    league=row.get("league"), match_id=str(row.get("fixture_id") or ""), source_at=source_at,
+                    pool_selling=True, pool_single=row.get("single") is True, pool_combo=True)
+        pools["had"].append({**base, "had": {"h": odds["home"], "d": odds["draw"], "a": odds["away"]}})
+        if all(price(odds.get(name)) for name in ("handicap_home", "handicap_draw", "handicap_away")):
+            pools["hhad"].append({**base, "hhad": {"h": odds["handicap_home"], "d": odds["handicap_draw"], "a": odds["handicap_away"],
+                                                   "goalLine": row.get("handicap")}})
+    return {code: rows for code, rows in pools.items() if rows}
+
+
+def fetch_reachable_pools(request, lottery, source_at=None):
+    """Build sale pools from a reachable quote page when the official calculator is down."""
+    from datetime import datetime, timezone, timedelta
+    received = source_at or datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+    by_id, by_key = _sale_index(lottery)
+    merged = {}
+    for code, url in REACHABLE_PAGES:
+        try:
+            html = _reachable_html(url)
+        except (OSError, ValueError):
+            continue
+        for item in parse_reachable_page(html, code):
+            merged.setdefault(item["match_id"], {}).update(item)
+    pools = {}
+    for item in merged.values():
+        sale = by_id.get(item["match_id"]) or by_key.get((item.get("match_no"), item["kickoff"][:16]))
+        if not sale:
+            continue
+        base = dict(match_no=sale.get("match_no"), kickoff=sale.get("kickoff"), home=sale.get("home"), away=sale.get("away"),
+                    league=sale.get("league"), match_id=str(sale.get("fixture_id") or item["match_id"]), source_at=received,
+                    pool_selling=True)
+        if item.get("had"):
+            pools.setdefault("had", []).append({**base, "had": item["had"], "pool_single": item.get("had_single") is True,
+                                                "pool_combo": item.get("had_combo") is not False, "single": item.get("had_single") is True})
+        if item.get("hhad"):
+            pools.setdefault("hhad", []).append({**base, "hhad": item["hhad"], "pool_single": item.get("hhad_single") is True,
+                                                 "pool_combo": item.get("hhad_combo") is not False})
+        if item.get("ttg"):
+            pools.setdefault("ttg", []).append({**base, "ttg": item["ttg"], "pool_single": item.get("ttg_single") is True,
+                                                "pool_combo": item.get("ttg_combo") is not False})
+        if item.get("crs"):
+            pools.setdefault("crs", []).append({**base, "crs": item["crs"], "pool_single": item.get("crs_single") is True,
+                                                "pool_combo": item.get("crs_combo") is not False})
+    if not pools.get("had"):
+        pools.update(pools_from_sale_rows(lottery, received))
+    return pools
+
+
 def price(value):
     try:
         n=float(value)
@@ -150,6 +310,25 @@ EXTRA_OUTCOMES = {
     "hafu": [(half + full, a + "/" + b) for half, a in zip("hda", "胜平负")
              for full, b in zip("hda", "胜平负")],
 }
+
+
+def keep_estimates(items, forecasts, now):
+    """Keep goal and score estimates even when the direction lock is not ready.
+    Ranking flags stay on the estimate. A lock is attached only when it is still valid.
+    """
+    from sale_fresh import forecast_ready, lock_meta
+    kept = []
+    for item in items or []:
+        row = dict(item)
+        locked = (forecasts or {}).get((row.get("kickoff"), row.get("match_no"), row.get("home"), row.get("away")))
+        if locked and forecast_ready(locked, now):
+            meta = lock_meta(locked, now)
+            if meta:
+                row.update(meta)
+                if locked.get("odds"):
+                    row["odds"] = locked["odds"]
+        kept.append(row)
+    return kept
 
 
 def publish(board, pools):

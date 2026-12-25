@@ -8,6 +8,7 @@
 .bd-page .bd-topline{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
 .bd-page h3{margin:0;font:inherit;font-weight:700}
 .bd-muted,.bd-note{color:var(--muted);font-size:12px;line-height:1.5}
+#bdCounts:empty{display:none}
 .bd-overview #bdOverview{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
 .bd-overview #bdOverview>div{display:flex;flex-direction:column;align-items:center;background:color-mix(in srgb,var(--bg) 36%,var(--panel));border-radius:11px;padding:10px 3px}
 .bd-overview #bdOverview b{font-size:20px;color:var(--gold);font-weight:700}
@@ -16,8 +17,13 @@
 .bd-tabs button{flex:1;min-width:0;white-space:nowrap}
 .bd-list{border-radius:15px}
 .bd-listhead{display:flex;align-items:center;justify-content:space-between;margin:9px 0}
-.bd-fixture{border-bottom:1px solid var(--line);padding:11px 3px}
-.bd-fixture summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:57px minmax(0,1fr) auto;gap:9px;align-items:center}
+.bd-fixture{border-bottom:1px solid var(--line);padding:8px 3px}
+.bd-fixture summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) 42px;gap:8px;align-items:center}
+.bd-board{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);align-items:center;gap:6px;min-width:0}
+.bd-board strong{font-size:13px;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-board strong:first-child{text-align:right}
+.bd-board em{font-style:normal;text-align:center;color:var(--muted);font-size:13px;font-weight:700}
+.bd-board em.bd-score{color:var(--gold);font-size:16px}
 .bd-fixture summary::-webkit-details-marker{display:none}
 .bd-fixture summary:after{content:none!important}
 .bd-code{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted)}
@@ -27,6 +33,7 @@
 .bd-teams em{font-style:normal;color:var(--muted);font-size:11px;padding:0 3px}
 .bd-pick{font-size:12px;line-height:1.55;color:var(--muted);display:block;margin-top:3px}
 .bd-pick b{color:var(--gold);font-size:12px}
+.bd-sp{grid-column:1/-1;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;padding:1px 0 0 60px}
 .bd-state{font-size:11px;white-space:nowrap;color:var(--muted)}
 .bd-state[data-state="selling"]{color:var(--gold)}
 .bd-detail{padding:10px 0 3px 65px;font-size:12px;color:var(--muted);display:grid;gap:7px}
@@ -55,7 +62,7 @@
 .bd-source{color:var(--gold);font-size:13px}
 .bd-positive{color:#75d5aa!important}.bd-negative{color:#fa929d!important}
 .bd-note{margin:12px 0 0}
-@media(max-width:740px){.bd-page{width:calc(100% - 24px);margin:12px auto 90px}.bd-page .sheet{padding:12px}.bd-fixture summary{grid-template-columns:52px minmax(0,1fr) auto;gap:6px}.bd-detail{padding-left:58px}.bd-tabs button{padding-inline:5px}}
+@media(max-width:740px){.bd-page{width:calc(100% - 24px);margin:12px auto 90px}.bd-page .sheet{padding:12px}.bd-fixture summary{grid-template-columns:46px minmax(0,1fr) 40px;gap:6px}.bd-board{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:4px}.bd-board strong{font-size:12px}.bd-sp{padding-left:52px;font-size:11px}.bd-detail{padding-left:8px}.bd-tabs button{padding-inline:5px}}
 
 html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{display:none!important}
 .bd-search input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:11px;font:inherit;font-size:13px;padding:8px 12px;min-height:36px;outline:none}
@@ -75,7 +82,7 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 .bd-compare-row .bd-statgrid>div{min-width:0}
 
 .bd-nav-glyph{font-size:19px;font-weight:650;line-height:1;display:inline-grid;place-items:center;width:22px;height:22px;font-family:inherit}
-.bd-scroll-list{max-height:min(70vh,var(--bd-row-cap,650px));overflow-y:auto;scrollbar-gutter:stable;padding-right:5px;-webkit-overflow-scrolling:touch}
+.bd-scroll-list{max-height:min(62vh,var(--bd-row-cap,460px));overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:5px;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 28%,var(--panel))}
 .bd-scroll-list:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 .bd-review-match{padding:11px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
 .bd-review-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--white);font-size:13px}
@@ -87,4 +94,4 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 .bd-hit,.bd-hit small{color:#75d5aa}.bd-miss,.bd-miss small{color:#fa929d}.bd-pending,.bd-void{color:var(--muted)}
 #jcSimulationPanel[hidden],#bdPaper[hidden]{display:none!important}
 .sim-market-tabs{display:flex;gap:6px;margin:0 0 12px}.sim-market-tabs button{flex:1}
-@media(max-width:740px){.bd-scroll-list{max-height:min(65vh,var(--bd-row-cap,650px))}.bd-review-head{gap:5px}.bd-review-picks{gap:4px}.bd-paper .bd-topline{display:flex;align-items:center;justify-content:space-between}}
+@media(max-width:740px){.bd-page{padding-bottom:120px}.bd-scroll-list{max-height:min(40vh,var(--bd-row-cap,300px))}.bd-review-head{gap:5px}.bd-review-picks{gap:4px}.bd-paper .bd-topline{display:flex;align-items:center;justify-content:space-between}}

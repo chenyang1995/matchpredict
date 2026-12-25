@@ -23,7 +23,7 @@ import pacecal_runtime
 import score_model_stats
 import goals
 from research_epoch import EPOCH, EPOCH_AT, META, START, require_epoch, epoch_docs_ok, atomic_json
-from sale_fresh import fresh_sale, forecast_ready, strict_time, lock_meta, valid_lock, verified_open_rows
+from sale_fresh import fresh_sale, forecast_ready, strict_time, lock_meta, valid_lock, verified_open_rows, reachable_open_rows, merge_open_rows
 import math
 import os
 import re
@@ -1897,7 +1897,9 @@ def main():
         settle_only()
         return
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip()
-    force_lottery = os.environ.get("REFRESH_LOTTERY", "").lower() in ("1", "true", "yes")
+    # Quote freshness is 15 minutes. A cached sale list cannot stay current
+    # across the half-hour scan, so every scan rereads the open list.
+    force_lottery = True
     history = load("history.json", {"primary": [], "secondary": [], "parlays": []})
     ledger = load("ledger.json", {"initial": 1000, "balance": 1000, "invested": 0, "payout": 0, "orders": []})
     previous_board = load("board.json", {})
@@ -1921,7 +1923,20 @@ def main():
     published_schedule=[]
     raw_pools = goals.fetch_pools(http_get, use_system_certs=True, schedule_out=published_schedule)
     pool,pools=verified_open_rows(lottery,raw_pools,sources["lottery"],now_cst())
-    if not pool:sources["lottery"]={**sources["lottery"],"active_verified":0,"message":str(sources["lottery"].get("message",""))+" · 无可验证当前官方在售报价"}
+    # Official pages open match by match. A reachable quoted row can enter now;
+    # ranking still uses the existing score and does not wait for the official board.
+    reachable=reachable_open_rows(lottery,sources["lottery"],now_cst())
+    if reachable:
+        pool=merge_open_rows(pool,reachable)
+    # Official pages can return one market and miss another. Fill every opened
+    # market that is still absent, instead of stopping after the first pool.
+    if lottery and any(not pools.get(code) for code in ("had","hhad","ttg","crs")):
+        fallback=goals.fetch_reachable_pools(http_get,lottery)
+        for code in ("had","hhad","ttg","crs"):
+            if not pools.get(code) and fallback.get(code):
+                pools[code]=fallback[code]
+    if not pool:sources["lottery"]={**sources["lottery"],"active_verified":0,"message":str(sources["lottery"].get("message",""))+" · 当前没有已开售且有报价的场次"}
+    else:sources["lottery"]={**sources["lottery"],"active_verified":len(pool),"message":str(sources["lottery"].get("message",""))+f" · 已加入 {len(pool)} 场"}
     lottery=pool
     fixtures = []
     api_errors = []
@@ -1937,8 +1952,10 @@ def main():
             }
         except Exception as exc:
             sources["api_football"] = {"ok": False, "message": str(exc)[:240]}
-    else:
+    elif not key:
         sources["api_football"] = {"ok": False, "message": "仓库 Secret API_FOOTBALL_KEY 还没有配置，实力模型、伤停、首发和自动结算未运行"}
+    else:
+        sources["api_football"] = {"ok": False, "message": "当前没有已开售且有报价的场次，实力模型未运行"}
 
     prepared = []
     scored = []
@@ -1948,6 +1965,7 @@ def main():
     quote_reviews=[]
     audit_history=history.setdefault("external_quote_audits",[])
     audit_seen={(r.get("official_match_id"),r.get("quote_at"),r.get("status")) for r in audit_history if isinstance(r,dict)}
+    audit_required=os.environ.get("MATCHPREDICT_EXTERNAL_ODDS_AUDIT_AUTHORIZED")=="true"
     for match in pool:
         fixture = choose_fixture(match, fixtures) if fixtures else None
         audit,verified_books=quote_audit.evaluate(match,fixture,external_records,now_cst())
@@ -1956,9 +1974,9 @@ def main():
         audit_ident=(review["official_match_id"],review["quote_at"],review["status"])
         if all(audit_ident) and audit_ident not in audit_seen:
             audit_history.append({**META,**review});audit_seen.add(audit_ident)
-        # Retain only non-actionable audit summaries. A price-only schedule
-        # remains visible independently, but no model/forecast/ticket is made.
-        if not quote_audit.ready(audit,now_cst()):continue
+        # External quote audit stays a record. It does not hold back a match
+        # that already has a current sale quote, unless that audit was authorized.
+        if audit_required and not quote_audit.ready(audit,now_cst()):continue
         market = devig(match["odds"])
         model = None
         injury_note = "未取到伤停"
@@ -2053,12 +2071,12 @@ def main():
                 "away": previous_state["current"].get("away"),
             }
         book_odds = verified_books
-        if not quote_audit.ready(audit,now_cst()):continue
+        if audit_required and not quote_audit.ready(audit,now_cst()):continue
         model_points = to_points(model) if model else None
         market_points = to_points(market) if market else None
         baseline = blend_triple(model, market) if model and market else None
         baseline_pick = rank_triple(baseline)[:2] if baseline else []
-        raw = dict(match, api_fixture_id=api_fixture_id, model_points=model_points, market_points=market_points, external_quote_audit=audit,
+        raw = dict(match, api_fixture_id=api_fixture_id, model_points=model_points, market_points=market_points, **({"external_quote_audit":audit} if audit_required else {}),
                    points=to_points(baseline) if baseline else {}, pick=baseline_pick, single_pick=baseline_pick[:1],
                    agree=bool(baseline and rank_triple(model)[0]==rank_triple(market)[0]),
                    started=bool(match.get("started") or match_started(match)), injury=injury_note, book_odds=book_odds,
@@ -2074,7 +2092,7 @@ def main():
                          lam_h,lam_a,rated if model else None,context_rest,weather,lineup,lineup_confirmed,state,odds_prev))
 
     if key and fixtures:
-        comparison.capture([r for r,*_ in prepared if r.get("single_pick") and quote_audit.ready(r.get("external_quote_audit"),now_cst())],history,fixtures,
+        comparison.capture([r for r,*_ in prepared if r.get("single_pick") and (not audit_required or quote_audit.ready(r.get("external_quote_audit"),now_cst()))],history,fixtures,
                            now_cst(),lambda path: api_get(path,key),now_cst)
     locks = {p["api_fixture_id"]:p for p in (history.get("comparison",[])+history.get("comparison_revisions",[])) if not p.get("void") and not p.get("result")}
     # Optional PRIVATE observer refresh only after explicit lawful-data authorization.
@@ -2092,7 +2110,7 @@ def main():
         return response.get("response",[]) if not response.get("errors") else []
     for (match,fixture,market,model,prematch,markets,home_id,away_id,home_rate,away_rate,
          lam_h,lam_a,rated,context_rest,weather,lineup,lineup_confirmed,state,odds_prev) in prepared:
-        if not quote_audit.ready(match.get("external_quote_audit"),now_cst()):continue
+        if audit_required and not quote_audit.ready(match.get("external_quote_audit"),now_cst()):continue
         api_fixture_id, injury_note, book_odds = match["api_fixture_id"], match["injury"], match["book_odds"]
         model_points,market_points = match["model_points"],match["market_points"]
         signals = comparison.production(match,locks.get(api_fixture_id),(prematch or {}).get("profiles"),now_cst())
@@ -2189,7 +2207,7 @@ def main():
             **{k: match[k] for k in ("match_no", "league", "home", "away", "handicap", "cutoff", "kickoff", "single", "odds")},
             **META,**{k:match.get(k) for k in ("sale_verified","quote_at","sale_source_at","official_match_id","combo_allowed")},
             "forecast_at": signals.get("at"), "forecast_version":signals.get("version"), "forecast_revision":signals.get("research_input_revision"),
-            "external_quote_audit":match.get("external_quote_audit"),
+            **({"external_quote_audit":match.get("external_quote_audit")} if match.get("external_quote_audit") else {}),
             "_needs": match["_needs"],
             "paper_observation": fresh_research,
             "seven": {k:signals[k] for k in ("tags","missing","gap","performance","at") if k in signals},
@@ -2241,9 +2259,9 @@ def main():
     elif key:
         sources["weather"] = {"ok": False, "message": "没有可用的球场坐标或预报"}
 
-    scored=[r for r in scored if fresh_sale(r,now_cst()) and quote_audit.ready(r.get("external_quote_audit"),now_cst())]
+    scored=[r for r in scored if fresh_sale(r,now_cst()) and (not audit_required or quote_audit.ready(r.get("external_quote_audit"),now_cst()))]
     quote_counts=Counter(r["status"] for r in quote_reviews)
-    sources["external_quote_audit"]={"ok":bool(quote_reviews) and quote_counts["comparable"]==len(quote_reviews),
+    sources["external_quote_audit"]={"ok": (not audit_required) or (bool(quote_reviews) and quote_counts["comparable"]==len(quote_reviews)),
         "message":f"报价可比性核验：可比 {quote_counts['comparable']} 场，待核验 {quote_counts['pending']} 场，价格差异需核验 {quote_counts['review']} 场"}
     qualified_rows = sorted([item for item in scored if item["qualified"] and forecast_ready(item,now_cst())], key=lambda item: -item["confidence"])
     primary = qualified_rows[:4]
@@ -2274,7 +2292,8 @@ def main():
             "paper_observation":item.get("paper_observation"),
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
-            "odds_prev": item.get("odds_prev"), "book_odds": None,"external_quote_audit":item.get("external_quote_audit"),
+            "odds_prev": item.get("odds_prev"), "book_odds": None,
+            **({"external_quote_audit":item.get("external_quote_audit")} if isinstance(item.get("external_quote_audit"),dict) else {}),
             "analysis": item.get("analysis"), "lineup_confirmed": item.get("lineup_confirmed",False),
             "qualified": bool(item.get("qualified")),
             "reason": item["reason"], "why_out": extra or item.get("why_out") or "",
@@ -2460,10 +2479,10 @@ def main():
         **published,
         "note": "个人自用分析与虚拟资金复盘。页面不发起真实交易。",
     }
-    if lottery:
+    if lottery or any(pools.get(code) for code in ("ttg", "crs", "had", "hhad")):
         goals.publish(board_doc,pools)
         current_forecasts={mixed_replay.key(r):r for group in ("primary","secondary","board") for r in board_doc[group] if forecast_ready(r,now_cst())}
-        board_doc["goal_fixtures"]=[{**g,**lock_meta(current_forecasts[mixed_replay.key(g)],now_cst()),"odds":current_forecasts[mixed_replay.key(g)]["odds"]} for g in board_doc.get("goal_fixtures",[]) if mixed_replay.key(g) in current_forecasts]
+        board_doc["goal_fixtures"]=goals.keep_estimates(board_doc.get("goal_fixtures",[]), current_forecasts, now_cst())
         if not sources["lottery"].get("cached"):
             current = {mixed_replay.key(r): r for group in ("primary", "secondary", "board")
                        for r in board_doc[group] if not r.get("started") and not match_started(r)}
