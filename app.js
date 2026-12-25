@@ -271,6 +271,34 @@ function drawWarning(row) {
   return `<span class="draw-badge"><b>⚠ 可能平 ${label}</b>${reasons.length?`<small>${reasons.join(" · ")}</small>`:""}</span>`;
 }
 let selectedArchive=[];
+let publicSchedule=null;
+// Audited public fixture facts are separate from any market/forecast snapshot.
+// No odds, sale verification, model data or recommendation can enter this path.
+function setPublicSchedule(data,now=Date.now()){
+  if(!isResearchEpoch(data)||data.schema!=="public-schedule-v1"||!Array.isArray(data.rows))return false;
+  const observed=epochTime(data.checked_at),prior=epochTime(publicSchedule?.checked_at);
+  if(!Number.isFinite(observed)||observed<epochTime(RESEARCH_EPOCH_AT)||observed>now||(Number.isFinite(prior)&&observed<prior))return false;
+  const clean=[],keys=new Set();
+  for(const r of data.rows){
+    if(!r||!/^周[一二三四五六日][0-9]{3}$/.test(r.match_no||"")||
+       !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.kickoff||"")||
+       !/^\d{4}-\d{2}-\d{2}$/.test(r.issue_date||"")||
+       ![r.home,r.away,r.league].every(v=>typeof v==="string"&&v.trim()&&v.length<=60)||
+       !Number.isFinite(epochTime(r.kickoff))||r.issue_date!==issueDate(r)||
+       !Array.isArray(r.sources)||r.sources.length<2)return false;
+    const sources=r.sources.filter(x=>typeof x==="string"&& !/["<>\s]/.test(x) && /^https:\/\/(?:m\.dongqiudi\.com|cp\.zgzcw\.com|app-live-m\.500\.com|www\.sporttery\.cn)\//.test(x));
+    const hosts=new Set(sources.map(x=>new URL(x).hostname));
+    if(hosts.size<2)return false;
+    const key=issueKey(r);if(keys.has(key))return false;keys.add(key);
+    clean.push({match_no:r.match_no,kickoff:r.kickoff,issue_date:r.issue_date,home:r.home,away:r.away,league:r.league,
+      sources,schedule_status:"crosschecked_public_schedule",schedule_observed_at:data.checked_at});
+  }
+  // An incomplete later source must never delete already observed fixture facts.
+  const merged=new Map((publicSchedule?.rows||[]).map(r=>[issueKey(r),r]));
+  for(const r of clean)merged.set(issueKey(r),r);
+  publicSchedule={checked_at:data.checked_at,rows:[...merged.values()]};
+  return true;
+}
 function currentPublishedSchedule(now=Date.now()){
   if(!isResearchEpoch(board))return [];
   const today=HomeVisual.beijingDay(now);
@@ -286,9 +314,14 @@ function currentPublishedSchedule(now=Date.now()){
     schedule_status:"manual_public_schedule",prepared_at:preparedAt,api_coverage_checked_at:now>=epochTime(marketReference.api_coverage_checked_at)?marketReference.api_coverage_checked_at:null})):[];
 
   const same=(a,b)=>issueKey(a)===issueKey(b)||(a.kickoff===b.kickoff&&a.home===b.home&&a.away===b.away);
-  // Hide after kick-off, or when the independently verified true source takes precedence.
-  return [...official,...fallback.filter(r=>epochTime(r.kickoff)>now&&(HomeVisual.withinScheduleHorizon(r.issue_date,today)||r.issue_date===HomeVisual.beijingDay(now-86400000))&&
-    r.issue_date===issueDate(r)&&!official.some(v=>same(v,r)))];
+  // Official identity takes precedence, then existing quoted snapshots, then
+  // unpriced public schedule facts. Preserve date/number identity across midnight.
+  const visible=r=>epochTime(r.kickoff)>now&&(HomeVisual.withinScheduleHorizon(r.issue_date,today)||r.issue_date===HomeVisual.beijingDay(now-86400000))&&r.issue_date===issueDate(r);
+  const result=[...official,...fallback.filter(r=>visible(r)&&!official.some(v=>same(v,r)))];
+  for(const r of publicSchedule?.rows||[]){
+    if(visible(r)&&epochTime(r.schedule_observed_at)<=now&&!result.some(v=>same(v,r)))result.push(r);
+  }
+  return result.sort((a,b)=>a.issue_date.localeCompare(b.issue_date)||a.match_no.localeCompare(b.match_no,"zh-CN",{numeric:true}));
 }
 let marketReference=null;
 let manualQuoteReference26={};
@@ -313,13 +346,14 @@ function marketRankBadge(rank){
 }
 function publishedScheduleLine(row){
   const manual=row.schedule_status==="manual_public_schedule";
-  const label=manual?(row.api_coverage_checked_at?"官网快照 · API对照":"英超赛程已核对"):"官方赛程已公布 · 在售未核验";
+  const publicFact=row.schedule_status==="crosschecked_public_schedule";
+  const label=manual?(row.api_coverage_checked_at?"官网快照 · API对照":"英超赛程已核对"):publicFact?"多源赛程已核对 · 在售未核验":"官方赛程已公布 · 在售未核验";
   const ref=manual?manualQuoteReference26[row.match_no]:null;
   const rank=marketSnapshotRank(row);
   const table=ref?homeRowOdds({odds:{home:ref.sp[0],draw:ref.sp[1],away:ref.sp[2],handicap_home:ref.handicap_sp[0],handicap_draw:ref.handicap_sp[1],handicap_away:ref.handicap_sp[2]}}):"";
   const choices=ref?(rank?'<b>单向 '+rank.direction+'</b><span class="dual">双向 '+rank.dual.join(' / ')+'</span>':'<span>未上榜</span>')+'<span class="home-line-direction">让球 '+(ref.handicap>0?'+':'')+ref.handicap+' —</span>':'<span>'+label+'</span>';
   const badge=rank?marketRankBadge(rank):"";
-  const detail=ref?'<p>'+safeName(row.kickoff)+'　'+safeName(row.league||"")+'</p><p>实力模型、综合分、让球方向：待脚本更新</p>':'<p>赛程已公布，数据待更新。</p>';
+  const detail=ref?'<p>'+safeName(row.kickoff)+'　'+safeName(row.league||"")+'</p><p>实力模型、综合分、让球方向：待脚本更新</p>':publicFact?'<p>公开赛程交叉核对（非体彩官方实时开售证明）。</p><p>核对时间 '+safeName(row.schedule_observed_at.slice(0,16).replace("T"," "))+'</p><p>'+row.sources.map((x,i)=>'<a href="'+safeName(x)+'" rel="noreferrer">来源 '+(i+1)+'</a>').join(' · ')+'</p>':'<p>赛程已公布，数据待更新。</p>';
   return `<details class="fixture compact schedule-preview ${rank?"ranked":""}" data-match="${safeName(issueKey(row))}">${compactSummary(row,Boolean(rank),choices,rank?"":manual?"未上榜":"待核验",table,badge)}<div class="explanation">${detail}</div></details>`;
 
 }
@@ -390,8 +424,10 @@ function updateHeroStatus(){
   const label=document.getElementById("heroSourceStatus");
   if(!label)return;
   const status=document.getElementById("sourceStatus")?.textContent;
-  const coverage=activeDay==="2026-12-26"&&currentPublishedSchedule().some(r=>r.schedule_status==="manual_public_schedule"&&r.api_coverage_checked_at);
-  label.textContent=status==="正常"?"数据状态正常":coverage?"数据源 官网快照":status&&status!=="—"?"数据源 "+status:"数据待更新";
+  const matches=currentPublishedSchedule().filter(r=>r.issue_date===activeDay);
+  const coverage=matches.some(r=>r.schedule_status==="manual_public_schedule"&&r.api_coverage_checked_at);
+  const publicFacts=matches.some(r=>r.schedule_status==="crosschecked_public_schedule");
+  label.textContent=status==="正常"?"数据状态正常":coverage?"数据源 官网快照":publicFacts?"数据源 多源赛程核对":status&&status!=="—"?"数据源 "+status:"数据待更新";
   label.parentElement.classList.toggle("healthy",status==="正常");
 }
 
@@ -1406,9 +1442,12 @@ function acceptEpochData(data,history){
 // cannot dispatch the protected upstream ingestion workflow from a public page.
 let boardReadPromise=null;
 async function readBoardBundle(){
-  const names=["board.json","history.json","ledger.json","market_reference.json"];
+  const names=["board.json","history.json","ledger.json","market_reference.json","public_schedule.json"];
   const settled=await Promise.allSettled(names.map(name=>fetchGithubJson(name).catch(()=>fetchLocalJson(name))));
-  const [data,history,ledger,reference]=settled.map(r=>r.status==="fulfilled"?r.value:null);
+  const [data,history,ledger,reference,schedule]=settled.map(r=>r.status==="fulfilled"?r.value:null);
+  const beforeSchedule=JSON.stringify(publicSchedule);
+  const scheduleOk=setPublicSchedule(schedule);
+  const scheduleChanged=scheduleOk&&beforeSchedule!==JSON.stringify(publicSchedule);
   if(![data,history,ledger].every(isResearchEpoch)||
      !data.snapshot_id||history.snapshot_id!==data.snapshot_id||ledger.snapshot_id!==data.snapshot_id||
      (board.snapshot_id&&epochTime(data.snapshot_id)<epochTime(board.snapshot_id))){
@@ -1417,7 +1456,7 @@ async function readBoardBundle(){
   const beforeReference=marketReference;
   const marketOk=setMarketReference(reference);
   if(!acceptEpochData({...data,ledger},history))throw new Error("新研究周期数据待同步");
-  return {marketOk,marketChanged:marketOk&&JSON.stringify(beforeReference)!==JSON.stringify(marketReference)};
+  return {marketOk,marketChanged:marketOk&&JSON.stringify(beforeReference)!==JSON.stringify(marketReference),scheduleOk,scheduleChanged};
 }
 async function loadBoard(force=false) {
   if(boardReadPromise){
@@ -1452,9 +1491,9 @@ document.getElementById("manualRefreshBtn").addEventListener("click",async()=>{
       try{localStorage.setItem("mp-manual-refresh",nowBeijingText())}catch{}
     }
     renderRefresh(board.beijing_now);
-    const changed=board.snapshot_id!==before||jc.value.marketChanged;
+    const changed=board.snapshot_id!==before||jc.value.marketChanged||jc.value.scheduleChanged;
     const message=changed?"已读取竞彩新发布数据":"已重新读取竞彩，源端暂无新数据";
-    showToast(message+" · "+(marketOk?"报价对照已读取":"报价对照暂未同步")+" · "+(northOk?"北单已读取":"北单暂未同步")+"（未触发源端采集）");
+    showToast(message+" · "+(jc.value.scheduleOk?"赛程已读取":"赛程暂未同步")+" · "+(marketOk?"报价对照已读取":"报价对照暂未同步")+" · "+(northOk?"北单已读取":"北单暂未同步")+"（未触发源端采集）");
   }catch{showToast("刷新未完成，保留上次有效数据")}
   finally{button.disabled=false;button.textContent="手动刷新"}
 });
