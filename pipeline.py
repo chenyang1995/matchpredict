@@ -104,7 +104,7 @@ ALIASES = {
     "阿马多拉之星": ["estrela", "amadora"], "阿德莱德联": ["adelaide united"],
     "托特纳姆热刺": ["tottenham"], "AFC伯恩茅斯": ["bournemouth"], "曼彻斯特联": ["manchester united"],
     "曼彻斯特城": ["manchester city"], "诺丁汉森林": ["nottingham forest"], "西布朗维奇": ["west brom"],
-    "谢菲尔德联": ["sheffield united"], "谢菲尔德星期三": ["sheffield wednesday"],
+    "谢菲尔德联": ["sheffield united", "sheffield utd"], "谢菲尔德星期三": ["sheffield wednesday", "sheffield wed"],
     "温哥华": ["vancouver whitecaps"], "新英格兰": ["new england"],
     "洛杉矶FC": ["los angeles fc"], "洛杉矶银河": ["la galaxy"],
     "迈阿密国际": ["inter miami"], "纽约城": ["new york city"],
@@ -167,6 +167,9 @@ ALIASES = {
     "桑普多利亚": ["sampdoria"], "SC法伦斯": ["farense"], "波尔蒂芒斯": ["portimonense"],
     "马里迪莫": ["maritimo"], "吉尔维森特": ["gil vicente"], "阿罗卡": ["arouca"],
     "葡萄牙国民": ["nacional"], "纽卡斯尔联": ["newcastle"], "中央海岸水手": ["central coast"],
+    "帕尔蒂克蓟花": ["partick thistle", "partick"], "女王公园": ["queens park"],
+    "福尔柯克": ["falkirk"], "邓迪联": ["dundee united", "dundee utd"],
+    "A F S": ["afs"], "波尔图B队": ["porto b", "fc porto b"],
 }
 
 
@@ -1661,7 +1664,7 @@ def update_health(board, old, count, sources):
     if not old.get("health") and old.get("sources") and all(v.get("ok") for v in old["sources"].values()):
         last = old.get("beijing_now")
     board["health"] = {"status": status, "count": count,
-                       "last_success": last if failures or waiting else board["beijing_now"]}
+                       "last_success": last if failures else board["beijing_now"]}
 
 
 def settle(history, ledger, key):
