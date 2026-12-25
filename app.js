@@ -466,6 +466,19 @@ function reviewCard(r,review) {
   </details>`;
 }
 
+let legacyResults=[];
+function setLegacyResults(doc,now=Date.now()){
+  if(doc?.schema!=="jc-legacy-results-v1"||doc.source!=="previous user archive V149"||!Array.isArray(doc.rows))return false;
+  const clean=[],keys=new Set();
+  for(const r of doc.rows){
+    if(!/^周[一二三四五六日]\d{3}$/.test(r.match_no)||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.kickoff)||
+       !Number.isFinite(epochTime(r.kickoff))||epochTime(r.kickoff)>=Math.min(now,epochTime(RESEARCH_EPOCH_AT))||
+       r.issue_date!==issueDate(r)||!/^\d+:\d+$/.test(r.score)||![r.home,r.away].every(x=>typeof x==="string"&&x.trim()&&x.length<=60))return false;
+    const k=issueKey(r);if(keys.has(k))return false;keys.add(k);
+    clean.push({match_no:r.match_no,kickoff:r.kickoff,home:r.home,away:r.away,score:r.score,legacy:true});
+  }
+  legacyResults=clean;return true;
+}
 let resultStart="", resultDate="", newestResult="";
 const resultStrip=document.getElementById("resultDays");
 function selectResultDate(day){
@@ -512,7 +525,8 @@ function renderResults(){
   }
   const rows=[...map.values()].sort((a,b)=>a.match_no.localeCompare(b.match_no));
   closedMatches = new Set(rows.filter(r => r.result || r.void).map(issueKey));
-  const days=[...new Set(rows.map(issueDate))].sort();
+  const legacy=legacyResults.filter(r=>!map.has(issueKey(r))&&withinReviewDays(issueDate(r),30));
+  const days=[...new Set([...rows,...legacy].map(issueDate))].sort();
   if(!days.includes(resultDate) || (newestResult===resultDate && newestResult!==days.at(-1))){
     resultDate=days.at(-1)||beijingToday();
     resultStart=shiftDay(resultDate,-2);
@@ -520,8 +534,9 @@ function renderResults(){
   newestResult=days.at(-1);
   resultStrip.innerHTML=calendarButtons(resultStart,days,resultDate);
   const selected = rows.filter(r=>issueDate(r)===resultDate);
+  const historical=legacy.filter(r=>issueDate(r)===resultDate);
   const reviews = selected.map(r=>reviewData(r));
-  document.getElementById("resultCount").textContent = selected.length+" 场";
+  document.getElementById("resultCount").textContent = selected.length+" 场"+(historical.length?" · 旧档 "+historical.length+" 场":"");
   document.getElementById("resultSplit").textContent=recordLabel(resultDate);
   const caveat=document.querySelector(".results-panel .source-caveat");
   if(caveat)caveat.textContent=selected.some(r=>r.result_source)?"含开奖公告交叉核对赛果，最终以体彩官方公告为准":"常规时间比分，最终以体彩公告为准";
@@ -530,8 +545,9 @@ function renderResults(){
   const inWindow=withinReviewDays(resultDate,5);
   posterButton.disabled=!completedReview(resultDate,h);
   posterButton.textContent=inWindow?"复盘海报":"海报仅保留近5天";
-  root.innerHTML=selected.length?selected.map(r=>`<div class="simple-result">
-    <span class="result-number">${safeName(r.match_no)}</span>
+  const displayed=[...selected,...historical].sort((a,b)=>a.match_no.localeCompare(b.match_no));
+  root.innerHTML=displayed.length?displayed.map(r=>`<div class="simple-result">
+    <span class="result-number">${safeName(r.match_no)}${r.legacy?" · 旧档":""}</span>
     <strong>${safeName(r.home)}</strong>
     <b class="simple-score">${safeName(r.void?"作废":/^\d+:\d+$/.test(r.score||"")?r.score:"待赛果")}</b>
     <strong>${safeName(r.away)}</strong>
@@ -546,7 +562,7 @@ function renderResults(){
   const open=new Set([...audit.querySelectorAll(".audit[open]")].map(d=>d.dataset.gameKey));
   const summary=counts.map(({label,hits,count})=>
     `<span>${label}<b>${count?hits+"/"+count:"—"}</b></span>`).join("");
-  audit.innerHTML=selected.length?`<div class="audit-counts">${summary}</div>`+selected.map((r,i)=>reviewCard(r,reviews[i])).join("")+dailyComboAudit(resultDate,h):"暂无赛果";
+  audit.innerHTML=selected.length?`<div class="audit-counts">${summary}</div>`+selected.map((r,i)=>reviewCard(r,reviews[i])).join("")+dailyComboAudit(resultDate,h):historical.length?"旧周期赛果保留，仅查看比分；不计新周期统计。":"暂无赛果";
   audit.querySelectorAll(".audit").forEach(d=>d.open=open.has(d.dataset.gameKey));
   const comboAudit=audit.querySelector(".daily-combo-audit");if(comboAudit)comboAudit.open=combosOpen;
 }
@@ -1447,9 +1463,10 @@ function acceptEpochData(data,history){
 // cannot dispatch the protected upstream ingestion workflow from a public page.
 let boardReadPromise=null;
 async function readBoardBundle(){
-  const names=["board.json","history.json","ledger.json","market_reference.json","public_schedule.json"];
+  const names=["board.json","history.json","ledger.json","market_reference.json","public_schedule.json","legacy_results.json"];
   const settled=await Promise.allSettled(names.map(name=>fetchGithubJson(name).catch(()=>fetchLocalJson(name))));
-  const [data,history,ledger,reference,schedule]=settled.map(r=>r.status==="fulfilled"?r.value:null);
+  const [data,history,ledger,reference,schedule,legacy]=settled.map(r=>r.status==="fulfilled"?r.value:null);
+  setLegacyResults(legacy);
   const beforeSchedule=JSON.stringify(publicSchedule);
   const scheduleOk=setPublicSchedule(schedule);
   const scheduleChanged=scheduleOk&&beforeSchedule!==JSON.stringify(publicSchedule);
@@ -1457,6 +1474,7 @@ async function readBoardBundle(){
      !data.snapshot_id||history.snapshot_id!==data.snapshot_id||ledger.snapshot_id!==data.snapshot_id||
      (board.snapshot_id&&epochTime(data.snapshot_id)<epochTime(board.snapshot_id))){
     if(scheduleOk&&typeof renderSaleList==="function"){renderSaleList();renderGoals();}
+    if(typeof renderResults==="function")renderResults();
     throw new Error("竞彩数据读取不完整或版本不同，保留上次有效记录");
   }
   const beforeReference=marketReference;
