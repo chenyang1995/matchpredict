@@ -1,12 +1,93 @@
 {
   "research_epoch": "V150-2026-12-24",
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
-  "snapshot_id": "2026-12-25T16:00:09+08:00",
+  "snapshot_id": "2026-12-25T16:04:45+08:00",
   "initial": 1000,
-  "balance": 1000,
-  "invested": 0,
+  "balance": 950.0,
+  "invested": 50.0,
   "payout": 0,
-  "orders": [],
+  "orders": [
+    {
+      "id": "order-parlay2-2026-12-28-周日006-2026-12-26-周六007",
+      "type": "2串1",
+      "label": "周日006 客胜 + 周六007 客胜",
+      "legs": [
+        {
+          "research_epoch": "V150-2026-12-24",
+          "epoch_started_at": "2026-12-24T14:56:00+08:00",
+          "api_fixture_id": 1557529,
+          "official_match_id": "2043703",
+          "home": "水晶宫",
+          "away": "阿森纳",
+          "match_no": "周日006",
+          "kickoff": "2026-12-28 03:00",
+          "cutoff": "2026-12-27 22:40",
+          "quote_at": "2026-12-25T16:02:35+08:00",
+          "sale_source_at": "2026-12-25T16:02:35+08:00",
+          "forecast_at": "2026-12-25T16:04:45+08:00",
+          "forecast_version": 150,
+          "forecast_revision": "0cf7e8c01452c594191c17d8",
+          "sale_verified": true,
+          "locked_at": "2026-12-25T16:04:45+08:00",
+          "single": false,
+          "combo_allowed": true,
+          "label": "水晶宫 VS 阿森纳",
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 6.9,
+            "draw": 4.55,
+            "away": 1.29,
+            "handicap_home": 2.85,
+            "handicap_draw": 3.6,
+            "handicap_away": 1.96
+          }
+        },
+        {
+          "research_epoch": "V150-2026-12-24",
+          "epoch_started_at": "2026-12-24T14:56:00+08:00",
+          "api_fixture_id": 1557533,
+          "official_match_id": "2043687",
+          "home": "伊维奇",
+          "away": "布伦特",
+          "match_no": "周六007",
+          "kickoff": "2026-12-26 23:00",
+          "cutoff": "2026-12-26 22:40",
+          "quote_at": "2026-12-25T16:02:35+08:00",
+          "sale_source_at": "2026-12-25T16:02:35+08:00",
+          "forecast_at": "2026-12-25T16:04:41+08:00",
+          "forecast_version": 150,
+          "forecast_revision": "26f8f6ebb505cad5a5a684c8",
+          "sale_verified": true,
+          "locked_at": "2026-12-25T16:04:45+08:00",
+          "single": false,
+          "combo_allowed": true,
+          "label": "伊维奇 VS 布伦特",
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 4.5,
+            "draw": 3.85,
+            "away": 1.52,
+            "handicap_home": 2.15,
+            "handicap_draw": 3.45,
+            "handicap_away": 2.6
+          }
+        }
+      ],
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "locked_at": "2026-12-25T16:04:45+08:00",
+      "cutoff": "2026-12-26 22:40",
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-25T16:04:45+08:00"
+    }
+  ],
   "v88_review": {
     "totals": {
       "balance": 1000,
