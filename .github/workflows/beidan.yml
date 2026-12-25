@@ -2,7 +2,7 @@ name: Beidan Scan
 on:
   push:
     branches: [main]
-    paths: ['beidan.py', '.github/workflows/beidan.yml']
+    paths: ['beidan.py', 'pipeline.py', '.github/workflows/beidan.yml']
   schedule:
     - cron: "20,50 * * * *"
   workflow_dispatch:
