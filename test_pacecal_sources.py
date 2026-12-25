@@ -47,6 +47,19 @@ class Sources(unittest.TestCase):
         self.assertEqual(estimate["score_total_source"],MODEL_ID)
         self.assertEqual(estimate["expected_source"],MODEL_ID)
 
+    def test_legacy_dc_fallback_checks_every_adjacent_goal_bucket(self):
+        # Synthetic high-goal case: 6 and 7+ must be eligible just like the
+        # independent PaceCal and direct market implementations.
+        for outcome in (None,[.45,.1,.45]):
+            x=score_markets(4.0,4.0,-.08,None,tau,outcome)
+            self.assertEqual(len(x["totals"]),8)
+            self.assertAlmostEqual(sum(x["totals"]),100)
+            self.assertEqual(x["span"],6)
+            self.assertEqual(x["span_pct"],round(sum(x["totals"][6:]),1))
+            self.assertEqual(x["low"],round(sum(x["totals"][:3]),1))
+            self.assertNotIn("score_model",x)
+            self.assertEqual(x["score_model_status"],"legacy")
+
     def test_fallback_sources_and_missing_expectation(self):
         old=provenance(self.base)
         self.assertEqual(old["score_model_status"],"legacy")

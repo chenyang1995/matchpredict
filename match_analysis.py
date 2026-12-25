@@ -52,16 +52,19 @@ def score_markets(lh, la, rho, line, correction, outcome=None):
             ties.append(p)
         if line is not None:
             margins[0 if i+line>j else 1 if i+line==j else 2] += p
-    span = max(range(6), key=lambda i: total[i]+total[i+1])
+    # With buckets 0–6 and 7+, there are seven adjacent pairs, including 6–7+.
+    span = max(range(len(total)-1), key=lambda i: total[i]+total[i+1])
     mass = sum(total)
     top_scores = sorted(score_weights, key=lambda cell: cell[2], reverse=True)[:3]
     both_no_draw = sum(p for h,a,p in score_weights if h and a and h!=a)/mass
     source = "legacy-direction-conditioned-dc" if outcome is not None else "legacy-unconditioned-dc"
     expected = ([round(expected_home/mass,2),round(expected_away/mass,2)]
                 if outcome is not None else [round(lh,2),round(la,2)])
+    # Keep displayed aggregates consistent with the displayed 8 normalized buckets.
+    display_totals = percentages(total)
     return dict(both_no_draw=round(100*both_no_draw,1),scores=[[h, a, round(p * 100 / mass, 1)] for h, a, p in top_scores],
-                totals=percentages(total), low=round(sum(total[:3])*100/sum(total),1),
-                span=span, span_pct=round(sum(total[span:span+2])*100/sum(total),1),
+                totals=display_totals, low=round(sum(display_totals[:3]),1),
+                span=span, span_pct=round(sum(display_totals[span:span+2]),1),
                 line=line, handicap=percentages(margins) if line is not None else [],
                 ties=[round(p*100/sum(total),1) for p in ties],
                 expected=expected, direction_expected=expected, score_expected=expected,
