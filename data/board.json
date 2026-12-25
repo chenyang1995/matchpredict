@@ -3,8 +3,8 @@
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
   "scan_number": 15,
   "ok": true,
-  "updated_at": "2026-12-25T21:35:02+08:00",
-  "beijing_now": "2026-12-25 21:35",
+  "updated_at": "2026-12-25T21:53:24+08:00",
+  "beijing_now": "2026-12-25 21:53",
   "on_sale_count": 13,
   "listed_count": 0,
   "sale_dates": [],
@@ -279,6 +279,11 @@
     "external_quote_audit": {
       "ok": true,
       "message": "报价可比性核验：可比 0 场，待核验 13 场，价格差异需核验 0 场"
+    },
+    "results": {
+      "ok": false,
+      "status": "waiting",
+      "message": "等待官方赛果核验或暂无新增"
     }
   },
   "primary": [],
@@ -17211,7 +17216,7 @@
   "health": {
     "status": "等待赛果",
     "count": 13,
-    "last_success": "2026-12-25 21:35"
+    "last_success": "2026-12-25 21:53"
   },
   "mixed_recommendations": [
     {
@@ -27833,7 +27838,7 @@
   },
   "paper_combo": {
     "version": "paper-combo-v2",
-    "at": "2026-12-25T21:35:02.600060+08:00",
+    "at": "2026-12-25T21:53:24.597265+08:00",
     "state": "empty",
     "eligible": false,
     "validated_matches": 0,
@@ -27867,15 +27872,12 @@
       "hits": 0,
       "count": 0
     },
-    "pending": 2,
-    "attempted": 1,
-    "captured": 1,
-    "eligible": 1
+    "pending": 2
   },
   "quota": {
-    "spent": 126,
+    "spent": 0,
     "results": 0,
-    "remaining": 5756,
+    "remaining": null,
     "limited": false,
     "day": "2026-12-25",
     "today": 1718,
@@ -27920,5 +27922,5 @@
     },
     "live": {}
   },
-  "snapshot_id": "2026-12-25T21:35:03+08:00"
+  "snapshot_id": "2026-12-25T21:53:24+08:00"
 }
