@@ -26,7 +26,7 @@ const money=n=>"¥"+Number(n||0).toFixed(2);
 const signed=n=>Number(n)>0?"+"+money(n):Number(n)<0?"-"+money(-Number(n)):money(0);
 const netClass=n=>Number(n)>0?"bd-positive":Number(n)<0?"bd-negative":"";
 const empty=t=>`<div class="bd-empty">${esc(t)}</div>`;
-let currentDate="",manualNorthDate=false,view="schedule",model="all",simMarket="jc",doc=null,busy=false,loadedAt=0;
+let currentDate="",manualNorthDate=false,view="schedule",model="all",simMarket="jc",doc=null,northReadPromise=null,loadedAt=0;
 function labelStrategy(s){return s.replace("handicap", "让球").replace("goals","进球数").replace("score","比分")}
 function isLive(row){return row.status==="selling"&&Date.parse(row.cutoff)>Date.now()}
 function rowsFor(day){return Object.values(doc.history.fixtures||{}).filter(r=>r.date===day).sort((a,b)=>a.cutoff.localeCompare(b.cutoff)||a.no-b.no)}
@@ -204,18 +204,30 @@ function render(){
 }
 async function activate(force=false){
  if(doc&&Date.now()-loadedAt<60000&&!force){if(!root.hidden)requestAnimationFrame(refreshScrollCaps);return true}
- if(busy)return false;busy=true;
+ if(northReadPromise){
+  if(!force)return northReadPromise;
+  try{await northReadPromise}catch{}
+  if(northReadPromise){try{await northReadPromise}catch{}}
+ }
+ const pending=readNorth(force);northReadPromise=pending;
+ try{return await pending}finally{if(northReadPromise===pending)northReadPromise=null}
+}
+async function readNorth(force){
  try{
- const results=await Promise.all(["board","history","ledger"].map(async k=>{const r=await fetch("data/beidan/"+k+".json?v=150&t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("load failed");return r.json()}));
+ const results=await Promise.all(["board","history","ledger"].map(async k=>{const r=await fetch("data/beidan/"+k+".json?v=152&t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("load failed");return r.json()}));
  if(!results.every(isResearchEpoch)||results[0].type!=="beidan"||results[2].type!=="beidan-paper-only")throw Error("new epoch source mismatch");
+ const ids=results.map(x=>x.snapshot_id);
+ if(ids.every(Boolean)&&new Set(ids).size!==1)throw Error("north snapshot mismatch");
+ if(doc?.board.updated_at&&results[0].updated_at&&Date.parse(results[0].updated_at)<Date.parse(doc.board.updated_at))throw Error("north stale snapshot");
  const changed=!doc||doc.board.updated_at!==results[0].updated_at||doc.board.has_errors!==results[0].has_errors;
- let comparison=null;
- try {const cr=await fetch("data/beidan_comparison.json?t="+Date.now(),{cache:"no-store"});if(cr.ok){const c=await cr.json();if(isResearchEpoch(c)&&c.type==="comparison-only")comparison=c}}catch{}
+ let comparison=doc?.comparison??null,comparisonOk=false;
+ try{const cr=await fetch("data/beidan_comparison.json?t="+Date.now(),{cache:"no-store"});if(cr.ok){const c=await cr.json();if(isResearchEpoch(c)&&c.type==="comparison-only"){comparison=c;comparisonOk=true}}}catch{}
  const h=results[1],raw=results[2];
  const predictions=Object.fromEntries(Object.entries(h.predictions||{}).map(([id,p])=>[id,validNorthPrediction(h.fixtures?.[id],p)]).filter(([,p])=>p));
  const records=(Array.isArray(raw.records)?raw.records:[]).filter(o=>validNorthOrder(h,o));
- doc={board:results[0],history:{...h,predictions},ledger:{...raw,records,summary:records.length===(raw.records||[]).length?(raw.summary||[]):[]},comparison};loadedAt=Date.now();if(changed)render();else window.NorthPaperCombo?.render(doc.board,currentDate);return true;
- }catch(e){$("bdHealth").textContent="数据待同步";if(!doc)$("bdMatches").innerHTML=empty("北单独立数据库暂未读取成功，竞彩数据不受影响。");return false}finally{busy=false}
+ doc={board:results[0],history:{...h,predictions},ledger:{...raw,records,summary:records.length===(raw.records||[]).length?(raw.summary||[]):[]},comparison};
+ loadedAt=Date.now();if(changed||force)render();else window.NorthPaperCombo?.render(doc.board,currentDate);return !force||comparisonOk;
+ }catch(e){$("bdHealth").textContent="数据待同步";if(!doc)$("bdMatches").innerHTML=empty("北单独立数据库暂未读取成功，竞彩数据不受影响。");return false}
 }
 $("bdSearch").addEventListener("input",()=>{if(doc){const rows=rowsFor(currentDate);renderMatches(rows);results(searchedRows(rows))}});
 for(const page of [root,simRoot])page.addEventListener("click",e=>{

@@ -293,10 +293,16 @@ function currentPublishedSchedule(now=Date.now()){
 let marketReference=null;
 let manualQuoteReference26={};
 function setMarketReference(data){
-  if(!data||data.schema!=="market-reference-v1"||!Array.isArray(data.rows)||data.rows.length!==6||data.issue_date!=="2026-12-26")return;
-  if(data.rows.some(r=>r.issue_date!==data.issue_date||!r.reference||!r.kickoff||!r.match_no))return;
+  if(!data||data.schema!=="market-reference-v1"||!Array.isArray(data.rows)||data.rows.length!==6||data.issue_date!=="2026-12-26")return false;
+  if(data.rows.some(r=>r.issue_date!==data.issue_date||!r.reference||!r.kickoff||!r.match_no))return false;
+  // Sources publish independently; keep the prior verified reference if a read regresses.
+  for(const k of ["official_quote_at","api_quote_at","api_coverage_checked_at"]){
+    const next=epochTime(data[k]),previous=epochTime(marketReference?.[k]);
+    if(!Number.isFinite(next)||(Number.isFinite(previous)&&next<previous))return false;
+  }
   marketReference=data;
   manualQuoteReference26=Object.fromEntries(data.rows.map(r=>[r.match_no,r.reference]));
+  return true;
 }
 function marketSnapshotRank(row){
   if(row.issue_date!=="2026-12-26"||row.schedule_status!=="manual_public_schedule"||!row.api_coverage_checked_at)return null;
@@ -1396,41 +1402,61 @@ function acceptEpochData(data,history){
   renderResults();renderBoard();renderMatchSearch();renderRate();renderRefresh(data.beijing_now);
   return true;
 }
-function loadBoard() {
-  return Promise.all(["board.json","history.json","market_reference.json"].map(name=>fetchGithubJson(name).catch(()=>fetchLocalJson(name)))).then(([data,history,reference])=>{
-    setMarketReference(reference);
-    if(!acceptEpochData(data,history))throw new Error("新研究周期数据待同步");
-  });
+// Read the currently published data files, not a browser cache. Github Pages
+// cannot dispatch the protected upstream ingestion workflow from a public page.
+let boardReadPromise=null;
+async function readBoardBundle(){
+  const names=["board.json","history.json","ledger.json","market_reference.json"];
+  const settled=await Promise.allSettled(names.map(name=>fetchGithubJson(name).catch(()=>fetchLocalJson(name))));
+  const [data,history,ledger,reference]=settled.map(r=>r.status==="fulfilled"?r.value:null);
+  if(![data,history,ledger].every(isResearchEpoch)||
+     !data.snapshot_id||history.snapshot_id!==data.snapshot_id||ledger.snapshot_id!==data.snapshot_id||
+     (board.snapshot_id&&epochTime(data.snapshot_id)<epochTime(board.snapshot_id))){
+    throw new Error("竞彩数据读取不完整或版本不同，保留上次有效记录");
+  }
+  const beforeReference=marketReference;
+  const marketOk=setMarketReference(reference);
+  if(!acceptEpochData({...data,ledger},history))throw new Error("新研究周期数据待同步");
+  return {marketOk,marketChanged:marketOk&&JSON.stringify(beforeReference)!==JSON.stringify(marketReference)};
 }
-let lastResultRead = 0;
-async function refreshResults() {
-  if (Date.now() - lastResultRead < 60000) return;
-  lastResultRead = Date.now();
+async function loadBoard(force=false) {
+  if(boardReadPromise){
+    if(!force)return boardReadPromise;
+    try{await boardReadPromise}catch{}
+    // A manual request always performs a new network read, even after an automatic refresh.
+    if(boardReadPromise){try{await boardReadPromise}catch{}}
+  }
+  const pending=readBoardBundle();
+  boardReadPromise=pending;
+  try{return await pending}finally{if(boardReadPromise===pending)boardReadPromise=null}
+}
+let lastResultRead=0;
+async function refreshResults(){
+  if(Date.now()-lastResultRead<60000)return;
+  lastResultRead=Date.now();
   try{await loadBoard()}catch{}
 }
-setInterval(() => {
-  if (!document.hidden) refreshResults();
-}, 300000);
-document.getElementById("manualRefreshBtn").addEventListener("click", async () => {
-  const button = document.getElementById("manualRefreshBtn");
-  button.disabled = true;
-  button.textContent = "更新中";
-  const before = board.updated_at;
-  try {
-    const [jc,north]=await Promise.allSettled([loadBoard(),window.BeidanUI?.activate(true)]);
+setInterval(()=>{if(!document.hidden)refreshResults()},300000);
+document.getElementById("manualRefreshBtn").addEventListener("click",async()=>{
+  const button=document.getElementById("manualRefreshBtn");
+  button.disabled=true;
+  button.textContent="更新中";
+  const before=board.snapshot_id;
+  try{
+    const [jc,north]=await Promise.allSettled([loadBoard(true),window.BeidanUI?.activate(true)]);
     if(jc.status!=="fulfilled")throw new Error("竞彩数据读取失败");
-    lastResultRead = Date.now();
-    try { localStorage.setItem("mp-manual-refresh", nowBeijingText()); } catch {}
+    lastResultRead=Date.now();
+    const northOk=north.status==="fulfilled"&&north.value===true;
+    const marketOk=jc.value.marketOk;
+    if(northOk&&marketOk){
+      try{localStorage.setItem("mp-manual-refresh",nowBeijingText())}catch{}
+    }
     renderRefresh(board.beijing_now);
-    const message = board.updated_at && board.updated_at !== before ? "已读取竞彩新数据" : "已重新读取竞彩，源端暂无新数据";
-    const northText=north.status==="fulfilled"&&north.value===true?"北单已读取":"北单暂未更新";
-    showToast(message+" · "+northText);
-  } catch {
-    showToast("刷新失败，请稍后重试");
-  } finally {
-    button.disabled = false;
-    button.textContent = "手动刷新";
-  }
+    const changed=board.snapshot_id!==before||jc.value.marketChanged;
+    const message=changed?"已读取竞彩新发布数据":"已重新读取竞彩，源端暂无新数据";
+    showToast(message+" · "+(marketOk?"报价对照已读取":"报价对照暂未同步")+" · "+(northOk?"北单已读取":"北单暂未同步")+"（未触发源端采集）");
+  }catch{showToast("刷新未完成，保留上次有效数据")}
+  finally{button.disabled=false;button.textContent="手动刷新"}
 });
 setInterval(() => {
   applyDailyTheme();

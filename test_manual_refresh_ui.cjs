@@ -7,8 +7,36 @@ test('refresh toolbar removes only specifically requested controls; keeps status
 });
 test('manual refresh bypasses north read cache and performs both fresh snapshot reads',()=>{
  const app=fs.readFileSync('app.js','utf8'),north=fs.readFileSync('beidan.js','utf8');
- assert.match(app,/Promise\.allSettled\(\[loadBoard\(\),window\.BeidanUI\?\.activate\(true\)\]\)/);
+ assert.match(app,/Promise\.allSettled\(\[loadBoard\(true\),window\.BeidanUI\?\.activate\(true\)\]\)/);
  assert.match(north,/async function activate\(force=false\)/);
  assert.match(north,/loadedAt<60000&&!force/);
  assert.match(app,/已重新读取竞彩，源端暂无新数据/);
+});
+test('a forced board refresh really rereads all four published datasets and rejects mixed snapshots',async()=>{
+ const vm=require('node:vm'),s=fs.readFileSync('app.js','utf8');
+ const refs=JSON.parse(fs.readFileSync('data/market_reference.json','utf8'));
+ const calls=[],state={snapshot:'2026-12-25T09:00:00+08:00',ledger:'2026-12-25T09:00:00+08:00',ref:refs};
+ const context={board:{},marketReference:null,manualQuoteReference26:{},epochTime:x=>Date.parse(x||''),
+  fetchGithubJson:async name=>{calls.push(name);if(name==='market_reference.json')return state.ref;return {valid:true,snapshot_id:name==='ledger.json'?state.ledger:state.snapshot}},
+  fetchLocalJson:async()=>null,isResearchEpoch:x=>x?.valid===true,acceptEpochData:(data,h)=>{context.board=data;return true}};
+ vm.createContext(context);
+ vm.runInContext(s.slice(s.indexOf('function setMarketReference('),s.indexOf('function marketSnapshotRank(')),context);
+ vm.runInContext(s.slice(s.indexOf('let boardReadPromise='),s.indexOf('let lastResultRead=')),context);
+ const first=await context.loadBoard(true);assert.equal(first.marketOk,true);
+ assert.equal(calls.length,4);assert.deepEqual(calls.sort(),['board.json','history.json','ledger.json','market_reference.json'].sort());
+ calls.length=0;state.ledger='2026-12-25T08:00:00+08:00';
+ await assert.rejects(context.loadBoard(true),/版本不同/);assert.equal(calls.length,4);
+ assert.equal(context.board.snapshot_id,state.snapshot);
+ state.ledger=state.snapshot;state.ref=null;
+ const partial=await context.loadBoard(true);assert.equal(partial.marketOk,false);
+ assert.deepEqual(context.marketReference,refs);
+ state.ref={...refs,api_quote_at:'2026-12-23T10:00:00+08:00'};
+ assert.equal((await context.loadBoard(true)).marketOk,false);assert.deepEqual(context.marketReference,refs);
+});
+test('north forced read refreshes all three documents and comparison, and skips no-store cache',()=>{
+ const north=fs.readFileSync('beidan.js','utf8');
+ assert.match(north,/const results=await Promise\.all\(\["board","history","ledger"\]/);
+ assert.match(north,/beidan_comparison\.json\?t="\+Date\.now\(\),\{cache:"no-store"\}/);
+ assert.match(north,/if\(changed\|\|force\)render\(\)/);
+ assert.doesNotMatch(north,/if\(busy\)return false/);
 });
