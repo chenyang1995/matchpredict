@@ -94,6 +94,22 @@ function recommendMark(row){
  if(!market?.ranked?.length)return "";
  return market.kind==="dc20_market80"?"推荐":"市场";
 }
+function rowTip(row){
+ const picked=bdSlip.get(row.id);
+ if(picked)return `${label[picked.market]||picked.market} ${picked.picks.map(p=>p.label).join("")}`;
+ const pred=predFor(row);
+ const bits=[];
+ const direction=pred?.markets?.handicap?.ranked?.[0];
+ if(direction!=null)bits.push("方向 "+fmt("handicap",direction));
+ if(Number.isFinite(Number(row.line)))bits.push("让球 "+(Number(row.line)>0?"+":"")+Number(row.line));
+ const goals=(pred?.markets?.goals?.ranked||[]).slice(0,2).map(key=>fmt("goals",key));
+ if(goals.length)bits.push("进球 "+goals.join("/"));
+ const score=pred?.markets?.score?.ranked?.[0];
+ if(score)bits.push("比分 "+score);
+ if(!bits.length)return "展开玩法";
+ const mark=recommendMark(row);
+ return (mark?mark+" ":"")+bits.join(" · ");
+}
 function quoteSp(row,market,key){
  const current=predFor(row)?.markets?.[market];
  const saved=validNorthPrediction(row,doc.history.predictions?.[row.id])?.markets?.[market];
@@ -105,9 +121,10 @@ function oddCell(row,market,key,live){
  const sp=quoteSp(row,market,key);
  const selected=bdSlip.get(row.id);
  const on=!!(selected&&selected.market===market&&selected.picks.some(p=>p.key===key));
+ const rec=predFor(row)?.markets?.[market]?.ranked?.[0]===key;
  const text=`<span>${esc(fmt(market,key))}</span><b>${sp.toFixed(2)}</b>`;
- if(!live)return `<span class="bd-odd">${text}</span>`;
- return `<button type="button" class="bd-odd" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(key)}" aria-pressed="${on}">${text}</button>`;
+ if(!live)return `<span class="bd-odd${rec?" bd-rec":""}">${text}</span>`;
+ return `<button type="button" class="bd-odd${rec?" bd-rec":""}" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(key)}" aria-pressed="${on}">${text}</button>`;
 }
 function scoreSide(key){
  if(key==="胜其它")return "胜";
@@ -119,7 +136,7 @@ function scoreSide(key){
 function marketBlock(row,market,live){
  const keys=(marketKeys[market]||[]).filter(key=>quoteSp(row,market,key));
  if(!keys.length)return "";
- const title=market==="handicap"?`让球胜平负 ${row.line>0?"+":""}${row.line}`:label[market];
+ const title=market==="handicap"?`[${row.line>0?"+":""}${row.line}]`:label[market];
  if(market==="score"){
   const groups=["胜","平","负"].map(side=>{
    const list=keys.filter(key=>scoreSide(key)===side);
@@ -155,8 +172,7 @@ function fixture(row) {
  const markets=marketView==="mixed"?marketOrder:[marketView];
  const rowOdds=live&&(marketView==="mixed"||marketView==="handicap")?marketBlock(row,"handicap",live):"";
  const blocks=live?markets.filter(market=>!(rowOdds&&market==="handicap")).map(market=>marketBlock(row,market,live)).join(""):"";
- const picked=bdSlip.get(row.id);
- const pickedText=picked?`${label[picked.market]||picked.market} ${picked.picks.map(p=>p.label).join("")}`:"展开玩法";
+ const pickedText=rowTip(row);
  return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}<span class="bd-picked">${esc(pickedText)}</span>${rowOdds}</summary><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p>${blocks}</details>`;
 }
 function closedFixture(row){
@@ -393,9 +409,9 @@ function renderSlip(){
  const legs=[...bdSlip.entries()].map(([id,leg])=>({id,...leg}));
  const cap=slipCap(legs);
  bdSize=legs.length;
- const ready=legs.length>=2&&legs.length<=cap;
+ const ready=legs.length>=1&&legs.length<=cap;
  const product=legs.reduce((n,leg)=>n*(leg.picks[0]?.sp||0),1);
- box.innerHTML=`<div class="bd-slip-legs">${legs.length?legs.map(leg=>`<p>${String(leg.no).padStart(3,"0")} ${esc(leg.home)} vs ${esc(leg.away)} · ${esc(label[leg.market]||leg.market)} · ${esc(leg.picks.map(p=>p.label+(p.sp?" "+p.sp.toFixed(2):"")).join(" / "))}</p>`).join(""):"<p>点让球胜平负或展开后的玩法。不同场可以混玩法。</p>"}</div>${legs.length?`<p class="bd-muted">${legs.length}串1 · 本单上限 ${cap} 关。${ready&&product>1?" 参考SP乘积 "+product.toFixed(2)+"，开奖按官方SP。":""}</p>`:""}<button type="button" id="bdSlipSave" ${ready?"":"disabled"}>确定组合</button> <button type="button" id="bdSlipPaper" ${ready?"":"disabled"}>记入模拟</button> <button type="button" id="bdSlipClear">清空</button><div id="bdSlipSaved"></div>`;
+ box.innerHTML=`<div class="bd-slip-legs">${legs.length?legs.map(leg=>`<p>${String(leg.no).padStart(3,"0")} ${esc(leg.home)} vs ${esc(leg.away)} · ${esc(label[leg.market]||leg.market)} · ${esc(leg.picks.map(p=>p.label+(p.sp?" "+p.sp.toFixed(2):"")).join(" / "))}</p>`).join(""):"<p>点选项即可。选几场就是几关，最多 14 关。</p>"}</div>${legs.length?`<p class="bd-muted">已选 ${legs.length} · ${legs.length}关${legs.length>cap?" · 超过本单上限 "+cap+" 关":""}${ready&&product>1?" · 参考SP乘积 "+product.toFixed(2):""}</p>`:""}<button type="button" id="bdSlipSave" ${ready?"":"disabled"}>确定组合</button> <button type="button" id="bdSlipPaper" ${ready?"":"disabled"}>记入模拟</button> <button type="button" id="bdSlipClear">清空</button><div id="bdSlipSaved"></div>`;
  try{
   const saved=JSON.parse(sessionStorage.getItem("bd-paper-slips-v1")||"[]");
   if(Array.isArray(saved)&&saved.length)$("bdSlipSaved").innerHTML=saved.slice(-5).reverse().map(item=>`<p>${esc(item.text)}</p>`).join("");
@@ -403,7 +419,7 @@ function renderSlip(){
  renderMixedPaper();
 }
 function slipText(legs){
- return bdSize+"串1 · "+legs.map(leg=>String(leg.no).padStart(3,"0")+" "+(label[leg.market]||leg.market)+" "+leg.picks.map(p=>p.label).join("/")).join(" + ");
+ return bdSize+"关 · "+legs.map(leg=>String(leg.no).padStart(3,"0")+" "+(label[leg.market]||leg.market)+" "+leg.picks.map(p=>p.label).join("/")).join(" + ");
 }
 function northFixture(leg){
  const fixtures=doc?.history?.fixtures||{};
@@ -449,7 +465,7 @@ function renderMixedPaper(){
 }
 function saveSlip(){
  const legs=[...bdSlip.values()];
- if(legs.length<2||legs.length>slipCap(legs))return;
+ if(legs.length<1||legs.length>slipCap(legs))return;
  const text=slipText(legs);
  let saved=[];
  try{saved=JSON.parse(sessionStorage.getItem("bd-paper-slips-v1")||"[]")}catch{}
@@ -462,7 +478,7 @@ function saveSlip(){
 }
 function paperSlip(){
  const legs=[...bdSlip.values()];
- if(legs.length<2||legs.length>slipCap(legs))return;
+ if(legs.length<1||legs.length>slipCap(legs))return;
  let rows=[];
  try{rows=JSON.parse(localStorage.getItem("bd-mixed-paper-v1")||"[]")}catch{}
  if(!Array.isArray(rows))rows=[];

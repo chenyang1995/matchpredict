@@ -45,8 +45,9 @@ function openListed(row) {
 function whyDrop(row) {
   const books = ((row.book_odds || {}).books || []).map((book) => `${book.name} ${book.home} / ${book.draw} / ${book.away}`).join("<br>");
   const text = row.context || "";
-  if (!text && !books) return "";
-  return `<details class="why"><summary>更多数据</summary><div>${books}${books && text ? "<br>" : ""}${text}</div></details>`;
+  const extra = row.archived ? "" : analysisDetail(row);
+  if (!text && !books && !extra) return "";
+  return `<details class="why"><summary>更多数据</summary><div>${books}${books && text ? "<br>" : ""}${text}${extra}</div></details>`;
 }
 function zones(row) {
   const single = row.single_pick?.[0] || row.pick?.[0] || "主胜";
@@ -165,8 +166,8 @@ function homeRowOdds(row) {
 function homeLiveDirections(row,pick) {
   const bits=[];
   const dual=Array.isArray(row.pick)?row.pick.filter(Boolean):[];
-  if(!row.line_fallback && pick) bits.push('<b class="rec-mark">胜平负 '+safeName(pick)+'</b>');
-  if(!row.line_fallback && dual.length===2) bits.push('<span class="dual rec-mark">双向 '+safeName(dual.join(" / "))+'</span>');
+  if(!row.line_fallback && pick) bits.push('<b class="rec-mark">单选 '+safeName(pick)+'</b>');
+  if(!row.line_fallback && dual.length===2) bits.push('<span class="dual rec-mark">双选 '+safeName(dual.join(" / "))+'</span>');
   const related=(board.goal_fixtures||[]).find(m=>issueKey(m)===issueKey(row));
   const line=row.line_fallback || related?.line_tip || row.line_tip;
   const labels=["让胜","让平","让负"];
@@ -193,7 +194,7 @@ function fixtureLine(r,on,rankVisible=true) {
   const choices = r.archived ? briefReview(r,[0,1,2],true) : homeLiveDirections(r,pick);
   const originalDetail=r.archived ? "" : r.line_fallback
     ? `让球 ${fallback.value} · ${safeName(pick||"待定")} ${fallback.rate??"—"}% · 保本 ${fallback.threshold??"—"}%`
-    : `单向 ${safeName(pick||"待定")} ${r.single_rate!=null?r.single_rate+"%":"—"}　双向 ${safeName((r.pick||[]).join(" / ")||"待定")} ${r.dual_rate!=null?r.dual_rate+"%":"—"}`;
+    : `单选 ${safeName(pick||"待定")} ${r.single_rate!=null?r.single_rate+"%":"—"}　双选 ${safeName((r.pick||[]).join(" / ")||"待定")} ${r.dual_rate!=null?r.dual_rate+"%":"—"}`;
 
   const reason = fallback?.reason || listingReason(r,on,pick);
   const info = r.reason || [r.context,r.injury,r.weather,r.lineup].filter(Boolean).join("。") || "暂无详细资料";
@@ -206,12 +207,9 @@ function fixtureLine(r,on,rankVisible=true) {
   return `<details data-match="${issueKey(r)}" class="fixture compact ${on?"ranked":""}">
     ${compactSummary(r,on,choices,"",homeRowOdds(r))}
     <div class="explanation">
-      <p>开赛 ${r.kickoff}　当日停售 ${jingcaiSaleStop(r)}　${r.league||""}　${rankVisible?(on?"上榜":"未上榜"):"历史场次"}</p>
+      <p>开赛 ${r.kickoff}　停售 ${jingcaiSaleStop(r)}　${rankVisible?(on?"上榜":"未上榜"):"历史场次"}${r.confidence!=null?"　综合 "+r.confidence+" 分":""}</p>
       ${rankVisible?`<p><b>${on?"上榜原因":"未上榜原因"}</b>　${r.archived?fallback?.reason||r.why_out||r.reason||"当时未保存理由":reason}</p>`:""}
-      ${r.archived?"":riskLine(r)+stats+drawBadge+singleBadge}
-      ${r.archived?"":`      ${oddsLine(r)}${handicap}<br>${r.move||""}
-      <p>${originalDetail}</p><p>${probs}</p>${analysisDetail(r)}${on ? listedGoalDetail(r) : ""}<p>${info}</p>
-      ${whyDrop({...r,context:info.includes(r.context)?"":r.context})}`}
+      ${r.archived?"":`<p>${originalDetail}</p>${oddsLine(r)}${handicap?`<p>${handicap}</p>`:""}${riskLine(r)}${drawBadge}${singleBadge}${on?listedGoalDetail(r):""}${whyDrop(r)}`}
     </div>
   </details>`;
 }

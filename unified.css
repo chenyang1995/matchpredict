@@ -140,7 +140,9 @@ body #goalsList .compact .matchbody > strong,
   line-height: 1.55;
   letter-spacing: .012em;
 }
-#saleList .compactpick {gap:4px 10px}
+#saleList .compactpick {gap:6px 14px}
+#saleList .rec-mark{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 34%,transparent),color-mix(in srgb,var(--accent-glow,var(--gold)) 16%,transparent));color:var(--white)}
+#saleList .home-line-direction.rec-mark{margin-left:4px}
 #saleList .brief-pick {margin:0}
 #saleList .compactpick > b, #saleList .dual, #saleList .brief-pick:nth-child(-n+2) {
   font-size: 13px;
