@@ -15,7 +15,7 @@
   })();
 </script>
 <link rel="stylesheet" href="layout.css?v=144">
-<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=145"><link rel="stylesheet" href="unified.css?v=150h6"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=182-list"><link rel="stylesheet" href="theme-glow.css?v=149r7"><link rel="stylesheet" href="paper-combo.css?v=149r6-compact1"><link rel="stylesheet" href="rank-card.css?v=4"></head>
+<link rel="stylesheet" href="night.css?v=144"><link rel="stylesheet" href="compact.css?v=145"><link rel="stylesheet" href="unified.css?v=150h6"><link rel="stylesheet" href="home-visual.css?v=145"><link rel="stylesheet" href="motion.css?v=148"><link rel="stylesheet" href="beidan.css?v=183-fixtures"><link rel="stylesheet" href="theme-glow.css?v=149r7"><link rel="stylesheet" href="paper-combo.css?v=149r6-compact1"><link rel="stylesheet" href="rank-card.css?v=4"></head>
 <body>
 <div class="topbar">
 <header>
@@ -197,9 +197,11 @@
   </section>
 </section>
 <section id="beidanPage" class="bd-page" hidden aria-labelledby="bdTitle">
-  <div class="linehead bd-heading"><h2 id="bdTitle">北单比赛</h2><span id="bdIssue" class="bd-muted"></span></div>
-  <p class="bd-note">按编号日查看比赛。点击场次展开玩法和参考 SP。</p>
-  <div class="days" id="bdDays" role="group" aria-label="北单编号日"></div>
+  <div class="linehead bd-heading"><h2 id="bdTitle">北单</h2><span id="bdIssue" class="bd-muted"></span></div>
+  <div class="bd-date-row">
+    <div class="days" id="bdDays" role="group" aria-label="北单编号日"></div>
+    <button type="button" id="bdSearchToggle" class="bd-search-toggle" aria-label="搜索场次" aria-expanded="false" aria-controls="bdSearchPanel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </div>
   <div class="bd-topline"><span id="bdHealth" class="bd-muted">读取数据中</span><span id="bdListCount" class="bd-muted"></span></div>
   <label class="bd-market-pick">玩法
     <select id="bdMarketSelect" aria-label="北单玩法">
@@ -211,13 +213,8 @@
       <option value="odd_even">上下单双</option>
     </select>
   </label>
-  <div class="bd-search"><input type="search" id="bdSearch" placeholder="搜索球队、联赛或场次" aria-label="搜索北单当天场次" autocomplete="off"></div>
-  <div class="bd-listhead"><b id="bdListTitle">可下注</b></div>
-  <div id="bdMatches" class="bd-list"></div>
-  <details class="sheet bd-fold" id="bdClosedBox">
-    <summary>已开赛和已结束 <span id="bdClosedCount">0 场</span></summary>
-    <div id="bdClosed"></div>
-  </details>
+  <div class="bd-search" id="bdSearchPanel" hidden><input type="search" id="bdSearch" placeholder="搜索球队、联赛或场次" aria-label="搜索北单当天场次" autocomplete="off"></div>
+  <div id="bdMatches" class="bd-list bd-fixture-feed" role="region" aria-label="北单全部场次" tabindex="0"></div>
   <details class="sheet bd-fold bd-results">
     <summary>北单赛果 <span id="bdResultCount"></span></summary>
     <div id="bdResults"></div>
@@ -256,7 +253,7 @@
 <script src="paper-combo.js?v=155-compact1"></script>
 <script src="app.js?v=181-compact1"></script>
 <script src="north-paper-combo.js?v=154"></script>
-<script src="beidan.js?v=182-list"></script>
+<script src="beidan.js?v=183-fixtures"></script>
 <script src="motion.js?v=148"></script>
 </body>
 </html>
