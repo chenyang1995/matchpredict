@@ -1,10 +1,10 @@
 {
   "research_epoch": "V150-2026-12-24",
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
-  "scan_number": 33,
+  "scan_number": 34,
   "ok": true,
-  "updated_at": "2026-12-26T13:40:20+08:00",
-  "beijing_now": "2026-12-26 13:40",
+  "updated_at": "2026-12-26T13:47:56+08:00",
+  "beijing_now": "2026-12-26 13:47",
   "on_sale_count": 26,
   "listed_count": 0,
   "sale_dates": [],
@@ -14,11 +14,11 @@
       "official_match_id": "2043681",
       "match_no": "周六001",
       "kickoff": "2026-12-26 16:40",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:01.674633+08:00",
+      "checked_at": "2026-12-26T13:45:40.415799+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -33,11 +33,11 @@
       "official_match_id": "2043682",
       "match_no": "周六002",
       "kickoff": "2026-12-26 20:30",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:03.640043+08:00",
+      "checked_at": "2026-12-26T13:45:42.922715+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -52,11 +52,11 @@
       "official_match_id": "2043683",
       "match_no": "周六003",
       "kickoff": "2026-12-26 20:30",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:05.632564+08:00",
+      "checked_at": "2026-12-26T13:45:45.063944+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -71,11 +71,11 @@
       "official_match_id": "2043684",
       "match_no": "周六004",
       "kickoff": "2026-12-26 20:30",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:05.636794+08:00",
+      "checked_at": "2026-12-26T13:45:45.068580+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -90,11 +90,11 @@
       "official_match_id": "2043685",
       "match_no": "周六005",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:07.809886+08:00",
+      "checked_at": "2026-12-26T13:45:47.386401+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -109,11 +109,11 @@
       "official_match_id": "2043686",
       "match_no": "周六006",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:34.048633+08:00",
+      "checked_at": "2026-12-26T13:46:13.322158+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -128,11 +128,11 @@
       "official_match_id": "2043687",
       "match_no": "周六007",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:35.323864+08:00",
+      "checked_at": "2026-12-26T13:46:14.694079+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -147,11 +147,11 @@
       "official_match_id": "2043688",
       "match_no": "周六008",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:36.687352+08:00",
+      "checked_at": "2026-12-26T13:46:16.219117+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -166,11 +166,11 @@
       "official_match_id": "2043689",
       "match_no": "周六009",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:37.962891+08:00",
+      "checked_at": "2026-12-26T13:46:17.560468+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -185,11 +185,11 @@
       "official_match_id": "2043690",
       "match_no": "周六010",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:39.184044+08:00",
+      "checked_at": "2026-12-26T13:46:19.002800+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -204,11 +204,11 @@
       "official_match_id": "2043691",
       "match_no": "周六011",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:51:40.151812+08:00",
+      "checked_at": "2026-12-26T13:46:20.036257+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -223,11 +223,11 @@
       "official_match_id": "2043692",
       "match_no": "周六012",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:06.501388+08:00",
+      "checked_at": "2026-12-26T13:46:46.105059+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -242,11 +242,11 @@
       "official_match_id": "2043693",
       "match_no": "周六013",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:08.034877+08:00",
+      "checked_at": "2026-12-26T13:46:47.628380+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -261,11 +261,11 @@
       "official_match_id": "2043694",
       "match_no": "周六014",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:09.338924+08:00",
+      "checked_at": "2026-12-26T13:46:48.993605+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -280,11 +280,11 @@
       "official_match_id": "2043695",
       "match_no": "周六015",
       "kickoff": "2026-12-26 23:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:10.713546+08:00",
+      "checked_at": "2026-12-26T13:46:50.723652+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -299,11 +299,11 @@
       "official_match_id": "2043696",
       "match_no": "周六016",
       "kickoff": "2026-12-27 01:30",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:10.717096+08:00",
+      "checked_at": "2026-12-26T13:46:50.728610+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -318,11 +318,11 @@
       "official_match_id": "2043697",
       "match_no": "周六017",
       "kickoff": "2026-12-27 04:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:12.205571+08:00",
+      "checked_at": "2026-12-26T13:46:52.205343+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -337,11 +337,11 @@
       "official_match_id": "2043698",
       "match_no": "周日001",
       "kickoff": "2026-12-27 15:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:38.452210+08:00",
+      "checked_at": "2026-12-26T13:47:18.515088+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -356,11 +356,11 @@
       "official_match_id": "2043699",
       "match_no": "周日002",
       "kickoff": "2026-12-27 17:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:40.094891+08:00",
+      "checked_at": "2026-12-26T13:47:19.903321+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -375,11 +375,11 @@
       "official_match_id": "2043700",
       "match_no": "周日003",
       "kickoff": "2026-12-27 22:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:41.341993+08:00",
+      "checked_at": "2026-12-26T13:47:21.282831+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -394,11 +394,11 @@
       "official_match_id": "2043701",
       "match_no": "周日004",
       "kickoff": "2026-12-27 23:30",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:42.745972+08:00",
+      "checked_at": "2026-12-26T13:47:22.901909+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -413,11 +413,11 @@
       "official_match_id": "2043702",
       "match_no": "周日005",
       "kickoff": "2026-12-28 00:30",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:52:44.725012+08:00",
+      "checked_at": "2026-12-26T13:47:25.026324+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -432,11 +432,11 @@
       "official_match_id": "2043703",
       "match_no": "周日006",
       "kickoff": "2026-12-28 03:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:53:10.612415+08:00",
+      "checked_at": "2026-12-26T13:47:50.962946+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -451,11 +451,11 @@
       "official_match_id": "2043704",
       "match_no": "周一001",
       "kickoff": "2026-12-28 16:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:53:11.447910+08:00",
+      "checked_at": "2026-12-26T13:47:51.881172+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -470,11 +470,11 @@
       "official_match_id": "2043705",
       "match_no": "周一002",
       "kickoff": "2026-12-29 02:00",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:53:12.675554+08:00",
+      "checked_at": "2026-12-26T13:47:53.307328+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -489,11 +489,11 @@
       "official_match_id": "2043706",
       "match_no": "周一003",
       "kickoff": "2026-12-29 02:45",
-      "quote_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
       "schema": "v150-external-quote-audit-v1",
       "status": "pending",
       "label": "报价待核验",
-      "checked_at": "2026-12-26T12:53:14.085627+08:00",
+      "checked_at": "2026-12-26T13:47:54.936373+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
@@ -511,7 +511,7 @@
       "message": "读取开售名单 27 场 · 已加入 26 场",
       "count": 27,
       "cached": false,
-      "fetched_at": "2026-12-26T12:50:49+08:00",
+      "fetched_at": "2026-12-26T13:45:27+08:00",
       "active_verified": 26
     },
     "api_football": {
@@ -526,11 +526,6 @@
     "external_quote_audit": {
       "ok": true,
       "message": "报价可比性核验：可比 0 场，待核验 26 场，价格差异需核验 0 场"
-    },
-    "results": {
-      "ok": false,
-      "status": "waiting",
-      "message": "等待官方赛果核验或暂无新增"
     }
   },
   "primary": [],
@@ -545,13 +540,13 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043686",
       "combo_allowed": true,
-      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "forecast_at": "2026-12-26T13:47:56+08:00",
       "forecast_version": 150,
-      "forecast_revision": "435877fe4b138e44df99b4e7",
+      "forecast_revision": "3b21e1eabed78d1557c67bac",
       "danger": false,
       "match_no": "周六006",
       "league": "英超",
@@ -610,14 +605,14 @@
           ],
           "risks": []
         },
-        "at": "2026-12-26T12:53:15+08:00"
+        "at": "2026-12-26T13:47:56+08:00"
       },
       "research_needs": {},
       "paper_observation": {
         "available": true,
-        "forecast_at": "2026-12-26T12:53:15+08:00",
-        "profile_at": "2026-12-26T12:53:15+08:00",
-        "input_revision": "435877fe4b138e44df99b4e7",
+        "forecast_at": "2026-12-26T13:47:56+08:00",
+        "profile_at": "2026-12-26T13:47:56+08:00",
+        "input_revision": "3b21e1eabed78d1557c67bac",
         "points": {
           "主胜": 33,
           "平": 32,
@@ -747,7 +742,7 @@
           },
           "score_model": "pacecal-dc-conditional-shadow-v1",
           "score_model_sample": 540,
-          "score_model_at": "2026-12-26T04:53:15.449120+00:00",
+          "score_model_at": "2026-12-26T05:47:56.313374+00:00",
           "independent_expected": [
             1.28,
             1.34
@@ -766,7 +761,7 @@
       "weather": "12°C 小雨",
       "lineup": "未公布",
       "injury": "缺阵 主队 T. Adarabioyo（后卫）、M. Mudryk（前锋）、Savio（前锋）；客队 J. Sanchez（后卫）、A. Toth（中场）",
-      "move": "稳定性未核实 · 较首次 -2.0%",
+      "move": "稳定已核实 · 较首次 -2.0% · 近55分钟 +0.0%",
       "low_price": false,
       "odds_prev": {
         "home": 2.08,
@@ -899,7 +894,7 @@
         },
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 540,
-        "score_model_at": "2026-12-26T04:53:15.449120+00:00",
+        "score_model_at": "2026-12-26T05:47:56.313374+00:00",
         "independent_expected": [
           1.28,
           1.34
@@ -919,13 +914,13 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043684",
       "combo_allowed": true,
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "beef507d1678d170e44b8319",
+      "forecast_revision": "8f255b40e4fd104378bb0829",
       "danger": false,
       "match_no": "周六004",
       "league": "英冠",
@@ -956,9 +951,9 @@
         "客胜": 23
       },
       "market_points": {
-        "主胜": 38,
-        "平": 26,
-        "客胜": 36
+        "主胜": 39,
+        "平": 27,
+        "客胜": 34
       },
       "external_market_points": null,
       "market_direction_source": "external_independent_devig_median_v2",
@@ -991,14 +986,14 @@
             "主队进球明显高于机会质量"
           ]
         },
-        "at": "2026-12-26T12:53:14+08:00"
+        "at": "2026-12-26T13:47:55+08:00"
       },
       "research_needs": {},
       "paper_observation": {
         "available": true,
-        "forecast_at": "2026-12-26T12:53:14+08:00",
-        "profile_at": "2026-12-26T12:53:14+08:00",
-        "input_revision": "beef507d1678d170e44b8319",
+        "forecast_at": "2026-12-26T13:47:55+08:00",
+        "profile_at": "2026-12-26T13:47:55+08:00",
+        "input_revision": "8f255b40e4fd104378bb0829",
         "points": {
           "主胜": 56,
           "平": 20,
@@ -1123,7 +1118,7 @@
           },
           "score_model": "pacecal-dc-conditional-shadow-v1",
           "score_model_sample": 820,
-          "score_model_at": "2026-12-26T04:53:15.422719+00:00",
+          "score_model_at": "2026-12-26T05:47:56.279701+00:00",
           "independent_expected": [
             2.22,
             1.41
@@ -1132,17 +1127,17 @@
         "profile_confirmed": false
       },
       "odds": {
-        "home": 2.3,
-        "draw": 3.35,
-        "away": 2.46,
-        "handicap_home": 4.75,
-        "handicap_draw": 4.18,
-        "handicap_away": 1.45
+        "home": 2.25,
+        "draw": 3.3,
+        "away": 2.55,
+        "handicap_home": 4.6,
+        "handicap_draw": 4.06,
+        "handicap_away": 1.48
       },
       "weather": "8°C 小雨",
       "lineup": "未公布",
       "injury": "缺阵 客队 B. Amos（门将）、M. Obafemi（前锋）",
-      "move": "稳定性未核实 · 较首次 +0.0%",
+      "move": "稳定已核实 · 较首次 -2.2% · 近55分钟 -2.2%",
       "low_price": false,
       "odds_prev": {
         "home": 2.3,
@@ -1269,7 +1264,7 @@
         },
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 820,
-        "score_model_at": "2026-12-26T04:53:15.422719+00:00",
+        "score_model_at": "2026-12-26T05:47:56.279701+00:00",
         "independent_expected": [
           2.22,
           1.41
@@ -1287,13 +1282,13 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043685",
       "combo_allowed": true,
-      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "forecast_at": "2026-12-26T13:47:56+08:00",
       "forecast_version": 150,
-      "forecast_revision": "1cf476cc38ff6edd6067f943",
+      "forecast_revision": "1aac5db6d6340dcbb18955b0",
       "danger": false,
       "match_no": "周六005",
       "league": "英超",
@@ -1358,14 +1353,14 @@
           ],
           "risks": []
         },
-        "at": "2026-12-26T12:53:15+08:00"
+        "at": "2026-12-26T13:47:56+08:00"
       },
       "research_needs": {},
       "paper_observation": {
         "available": true,
-        "forecast_at": "2026-12-26T12:53:15+08:00",
-        "profile_at": "2026-12-26T12:53:15+08:00",
-        "input_revision": "1cf476cc38ff6edd6067f943",
+        "forecast_at": "2026-12-26T13:47:56+08:00",
+        "profile_at": "2026-12-26T13:47:56+08:00",
+        "input_revision": "1aac5db6d6340dcbb18955b0",
         "points": {
           "主胜": 48,
           "平": 31,
@@ -1494,7 +1489,7 @@
           },
           "score_model": "pacecal-dc-conditional-shadow-v1",
           "score_model_sample": 540,
-          "score_model_at": "2026-12-26T04:53:15.447373+00:00",
+          "score_model_at": "2026-12-26T05:47:56.311085+00:00",
           "independent_expected": [
             1.53,
             1.04
@@ -1513,7 +1508,7 @@
       "weather": "天气暂不可用",
       "lineup": "未公布",
       "injury": "缺阵 主队 J. Garner（中场）、C. Norgaard（中场）；客队 O. Alderete（后卫）、D. Ballard（后卫）、B. Brobbey（前锋）、A. Browne（中场）、R. Mundle（前锋）、C. Talbi（前锋）",
-      "move": "稳定性未核实 · 较首次 +1.9%",
+      "move": "稳定已核实 · 较首次 +1.9% · 近55分钟 +0.0%",
       "low_price": false,
       "odds_prev": {
         "home": 1.64,
@@ -1645,7 +1640,7 @@
         },
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 540,
-        "score_model_at": "2026-12-26T04:53:15.447373+00:00",
+        "score_model_at": "2026-12-26T05:47:56.311085+00:00",
         "independent_expected": [
           1.53,
           1.04
@@ -1713,13 +1708,13 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043682",
       "combo_allowed": true,
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "5a66a451cdef1f960f3a80d3",
+      "forecast_revision": "a7baf944484937c54639990f",
       "danger": false,
       "match_no": "周六002",
       "league": "英超",
@@ -1751,8 +1746,8 @@
       },
       "market_points": {
         "主胜": 45,
-        "平": 27,
-        "客胜": 28
+        "平": 28,
+        "客胜": 27
       },
       "external_market_points": null,
       "market_direction_source": "external_independent_devig_median_v2",
@@ -1786,14 +1781,14 @@
             "主队进球明显高于机会质量"
           ]
         },
-        "at": "2026-12-26T12:53:14+08:00"
+        "at": "2026-12-26T13:47:55+08:00"
       },
       "research_needs": {},
       "paper_observation": {
         "available": true,
-        "forecast_at": "2026-12-26T12:53:14+08:00",
-        "profile_at": "2026-12-26T12:53:14+08:00",
-        "input_revision": "5a66a451cdef1f960f3a80d3",
+        "forecast_at": "2026-12-26T13:47:55+08:00",
+        "profile_at": "2026-12-26T13:47:55+08:00",
+        "input_revision": "a7baf944484937c54639990f",
         "points": {
           "主胜": 43,
           "平": 29,
@@ -1921,7 +1916,7 @@
           },
           "score_model": "pacecal-dc-conditional-shadow-v1",
           "score_model_sample": 540,
-          "score_model_at": "2026-12-26T04:53:15.408150+00:00",
+          "score_model_at": "2026-12-26T05:47:56.261060+00:00",
           "independent_expected": [
             1.59,
             1.23
@@ -1931,16 +1926,16 @@
       },
       "odds": {
         "home": 1.95,
-        "draw": 3.2,
-        "away": 3.18,
-        "handicap_home": 4.2,
-        "handicap_draw": 3.48,
-        "handicap_away": 1.63
+        "draw": 3.1,
+        "away": 3.3,
+        "handicap_home": 4.3,
+        "handicap_draw": 3.36,
+        "handicap_away": 1.64
       },
       "weather": "12°C 多云",
       "lineup": "未公布",
       "injury": "缺阵 主队 L. Goretzka（中场）、Joao Gomes（中场）、V. Lindelof（后卫）；客队 B. Aaronson（中场）、E. Ampadu（中场）、J. Bahoya（前锋）、G. Gudmundsson（中场）、A. Stach（中场）",
-      "move": "稳定性未核实 · 较首次 -2.5%",
+      "move": "稳定已核实 · 较首次 -2.5% · 近55分钟 +0.0%",
       "low_price": false,
       "odds_prev": {
         "home": 1.95,
@@ -2071,7 +2066,7 @@
         },
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 540,
-        "score_model_at": "2026-12-26T04:53:15.408150+00:00",
+        "score_model_at": "2026-12-26T05:47:56.261060+00:00",
         "independent_expected": [
           1.59,
           1.23
@@ -2139,13 +2134,13 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043681",
       "combo_allowed": true,
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "c7134b4739052e50457faac1",
+      "forecast_revision": "2e3a6323ebb62d8e28cb78cb",
       "danger": false,
       "match_no": "周六001",
       "league": "澳超",
@@ -2210,14 +2205,14 @@
           ],
           "risks": []
         },
-        "at": "2026-12-26T12:53:14+08:00"
+        "at": "2026-12-26T13:47:55+08:00"
       },
       "research_needs": {},
       "paper_observation": {
         "available": true,
-        "forecast_at": "2026-12-26T12:53:14+08:00",
-        "profile_at": "2026-12-26T12:53:14+08:00",
-        "input_revision": "c7134b4739052e50457faac1",
+        "forecast_at": "2026-12-26T13:47:55+08:00",
+        "profile_at": "2026-12-26T13:47:55+08:00",
+        "input_revision": "2e3a6323ebb62d8e28cb78cb",
         "points": {
           "主胜": 36,
           "平": 23,
@@ -2345,7 +2340,7 @@
           },
           "score_model": "pacecal-dc-conditional-shadow-v1",
           "score_model_sample": 207,
-          "score_model_at": "2026-12-26T04:53:15.402588+00:00",
+          "score_model_at": "2026-12-26T05:47:56.254061+00:00",
           "independent_expected": [
             1.58,
             1.71
@@ -2364,12 +2359,12 @@
       "weather": "23°C 多云",
       "lineup": "未公布",
       "injury": "缺阵 主队 A. Pantazopoulos（后卫）；客队 O. Cockle（前锋）、A. Grant（后卫）、J. Hill（前锋）、A. Nassiep（门将）、C. Prestwidge（前锋）",
-      "move": "稳定性未核实 · 较首次 -8.0%",
+      "move": "稳定已核实 · 较首次 -8.0% · 近55分钟 +0.0%",
       "low_price": false,
       "odds_prev": {
-        "home": 1.52,
-        "draw": 4.35,
-        "away": 3.97
+        "home": 1.55,
+        "draw": 4.3,
+        "away": 3.82
       },
       "book_odds": null,
       "analysis": {
@@ -2494,7 +2489,7 @@
         },
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 207,
-        "score_model_at": "2026-12-26T04:53:15.402588+00:00",
+        "score_model_at": "2026-12-26T05:47:56.254061+00:00",
         "independent_expected": [
           1.58,
           1.71
@@ -2512,13 +2507,13 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043686",
       "combo_allowed": true,
-      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "forecast_at": "2026-12-26T13:47:56+08:00",
       "forecast_version": 150,
-      "forecast_revision": "435877fe4b138e44df99b4e7",
+      "forecast_revision": "3b21e1eabed78d1557c67bac",
       "danger": false,
       "match_no": "周六006",
       "league": "英超",
@@ -2577,14 +2572,14 @@
           ],
           "risks": []
         },
-        "at": "2026-12-26T12:53:15+08:00"
+        "at": "2026-12-26T13:47:56+08:00"
       },
       "research_needs": {},
       "paper_observation": {
         "available": true,
-        "forecast_at": "2026-12-26T12:53:15+08:00",
-        "profile_at": "2026-12-26T12:53:15+08:00",
-        "input_revision": "435877fe4b138e44df99b4e7",
+        "forecast_at": "2026-12-26T13:47:56+08:00",
+        "profile_at": "2026-12-26T13:47:56+08:00",
+        "input_revision": "3b21e1eabed78d1557c67bac",
         "points": {
           "主胜": 33,
           "平": 32,
@@ -2714,7 +2709,7 @@
           },
           "score_model": "pacecal-dc-conditional-shadow-v1",
           "score_model_sample": 540,
-          "score_model_at": "2026-12-26T04:53:15.449120+00:00",
+          "score_model_at": "2026-12-26T05:47:56.313374+00:00",
           "independent_expected": [
             1.28,
             1.34
@@ -2733,7 +2728,7 @@
       "weather": "12°C 小雨",
       "lineup": "未公布",
       "injury": "缺阵 主队 T. Adarabioyo（后卫）、M. Mudryk（前锋）、Savio（前锋）；客队 J. Sanchez（后卫）、A. Toth（中场）",
-      "move": "稳定性未核实 · 较首次 -2.0%",
+      "move": "稳定已核实 · 较首次 -2.0% · 近55分钟 +0.0%",
       "low_price": false,
       "odds_prev": {
         "home": 2.08,
@@ -2866,7 +2861,7 @@
         },
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 540,
-        "score_model_at": "2026-12-26T04:53:15.449120+00:00",
+        "score_model_at": "2026-12-26T05:47:56.313374+00:00",
         "independent_expected": [
           1.28,
           1.34
@@ -2934,8 +2929,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043700",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3010,8 +3005,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043683",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3064,9 +3059,9 @@
       "move": "没有合成方向",
       "low_price": false,
       "odds_prev": {
-        "home": 3.08,
+        "home": 3.2,
         "draw": 3.28,
-        "away": 1.96
+        "away": 1.92
       },
       "book_odds": null,
       "analysis": null,
@@ -3082,8 +3077,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043687",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3140,9 +3135,9 @@
       "move": "没有合成方向",
       "low_price": false,
       "odds_prev": {
-        "home": 4.5,
-        "draw": 3.85,
-        "away": 1.52
+        "home": 4.65,
+        "draw": 3.95,
+        "away": 1.49
       },
       "book_odds": null,
       "analysis": null,
@@ -3158,8 +3153,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043688",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3191,8 +3186,8 @@
       },
       "market_points": {
         "主胜": 37,
-        "平": 29,
-        "客胜": 34
+        "平": 30,
+        "客胜": 33
       },
       "external_market_points": null,
       "market_direction_source": "external_independent_devig_median_v2",
@@ -3204,8 +3199,8 @@
       },
       "odds": {
         "home": 2.34,
-        "draw": 3.05,
-        "away": 2.6,
+        "draw": 2.95,
+        "away": 2.68,
         "handicap_home": 5.2,
         "handicap_draw": 3.95,
         "handicap_away": 1.44
@@ -3224,7 +3219,7 @@
       "analysis": null,
       "lineup_confirmed": false,
       "qualified": false,
-      "reason": "模型主胜36 平29 客胜35。市场主胜37 平29 客胜34。模型看主胜，市场看None。七维赛前锁定未完成。未通过上榜条件。体彩在售时采用七维胜平负概率。未取到赛事阶段和积分榜实力：主队进攻-0.18、防守-0.11，客队进攻-0.09、防守-0.05。主场优势0.20。本场期望进球1.23对1.19。球队实力：主队第24名15分，客队第21名19分。进攻防守：主队-0.18/-0.11，客队-0.09/-0.05。ELO 1422 对 1465。休息：主队休息7天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场4分，进5失8；客队客场近5场4分，进3失10。直接交锋近2场，主队1胜0平1负，只作说明和微调。球队实力 ELO：主队1422，客队1465，主场修正后主队预期得分0.52。双方接近，不改方向。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 A. McCann（中场）、Pol Valentín（后卫）；客队 R. Nyambe（后卫）。天气：8°C 小雨。首发：未公布。",
+      "reason": "模型主胜36 平29 客胜35。市场主胜37 平30 客胜33。模型看主胜，市场看None。七维赛前锁定未完成。未通过上榜条件。体彩在售时采用七维胜平负概率。未取到赛事阶段和积分榜实力：主队进攻-0.18、防守-0.11，客队进攻-0.09、防守-0.05。主场优势0.20。本场期望进球1.23对1.19。球队实力：主队第24名15分，客队第21名19分。进攻防守：主队-0.18/-0.11，客队-0.09/-0.05。ELO 1422 对 1465。休息：主队休息7天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场4分，进5失8；客队客场近5场4分，进3失10。直接交锋近2场，主队1胜0平1负，只作说明和微调。球队实力 ELO：主队1422，客队1465，主场修正后主队预期得分0.52。双方接近，不改方向。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 A. McCann（中场）、Pol Valentín（后卫）；客队 R. Nyambe（后卫）。天气：8°C 小雨。首发：未公布。",
       "why_out": "七维赛前锁定未完成",
       "single": false,
       "api_fixture_id": 1563353,
@@ -3234,8 +3229,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043689",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3266,9 +3261,9 @@
         "客胜": 29
       },
       "market_points": {
-        "主胜": 44,
-        "平": 31,
-        "客胜": 25
+        "主胜": 46,
+        "平": 30,
+        "客胜": 24
       },
       "external_market_points": null,
       "market_direction_source": "external_independent_devig_median_v2",
@@ -3279,12 +3274,12 @@
         "reason": "等待当前资料完整重算"
       },
       "odds": {
-        "home": 1.98,
-        "draw": 2.87,
-        "away": 3.5,
-        "handicap_home": 4.35,
-        "handicap_draw": 3.42,
-        "handicap_away": 1.62
+        "home": 1.94,
+        "draw": 2.9,
+        "away": 3.6,
+        "handicap_home": 4.25,
+        "handicap_draw": 3.35,
+        "handicap_away": 1.65
       },
       "weather": "6°C 小雨",
       "lineup": "未公布",
@@ -3300,7 +3295,7 @@
       "analysis": null,
       "lineup_confirmed": false,
       "qualified": false,
-      "reason": "模型主胜42 平29 客胜29。市场主胜44 平31 客胜25。模型看主胜，市场看None。七维赛前锁定未完成。未通过上榜条件。体彩在售时采用七维胜平负概率。未取到赛事阶段和积分榜实力：主队进攻-0.07、防守+0.12，客队进攻+0.02、防守+0.07。主场优势0.20。本场期望进球1.32对1.05。球队实力：主队第4名42分，客队第12名32分。进攻防守：主队-0.07/+0.12，客队+0.02/+0.07。ELO 1523 对 1543。休息：主队休息7天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场15分，进7失1；客队客场近5场5分，进3失4。直接交锋近2场，主队1胜0平1负，只作说明和微调。球队实力 ELO：主队1523，客队1543，主场修正后主队预期得分0.56。双方接近，不改方向。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 客队 C. O&apos;Hare（中场）。天气：6°C 小雨。首发：未公布。",
+      "reason": "模型主胜42 平29 客胜29。市场主胜46 平30 客胜24。模型看主胜，市场看None。七维赛前锁定未完成。未通过上榜条件。体彩在售时采用七维胜平负概率。未取到赛事阶段和积分榜实力：主队进攻-0.07、防守+0.12，客队进攻+0.02、防守+0.07。主场优势0.20。本场期望进球1.32对1.05。球队实力：主队第4名42分，客队第12名32分。进攻防守：主队-0.07/+0.12，客队+0.02/+0.07。ELO 1523 对 1543。休息：主队休息7天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场15分，进7失1；客队客场近5场5分，进3失4。直接交锋近2场，主队1胜0平1负，只作说明和微调。球队实力 ELO：主队1523，客队1543，主场修正后主队预期得分0.56。双方接近，不改方向。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 客队 C. O&apos;Hare（中场）。天气：6°C 小雨。首发：未公布。",
       "why_out": "七维赛前锁定未完成",
       "single": false,
       "api_fixture_id": 1563356,
@@ -3310,8 +3305,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043690",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3386,8 +3381,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043691",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3462,8 +3457,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043692",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3494,9 +3489,9 @@
         "客胜": 33
       },
       "market_points": {
-        "主胜": 46,
+        "主胜": 47,
         "平": 24,
-        "客胜": 30
+        "客胜": 29
       },
       "external_market_points": null,
       "market_direction_source": "external_independent_devig_median_v2",
@@ -3507,12 +3502,12 @@
         "reason": "等待当前资料完整重算"
       },
       "odds": {
-        "home": 1.9,
+        "home": 1.88,
         "draw": 3.65,
-        "away": 2.95,
+        "away": 3.0,
         "handicap_home": 3.45,
-        "handicap_draw": 4.0,
-        "handicap_away": 1.67
+        "handicap_draw": 3.88,
+        "handicap_away": 1.69
       },
       "weather": "8°C 小雨",
       "lineup": "未公布",
@@ -3528,7 +3523,7 @@
       "analysis": null,
       "lineup_confirmed": false,
       "qualified": false,
-      "reason": "模型主胜44 平23 客胜33。市场主胜46 平24 客胜30。模型看主胜，市场看None。七维赛前锁定未完成。未通过上榜条件。体彩在售时采用七维胜平负概率。未取到赛事阶段和积分榜实力：主队进攻+0.29、防守-0.31，客队进攻+0.01、防守+0.04。主场优势0.20。本场期望进球1.90对1.62。球队实力：主队第16名28分，客队第18名24分。进攻防守：主队+0.29/-0.31，客队+0.01/+0.04。ELO 1497 对 1504。休息：主队休息7天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场10分，进15失14；客队客场近5场4分，进4失10。直接交锋近5场，主队2胜1平2负，只作说明和微调。球队实力 ELO：主队1497，客队1504，主场修正后主队预期得分0.58。双方接近，不改方向。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 C. Chambers（后卫）。天气：8°C 小雨。首发：未公布。",
+      "reason": "模型主胜44 平23 客胜33。市场主胜47 平24 客胜29。模型看主胜，市场看None。七维赛前锁定未完成。未通过上榜条件。体彩在售时采用七维胜平负概率。未取到赛事阶段和积分榜实力：主队进攻+0.29、防守-0.31，客队进攻+0.01、防守+0.04。主场优势0.20。本场期望进球1.90对1.62。球队实力：主队第16名28分，客队第18名24分。进攻防守：主队+0.29/-0.31，客队+0.01/+0.04。ELO 1497 对 1504。休息：主队休息7天（近期赛程），客队休息7天（近期赛程）。主客场：主队主场近5场10分，进15失14；客队客场近5场4分，进4失10。直接交锋近5场，主队2胜1平2负，只作说明和微调。球队实力 ELO：主队1497，客队1504，主场修正后主队预期得分0.58。双方接近，不改方向。首发：未公布。伤停按门将、后卫、中场、前锋分开计。。命中率等完场后每满 10 场再算。伤停：缺阵 主队 C. Chambers（后卫）。天气：8°C 小雨。首发：未公布。",
       "why_out": "七维赛前锁定未完成",
       "single": false,
       "api_fixture_id": 1563349,
@@ -3538,8 +3533,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043693",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3614,8 +3609,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043694",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3690,8 +3685,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043695",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3762,8 +3757,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043696",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3821,8 +3816,8 @@
       "low_price": false,
       "odds_prev": {
         "home": 5.65,
-        "draw": 4.4,
-        "away": 1.36
+        "draw": 4.3,
+        "away": 1.37
       },
       "book_odds": null,
       "analysis": null,
@@ -3838,8 +3833,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043697",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3914,8 +3909,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043698",
       "combo_allowed": true,
       "forecast_at": null,
@@ -3990,8 +3985,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043699",
       "combo_allowed": true,
       "forecast_at": null,
@@ -4066,8 +4061,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043701",
       "combo_allowed": true,
       "forecast_at": null,
@@ -4142,8 +4137,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043702",
       "combo_allowed": true,
       "forecast_at": null,
@@ -4218,8 +4213,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043703",
       "combo_allowed": true,
       "forecast_at": null,
@@ -4294,8 +4289,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043704",
       "combo_allowed": true,
       "forecast_at": null,
@@ -4370,8 +4365,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043705",
       "combo_allowed": true,
       "forecast_at": null,
@@ -4446,8 +4441,8 @@
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "sale_verified": true,
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "official_match_id": "2043706",
       "combo_allowed": true,
       "forecast_at": null,
@@ -9695,11 +9690,11 @@
       "cutoff": "2026-12-26 16:20",
       "sale_verified": true,
       "official_match_id": "2043681",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "c7134b4739052e50457faac1",
+      "forecast_revision": "2e3a6323ebb62d8e28cb78cb",
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "estimate": {
@@ -9736,7 +9731,7 @@
         ],
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 207,
-        "score_model_at": "2026-12-26T04:53:15.402588+00:00",
+        "score_model_at": "2026-12-26T05:47:56.254061+00:00",
         "score_model_status": "experimental",
         "score_total_source": "pacecal-dc-conditional-shadow-v1",
         "score_expected": [
@@ -9766,7 +9761,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043681"
         },
         "hhad": {
@@ -9778,14 +9773,14 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043681"
         },
         "ttg": {
           "prices": [
-            30.0,
+            28.0,
             10.5,
-            5.7,
+            5.75,
             4.0,
             4.2,
             5.2,
@@ -9795,12 +9790,12 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043681"
         },
         "crs": {
           "prices": [
-            30.0,
+            28.0,
             25.0,
             34.0,
             70.0,
@@ -9818,7 +9813,7 @@
             21.0,
             50.0,
             120.0,
-            15.0,
+            15.5,
             9.75,
             12.0,
             25.0,
@@ -9867,7 +9862,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043681"
         }
       },
@@ -9893,7 +9888,7 @@
       "line_ranked": true,
       "line_reason": "模型与赔率同向，首选至少 45% 且领先至少 10 个百分点",
       "api_fixture_id": 1593726,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "odds": {
         "home": 1.55,
         "draw": 4.3,
@@ -9913,11 +9908,11 @@
       "cutoff": "2026-12-26 20:10",
       "sale_verified": true,
       "official_match_id": "2043682",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "5a66a451cdef1f960f3a80d3",
+      "forecast_revision": "a7baf944484937c54639990f",
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "estimate": {
@@ -9954,7 +9949,7 @@
         ],
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 540,
-        "score_model_at": "2026-12-26T04:53:15.408150+00:00",
+        "score_model_at": "2026-12-26T05:47:56.261060+00:00",
         "score_model_status": "experimental",
         "score_total_source": "pacecal-dc-conditional-shadow-v1",
         "score_expected": [
@@ -9978,25 +9973,25 @@
         "had": {
           "prices": [
             1.95,
-            3.2,
-            3.18
+            3.1,
+            3.3
           ],
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043682"
         },
         "hhad": {
           "prices": [
-            4.2,
-            3.48,
-            1.63
+            4.3,
+            3.36,
+            1.64
           ],
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043682"
         },
         "ttg": {
@@ -10013,7 +10008,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043682"
         },
         "crs": {
@@ -10085,7 +10080,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043682"
         }
       },
@@ -10101,24 +10096,24 @@
         ],
         "pick": 2,
         "prices": [
-          4.2,
-          3.48,
-          1.63
+          4.3,
+          3.36,
+          1.64
         ],
         "gap": 35.7,
         "source": "legacy-direction-conditioned-dc"
       },
       "line_ranked": false,
-      "line_reason": "模型概率 57.3% 未超过保本线 61.3%",
+      "line_reason": "模型概率 57.3% 未超过保本线 61.0%",
       "api_fixture_id": 1557527,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "odds": {
         "home": 1.95,
-        "draw": 3.2,
-        "away": 3.18,
-        "handicap_home": 4.2,
-        "handicap_draw": 3.48,
-        "handicap_away": 1.63
+        "draw": 3.1,
+        "away": 3.3,
+        "handicap_home": 4.3,
+        "handicap_draw": 3.36,
+        "handicap_away": 1.64
       }
     },
     {
@@ -10131,8 +10126,8 @@
       "cutoff": "2026-12-26 20:10",
       "sale_verified": true,
       "official_match_id": "2043683",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -10166,7 +10161,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043683"
         },
         "hhad": {
@@ -10178,7 +10173,7 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043683"
         },
         "ttg": {
@@ -10195,7 +10190,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043683"
         },
         "crs": {
@@ -10267,7 +10262,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043683"
         }
       },
@@ -10286,11 +10281,11 @@
       "cutoff": "2026-12-26 20:10",
       "sale_verified": true,
       "official_match_id": "2043684",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "beef507d1678d170e44b8319",
+      "forecast_revision": "8f255b40e4fd104378bb0829",
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "estimate": {
@@ -10327,7 +10322,7 @@
         ],
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 820,
-        "score_model_at": "2026-12-26T04:53:15.422719+00:00",
+        "score_model_at": "2026-12-26T05:47:56.279701+00:00",
         "score_model_status": "experimental",
         "score_total_source": "pacecal-dc-conditional-shadow-v1",
         "score_expected": [
@@ -10350,26 +10345,26 @@
       "lottery_pools": {
         "had": {
           "prices": [
-            2.3,
-            3.35,
-            2.46
+            2.25,
+            3.3,
+            2.55
           ],
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043684"
         },
         "hhad": {
           "prices": [
-            4.75,
-            4.18,
-            1.45
+            4.6,
+            4.06,
+            1.48
           ],
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043684"
         },
         "ttg": {
@@ -10386,7 +10381,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043684"
         },
         "crs": {
@@ -10458,7 +10453,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043684"
         }
       },
@@ -10474,23 +10469,23 @@
         ],
         "pick": 2,
         "prices": [
-          4.75,
-          4.18,
-          1.45
+          4.6,
+          4.06,
+          1.48
         ],
         "gap": 7.5,
         "source": "legacy-direction-conditioned-dc"
       },
       "line_reason": "首选不足 45% 或领先不足 10 个百分点",
       "api_fixture_id": 1563348,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "odds": {
-        "home": 2.3,
-        "draw": 3.35,
-        "away": 2.46,
-        "handicap_home": 4.75,
-        "handicap_draw": 4.18,
-        "handicap_away": 1.45
+        "home": 2.25,
+        "draw": 3.3,
+        "away": 2.55,
+        "handicap_home": 4.6,
+        "handicap_draw": 4.06,
+        "handicap_away": 1.48
       }
     },
     {
@@ -10503,11 +10498,11 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043685",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:56+08:00",
       "forecast_version": 150,
-      "forecast_revision": "1cf476cc38ff6edd6067f943",
+      "forecast_revision": "1aac5db6d6340dcbb18955b0",
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "estimate": {
@@ -10544,7 +10539,7 @@
         ],
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 540,
-        "score_model_at": "2026-12-26T04:53:15.447373+00:00",
+        "score_model_at": "2026-12-26T05:47:56.311085+00:00",
         "score_model_status": "experimental",
         "score_total_source": "pacecal-dc-conditional-shadow-v1",
         "score_expected": [
@@ -10574,7 +10569,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043685"
         },
         "hhad": {
@@ -10586,7 +10581,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043685"
         },
         "ttg": {
@@ -10603,7 +10598,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043685"
         },
         "crs": {
@@ -10675,7 +10670,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043685"
         }
       },
@@ -10702,7 +10697,7 @@
       "line_ranked": false,
       "line_reason": "模型概率 52.2% 未超过保本线 52.4%",
       "api_fixture_id": 1557530,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "odds": {
         "home": 1.64,
         "draw": 3.25,
@@ -10722,11 +10717,11 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043686",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:56+08:00",
       "forecast_version": 150,
-      "forecast_revision": "435877fe4b138e44df99b4e7",
+      "forecast_revision": "3b21e1eabed78d1557c67bac",
       "research_epoch": "V150-2026-12-24",
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "estimate": {
@@ -10763,7 +10758,7 @@
         ],
         "score_model": "pacecal-dc-conditional-shadow-v1",
         "score_model_sample": 540,
-        "score_model_at": "2026-12-26T04:53:15.449120+00:00",
+        "score_model_at": "2026-12-26T05:47:56.313374+00:00",
         "score_model_status": "experimental",
         "score_total_source": "pacecal-dc-conditional-shadow-v1",
         "score_expected": [
@@ -10793,7 +10788,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043686"
         },
         "hhad": {
@@ -10805,7 +10800,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043686"
         },
         "ttg": {
@@ -10822,7 +10817,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043686"
         },
         "crs": {
@@ -10894,7 +10889,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043686"
         }
       },
@@ -10921,7 +10916,7 @@
       "line_ranked": true,
       "line_reason": "模型与赔率同向，首选至少 45% 且领先至少 10 个百分点",
       "api_fixture_id": 1557536,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "odds": {
         "home": 2.08,
         "draw": 3.15,
@@ -10941,8 +10936,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043687",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -10951,17 +10946,17 @@
       "estimate": {
         "totals": [
           4.2,
-          12.3,
-          20.4,
-          23.2,
-          17.3,
-          11.0,
+          11.4,
+          19.4,
+          24.3,
+          18.5,
+          10.6,
           6.6,
           5.0
         ],
         "span": 2,
-        "span_pct": 43.6,
-        "low": 36.9,
+        "span_pct": 43.7,
+        "low": 35.0,
         "source": "market",
         "score_total_source": "market-eight-outcome",
         "score_model_status": "market-only"
@@ -10976,7 +10971,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043687"
         },
         "hhad": {
@@ -10988,24 +10983,24 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043687"
         },
         "ttg": {
           "prices": [
             19.0,
-            6.5,
-            3.9,
-            3.45,
-            4.6,
-            7.25,
+            7.0,
+            4.1,
+            3.3,
+            4.3,
+            7.5,
             12.0,
             16.0
           ],
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043687"
         },
         "crs": {
@@ -11077,7 +11072,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043687"
         }
       },
@@ -11096,8 +11091,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043688",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -11125,13 +11120,13 @@
         "had": {
           "prices": [
             2.34,
-            3.05,
-            2.6
+            2.95,
+            2.68
           ],
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043688"
         },
         "hhad": {
@@ -11143,7 +11138,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043688"
         },
         "ttg": {
@@ -11160,7 +11155,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043688"
         },
         "crs": {
@@ -11232,7 +11227,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043688"
         }
       },
@@ -11251,8 +11246,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043689",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -11279,26 +11274,26 @@
       "lottery_pools": {
         "had": {
           "prices": [
-            1.98,
-            2.87,
-            3.5
+            1.94,
+            2.9,
+            3.6
           ],
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043689"
         },
         "hhad": {
           "prices": [
-            4.35,
-            3.42,
-            1.62
+            4.25,
+            3.35,
+            1.65
           ],
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043689"
         },
         "ttg": {
@@ -11315,7 +11310,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043689"
         },
         "crs": {
@@ -11387,7 +11382,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043689"
         }
       },
@@ -11406,8 +11401,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043690",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -11441,7 +11436,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043690"
         },
         "hhad": {
@@ -11453,7 +11448,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043690"
         },
         "ttg": {
@@ -11470,7 +11465,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043690"
         },
         "crs": {
@@ -11542,7 +11537,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043690"
         }
       },
@@ -11561,8 +11556,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043691",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -11596,7 +11591,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043691"
         },
         "hhad": {
@@ -11608,7 +11603,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043691"
         },
         "ttg": {
@@ -11625,7 +11620,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043691"
         },
         "crs": {
@@ -11697,7 +11692,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043691"
         }
       },
@@ -11716,8 +11711,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043692",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -11744,26 +11739,26 @@
       "lottery_pools": {
         "had": {
           "prices": [
-            1.9,
+            1.88,
             3.65,
-            2.95
+            3.0
           ],
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043692"
         },
         "hhad": {
           "prices": [
             3.45,
-            4.0,
-            1.67
+            3.88,
+            1.69
           ],
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043692"
         },
         "ttg": {
@@ -11780,7 +11775,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043692"
         },
         "crs": {
@@ -11852,7 +11847,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043692"
         }
       },
@@ -11871,8 +11866,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043693",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -11906,7 +11901,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043693"
         },
         "hhad": {
@@ -11918,7 +11913,7 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043693"
         },
         "ttg": {
@@ -11935,7 +11930,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043693"
         },
         "crs": {
@@ -12007,7 +12002,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043693"
         }
       },
@@ -12026,8 +12021,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043694",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -12061,7 +12056,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043694"
         },
         "hhad": {
@@ -12073,7 +12068,7 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043694"
         },
         "ttg": {
@@ -12090,7 +12085,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043694"
         },
         "crs": {
@@ -12162,7 +12157,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043694"
         }
       },
@@ -12181,8 +12176,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043695",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -12216,7 +12211,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043695"
         },
         "hhad": {
@@ -12228,7 +12223,7 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043695"
         },
         "ttg": {
@@ -12245,7 +12240,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043695"
         },
         "crs": {
@@ -12317,7 +12312,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043695"
         }
       },
@@ -12336,8 +12331,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043696",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -12345,18 +12340,18 @@
       "epoch_started_at": "2026-12-24T14:56:00+08:00",
       "estimate": {
         "totals": [
-          4.0,
-          12.8,
-          20.4,
-          22.8,
-          18.1,
-          11.1,
-          6.1,
-          4.7
+          3.2,
+          11.4,
+          19.9,
+          22.2,
+          18.8,
+          11.7,
+          6.9,
+          5.9
         ],
         "span": 2,
-        "span_pct": 43.2,
-        "low": 37.2,
+        "span_pct": 42.1,
+        "low": 34.5,
         "source": "market",
         "score_total_source": "market-eight-outcome",
         "score_model_status": "market-only"
@@ -12371,7 +12366,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043696"
         },
         "hhad": {
@@ -12383,56 +12378,56 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043696"
         },
         "ttg": {
           "prices": [
-            20.0,
-            6.25,
-            3.9,
-            3.5,
-            4.4,
-            7.2,
-            13.0,
-            17.0
+            25.0,
+            7.0,
+            4.0,
+            3.6,
+            4.25,
+            6.8,
+            11.5,
+            13.5
           ],
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043696"
         },
         "crs": {
           "prices": [
-            20.0,
-            8.5,
-            7.0,
+            25.0,
             9.0,
+            8.0,
+            8.5,
             16.0,
-            36.0,
-            19.0,
+            35.0,
+            20.0,
             8.75,
             6.5,
             9.0,
             16.0,
-            35.0,
+            34.0,
             36.0,
             16.0,
-            14.0,
-            17.0,
-            30.0,
-            70.0,
-            120.0,
+            13.5,
+            16.0,
+            28.0,
+            65.0,
+            100.0,
+            40.0,
+            40.0,
             45.0,
-            45.0,
-            50.0,
-            500.0,
-            200.0,
+            350.0,
             150.0,
-            850.0,
-            650.0,
-            650.0,
+            125.0,
+            700.0,
+            500.0,
+            500.0,
             null,
             null,
             null
@@ -12472,7 +12467,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043696"
         }
       },
@@ -12491,8 +12486,8 @@
       "cutoff": "2026-12-26 22:40",
       "sale_verified": true,
       "official_match_id": "2043697",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -12526,7 +12521,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043697"
         },
         "hhad": {
@@ -12538,7 +12533,7 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043697"
         },
         "ttg": {
@@ -12555,7 +12550,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043697"
         },
         "crs": {
@@ -12627,7 +12622,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043697"
         }
       },
@@ -12646,8 +12641,8 @@
       "cutoff": "2026-12-27 14:40",
       "sale_verified": true,
       "official_match_id": "2043698",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -12681,7 +12676,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043698"
         },
         "hhad": {
@@ -12693,7 +12688,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043698"
         },
         "ttg": {
@@ -12710,7 +12705,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043698"
         },
         "crs": {
@@ -12782,7 +12777,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043698"
         }
       },
@@ -12801,8 +12796,8 @@
       "cutoff": "2026-12-27 16:40",
       "sale_verified": true,
       "official_match_id": "2043699",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -12836,7 +12831,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043699"
         },
         "hhad": {
@@ -12848,7 +12843,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043699"
         },
         "ttg": {
@@ -12865,7 +12860,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043699"
         },
         "crs": {
@@ -12937,7 +12932,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043699"
         }
       },
@@ -12956,8 +12951,8 @@
       "cutoff": "2026-12-27 21:40",
       "sale_verified": true,
       "official_match_id": "2043700",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -12991,7 +12986,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043700"
         },
         "hhad": {
@@ -13003,7 +12998,7 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043700"
         },
         "ttg": {
@@ -13020,7 +13015,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043700"
         },
         "crs": {
@@ -13092,7 +13087,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043700"
         }
       },
@@ -13111,8 +13106,8 @@
       "cutoff": "2026-12-27 22:40",
       "sale_verified": true,
       "official_match_id": "2043701",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -13146,7 +13141,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043701"
         },
         "hhad": {
@@ -13158,7 +13153,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043701"
         },
         "ttg": {
@@ -13175,7 +13170,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043701"
         },
         "crs": {
@@ -13247,7 +13242,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043701"
         }
       },
@@ -13266,8 +13261,8 @@
       "cutoff": "2026-12-28 15:40",
       "sale_verified": true,
       "official_match_id": "2043704",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -13301,7 +13296,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043704"
         },
         "hhad": {
@@ -13313,7 +13308,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043704"
         },
         "ttg": {
@@ -13330,7 +13325,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043704"
         },
         "crs": {
@@ -13402,7 +13397,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043704"
         }
       },
@@ -13421,8 +13416,8 @@
       "cutoff": "2026-12-27 22:40",
       "sale_verified": true,
       "official_match_id": "2043702",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -13456,7 +13451,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043702"
         },
         "hhad": {
@@ -13468,7 +13463,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043702"
         },
         "ttg": {
@@ -13485,7 +13480,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043702"
         },
         "crs": {
@@ -13557,7 +13552,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043702"
         }
       },
@@ -13576,8 +13571,8 @@
       "cutoff": "2026-12-27 22:40",
       "sale_verified": true,
       "official_match_id": "2043703",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -13611,7 +13606,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043703"
         },
         "hhad": {
@@ -13623,7 +13618,7 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043703"
         },
         "ttg": {
@@ -13640,7 +13635,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043703"
         },
         "crs": {
@@ -13712,7 +13707,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043703"
         }
       },
@@ -13731,8 +13726,8 @@
       "cutoff": "2026-12-28 21:40",
       "sale_verified": true,
       "official_match_id": "2043705",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -13766,7 +13761,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043705"
         },
         "hhad": {
@@ -13778,7 +13773,7 @@
           "single": false,
           "combo": true,
           "line": "1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043705"
         },
         "ttg": {
@@ -13795,7 +13790,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043705"
         },
         "crs": {
@@ -13867,7 +13862,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043705"
         }
       },
@@ -13886,8 +13881,8 @@
       "cutoff": "2026-12-28 21:40",
       "sale_verified": true,
       "official_match_id": "2043706",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
       "forecast_at": null,
       "forecast_version": null,
       "forecast_revision": null,
@@ -13921,7 +13916,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043706"
         },
         "hhad": {
@@ -13933,7 +13928,7 @@
           "single": false,
           "combo": true,
           "line": "-1",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043706"
         },
         "ttg": {
@@ -13950,7 +13945,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043706"
         },
         "crs": {
@@ -14022,7 +14017,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043706"
         }
       },
@@ -14076,7 +14071,7 @@
           "single": false,
           "combo": true,
           "line": "-2",
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043707"
         },
         "ttg": {
@@ -14093,7 +14088,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043707"
         },
         "crs": {
@@ -14165,7 +14160,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043707"
         }
       },
@@ -14192,13 +14187,13 @@
       "match_no": "周六001",
       "kickoff": "2026-12-26 16:40",
       "cutoff": "2026-12-26 16:20",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "c7134b4739052e50457faac1",
+      "forecast_revision": "2e3a6323ebb62d8e28cb78cb",
       "sale_verified": true,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "listed": false,
       "markets": {
         "had": {
@@ -14210,7 +14205,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043681",
           "picks": [
             2,
@@ -14228,13 +14223,13 @@
           "match_no": "周六001",
           "kickoff": "2026-12-26 16:40",
           "cutoff": "2026-12-26 16:20",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "c7134b4739052e50457faac1",
+          "forecast_revision": "2e3a6323ebb62d8e28cb78cb",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "hhad": {
           "prices": [
@@ -14245,7 +14240,7 @@
           "single": false,
           "combo": true,
           "line": -1,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043681",
           "picks": [
             2,
@@ -14263,19 +14258,19 @@
           "match_no": "周六001",
           "kickoff": "2026-12-26 16:40",
           "cutoff": "2026-12-26 16:20",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "c7134b4739052e50457faac1",
+          "forecast_revision": "2e3a6323ebb62d8e28cb78cb",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "ttg": {
           "prices": [
-            30.0,
+            28.0,
             10.5,
-            5.7,
+            5.75,
             4.0,
             4.2,
             5.2,
@@ -14285,7 +14280,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043681",
           "picks": [
             3,
@@ -14304,17 +14299,17 @@
           "match_no": "周六001",
           "kickoff": "2026-12-26 16:40",
           "cutoff": "2026-12-26 16:20",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "c7134b4739052e50457faac1",
+          "forecast_revision": "2e3a6323ebb62d8e28cb78cb",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "crs": {
           "prices": [
-            30.0,
+            28.0,
             25.0,
             34.0,
             70.0,
@@ -14332,7 +14327,7 @@
             21.0,
             50.0,
             120.0,
-            15.0,
+            15.5,
             9.75,
             12.0,
             25.0,
@@ -14381,7 +14376,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043681",
           "line": null,
           "picks": [
@@ -14403,13 +14398,13 @@
           "match_no": "周六001",
           "kickoff": "2026-12-26 16:40",
           "cutoff": "2026-12-26 16:20",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "c7134b4739052e50457faac1",
+          "forecast_revision": "2e3a6323ebb62d8e28cb78cb",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         }
       }
     },
@@ -14423,25 +14418,25 @@
       "match_no": "周六002",
       "kickoff": "2026-12-26 20:30",
       "cutoff": "2026-12-26 20:10",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "5a66a451cdef1f960f3a80d3",
+      "forecast_revision": "a7baf944484937c54639990f",
       "sale_verified": true,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "listed": false,
       "markets": {
         "had": {
           "prices": [
             1.95,
-            3.2,
-            3.18
+            3.1,
+            3.3
           ],
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043682",
           "picks": [
             0,
@@ -14459,24 +14454,24 @@
           "match_no": "周六002",
           "kickoff": "2026-12-26 20:30",
           "cutoff": "2026-12-26 20:10",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "5a66a451cdef1f960f3a80d3",
+          "forecast_revision": "a7baf944484937c54639990f",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "hhad": {
           "prices": [
-            4.2,
-            3.48,
-            1.63
+            4.3,
+            3.36,
+            1.64
           ],
           "single": false,
           "combo": true,
           "line": -1,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043682",
           "picks": [
             2,
@@ -14494,13 +14489,13 @@
           "match_no": "周六002",
           "kickoff": "2026-12-26 20:30",
           "cutoff": "2026-12-26 20:10",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "5a66a451cdef1f960f3a80d3",
+          "forecast_revision": "a7baf944484937c54639990f",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "ttg": {
           "prices": [
@@ -14516,7 +14511,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043682",
           "picks": [
             3,
@@ -14535,13 +14530,13 @@
           "match_no": "周六002",
           "kickoff": "2026-12-26 20:30",
           "cutoff": "2026-12-26 20:10",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "5a66a451cdef1f960f3a80d3",
+          "forecast_revision": "a7baf944484937c54639990f",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "crs": {
           "prices": [
@@ -14612,7 +14607,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043682",
           "line": null,
           "picks": [
@@ -14634,13 +14629,13 @@
           "match_no": "周六002",
           "kickoff": "2026-12-26 20:30",
           "cutoff": "2026-12-26 20:10",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "5a66a451cdef1f960f3a80d3",
+          "forecast_revision": "a7baf944484937c54639990f",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         }
       }
     },
@@ -14654,25 +14649,25 @@
       "match_no": "周六004",
       "kickoff": "2026-12-26 20:30",
       "cutoff": "2026-12-26 20:10",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:55+08:00",
       "forecast_version": 150,
-      "forecast_revision": "beef507d1678d170e44b8319",
+      "forecast_revision": "8f255b40e4fd104378bb0829",
       "sale_verified": true,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "listed": false,
       "markets": {
         "had": {
           "prices": [
-            2.3,
-            3.35,
-            2.46
+            2.25,
+            3.3,
+            2.55
           ],
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043684",
           "picks": [
             0,
@@ -14690,24 +14685,24 @@
           "match_no": "周六004",
           "kickoff": "2026-12-26 20:30",
           "cutoff": "2026-12-26 20:10",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "beef507d1678d170e44b8319",
+          "forecast_revision": "8f255b40e4fd104378bb0829",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "hhad": {
           "prices": [
-            4.75,
-            4.18,
-            1.45
+            4.6,
+            4.06,
+            1.48
           ],
           "single": false,
           "combo": true,
           "line": -1,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043684",
           "picks": [
             2,
@@ -14725,13 +14720,13 @@
           "match_no": "周六004",
           "kickoff": "2026-12-26 20:30",
           "cutoff": "2026-12-26 20:10",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "beef507d1678d170e44b8319",
+          "forecast_revision": "8f255b40e4fd104378bb0829",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "ttg": {
           "prices": [
@@ -14747,7 +14742,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043684",
           "picks": [
             3,
@@ -14766,13 +14761,13 @@
           "match_no": "周六004",
           "kickoff": "2026-12-26 20:30",
           "cutoff": "2026-12-26 20:10",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "beef507d1678d170e44b8319",
+          "forecast_revision": "8f255b40e4fd104378bb0829",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "crs": {
           "prices": [
@@ -14843,7 +14838,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043684",
           "line": null,
           "picks": [
@@ -14865,13 +14860,13 @@
           "match_no": "周六004",
           "kickoff": "2026-12-26 20:30",
           "cutoff": "2026-12-26 20:10",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:14+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:55+08:00",
           "forecast_version": 150,
-          "forecast_revision": "beef507d1678d170e44b8319",
+          "forecast_revision": "8f255b40e4fd104378bb0829",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         }
       }
     },
@@ -14885,13 +14880,13 @@
       "match_no": "周六005",
       "kickoff": "2026-12-26 23:00",
       "cutoff": "2026-12-26 22:40",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:56+08:00",
       "forecast_version": 150,
-      "forecast_revision": "1cf476cc38ff6edd6067f943",
+      "forecast_revision": "1aac5db6d6340dcbb18955b0",
       "sale_verified": true,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "listed": false,
       "markets": {
         "had": {
@@ -14903,7 +14898,7 @@
           "single": false,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043685",
           "picks": [
             0,
@@ -14921,13 +14916,13 @@
           "match_no": "周六005",
           "kickoff": "2026-12-26 23:00",
           "cutoff": "2026-12-26 22:40",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:15+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:56+08:00",
           "forecast_version": 150,
-          "forecast_revision": "1cf476cc38ff6edd6067f943",
+          "forecast_revision": "1aac5db6d6340dcbb18955b0",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "hhad": {
           "prices": [
@@ -14938,7 +14933,7 @@
           "single": false,
           "combo": true,
           "line": -1,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043685",
           "picks": [
             2,
@@ -14956,13 +14951,13 @@
           "match_no": "周六005",
           "kickoff": "2026-12-26 23:00",
           "cutoff": "2026-12-26 22:40",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:15+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:56+08:00",
           "forecast_version": 150,
-          "forecast_revision": "1cf476cc38ff6edd6067f943",
+          "forecast_revision": "1aac5db6d6340dcbb18955b0",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "ttg": {
           "prices": [
@@ -14978,7 +14973,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043685",
           "picks": [
             2,
@@ -14997,13 +14992,13 @@
           "match_no": "周六005",
           "kickoff": "2026-12-26 23:00",
           "cutoff": "2026-12-26 22:40",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:15+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:56+08:00",
           "forecast_version": 150,
-          "forecast_revision": "1cf476cc38ff6edd6067f943",
+          "forecast_revision": "1aac5db6d6340dcbb18955b0",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "crs": {
           "prices": [
@@ -15074,7 +15069,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043685",
           "line": null,
           "picks": [
@@ -15096,13 +15091,13 @@
           "match_no": "周六005",
           "kickoff": "2026-12-26 23:00",
           "cutoff": "2026-12-26 22:40",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:15+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:56+08:00",
           "forecast_version": 150,
-          "forecast_revision": "1cf476cc38ff6edd6067f943",
+          "forecast_revision": "1aac5db6d6340dcbb18955b0",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         }
       }
     },
@@ -15116,13 +15111,13 @@
       "match_no": "周六006",
       "kickoff": "2026-12-26 23:00",
       "cutoff": "2026-12-26 22:40",
-      "quote_at": "2026-12-26T12:50:49+08:00",
-      "sale_source_at": "2026-12-26T12:50:49+08:00",
-      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "quote_at": "2026-12-26T13:45:27+08:00",
+      "sale_source_at": "2026-12-26T13:45:27+08:00",
+      "forecast_at": "2026-12-26T13:47:56+08:00",
       "forecast_version": 150,
-      "forecast_revision": "435877fe4b138e44df99b4e7",
+      "forecast_revision": "3b21e1eabed78d1557c67bac",
       "sale_verified": true,
-      "locked_at": "2026-12-26T12:53:15+08:00",
+      "locked_at": "2026-12-26T13:47:56+08:00",
       "listed": false,
       "markets": {
         "had": {
@@ -15134,7 +15129,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043686",
           "picks": [
             2,
@@ -15152,13 +15147,13 @@
           "match_no": "周六006",
           "kickoff": "2026-12-26 23:00",
           "cutoff": "2026-12-26 22:40",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:15+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:56+08:00",
           "forecast_version": 150,
-          "forecast_revision": "435877fe4b138e44df99b4e7",
+          "forecast_revision": "3b21e1eabed78d1557c67bac",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "hhad": {
           "prices": [
@@ -15169,7 +15164,7 @@
           "single": false,
           "combo": true,
           "line": -1,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043686",
           "picks": [
             2,
@@ -15187,13 +15182,13 @@
           "match_no": "周六006",
           "kickoff": "2026-12-26 23:00",
           "cutoff": "2026-12-26 22:40",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:15+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:56+08:00",
           "forecast_version": 150,
-          "forecast_revision": "435877fe4b138e44df99b4e7",
+          "forecast_revision": "3b21e1eabed78d1557c67bac",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "ttg": {
           "prices": [
@@ -15209,7 +15204,7 @@
           "single": true,
           "combo": true,
           "line": null,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043686",
           "picks": [
             2,
@@ -15228,13 +15223,13 @@
           "match_no": "周六006",
           "kickoff": "2026-12-26 23:00",
           "cutoff": "2026-12-26 22:40",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:15+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:56+08:00",
           "forecast_version": 150,
-          "forecast_revision": "435877fe4b138e44df99b4e7",
+          "forecast_revision": "3b21e1eabed78d1557c67bac",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         },
         "crs": {
           "prices": [
@@ -15305,7 +15300,7 @@
           ],
           "single": true,
           "combo": true,
-          "at": "2026-12-26T12:50:55+08:00",
+          "at": "2026-12-26T13:45:35+08:00",
           "official_match_id": "2043686",
           "line": null,
           "picks": [
@@ -15327,13 +15322,13 @@
           "match_no": "周六006",
           "kickoff": "2026-12-26 23:00",
           "cutoff": "2026-12-26 22:40",
-          "quote_at": "2026-12-26T12:50:49+08:00",
-          "sale_source_at": "2026-12-26T12:50:49+08:00",
-          "forecast_at": "2026-12-26T12:53:15+08:00",
+          "quote_at": "2026-12-26T13:45:27+08:00",
+          "sale_source_at": "2026-12-26T13:45:27+08:00",
+          "forecast_at": "2026-12-26T13:47:56+08:00",
           "forecast_version": 150,
-          "forecast_revision": "435877fe4b138e44df99b4e7",
+          "forecast_revision": "3b21e1eabed78d1557c67bac",
           "sale_verified": true,
-          "locked_at": "2026-12-26T12:53:15+08:00"
+          "locked_at": "2026-12-26T13:47:56+08:00"
         }
       }
     }
@@ -15341,7 +15336,7 @@
   "health": {
     "status": "等待赛果",
     "count": 26,
-    "last_success": "2026-12-26 13:40"
+    "last_success": "2026-12-26 13:47"
   },
   "mixed_recommendations": [
     {
@@ -25963,7 +25958,7 @@
   },
   "paper_combo": {
     "version": "paper-combo-v2",
-    "at": "2026-12-26T13:40:20.721247+08:00",
+    "at": "2026-12-26T13:47:56.353796+08:00",
     "state": "empty",
     "eligible": false,
     "validated_matches": 0,
@@ -25997,15 +25992,18 @@
       "hits": 0,
       "count": 0
     },
-    "pending": 7
+    "pending": 7,
+    "attempted": 0,
+    "captured": 0,
+    "eligible": 1
   },
   "quota": {
-    "spent": 0,
+    "spent": 180,
     "results": 0,
-    "remaining": null,
-    "limited": false,
+    "remaining": 6436,
+    "limited": true,
     "day": "2026-12-26",
-    "today": 1987,
+    "today": 2167,
     "budget": 7500,
     "overdue": 0
   },
@@ -26047,5 +26045,5 @@
     },
     "live": {}
   },
-  "snapshot_id": "2026-12-26T13:40:20+08:00"
+  "snapshot_id": "2026-12-26T13:47:56+08:00"
 }
