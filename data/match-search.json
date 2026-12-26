@@ -440,5 +440,39 @@
     ],
     "result": "",
     "score": ""
+  },
+  {
+    "research_epoch": "V150-2026-12-24",
+    "epoch_started_at": "2026-12-24T14:56:00+08:00",
+    "official_match_id": "2043684",
+    "sale_verified": true,
+    "quote_at": "2026-12-26T11:49:55+08:00",
+    "sale_source_at": "2026-12-26T11:49:55+08:00",
+    "forecast_at": "2026-12-26T11:52:25+08:00",
+    "forecast_version": 150,
+    "forecast_revision": "3ffe669f86f229400eadfb02",
+    "locked_at": "2026-12-26T11:52:26+08:00",
+    "cutoff": "2026-12-26 20:10",
+    "api_fixture_id": 1563348,
+    "match_no": "周六004",
+    "home": "博尔顿",
+    "away": "伯恩利",
+    "kickoff": "2026-12-26 20:30",
+    "confidence": null,
+    "single_rate": null,
+    "reason": null,
+    "why_out": null,
+    "id": "2043684/周六004/博尔顿/伯恩利/2026-12-26 20:30",
+    "date": "2026-12-26",
+    "listed": false,
+    "pick": [
+      "主胜"
+    ],
+    "dual": [
+      "主胜",
+      "客胜"
+    ],
+    "result": "",
+    "score": ""
   }
 ]
