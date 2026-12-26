@@ -1,12 +1,92 @@
 {
   "research_epoch": "V150-2026-12-24",
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
-  "snapshot_id": "2026-12-26T14:11:43+08:00",
+  "snapshot_id": "2026-12-26T14:26:16+08:00",
   "initial": 1000,
-  "balance": 950.0,
-  "invested": 50.0,
+  "balance": 900.0,
+  "invested": 100.0,
   "payout": 0,
   "orders": [
+    {
+      "id": "order-parlay2-2026-12-28-周日006-2026-12-29-周一002",
+      "type": "2串1",
+      "label": "周日006 客胜 + 周一002 客胜",
+      "legs": [
+        {
+          "research_epoch": "V150-2026-12-24",
+          "epoch_started_at": "2026-12-24T14:56:00+08:00",
+          "api_fixture_id": 1557529,
+          "official_match_id": "2043703",
+          "home": "水晶宫",
+          "away": "阿森纳",
+          "match_no": "周日006",
+          "kickoff": "2026-12-28 03:00",
+          "cutoff": "2026-12-27 22:40",
+          "quote_at": "2026-12-26T14:21:54+08:00",
+          "sale_source_at": "2026-12-26T14:21:54+08:00",
+          "forecast_at": "2026-12-26T14:25:13+08:00",
+          "forecast_version": 150,
+          "forecast_revision": "c59ae78ce1ef651a0a240f30",
+          "sale_verified": true,
+          "locked_at": "2026-12-26T14:26:16+08:00",
+          "single": false,
+          "combo_allowed": true,
+          "label": "水晶宫 VS 阿森纳",
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 6.9,
+            "draw": 4.55,
+            "away": 1.29,
+            "handicap_home": 2.85,
+            "handicap_draw": 3.6,
+            "handicap_away": 1.96
+          }
+        },
+        {
+          "research_epoch": "V150-2026-12-24",
+          "epoch_started_at": "2026-12-24T14:56:00+08:00",
+          "api_fixture_id": 1575586,
+          "official_match_id": "2043705",
+          "home": "马里迪莫",
+          "away": "布拉加",
+          "match_no": "周一002",
+          "kickoff": "2026-12-29 02:00",
+          "cutoff": "2026-12-28 21:40",
+          "quote_at": "2026-12-26T14:21:54+08:00",
+          "sale_source_at": "2026-12-26T14:21:54+08:00",
+          "forecast_at": "2026-12-26T14:23:59+08:00",
+          "forecast_version": 150,
+          "forecast_revision": "d7bb9401a4e7da9e481413e3",
+          "sale_verified": true,
+          "locked_at": "2026-12-26T14:26:16+08:00",
+          "single": false,
+          "combo_allowed": true,
+          "label": "马里迪莫 VS 布拉加",
+          "pick": [
+            "客胜"
+          ],
+          "odds": {
+            "home": 5.2,
+            "draw": 3.75,
+            "away": 1.47,
+            "handicap_home": 2.22,
+            "handicap_draw": 3.3,
+            "handicap_away": 2.6
+          }
+        }
+      ],
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "locked_at": "2026-12-26T14:26:16+08:00",
+      "cutoff": "2026-12-27 22:40",
+      "stake": 50.0,
+      "status": "待结算",
+      "payout": 0,
+      "profit": 0,
+      "time": "2026-12-26T14:26:16+08:00"
+    },
     {
       "id": "order-parlay2-2026-12-28-周日006-2026-12-26-周六007",
       "type": "2串1",
