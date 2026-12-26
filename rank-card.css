@@ -11,3 +11,31 @@
 .audit-meta .rank-card-bar,.audit-meta .rank-card-note{display:none}
 @media(max-width:400px){.rank-card{width:44px}.rank-card-score{font-size:14px}.rank-card-plain{width:auto}}
 @media(max-width:360px){#saleList .rank-card{width:43px}.rank-card-score{font-size:13px}.rank-card-note{font-size:7px}}
+
+
+/* Handicap ranking badge and result share a bounded column on narrow screens. */
+@media (max-width: 740px) {
+  #analysisPanel:has([data-unified-view="line"][aria-pressed="true"]) #goalsList .compact.ranked > summary {
+    grid-template-columns: 44px minmax(0, 1fr) clamp(44px, 15vw, 56px);
+  }
+  #analysisPanel:has([data-unified-view="line"][aria-pressed="true"]) #goalsList .compact.ranked .resultmark {
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+  #analysisPanel:has([data-unified-view="line"][aria-pressed="true"]) #goalsList .compact.ranked .resultmark > i {
+    display: none;
+  }
+  #analysisPanel:has([data-unified-view="line"][aria-pressed="true"]) #goalsList .compact.ranked .rank-result,
+  #analysisPanel:has([data-unified-view="line"][aria-pressed="true"]) #goalsList .compact.ranked .rank-card-note {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #analysisPanel:has([data-unified-view="line"][aria-pressed="true"]) #goalsList .compact.ranked .rank-card {
+    width: 100%;
+    min-width: 0;
+  }
+}
