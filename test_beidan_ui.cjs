@@ -40,17 +40,29 @@ test("North legacy archive has 219 records without market data or new-cycle pred
  assert.ok(rows.every(r=>!r.markets&&!r.cutoff&&r.legacyArchive&&!isUpcoming(r)));
 });
 
-test("North tab rendering keeps all future schedules visible in each market without consuming the legacy ledger",()=>{
- const vm=require("node:vm"), fs=require("node:fs"), contents=fs.readFileSync("beidan.js","utf8");
- const {validPublicNorth,validNorthArchive,northPreviewRows,isUpcoming}=require("./beidan.js");
- const at=Date.parse("2026-12-25T13:10:00+08:00");
+test("North timeline preserves all dates and sorts completed matches above current ones",()=>{
+ const vm=require("node:vm"),fs=require("node:fs"),contents=fs.readFileSync("beidan.js","utf8");
+ const {validPublicNorth,validNorthArchive,northPreviewRows,matchPhase}=require("./beidan.js");
+ const at=Date.parse("2026-12-26T18:41:00+08:00");
  const publicRows=validPublicNorth(require("./data/beidan/public_schedule.json"),at),archiveRows=validNorthArchive(require("./data/beidan/archive_results.json"));
- const els={bdListTitle:{},bdListCount:{},bdMatches:{},bdClosed:{},bdClosedCount:{},bdClosedBox:{}};
- const c={date:"2026-12-26",currentDate:"2026-12-26",view:"schedule",marketView:"mixed",matchSearch:"",openMatches:new Set(),doc:{history:{fixtures:{}},publicRows,archiveRows},$:id=>els[id],label:{handicap:"让球",goals:"进球数",score:"比分"},esc:String,empty:String,searchedRows:x=>x,isLive:()=>false,isUpcoming:r=>isUpcoming(r,at),northPreviewRows:(p,o)=>northPreviewRows(p,o,at),scrollList:()=>{},fixture:()=>{throw Error("preview entered official fixture")},closedFixture:()=>{throw Error("preview entered closed official fixture")}};
+ const list={clientHeight:300,scrollTop:0,innerHTML:"",querySelector(){return {offsetTop:this.innerHTML.includes('aria-label="已结束"')?100:0}}};
+ const els={bdListCount:{},bdMatches:list};
+ const c={currentDate:"2026-12-26",matchSearch:"",doc:{history:{fixtures:{}},publicRows,archiveRows},$:id=>els[id],esc:String,empty:String,searchedRows:x=>x,northPreviewRows:(p,o)=>northPreviewRows(p,o,at),matchPhase:(r,n)=>matchPhase(r,n),fixture:(r,phase)=>'<div class="fixture-'+phase+'">'+r.home+'</div>',Date:class extends Date{static now(){return at}}};
  vm.createContext(c);
- vm.runInContext(contents.slice(contents.indexOf("function publicFixture("),contents.indexOf("function render(){")),c);
- c.renderMatches([]);assert.equal((els.bdMatches.innerHTML.match(/class="bd-fixture"/g)||[]).length,0);assert.equal((els.bdClosed.innerHTML.match(/class="bd-fixture/g)||[]).length,56);assert.match(els.bdClosed.innerHTML,/西悉尼流浪者/);assert.match(els.bdListCount.textContent,/0 场/);assert.doesNotMatch(els.bdClosed.innerHTML,/SP /);
- c.currentDate="2026-12-27";c.renderMatches([]);assert.match(els.bdClosedCount.textContent,/23 场/);
- c.currentDate="2026-12-28";c.renderMatches([]);assert.match(els.bdClosedCount.textContent,/4 场/);
- assert.equal(c.doc.history.fixtures.length,undefined);
+ vm.runInContext(contents.slice(contents.indexOf("function previewFor("),contents.indexOf("function render(){")),c);
+ c.renderMatches([]);
+ assert.equal((list.innerHTML.match(/class="fixture-/g)||[]).length,56);
+ assert.match(list.innerHTML,/fixture-finished/);assert.match(list.innerHTML,/fixture-upcoming/);
+ assert.ok(list.innerHTML.indexOf("fixture-finished")<list.innerHTML.indexOf("fixture-upcoming"));
+ assert.match(list.innerHTML,/西悉尼流浪者/);assert.equal(list.scrollTop,100);assert.equal(els.bdListCount.textContent,"56 场");
+ c.currentDate="2026-12-27";c.renderMatches([]);assert.equal(els.bdListCount.textContent,"23 场");
+ c.currentDate="2026-12-28";c.renderMatches([]);assert.equal(els.bdListCount.textContent,"4 场");
+ assert.equal(Object.keys(c.doc.history.fixtures).length,0);
+});
+test("North visual two-hour cutoff is not a fabricated score",()=>{
+ const {matchPhase}=require("./beidan.js"),r={kickoff:"2026-12-26T16:40:00+08:00",status:"selling"};
+ assert.equal(matchPhase(r,Date.parse("2026-12-26T16:39:59+08:00")),"upcoming");
+ assert.equal(matchPhase(r,Date.parse("2026-12-26T18:39:59+08:00")),"playing");
+ assert.equal(matchPhase(r,Date.parse("2026-12-26T18:40:00+08:00")),"finished");
+ assert.equal(matchPhase({...r,status:"settled"},Date.parse("2026-12-26T18:20:00+08:00")),"finished");
 });

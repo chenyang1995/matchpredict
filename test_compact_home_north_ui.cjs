@@ -33,21 +33,21 @@ test("all fallback old-model combos show team names only and fold remaining grou
   assert.doesNotMatch(m[1],/周日|胜平负|主胜/);assert.match(m[1],/vs/);assert.match(m[2],/胜平负/);assert.match(m[2],/2\.50/);assert.match(m[2],/保留试算/);
  }
 });
-test("North closed summary uses inline quotes; every selectable market stays in expanded details",()=>{
- const s=fs.readFileSync("beidan.js","utf8"),a=s.indexOf("function oddCell("),b=s.indexOf("function choiceList(",a),c=s.indexOf("function fixture(row)"),d=s.indexOf("function closedFixture",c);
+test("North neutral summary keeps SP and expandable play controls without pseudo-recommendation",()=>{
+ const s=fs.readFileSync("beidan.js","utf8"),a=s.indexOf("function oddCell("),b=s.indexOf("function measureScroll(",a);
  const picks=new Map([["x",{market:"handicap",picks:[{key:"3",label:"让胜"}]}]]);
  const marketKeys={handicap:["3","1","0"],goals:["2"],score:["2:1"],half_full:["3-3"],odd_even:["1"]};
- const ctx={bdSlip:picks,quoteSp:()=>2.55,fmt:(m,k)=>k,esc:String,predFor:()=>({markets:{handicap:{ranked:["3"]}}}),label:{goals:"总进球",score:"比分",half_full:"半全场",odd_even:"上下单双"},isLive:()=>true,recommendMark:()=>"推荐",marketView:"mixed",marketOrder:Object.keys(marketKeys),marketKeys,rowTip:()=>"选中让胜",openMatches:new Set()};
- vm.createContext(ctx);vm.runInContext(s.slice(a,b)+s.slice(c,d),ctx);
- const html=ctx.fixture({id:"x",no:1,home:"主队",away:"客队",league:"联赛",kickoff:"2026-12-27T20:30:00+08:00",cutoff:"2026-12-27T20:25:00+08:00",line:-1});
- const [summary,detail]=html.split("</summary>");
- assert.equal((summary.match(/bd-inline-quote/g)||[]).length,3);
- assert.match(summary,/bd-inline-selected/);assert.match(summary,/bd-inline-recommended/);
- assert.match(summary,/在售 20:25/);assert.match(summary,/选中让胜/);
- assert.doesNotMatch(summary,/button|data-bd-bet/);
+ const ctx={bdSlip:picks,quoteSp:()=>2.55,fmt:(m,k)=>k,esc:String,label:{handicap:"让球",goals:"总进球",score:"比分",half_full:"半全场",odd_even:"上下单双"},isLive:()=>true,marketView:"mixed",marketOrder:Object.keys(marketKeys),marketKeys,openMatches:new Set(),doc:{publicRows:[]}};
+ vm.createContext(ctx);vm.runInContext(s.slice(a,b),ctx);
+ const row={id:"x",no:1,home:"主队",away:"客队",league:"联赛",kickoff:"2026-12-27T20:30:00+08:00",cutoff:"2026-12-27T20:25:00+08:00",line:-1};
+ const html=ctx.fixture(row,"upcoming"),[summary,detail]=html.split("</summary>");
+ assert.match(summary,/bd-match-sp/);assert.equal((summary.match(/2\.55/g)||[]).length,3);
+ assert.doesNotMatch(summary,/bd-recommended|bd-inline-recommended|推荐|button|data-bd-bet/);
+ assert.match(summary,/让胜/);assert.match(summary,/VS/);
  for(const market of Object.keys(marketKeys))assert.match(detail,new RegExp('data-bd-market="'+market+'"'));
- assert.equal((detail.match(/data-bd-market="handicap"/g)||[]).length,3);
  assert.match(detail,/data-bd-key="3" aria-pressed="true"/);
  assert.doesNotMatch(html,/<details[^>]* open>/);
- ctx.openMatches.add("x");assert.match(ctx.fixture({id:"x",no:1,home:"主队",away:"客队",league:"联赛",line:-1}),/<details[^>]* open>/);
+ ctx.openMatches.add("x");assert.match(ctx.fixture(row,"upcoming"),/<details[^>]* open>/);
+ const done=ctx.fixture({...row,score:"2:1"},"finished");
+ assert.match(done,/bd-match-finished/);assert.match(done,/<em>2:1<\/em>/);assert.doesNotMatch(done,/data-bd-bet/);
 });

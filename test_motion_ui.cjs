@@ -41,12 +41,13 @@ test("North page is the mixed purchase list and simulation accounts stay separat
  assert.match(fixture,/id="bdMatches"/);
  assert.match(fixture,/id="bdSlip"/);
  assert.match(fixture,/id="bdMarketSelect"/);
- assert.match(fixture,/id="bdClosed"/);
+ assert.match(fixture,/id="bdMatches"[^>]*bd-fixture-feed/);
+ assert.doesNotMatch(fixture,/id="bdClosed"/);
  assert.match(fixture,/<option value="score">比分<\/option>/);
  assert.match(fixture,/id="bdResults"/);
  assert.match(fixture,/id="bdStats"/);
  assert.match(fixture,/<details class="sheet bd-fold bd-statistics">/);
- assert.doesNotMatch(fixture,/id="bdPaperFilter"/);
+ assert.match(fixture,/<details class="sheet bd-fold" id="bdPaperFilter">/);
  assert.doesNotMatch(fixture,/id="bdPaper"/);
  const sim=html.slice(html.indexOf('<section id="simulationPage"'),start);
  assert.match(sim,/data-sim-market="jc"/);assert.match(sim,/data-sim-market="beidan"/);

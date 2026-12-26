@@ -11,3 +11,15 @@
 .audit-meta .rank-card-bar,.audit-meta .rank-card-note{display:none}
 @media(max-width:400px){.rank-card{width:44px}.rank-card-score{font-size:14px}.rank-card-plain{width:auto}}
 @media(max-width:360px){#saleList .rank-card{width:43px}.rank-card-score{font-size:13px}.rank-card-note{font-size:7px}}
+
+
+/* Approved rounded dark-green gradient badge. Score is kept inside at all widths.
+   Only analysis-page ranking badges change; other cards, score logic and result pages remain intact. */
+#goalsList .compact.ranked .resultmark{min-width:0;gap:0;justify-content:flex-end}
+#goalsList .compact.ranked .rank-card{width:max-content;min-width:62px;max-width:none;padding:5px 6px;gap:3px;border:0;border-radius:9px;background:linear-gradient(155deg,#29493d 0%,#152e25 53%,#0d1f1a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.065);color:#f1f7f3;text-align:center}
+#goalsList .compact.ranked .rank-card-kicker{color:#dcebe1;font-size:11px}
+#goalsList .compact.ranked .rank-card-score{color:#f5faf5;font-size:16px;line-height:1.10;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#goalsList .compact.ranked .rank-card-note{color:#c8d9ce;font-size:8px;white-space:nowrap}
+#goalsList .compact.ranked .rank-card-bar,#goalsList .compact.ranked .rank-card~i,#goalsList .compact.ranked .rank-result:has(+.rank-card){display:none}
+@media(max-width:400px){#goalsList .compact.ranked .rank-card{min-width:56px;padding:4px 5px}#goalsList .compact.ranked .rank-card-score{font-size:14px}#goalsList .compact.ranked .rank-card-kicker{font-size:10px}}
+@media(max-width:360px){#goalsList .compact.ranked .rank-card{min-width:52px;padding:4px}#goalsList .compact.ranked .rank-card-score{font-size:13px}#goalsList .compact.ranked .rank-card-note{font-size:7px}}
