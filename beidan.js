@@ -88,27 +88,6 @@ function validNorthOrder(h,o){
     return f&&l.issue===f.issue&&l.cutoff===f.cutoff&&[lock,at,cut].every(Number.isFinite)&&at>=base&&at<=lock&&lock<cut&&(revision||lock-at<=5*60*1000);
   });
 }
-function recommendMark(row){
- const pred=predFor(row);
- const market=pred?.markets?.handicap;
- if(!market?.ranked?.length)return "";
- return market.kind==="dc20_market80"?"推荐":"市场";
-}
-function rowTip(row){
- const picked=bdSlip.get(row.id);
- if(picked)return `${label[picked.market]||picked.market} ${picked.picks.map(p=>p.label).join("")}`;
- const pred=predFor(row);
- const bits=[];
- const direction=pred?.markets?.handicap?.ranked?.[0];
- if(direction!=null)bits.push("方向 "+fmt("handicap",direction));
- if(Number.isFinite(Number(row.line)))bits.push("让球 "+(Number(row.line)>0?"+":"")+Number(row.line));
- const goals=(pred?.markets?.goals?.ranked||[]).slice(0,2).map(key=>fmt("goals",key));
- if(goals.length)bits.push("进球 "+goals.join("/"));
- const score=pred?.markets?.score?.ranked?.[0];
- if(score)bits.push("比分 "+score);
- if(!bits.length)return "展开玩法";
- return bits.join(" · ");
-}
 function quoteSp(row,market,key){
  const current=predFor(row)?.markets?.[market];
  const saved=validNorthPrediction(row,doc.history.predictions?.[row.id])?.markets?.[market];
@@ -120,10 +99,9 @@ function oddCell(row,market,key,live){
  const sp=quoteSp(row,market,key);
  const selected=bdSlip.get(row.id);
  const on=!!(selected&&selected.market===market&&selected.picks.some(p=>p.key===key));
- const rec=predFor(row)?.markets?.[market]?.ranked?.[0]===key;
  const text=`<span>${esc(fmt(market,key))}</span><b>${sp.toFixed(2)}</b>`;
- if(!live)return `<span class="bd-odd${rec?" bd-rec":""}">${text}</span>`;
- return `<button type="button" class="bd-odd${rec?" bd-rec":""}" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(key)}" aria-pressed="${on}">${text}</button>`;
+ if(!live)return `<span class="bd-odd">${text}</span>`;
+ return `<button type="button" class="bd-odd" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(key)}" aria-pressed="${on}">${text}</button>`;
 }
 function scoreSide(key){
  if(key==="胜其它")return "胜";
@@ -146,52 +124,39 @@ function marketBlock(row,market,live){
  const buttons=keys.map(key=>oddCell(row,market,key,live)).join("");
  return `<div class="bd-market"><div class="bd-market-name">${esc(title)}</div><div class="bd-odds-grid bd-odds-${market}">${buttons}</div></div>`;
 }
-function choiceList(row,market,count){
- const data=predFor(row)?.markets?.[market];
- if(!data?.ranked?.length)return [];
- const keys=market==="goals"&&count===2?(data.pair||data.ranked.slice(0,count)):data.ranked.slice(0,count);
- return keys.map(key=>({key,label:fmt(market,key),sp:quoteSp(row,market,key)}));
+function matchPhase(row,now){
+ if(row.status==="void")return "finished";
+ const kickoff=Date.parse(row.kickoff);
+ if(Number.isFinite(kickoff)){
+  if(now>=kickoff+2*60*60*1000)return "finished";
+  if(now>=kickoff)return "playing";
+  return "upcoming";
+ }
+ return row.legacyArchive||["settled","pending"].includes(row.status)?"finished":"upcoming";
 }
-function betButton(row,market,pick,role,live){
- const selected=bdSlip.get(row.id);
- const on=!!(selected&&selected.market===market&&selected.picks.some(p=>p.key===pick.key));
- const text=`<small>${role}</small> ${esc(pick.label)}${pick.sp?` <b>${pick.sp.toFixed(2)}</b>`:""}`;
- if(!live)return `<span class="bd-bet">${text}</span>`;
- return `<button type="button" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(pick.key)}" aria-pressed="${on}">${text}</button>`;
-}
-function fixture(row) {
- const live=isLive(row);
+function fixture(row,phase){
  const kickoff=String(row.kickoff||"").slice(11,16);
  const cutoff=String(row.cutoff||"").slice(11,16);
- const mark=recommendMark(row);
+ const canPick=phase==="upcoming"&&!row.publicPreview&&!row.legacyArchive&&isLive(row);
  const markets=marketView==="mixed"?marketOrder:[marketView];
- const showHandicap=live&&(marketView==="mixed"||marketView==="handicap");
- const rowOdds=showHandicap?(marketKeys.handicap||[]).map(key=>{
-   const sp=quoteSp(row,"handicap",key);
-   if(!sp)return "";
-   const selected=bdSlip.get(row.id);
-   const picked=selected?.market==="handicap"&&selected.picks.some(p=>p.key===key);
-   const rec=predFor(row)?.markets?.handicap?.ranked?.[0]===key;
-   return `<span class="bd-inline-quote${picked?" bd-inline-selected":""}${rec?" bd-inline-recommended":""}">${esc(fmt("handicap",key))} <b>${sp.toFixed(2)}</b></span>`;
- }).filter(Boolean).join(""):"";
- const blocks=live?markets.map(market=>marketBlock(row,market,live)).join(""):"";
- const pickedText=rowTip(row);
- return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead bd-compact-head"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-current-status"><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}</span><span class="bd-picked-compact">${esc(pickedText)}</span>${rowOdds?`<span class="bd-inline-odds">${rowOdds}</span>`:""}<span class="bd-compact-chevron" aria-hidden="true">›</span></summary><div class="bd-expanded-market"><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p><p class="bd-expanded-tip">${esc(pickedText)}</p>${blocks}</div></details>`;
-}
-function closedFixture(row){
- const shownScore=fixtureScore(row);
- const phase=shownScore?shownScore:startedAt(row)?"已开赛":"已停售";
- return `<div class="bd-fixture bd-closed" data-match="${esc(row.id)}"><div class="bd-matchhead"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em class="${shownScore?"bd-score":""}">${esc(shownScore||"VS")}</em><strong>${esc(row.away)}</strong></span><span class="bd-state">${esc(shownScore?"完场":phase)}</span></div></div>`;
+ const blocks=canPick?markets.map(market=>marketBlock(row,market,true)).join(""):"";
+ const picked=canPick?bdSlip.get(row.id):null;
+ const selection=picked?label[picked.market]+" · "+picked.picks.map(p=>p.label).join("/"):"";
+ const score=row.status==="void"?"作废":phase==="finished"?fixtureScore(row):"";
+ const header=`<span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span><span>北单 ${String(row.no).padStart(3,"0")}</span>${phase==="playing"?'<span class="bd-playing-label">进行中</span>':""}</span>
+ <span class="bd-match-teams"><strong>${esc(row.home)}</strong><em>${esc(score|| (phase==="finished"?"—":"VS"))}</em><strong>${esc(row.away)}</strong></span>
+ ${selection?`<span class="bd-match-selection">${esc(selection)}</span>`:""}`;
+ if(!blocks)return `<div class="bd-fixture bd-match-row bd-match-${phase}"><div class="bd-match-summary">${header}</div></div>`;
+ return `<details class="bd-fixture bd-match-row bd-match-${phase}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}>
+ <summary class="bd-match-summary">${header}<span class="bd-match-arrow" aria-hidden="true">›</span></summary>
+ <div class="bd-expanded-market"><p class="bd-time">开赛 ${esc(kickoff||"—")} · 停售 ${esc(cutoff||"—")} · SP 为参考值</p>${blocks}</div>
+ </details>`;
 }
 function fixtureScore(row){
  const own=/^\d{1,2}:\d{1,2}$/.test(row.score||"")?row.score:"";
  if(own)return own;
  const hit=(doc?.publicRows||[]).find(r=>String(r.issue)===String(row.issue)&&Number(r.no)===Number(row.no));
  return /^\d{1,2}:\d{1,2}$/.test(hit?.score||"")?hit.score:"";
-}
-function startedAt(row){
- const at=Date.parse(row.kickoff||row.cutoff||"");
- return Number.isFinite(at)&&at<=Date.now();
 }
 function measureScroll(el){
  if(!el.classList.contains("bd-scroll-list")||!el.children[7])return;
@@ -297,27 +262,50 @@ function searchedRows(selected){
  const q=matchSearch.trim().toLowerCase();
  return q?selected.filter(r=>[r.home,r.away,r.league,r.no,String(r.no).padStart(3,"0"),r.issue].some(v=>String(v).toLowerCase().includes(q))):selected;
 }
-function publicFixture(row){
- const score=/^\d{1,2}:\d{1,2}$/.test(row.score||"")?row.score:"";
- const started=Date.parse(row.kickoff)<=Date.now();
- const phase=score?score:started?"已开赛":"待开售 "+String(row.kickoff||"").slice(11,16);
- return `<div class="bd-fixture bd-closed"><div class="bd-matchhead"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em class="${score?"bd-score":""}">${esc(score||"VS")}</em><strong>${esc(row.away)}</strong></span><span class="bd-state">${esc(phase)}</span></div></div>`;
-}
 function previewFor(day){return northPreviewRows(doc.publicRows||[],Object.values(doc.history.fixtures||{})).filter(r=>r.date===day)}
 function archiveFor(day){const ids=new Set(Object.keys(doc.history.fixtures||{}));return (doc.archiveRows||[]).filter(r=>r.date===day&&!ids.has(r.id))}
-function renderMatches(selected){
- const visible=searchedRows(selected).slice().sort((a,b)=>a.no-b.no);
- const previews=searchedRows(previewFor(currentDate)).slice().sort((a,b)=>a.no-b.no);
- const open=visible.filter(isLive);
- const closed=visible.filter(row=>!isLive(row)).concat(previews.filter(row=>Date.parse(row.kickoff)<=Date.now()||/^\d{1,2}:\d{1,2}$/.test(row.score||"")));
- const waiting=previews.filter(row=>Date.parse(row.kickoff)>Date.now()&&!/^\d{1,2}:\d{1,2}$/.test(row.score||""));
- $("bdListTitle").textContent="可下注";
- $("bdListCount").textContent=open.length+" 场";
- $("bdMatches").innerHTML=open.length?open.map(fixture).join(""):empty(waiting.length?"当前没有可下注场次。":"当天暂无可下注场次。");
- const held=closed.concat(waiting);
- if($("bdClosed"))$("bdClosed").innerHTML=held.length?held.map(row=>row.publicPreview?publicFixture(row):closedFixture(row)).join(""):empty("暂无已开赛或已结束场次。");
- if($("bdClosedCount"))$("bdClosedCount").textContent=held.length+" 场";
- if($("bdClosedBox"))$("bdClosedBox").hidden=!held.length;
+let renderedDay="",renderedPhases="",lastSearch="",pendingInitialScroll=false;
+function showUpcomingFirst(){
+ const list=$("bdMatches");
+ if(!list.clientHeight){pendingInitialScroll=true;return}
+ list.scrollTop=list.querySelector(".bd-current-matches")?.offsetTop??0;
+ pendingInitialScroll=false;
+}
+function renderMatches(selected,onlyStatusChanges=false){
+ const list=$("bdMatches");
+ const known=new Set();
+ const rows=searchedRows(selected.concat(previewFor(currentDate),archiveFor(currentDate))).filter(row=>{
+  const key=row.issue+"/"+row.no;
+  if(known.has(key))return false;
+  known.add(key);
+  return true;
+ });
+ rows.sort((a,b)=>{
+  const ta=Date.parse(a.kickoff),tb=Date.parse(b.kickoff);
+  return (Number.isFinite(ta)?ta:0)-(Number.isFinite(tb)?tb:0)||a.no-b.no;
+ });
+ const now=Date.now();
+ const entries=rows.map(row=>({row,phase:matchPhase(row,now)}));
+ const finished=entries.filter(entry=>entry.phase==="finished");
+ const current=entries.filter(entry=>entry.phase!=="finished");
+ const signature=entries.map(({row,phase})=>row.issue+"/"+row.no+"/"+phase).join(",");
+ if(onlyStatusChanges&&signature===renderedPhases)return;
+ const previous=list.querySelector(".bd-current-matches");
+ const oldTop=list.scrollTop;
+ const oldStart=previous?.offsetTop;
+ const reset=renderedDay!==currentDate||lastSearch!==matchSearch;
+ renderedDay=currentDate;
+ lastSearch=matchSearch;
+ renderedPhases=signature;
+ const matchRows=entries=>entries.map(({row,phase})=>fixture(row,phase)).join("");
+ const previousRows=finished.length?`<section class="bd-match-group" aria-label="已结束"><h3>已结束</h3>${matchRows(finished)}</section>`:"";
+ const currentRows=current.length?matchRows(current):empty(rows.length?"当前没有未结束的场次。向下拉查看比分。":matchSearch?"没有匹配的场次。":"当天暂无场次。");
+ $("bdListCount").textContent=rows.length+" 场";
+ list.innerHTML=previousRows+`<div class="bd-current-matches${finished.length?" bd-with-previous":""}">${currentRows}</div>`;
+ const start=list.querySelector(".bd-current-matches")?.offsetTop;
+ if(reset||pendingInitialScroll){showUpcomingFirst()}
+ else if(start!=null&&oldStart!=null&&oldTop>=oldStart-1){list.scrollTop=start+oldTop-oldStart}
+ else{list.scrollTop=oldTop}
 }
 function render(){
  const b=doc.board;const rows=Object.values(doc.history.fixtures||{});
@@ -347,6 +335,7 @@ function render(){
  results(searchedRows(selected));combos();stats();paper();
 }
 async function activate(force=false){
+ if(pendingInitialScroll&&!root.hidden)requestAnimationFrame(showUpcomingFirst);
  if(doc&&Date.now()-loadedAt<60000&&!force){if(!root.hidden)requestAnimationFrame(refreshScrollCaps);return true}
  if(northReadPromise){
   if(!force)return northReadPromise;
@@ -491,6 +480,14 @@ function paperSlip(){
  renderMatches(rowsFor(currentDate));renderSlip();
  if(typeof showToast==="function")showToast("已记入北单模拟");
 }
+$("bdSearchToggle").addEventListener("click",()=>{
+ const input=$("bdSearch");
+ const open=input.parentElement.hidden;
+ input.parentElement.hidden=!open;
+ $("bdSearchToggle").setAttribute("aria-expanded",String(open));
+ if(open)input.focus();
+ else if(input.value){input.value="";input.dispatchEvent(new Event("input"))}
+});
 $("bdSearch").addEventListener("input",()=>{if(!doc)return;matchSearch=$("bdSearch").value;const rows=rowsFor(currentDate);renderMatches(rows);results(searchedRows(rows));renderSlip()});
 $("bdMarketSelect")?.addEventListener("change",()=>{if(!doc)return;marketView=$("bdMarketSelect").value;renderMatches(rowsFor(currentDate))});
 root.addEventListener("toggle",e=>{
@@ -534,6 +531,7 @@ document.querySelector('.nav button[data-page="sim"]')?.addEventListener("click"
 window.addEventListener("resize",refreshScrollCaps);
 root.addEventListener("toggle",()=>requestAnimationFrame(refreshScrollCaps),true);
 setInterval(()=>{if(!root.hidden||(simMarket==="beidan"&&simRoot.style.display==="block"))activate()},60000);
+setInterval(()=>{if(!root.hidden&&doc)renderMatches(rowsFor(currentDate),true)},15000);
 window.BeidanUI={activate};
 if(location.hash==="#beidan")document.querySelector('.nav button[data-page="beidan"]')?.click();
 if(location.hash==="#beidan-stats"){document.querySelector('.nav button[data-page="beidan"]')?.click();requestAnimationFrame(()=>document.querySelector(".bd-statistics")?.scrollIntoView({block:"start"}))}
