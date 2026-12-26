@@ -42,8 +42,8 @@ test("North neutral summary keeps SP and expandable play controls without pseudo
  const row={id:"x",no:1,home:"主队",away:"客队",league:"联赛",kickoff:"2026-12-27T20:30:00+08:00",cutoff:"2026-12-27T20:25:00+08:00",line:-1};
  const html=ctx.fixture(row,"upcoming"),[summary,detail]=html.split("</summary>");
  assert.match(summary,/bd-match-sp/);assert.equal((summary.match(/2\.55/g)||[]).length,3);
- assert.match(summary,/bd-match-number[^>]*>001/);assert.match(summary,/让球 <b>-1<\/b>/);
- assert.match(ctx.fixture({...row,line:0},"upcoming"),/让球 <b>0<\/b>/);assert.doesNotMatch(ctx.fixture({...row,line:null},"upcoming"),/bd-match-line/);
+ assert.match(summary,/bd-match-number[^>]*>001/);assert.match(summary,/bd-sp-handicap/);assert.match(summary,/让球 -1<\/span>/);assert.match(summary,/让胜/);assert.match(summary,/让平/);assert.match(summary,/让负/);
+ assert.match(ctx.fixture({...row,line:0},"upcoming"),/bd-sp-normal[^]*普通（让0）/);assert.match(ctx.fixture({...row,line:null},"upcoming"),/bd-sp-unknown[^]*让球数缺失/);assert.match(summary,/bd-match-side[^]*bd-match-number[^]*bd-match-meta/);
  assert.doesNotMatch(summary,/bd-recommended|bd-inline-recommended|推荐|button|data-bd-bet/);
  assert.match(summary,/让胜/);assert.match(summary,/VS/);
  for(const market of Object.keys(marketKeys))assert.match(detail,new RegExp('data-bd-market="'+market+'"'));

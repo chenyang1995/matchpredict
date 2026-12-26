@@ -251,3 +251,17 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 #beidanPage .bd-match-row .bd-match-sp .bd-match-line{color:inherit;font-weight:500}
 #beidanPage .bd-match-finished .bd-match-number{color:var(--muted)}
 @media(max-width:400px){#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:32px minmax(0,1fr) 12px;gap:2px 4px;padding:6px 5px}#beidanPage .bd-match-row .bd-match-number{font-size:12px}#beidanPage .bd-match-row .bd-match-teams{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}#beidanPage .bd-match-row .bd-match-sp{font-size:10px;gap:3px 7px}#beidanPage .bd-match-row .bd-match-meta,#beidanPage .bd-match-row .bd-match-meta b{font-size:10px}}
+
+/* 北单紧凑列表：左侧编号、联赛、时间；中间球队与清晰区分的参考SP。 */
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:58px minmax(0,1fr) 18px;grid-template-areas:"side teams arrow" "side sp arrow";grid-template-rows:auto auto;gap:2px 6px;padding:6px 9px}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:has(.bd-match-selection){grid-template-areas:"side teams arrow" "side sp arrow" "side selection arrow";grid-template-rows:auto auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-sp)):not(:has(.bd-match-selection)){grid-template-areas:"side teams arrow";grid-template-rows:auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-sp)):has(.bd-match-selection){grid-template-areas:"side teams arrow" "side selection arrow";grid-template-rows:auto auto}
+#beidanPage .bd-match-row .bd-match-side{grid-area:side;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:1px;line-height:1.15}
+#beidanPage .bd-match-row .bd-match-number{align-self:flex-start}
+#beidanPage .bd-match-row .bd-match-meta{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;line-height:1.15}
+#beidanPage .bd-match-row .bd-match-meta b{max-width:100%;overflow-wrap:anywhere}
+#beidanPage .bd-match-row .bd-match-sp{gap:clamp(4px,2vw,16px);font-size:11px}
+#beidanPage .bd-match-row .bd-match-sp .bd-match-line{font-size:10px;font-weight:650;color:var(--muted);padding-right:4px;border-right:1px solid var(--border)}
+#beidanPage .bd-match-row .bd-sp-handicap .bd-sp-value{font-variant-numeric:tabular-nums}
+@media(max-width:400px){#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:42px minmax(0,1fr) 12px;gap:2px 4px;padding:6px 5px}#beidanPage .bd-match-row .bd-match-sp{font-size:10px;gap:3px 5px}#beidanPage .bd-match-row .bd-match-sp .bd-match-line{font-size:9px}}

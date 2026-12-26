@@ -142,10 +142,13 @@ function summarySp(row){
  });
  const hasLine=row.line!=null&&String(row.line).trim()!==""&&Number.isInteger(Number(row.line));
  const line=hasLine?Number(row.line):null;
- const handicap=line===null?"":'<span class="bd-match-line">让球 <b>'+(line>0?"+":"")+line+'</b></span>';
- if(!handicap&&!values.some(v=>v!==null))return "";
- const quotes=values.some(v=>v!==null)?values.map((v,i)=>'<span>'+esc(fmt("handicap",marketKeys.handicap[i]))+' <b>'+(v===null?"—":v.toFixed(2))+'</b></span>').join(""):"";
- return '<span class="bd-match-sp" title="赛前参考SP，结算以开奖SP为准">'+handicap+quotes+'</span>';
+ if(line===null&&!values.some(v=>v!==null))return "";
+ // 北单只有一组让球胜平负SP。0球等同普通胜平负，非0球不能冒充普通赔率。
+ const kind=line===0?"normal":line===null?"unknown":"handicap";
+ const title=line===0?"普通（让0）":line===null?"让球数缺失":"让球 "+(line>0?"+":"")+line;
+ const names=kind!=="normal"?["让胜","让平","让负"]:["胜","平","负"];
+ const quotes=values.some(v=>v!==null)?values.map((v,i)=>'<span class="bd-sp-value">'+esc(names[i])+' <b>'+(v===null?"—":v.toFixed(2))+'</b></span>').join(""):"";
+ return '<span class="bd-match-sp bd-sp-'+kind+'" title="北单赛前参考SP；非零让球不等同普通胜平负，结算以开奖SP为准"><span class="bd-match-line">'+esc(title)+'</span>'+quotes+'</span>';
 }
 function fixture(row,phase){
  const kickoff=String(row.kickoff||"").slice(11,16);
@@ -157,7 +160,7 @@ function fixture(row,phase){
  const selection=picked?label[picked.market]+" · "+picked.picks.map(p=>p.label).join("/"):"";
  const rowOdds=summarySp(row);
  const score=row.status==="void"?"作废":phase==="finished"?fixtureScore(row):"";
- const header=`<span class="bd-match-number" aria-label="北单 ${String(row.no).padStart(3,"0")}">${String(row.no).padStart(3,"0")}</span><span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span>${phase==="playing"?'<span class="bd-playing-label">进行中</span>':""}</span>
+ const header=`<span class="bd-match-side"><span class="bd-match-number" aria-label="北单 ${String(row.no).padStart(3,"0")}">${String(row.no).padStart(3,"0")}</span><span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span>${phase==="playing"?'<span class="bd-playing-label">进行中</span>':""}</span></span>
  <span class="bd-match-teams"><strong>${esc(row.home)}</strong><em>${esc(score|| (phase==="finished"?"—":"VS"))}</em><strong>${esc(row.away)}</strong></span>
  ${rowOdds}${selection?`<span class="bd-match-selection">${esc(selection)}</span>`:""}`;
  if(!blocks)return `<div class="bd-fixture bd-match-row bd-match-${phase}"><div class="bd-match-summary">${header}</div></div>`;
