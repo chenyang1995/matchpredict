@@ -3,8 +3,8 @@
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
   "scan_number": 44,
   "ok": true,
-  "updated_at": "2026-12-26T19:14:09+08:00",
-  "beijing_now": "2026-12-26 19:14",
+  "updated_at": "2026-12-26T19:32:16+08:00",
+  "beijing_now": "2026-12-26 19:32",
   "on_sale_count": 25,
   "listed_count": 2,
   "sale_dates": [],
@@ -862,6 +862,11 @@
       "ok": true,
       "count": 25,
       "message": "独立外部市场：已核验 25 场，待补 0 场；与体彩报价可比性分开"
+    },
+    "results": {
+      "ok": false,
+      "status": "waiting",
+      "message": "等待官方赛果核验或暂无新增"
     }
   },
   "primary": [
@@ -30593,7 +30598,7 @@
   "health": {
     "status": "等待赛果",
     "count": 25,
-    "last_success": "2026-12-26 19:14"
+    "last_success": "2026-12-26 19:32"
   },
   "mixed_recommendations": [
     {
@@ -40958,7 +40963,7 @@
   },
   "paper_combo": {
     "version": "paper-combo-v2",
-    "at": "2026-12-26T19:14:09.248547+08:00",
+    "at": "2026-12-26T19:32:16.139988+08:00",
     "state": "empty",
     "eligible": false,
     "validated_matches": 0,
@@ -40992,25 +40997,22 @@
       "hits": 0,
       "count": 0
     },
-    "pending": 19,
-    "attempted": 0,
-    "captured": 0,
-    "eligible": 0
+    "pending": 19
   },
   "quota": {
-    "spent": 258,
+    "spent": 0,
     "results": 0,
-    "remaining": 3828,
+    "remaining": null,
     "limited": false,
     "day": "2026-12-26",
     "today": 4762,
     "budget": 7500,
     "overdue": 0,
     "limit_reason": null,
-    "daily_reserved": 2730,
-    "minute_remaining": 265,
-    "future_full_scans": 26,
-    "future_active_scans": 26
+    "daily_reserved": 350,
+    "minute_remaining": null,
+    "future_full_scans": 0,
+    "future_active_scans": 0
   },
   "validation": {
     "review": {},
@@ -41050,5 +41052,5 @@
     },
     "live": {}
   },
-  "snapshot_id": "2026-12-26T19:14:09+08:00"
+  "snapshot_id": "2026-12-26T19:32:16+08:00"
 }
