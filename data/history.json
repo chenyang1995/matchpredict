@@ -1,7 +1,7 @@
 {
   "research_epoch": "V150-2026-12-24",
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
-  "snapshot_id": "2026-12-26T12:46:13+08:00",
+  "snapshot_id": "2026-12-26T12:53:15+08:00",
   "primary": [
     {
       "research_epoch": "V150-2026-12-24",
@@ -79060,6 +79060,983 @@
       "forecast_at": "2026-12-26T11:52:26+08:00",
       "forecast_version": 150,
       "forecast_revision": "9559fc08f2e7dd18b9a7bfbb"
+    },
+    {
+      "api_fixture_id": 1593726,
+      "home": "西悉尼",
+      "away": "纽喷气机",
+      "kickoff": "2026-12-26 16:40",
+      "league": "澳超",
+      "odds": {
+        "home": 1.55,
+        "draw": 4.3,
+        "away": 3.82,
+        "handicap_home": 2.6,
+        "handicap_draw": 3.75,
+        "handicap_away": 2.05
+      },
+      "analysis": {
+        "both_no_draw": 47.0,
+        "scores": [
+          [
+            1,
+            1,
+            10.5
+          ],
+          [
+            1,
+            2,
+            8.6
+          ],
+          [
+            2,
+            1,
+            7.9
+          ]
+        ],
+        "totals": [
+          4.2,
+          10.1,
+          20.3,
+          21.8,
+          18.5,
+          12.5,
+          7.0,
+          5.6
+        ],
+        "low": 34.6,
+        "span": 2,
+        "span_pct": 42.1,
+        "line": -1,
+        "handicap": [
+          17.5,
+          17.4,
+          65.1
+        ],
+        "ties": [
+          4.2,
+          10.5,
+          6.9
+        ],
+        "expected": [
+          1.61,
+          1.76
+        ],
+        "direction_expected": [
+          1.61,
+          1.76
+        ],
+        "score_expected": [
+          1.61,
+          1.76
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            2,
+            2
+          ],
+          "away": [
+            0.8,
+            1.8
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "主胜"
+        },
+        "votes": [
+          "客胜",
+          "主胜",
+          "主胜"
+        ],
+        "draw": 22.9,
+        "draw_alert": false,
+        "reasons": [
+          "双方进攻预期接近",
+          "同组赛果平局较多"
+        ],
+        "sample": 207,
+        "freq": 28.0
+      },
+      "handicap": "-1",
+      "match_no": "周六001",
+      "cutoff": "2026-12-26 16:20",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "official_match_id": "2043681",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "fff08e416374bf59dd001802",
+      "research_input_revision": "c7134b4739052e50457faac1",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T12:53:14+08:00",
+      "new": [
+        0.3635284443857949,
+        0.22912846620348368,
+        0.4073430894107214
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 7.1,
+          "form": 0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 7.4,
+          "conversion": 0.099,
+          "xg": 1.99,
+          "goals": 2,
+          "samples": 5,
+          "absent": [],
+          "lost": 0.0
+        },
+        {
+          "games": 5,
+          "rest": 6.0,
+          "form": -0.8,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4,
+          "conversion": 0.069,
+          "xg": 1.66,
+          "goals": 0.8,
+          "samples": 5,
+          "absent": [],
+          "lost": 0.0
+        }
+      ],
+      "performance": {
+        "pick": "主胜",
+        "signals": [
+          [
+            "机会质量",
+            1
+          ],
+          [
+            "射正",
+            1
+          ],
+          [
+            "近况",
+            1
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "客胜",
+      "market_pick": null,
+      "market_direction_source": "external_independent_devig_median_v2",
+      "tags": [
+        "数据不足",
+        "模糊方向"
+      ],
+      "gap": 4.4,
+      "missing": [
+        "市场",
+        "战意"
+      ],
+      "notes": [],
+      "batch": "2026-12-26T12:53:14+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T12:53:14+08:00",
+      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "c7134b4739052e50457faac1"
+    },
+    {
+      "api_fixture_id": 1557527,
+      "home": "维拉",
+      "away": "利兹联",
+      "kickoff": "2026-12-26 20:30",
+      "league": "英超",
+      "odds": {
+        "home": 1.95,
+        "draw": 3.2,
+        "away": 3.18,
+        "handicap_home": 4.2,
+        "handicap_draw": 3.48,
+        "handicap_away": 1.63
+      },
+      "analysis": {
+        "both_no_draw": 30.8,
+        "scores": [
+          [
+            1,
+            1,
+            14.4
+          ],
+          [
+            0,
+            0,
+            10.3
+          ],
+          [
+            1,
+            0,
+            10.3
+          ]
+        ],
+        "totals": [
+          10.3,
+          17.7,
+          27.6,
+          21.2,
+          13.0,
+          6.3,
+          2.6,
+          1.3
+        ],
+        "low": 55.6,
+        "span": 2,
+        "span_pct": 48.8,
+        "line": -1,
+        "handicap": [
+          21.1,
+          21.6,
+          57.3
+        ],
+        "ties": [
+          10.3,
+          14.4,
+          4.7
+        ],
+        "expected": [
+          1.39,
+          1.06
+        ],
+        "direction_expected": [
+          1.39,
+          1.06
+        ],
+        "score_expected": [
+          1.39,
+          1.06
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            3,
+            1.2
+          ],
+          "away": [
+            1.6,
+            0.6
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "主胜"
+        },
+        "votes": [
+          "主胜",
+          "主胜",
+          "主胜"
+        ],
+        "draw": 28.8,
+        "draw_alert": true,
+        "reasons": [
+          "双方进攻预期接近",
+          "同组赛果平局较多"
+        ],
+        "sample": 540,
+        "freq": 28.0
+      },
+      "handicap": "-1",
+      "match_no": "周六002",
+      "cutoff": "2026-12-26 20:10",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "official_match_id": "2043682",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "5acdd48b6ce810d3f16629fd",
+      "research_input_revision": "5a66a451cdef1f960f3a80d3",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T12:53:14+08:00",
+      "new": [
+        0.42706425331221887,
+        0.28841679385174845,
+        0.2845189528360327
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 4.7,
+          "form": 0.6,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 5.8,
+          "conversion": 0.171,
+          "xg": 2.07,
+          "goals": 2.8,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Leon Goretzka",
+              "share": 4.2
+            },
+            {
+              "name": "João Gomes",
+              "share": 3.8
+            },
+            {
+              "name": "Victor Lindelöf",
+              "share": 1.4
+            }
+          ],
+          "lost": 0.094
+        },
+        {
+          "games": 5,
+          "rest": 6.9,
+          "form": 0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 3.6,
+          "conversion": 0.118,
+          "xg": 1.91,
+          "goals": 1.6,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Ethan Ampadu",
+              "share": 7.9
+            },
+            {
+              "name": "Gabriel Gudmundsson",
+              "share": 6.6
+            },
+            {
+              "name": "Anton Stach",
+              "share": 1.3
+            }
+          ],
+          "lost": 0.165
+        }
+      ],
+      "performance": {
+        "pick": "需复核",
+        "signals": [
+          [
+            "机会质量",
+            0
+          ],
+          [
+            "射正",
+            1
+          ],
+          [
+            "近况",
+            0
+          ]
+        ],
+        "risks": [
+          "主队进球明显高于机会质量"
+        ]
+      },
+      "model_pick": "主胜",
+      "market_pick": null,
+      "market_direction_source": "external_independent_devig_median_v2",
+      "tags": [
+        "数据不足",
+        "防平"
+      ],
+      "gap": 13.9,
+      "missing": [
+        "市场",
+        "战意"
+      ],
+      "notes": [],
+      "batch": "2026-12-26T12:53:14+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T12:53:14+08:00",
+      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "5a66a451cdef1f960f3a80d3"
+    },
+    {
+      "api_fixture_id": 1563348,
+      "home": "博尔顿",
+      "away": "伯恩利",
+      "kickoff": "2026-12-26 20:30",
+      "league": "英冠",
+      "odds": {
+        "home": 2.3,
+        "draw": 3.35,
+        "away": 2.46,
+        "handicap_home": 4.75,
+        "handicap_draw": 4.18,
+        "handicap_away": 1.45
+      },
+      "analysis": {
+        "both_no_draw": 54.0,
+        "scores": [
+          [
+            2,
+            1,
+            8.7
+          ],
+          [
+            1,
+            1,
+            7.5
+          ],
+          [
+            3,
+            1,
+            7.1
+          ]
+        ],
+        "totals": [
+          2.3,
+          6.9,
+          15.5,
+          19.8,
+          19.5,
+          15.4,
+          10.1,
+          10.5
+        ],
+        "low": 24.7,
+        "span": 3,
+        "span_pct": 39.3,
+        "line": -1,
+        "handicap": [
+          37.5,
+          20.3,
+          42.2
+        ],
+        "ties": [
+          2.3,
+          7.5,
+          6.5
+        ],
+        "expected": [
+          2.44,
+          1.5
+        ],
+        "direction_expected": [
+          2.44,
+          1.5
+        ],
+        "score_expected": [
+          2.44,
+          1.5
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            2.4,
+            1.4
+          ],
+          "away": [
+            1.2,
+            1.6
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "主胜"
+        },
+        "votes": [
+          "主胜",
+          "主胜",
+          "主胜"
+        ],
+        "draw": 19.9,
+        "draw_alert": false,
+        "reasons": [],
+        "sample": 820,
+        "freq": 27.0
+      },
+      "handicap": "-1",
+      "match_no": "周六004",
+      "cutoff": "2026-12-26 20:10",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "official_match_id": "2043684",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "2e07e06acfdc3e0234a15b99",
+      "research_input_revision": "beef507d1678d170e44b8319",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T12:53:14+08:00",
+      "new": [
+        0.5608925538629059,
+        0.1986434297143985,
+        0.24046401642269552
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 7.0,
+          "form": 0.6,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 5.4,
+          "conversion": 0.162,
+          "xg": 1.37,
+          "goals": 2.4,
+          "samples": 5
+        },
+        {
+          "games": 5,
+          "rest": 6.9,
+          "form": 0,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4.6,
+          "conversion": 0.085,
+          "xg": 1.25,
+          "goals": 1.2,
+          "samples": 5,
+          "absent": [],
+          "lost": 0.0
+        }
+      ],
+      "performance": {
+        "pick": "需复核",
+        "signals": [
+          [
+            "机会质量",
+            0
+          ],
+          [
+            "射正",
+            0
+          ],
+          [
+            "近况",
+            1
+          ]
+        ],
+        "risks": [
+          "主队进球明显高于机会质量"
+        ]
+      },
+      "model_pick": "主胜",
+      "market_pick": null,
+      "market_direction_source": "external_independent_devig_median_v2",
+      "tags": [
+        "数据不足"
+      ],
+      "gap": 32.0,
+      "missing": [
+        "市场",
+        "战意"
+      ],
+      "notes": [],
+      "batch": "2026-12-26T12:53:14+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T12:53:14+08:00",
+      "forecast_at": "2026-12-26T12:53:14+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "beef507d1678d170e44b8319"
+    },
+    {
+      "api_fixture_id": 1557530,
+      "home": "埃弗顿",
+      "away": "桑德兰",
+      "kickoff": "2026-12-26 23:00",
+      "league": "英超",
+      "odds": {
+        "home": 1.64,
+        "draw": 3.25,
+        "away": 4.5,
+        "handicap_home": 3.42,
+        "handicap_draw": 3.1,
+        "handicap_away": 1.91
+      },
+      "analysis": {
+        "both_no_draw": 23.3,
+        "scores": [
+          [
+            1,
+            1,
+            14.7
+          ],
+          [
+            0,
+            0,
+            14.4
+          ],
+          [
+            1,
+            0,
+            14.0
+          ]
+        ],
+        "totals": [
+          14.4,
+          22.7,
+          28.7,
+          18.7,
+          9.6,
+          4.0,
+          1.4,
+          0.5
+        ],
+        "low": 65.8,
+        "span": 1,
+        "span_pct": 51.4,
+        "line": -1,
+        "handicap": [
+          20.8,
+          23.5,
+          55.7
+        ],
+        "ties": [
+          14.4,
+          14.7,
+          3.3
+        ],
+        "expected": [
+          1.24,
+          0.83
+        ],
+        "direction_expected": [
+          1.24,
+          0.83
+        ],
+        "score_expected": [
+          1.24,
+          0.83
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            1.2,
+            1.8
+          ],
+          "away": [
+            1.2,
+            1.6
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "接近"
+        },
+        "votes": [
+          "主胜",
+          "主胜",
+          "接近"
+        ],
+        "draw": 31.2,
+        "draw_alert": true,
+        "reasons": [
+          "预期总进球偏低",
+          "近期净胜球接近",
+          "同组赛果平局较多"
+        ],
+        "sample": 540,
+        "freq": 28.0
+      },
+      "handicap": "-1",
+      "match_no": "周六005",
+      "cutoff": "2026-12-26 22:40",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "official_match_id": "2043685",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "722d8e9c0f348968bcf3a332",
+      "research_input_revision": "1cf476cc38ff6edd6067f943",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T12:53:15+08:00",
+      "new": [
+        0.4788003431683595,
+        0.3117031173333505,
+        0.20949653949829006
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 6.0,
+          "form": -0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4.2,
+          "conversion": 0.125,
+          "xg": 1.97,
+          "goals": 1.8,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "James Garner",
+              "share": 13.2
+            }
+          ],
+          "lost": 0.132
+        },
+        {
+          "games": 5,
+          "rest": 6.0,
+          "form": -0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 3.6,
+          "conversion": 0.102,
+          "xg": 1.06,
+          "goals": 1,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Wilson Isidor",
+              "share": 8.7
+            },
+            {
+              "name": "Chris Rigg",
+              "share": 2.1
+            },
+            {
+              "name": "B. Brobbey",
+              "share": 1.0
+            }
+          ],
+          "lost": 0.128
+        }
+      ],
+      "performance": {
+        "pick": "主胜",
+        "signals": [
+          [
+            "机会质量",
+            1
+          ],
+          [
+            "射正",
+            0
+          ],
+          [
+            "近况",
+            0
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "主胜",
+      "market_pick": null,
+      "market_direction_source": "external_independent_devig_median_v2",
+      "tags": [
+        "数据不足",
+        "防平"
+      ],
+      "gap": 16.7,
+      "missing": [
+        "市场",
+        "战意"
+      ],
+      "notes": [],
+      "batch": "2026-12-26T12:53:14+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T12:53:15+08:00",
+      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "1cf476cc38ff6edd6067f943"
+    },
+    {
+      "api_fixture_id": 1557536,
+      "home": "热刺",
+      "away": "伯恩茅斯",
+      "kickoff": "2026-12-26 23:00",
+      "league": "英超",
+      "odds": {
+        "home": 2.08,
+        "draw": 3.15,
+        "away": 2.93,
+        "handicap_home": 4.25,
+        "handicap_draw": 3.8,
+        "handicap_away": 1.56
+      },
+      "analysis": {
+        "both_no_draw": 29.1,
+        "scores": [
+          [
+            1,
+            1,
+            14.9
+          ],
+          [
+            0,
+            0,
+            11.4
+          ],
+          [
+            0,
+            1,
+            9.8
+          ]
+        ],
+        "totals": [
+          11.4,
+          19.0,
+          28.2,
+          20.6,
+          12.0,
+          5.6,
+          2.2,
+          1.0
+        ],
+        "low": 58.6,
+        "span": 2,
+        "span_pct": 48.8,
+        "line": -1,
+        "handicap": [
+          14.0,
+          18.6,
+          67.4
+        ],
+        "ties": [
+          11.4,
+          14.9,
+          4.5
+        ],
+        "expected": [
+          1.14,
+          1.2
+        ],
+        "direction_expected": [
+          1.14,
+          1.2
+        ],
+        "score_expected": [
+          1.14,
+          1.2
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            1,
+            1.2
+          ],
+          "away": [
+            0.8,
+            1.6
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "接近"
+        },
+        "votes": [
+          "客胜",
+          "主胜",
+          "接近"
+        ],
+        "draw": 32.0,
+        "draw_alert": true,
+        "reasons": [
+          "预期总进球偏低",
+          "双方进攻预期接近",
+          "近期净胜球接近",
+          "同组赛果平局较多"
+        ],
+        "sample": 540,
+        "freq": 28.0
+      },
+      "handicap": "-1",
+      "match_no": "周六006",
+      "cutoff": "2026-12-26 22:40",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "sale_source_at": "2026-12-26T12:50:49+08:00",
+      "official_match_id": "2043686",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "7198fd1e957b2ecd46df7aa5",
+      "research_input_revision": "435877fe4b138e44df99b4e7",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T12:53:15+08:00",
+      "new": [
+        0.33,
+        0.32,
+        0.35
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 6.9,
+          "form": -0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4.4,
+          "conversion": 0.068,
+          "xg": 1.28,
+          "goals": 1,
+          "samples": 5,
+          "absent": [],
+          "lost": 0.0
+        },
+        {
+          "games": 0,
+          "rest": 7,
+          "form": -0.2,
+          "confirmed": false,
+          "coach_days": null
+        }
+      ],
+      "performance": {
+        "pick": "资料不足",
+        "signals": [
+          [
+            "近况",
+            0
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "客胜",
+      "market_pick": null,
+      "market_direction_source": "external_independent_devig_median_v2",
+      "tags": [
+        "数据不足",
+        "防平",
+        "模糊方向"
+      ],
+      "gap": 2.0,
+      "missing": [
+        "机会",
+        "市场",
+        "战意"
+      ],
+      "notes": [],
+      "batch": "2026-12-26T12:53:14+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T12:53:15+08:00",
+      "forecast_at": "2026-12-26T12:53:15+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "435877fe4b138e44df99b4e7"
     }
   ],
   "draws": [
@@ -108673,7 +109650,7 @@
     "2026-12-23": 143,
     "2026-12-24": 40,
     "2026-12-25": 1971,
-    "2026-12-26": 1807
+    "2026-12-26": 1987
   },
   "team_ids": {
     "布拉加": 217,
@@ -117237,6 +118214,552 @@
       "status": "pending",
       "label": "报价待核验",
       "checked_at": "2026-12-26T11:52:24.718298+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043681",
+      "match_no": "周六001",
+      "kickoff": "2026-12-26 16:40",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:01.674633+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043682",
+      "match_no": "周六002",
+      "kickoff": "2026-12-26 20:30",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:03.640043+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043683",
+      "match_no": "周六003",
+      "kickoff": "2026-12-26 20:30",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:05.632564+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043684",
+      "match_no": "周六004",
+      "kickoff": "2026-12-26 20:30",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:05.636794+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043685",
+      "match_no": "周六005",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:07.809886+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043686",
+      "match_no": "周六006",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:34.048633+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043687",
+      "match_no": "周六007",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:35.323864+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043688",
+      "match_no": "周六008",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:36.687352+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043689",
+      "match_no": "周六009",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:37.962891+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043690",
+      "match_no": "周六010",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:39.184044+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043691",
+      "match_no": "周六011",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:51:40.151812+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043692",
+      "match_no": "周六012",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:06.501388+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043693",
+      "match_no": "周六013",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:08.034877+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043694",
+      "match_no": "周六014",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:09.338924+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043695",
+      "match_no": "周六015",
+      "kickoff": "2026-12-26 23:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:10.713546+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043696",
+      "match_no": "周六016",
+      "kickoff": "2026-12-27 01:30",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:10.717096+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043697",
+      "match_no": "周六017",
+      "kickoff": "2026-12-27 04:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:12.205571+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043698",
+      "match_no": "周日001",
+      "kickoff": "2026-12-27 15:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:38.452210+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043699",
+      "match_no": "周日002",
+      "kickoff": "2026-12-27 17:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:40.094891+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043700",
+      "match_no": "周日003",
+      "kickoff": "2026-12-27 22:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:41.341993+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043701",
+      "match_no": "周日004",
+      "kickoff": "2026-12-27 23:30",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:42.745972+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043702",
+      "match_no": "周日005",
+      "kickoff": "2026-12-28 00:30",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:52:44.725012+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043703",
+      "match_no": "周日006",
+      "kickoff": "2026-12-28 03:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:53:10.612415+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043704",
+      "match_no": "周一001",
+      "kickoff": "2026-12-28 16:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:53:11.447910+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043705",
+      "match_no": "周一002",
+      "kickoff": "2026-12-29 02:00",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:53:12.675554+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价"
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043706",
+      "match_no": "周一003",
+      "kickoff": "2026-12-29 02:45",
+      "quote_at": "2026-12-26T12:50:49+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T12:53:14.085627+08:00",
       "eligible": false,
       "source_count": 0,
       "max_age_seconds": null,
