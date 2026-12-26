@@ -276,6 +276,7 @@ def make_pair(row, profiles, now):
             "model_pick":LABELS[base.index(max(base))],
             "market_pick":LABELS[ext.index(max(ext))] if (ext:=external_market(row.get("book_odds"))) else None,
             "market_direction_source":"external_independent_devig_median_v2",
+            "external_market_evidence":row.get("external_market_evidence"),
             **test}
 
 

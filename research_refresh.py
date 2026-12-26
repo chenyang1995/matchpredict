@@ -30,8 +30,13 @@ def inputs(row):
     profile_key=digest({"lineup":lineup_revision(row), "needs":row.get("_needs"),
       "missing":row.get("_missing"),"harsh":row.get("_harsh"),"injury":row.get("injury"),
       "profiles":row.get("_profiles")})
+    # Hash actual derived inputs, never raw quote vectors.
+    from api_market_adapter import summarize
+    evidence=row.get("external_market_evidence") or summarize((row.get("book_odds") or {}).get("books",[]),"authorized-private-record-v1")
+    if evidence:
+        evidence={k:evidence.get(k) for k in ("schema","source","source_count","probabilities","spread","provider_snapshot_at","timestamp_kind")}
     quote_key=digest({"direction_method":"external_independent_devig_median_v2","odds":row.get("odds"),"opening":row.get("_opening"),
-      "books":row.get("book_odds"),"model_points":row.get("model_points"),"kickoff":row.get("kickoff"), "cutoff":row.get("cutoff"), "official_match_id":row.get("official_match_id"), "quote_at":row.get("quote_at"),
+      "books":evidence,"model_points":row.get("model_points"),"kickoff":row.get("kickoff"), "cutoff":row.get("cutoff"), "official_match_id":row.get("official_match_id"), "quote_at":row.get("quote_at"),
       "profile_key":profile_key})
     return {"profile_key":profile_key,"input_revision":quote_key,"lineup_revision":lineup_revision(row)}
 

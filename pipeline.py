@@ -56,8 +56,8 @@ ALIASES = {
     "水晶宫": ["crystal palace"], "布伦特福德": ["brentford"], "诺丁汉": ["nottingham forest"],
     "森林": ["nottingham forest"], "莱斯特": ["leicester"], "利兹": ["leeds"],
     "南安普顿": ["southampton"], "南安普敦": ["southampton"], "伊普斯维奇": ["ipswich"], "伯恩利": ["burnley"],
-    "谢菲联": ["sheffield united"], "谢周三": ["sheffield wednesday"],
-    "西布罗姆": ["west brom"], "桑德兰": ["sunderland"], "米德尔斯堡": ["middlesbrough"], "米堡": ["middlesbrough"],
+    "谢菲联": ["sheffield united", "sheffield utd"], "谢周三": ["sheffield wednesday"],
+    "西布罗姆": ["west brom"], "桑德兰": ["sunderland"], "米德尔斯堡": ["middlesbrough"], "米堡": ["middlesbrough", "middlesbrough fc", "fc middlesbrough"],
     "诺维奇": ["norwich"], "考文垂": ["coventry"], "赫尔城": ["hull city"],
     "斯托克": ["stoke"], "沃特福德": ["watford"], "斯旺西": ["swansea"],
     "皇马": ["real madrid"], "皇家马德里": ["real madrid"], "巴萨": ["barcelona"],
@@ -165,8 +165,8 @@ ALIASES = {
     "切塞纳": ["cesena"], "比萨": ["pisa"], "根特": ["gent"], "安特卫普": ["antwerp"],
     "费尔盖拉斯": ["felgueiras"], "科英布拉大学": ["academica"],
     "桑普多利亚": ["sampdoria"], "SC法伦斯": ["farense"], "波尔蒂芒斯": ["portimonense"],
-    "马里迪莫": ["maritimo"], "吉尔维森特": ["gil vicente"], "阿罗卡": ["arouca"],
-    "葡萄牙国民": ["nacional"], "纽卡斯尔联": ["newcastle"], "中央海岸水手": ["central coast"],
+    "马里迪莫": ["maritimo"], "吉尔维森特": ["gil vicente"], "吉维森特": ["gil vicente", "gil vicente fc"], "阿罗卡": ["arouca"],
+    "葡萄牙国民": ["nacional"], "葡国民": ["nacional", "cd nacional", "nacional madeira"], "纽卡斯尔联": ["newcastle"], "中央海岸水手": ["central coast"],
     "帕尔蒂克蓟花": ["partick thistle", "partick"], "女王公园": ["queens park"],
     "福尔柯克": ["falkirk"], "邓迪联": ["dundee united", "dundee utd"],
     "A F S": ["afs"], "波尔图B队": ["porto b", "fc porto b"],
@@ -542,7 +542,7 @@ def alias_hits(chinese, english):
     if not target:
         return False
     names = ALIASES.get(chinese) or []
-    if chinese in ("米堡","南安普敦"):
+    if chinese in ("米堡","南安普敦","谢菲联","吉维森特","葡国民"):
         return target in names
     if chinese and norm_en(chinese) and norm_en(chinese) in target:
         return True
@@ -1615,6 +1615,7 @@ def record_sale(history, rows, day):
         if not meta or not fid or not single or len(dual)!=2 or str(meta["official_match_id"]) in known:continue
         saved={**meta,"date":row.get("date") or day,"single":single[0],"dual":list(dual),"odds":dict(row["odds"]),"points":dict(row.get("points") or {}),"single_allowed":row.get("single") is True,"combo_allowed":row.get("combo_allowed") is True}
         if isinstance(row.get("external_quote_audit"),dict):saved["external_quote_audit"]=dict(row["external_quote_audit"])
+        if isinstance(row.get("external_market_evidence"),dict):saved["external_market_evidence"]=dict(row["external_market_evidence"])
         # This archive resides in the public data file. The only new values
         # are derived probabilities already present in public(board) when the
         # source publication authorization is explicitly enabled. Never add
@@ -2082,6 +2083,7 @@ def main():
     scored = []
     weather_ok = 0
     import external_quote_audit as quote_audit
+    import api_market_adapter as api_market
     external_records=quote_audit.load_authorized()
     quote_reviews=[]
     audit_history=history.setdefault("external_quote_audits",[])
@@ -2097,6 +2099,16 @@ def main():
         refusals_before=_api.get("refusals",0)
         audit,_comparison_books=quote_audit.evaluate(match,fixture,external_records,now_cst())
         verified_books=quote_audit.verified_external_books(match,fixture,external_records,now_cst())
+        market_evidence=api_market.summarize((verified_books or {}).get("books",[]),"authorized-private-record-v1")
+        # Independent direction is separate from optional official-price comparison.
+        # The provider snapshot is time-validated, never manufactured from receipt time.
+        if not verified_books and not audit_required and key and os.environ.get("MATCHPREDICT_PUBLIC_DATA_AUTHORIZED")=="true" and api_market.fixture_ok(match,fixture,now_cst(),alias_hits):
+            try:
+                payload=api_get(f"/odds?fixture={fixture['fixture']['id']}",key)
+                verified_books,market_evidence=api_market.adapt(match,fixture,payload,now_cst(),alias_hits)
+            except (OSError,ValueError,TypeError,KeyError):
+                verified_books,market_evidence=None,None
+        if market_evidence:audit={**audit,"market_direction":market_evidence}
         review={"official_match_id":match.get("official_match_id"),"match_no":match.get("match_no"),"kickoff":match.get("kickoff"),"quote_at":match.get("quote_at"),**audit}
         quote_reviews.append(review)
         audit_ident=(review["official_match_id"],review["quote_at"],review["status"])
@@ -2208,7 +2220,7 @@ def main():
         raw = dict(match, api_fixture_id=api_fixture_id, model_points=model_points, market_points=market_points, **({"external_quote_audit":audit} if audit_required else {}),
                    points=to_points(baseline) if baseline else {}, pick=baseline_pick, single_pick=baseline_pick[:1],
                    agree=bool(model and direction_market and rank_triple(model)[0]==rank_triple(direction_market)[0]),
-                   started=bool(match.get("started") or match_started(match)), injury=injury_note, book_odds=book_odds,
+                   started=bool(match.get("started") or match_started(match)), injury=injury_note, book_odds=book_odds, external_market_evidence=market_evidence,
                    _opening=opening, _lineups=ready, _needs=needs, _harsh=weather.get("harsh"),
                    _missing={side:[pid for tid,pid,name in missing if tid==team and pid]
                              for side,team in (("home",home_id),("away",away_id))})
@@ -2379,6 +2391,7 @@ def main():
             "model_points": model_points,
             "market_points": market_points,
             "external_market_points": to_points(external_market) if external_market else None,
+            "external_market_evidence": match.get("external_market_evidence"),
             "market_direction_source": "external_independent_devig_median_v2",
             "reason": summary,
             "blockers": reasons,
@@ -2411,6 +2424,9 @@ def main():
     quote_counts=Counter(r["status"] for r in quote_reviews)
     sources["external_quote_audit"]={"ok": (not audit_required) or (bool(quote_reviews) and quote_counts["comparable"]==len(quote_reviews)),
         "message":f"报价可比性核验：可比 {quote_counts['comparable']} 场，待核验 {quote_counts['pending']} 场，价格差异需核验 {quote_counts['review']} 场"}
+    market_direction_count=sum(bool(r.get("market_direction")) for r in quote_reviews)
+    sources["external_market_direction"]={"ok":market_direction_count>0,"count":market_direction_count,
+        "message":f"独立外部市场：已核验 {market_direction_count} 场，待补 {len(quote_reviews)-market_direction_count} 场；与体彩报价可比性分开"}
     qualified_rows = rank_qualified(scored, now_cst())
     # All qualifying research observations are listed, with no fixed slots.
     primary = qualified_rows
@@ -2440,6 +2456,7 @@ def main():
             "odds": item["odds"], "weather": item["weather"], "lineup": item["lineup"],
             "injury": item["injury"], "move": item["move"], "low_price": item["low_price"],
             "odds_prev": item.get("odds_prev"), "book_odds": None,
+            "external_market_evidence": item.get("external_market_evidence"),
             **({"external_quote_audit":item.get("external_quote_audit")} if isinstance(item.get("external_quote_audit"),dict) else {}),
             "analysis": item.get("analysis"), "lineup_confirmed": item.get("lineup_confirmed",False),
             "qualified": bool(item.get("qualified")),
