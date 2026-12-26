@@ -163,20 +163,19 @@ function fixture(row) {
  const live=isLive(row);
  const kickoff=String(row.kickoff||"").slice(11,16);
  const cutoff=String(row.cutoff||"").slice(11,16);
- const mark=recommendMark(row);
  const markets=marketView==="mixed"?marketOrder:[marketView];
- const showHandicap=live&&(marketView==="mixed"||marketView==="handicap");
- const rowOdds=showHandicap?(marketKeys.handicap||[]).map(key=>{
-   const sp=quoteSp(row,"handicap",key);
-   if(!sp)return "";
-   const selected=bdSlip.get(row.id);
-   const picked=selected?.market==="handicap"&&selected.picks.some(p=>p.key===key);
-   const rec=predFor(row)?.markets?.handicap?.ranked?.[0]===key;
-   return `<span class="bd-inline-quote${picked?" bd-inline-selected":""}${rec?" bd-inline-recommended":""}">${esc(fmt("handicap",key))} <b>${sp.toFixed(2)}</b></span>`;
- }).filter(Boolean).join(""):"";
  const blocks=live?markets.map(market=>marketBlock(row,market,live)).join(""):"";
- const pickedText=rowTip(row);
- return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead bd-compact-head"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-current-status"><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}</span><span class="bd-picked-compact">${esc(pickedText)}</span>${rowOdds?`<span class="bd-inline-odds">${rowOdds}</span>`:""}<span class="bd-compact-chevron" aria-hidden="true">›</span></summary><div class="bd-expanded-market"><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p><p class="bd-expanded-tip">${esc(pickedText)}</p>${blocks}</div></details>`;
+ const picked=bdSlip.get(row.id);
+ const selection=picked?label[picked.market]+" · "+picked.picks.map(p=>p.label).join("/"): "";
+ return `<details class="bd-fixture bd-match-row" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}>
+ <summary class="bd-match-summary">
+ <span class="bd-match-meta"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span><time>${esc(kickoff||"—")}</time><small>在售</small></span>
+ <span class="bd-match-teams"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span>
+ <span class="bd-match-arrow" aria-hidden="true">›</span>
+ ${selection?`<span class="bd-match-selection">${esc(selection)}</span>`:""}
+ </summary>
+ <div class="bd-expanded-market"><p class="bd-time">开赛 ${esc(kickoff||"—")} · 停售 ${esc(cutoff||"—")} · SP 为参考值</p>${blocks}</div>
+ </details>`;
 }
 function closedFixture(row){
  const shownScore=fixtureScore(row);
