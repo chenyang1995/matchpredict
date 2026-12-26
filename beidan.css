@@ -275,3 +275,34 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 #beidanPage .bd-match-row .bd-match-sp .bd-match-line::after{content:"";display:inline-block;flex:0 0 1px;width:1px;height:12px;background:currentColor;opacity:.72;border-radius:1px}
 #beidanPage .bd-match-row .bd-match-sp b{color:inherit}
 @media(max-width:400px){#beidanPage .bd-match-row .bd-match-sp .bd-match-line{gap:5px}#beidanPage .bd-match-row .bd-match-sp .bd-match-line::after{height:10px}}
+
+/* Only a verified, existing research observation can highlight its matching SP.
+   Keep every row background, ordinary/handicap colors and existing layout unchanged. */
+#beidanPage .bd-match-row:not(.bd-match-finished) .bd-match-sp .bd-sp-value.bd-picked-option{color:var(--gold);font-weight:750}
+#beidanPage .bd-match-row .bd-sp-value.bd-picked-option b{font-weight:850}
+#beidanPage .bd-match-row .bd-match-qualifier{grid-area:arrow;align-self:center;justify-self:end;color:var(--gold);font-size:11px;line-height:1;font-weight:700;white-space:nowrap}
+@media(max-width:400px){#beidanPage .bd-match-row .bd-match-qualifier{font-size:9px}}
+
+/* Confirmed North V4: time and sale status left; two existing research lines center; same home medal right. */
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:58px minmax(0,1fr) 52px;grid-template-areas:"side teams arrow" "side info arrow" "side sp arrow" "side selection arrow";grid-template-rows:auto auto auto auto;gap:2px 6px;padding:6px 9px}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:has(.bd-match-info):has(.bd-match-sp):not(:has(.bd-match-selection)){grid-template-areas:"side teams arrow" "side info arrow" "side sp arrow";grid-template-rows:auto auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:has(.bd-match-info):not(:has(.bd-match-sp)):not(:has(.bd-match-selection)){grid-template-areas:"side teams arrow" "side info arrow";grid-template-rows:auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:has(.bd-match-info):not(:has(.bd-match-sp)):has(.bd-match-selection){grid-template-areas:"side teams arrow" "side info arrow" "side selection arrow";grid-template-rows:auto auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-info)):has(.bd-match-sp):not(:has(.bd-match-selection)){grid-template-areas:"side teams arrow" "side sp arrow";grid-template-rows:auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-info)):has(.bd-match-sp):has(.bd-match-selection){grid-template-areas:"side teams arrow" "side sp arrow" "side selection arrow";grid-template-rows:auto auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-info)):not(:has(.bd-match-sp)):not(:has(.bd-match-selection)){grid-template-areas:"side teams arrow";grid-template-rows:auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-info)):not(:has(.bd-match-sp)):has(.bd-match-selection){grid-template-areas:"side teams arrow" "side selection arrow";grid-template-rows:auto auto}
+#beidanPage .bd-match-row .bd-sale-status{color:var(--muted);font-size:10px;line-height:1.12}
+#beidanPage .bd-match-row.bd-recommended .bd-sale-status{color:var(--gold)}
+#beidanPage .bd-match-row .bd-match-info{grid-area:info;display:flex;flex-direction:column;gap:2px;align-items:center;min-width:0;text-align:center;color:var(--muted);font-size:11px;line-height:1.2}
+#beidanPage .bd-match-row .bd-analysis-line{min-width:0}
+#beidanPage .bd-match-row .bd-analysis-line i{font-style:normal}
+#beidanPage .bd-match-row .bd-match-info b{color:var(--soft);font-weight:650}
+#beidanPage .bd-match-row .bd-match-info .bd-analysis-mark{color:var(--gold)}
+#beidanPage .bd-match-row .bd-match-sp .bd-sp-break{opacity:.55}
+#beidanPage .bd-match-row:not(.bd-match-finished) .bd-match-sp.bd-sp-handicap,#beidanPage .bd-match-row:not(.bd-match-finished) .bd-match-sp.bd-sp-handicap .bd-match-line{color:color-mix(in srgb,var(--accent-glow,var(--green)) 64%,var(--white))}
+#beidanPage .bd-match-row .bd-match-qualifier.rank-card{justify-self:end;min-width:38px;width:48px;max-width:52px;padding:5px 3px}
+#beidanPage .bd-match-row .bd-match-qualifier .rank-card-kicker{color:var(--gold)}
+@media(max-width:400px){#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:42px minmax(0,1fr) 38px;gap:2px 4px;padding:6px 5px}#beidanPage .bd-match-row .bd-match-qualifier.rank-card{width:36px;min-width:34px;max-width:38px;padding:4px 2px}#beidanPage .bd-match-row .bd-match-info{font-size:10px}#beidanPage .bd-match-row .bd-match-sp{gap:3px 5px}}
+
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:has(.bd-match-info):has(.bd-match-sp):has(.bd-match-selection){grid-template-areas:"side teams arrow" "side info arrow" "side sp arrow" "side selection arrow";grid-template-rows:auto auto auto auto}

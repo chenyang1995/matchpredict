@@ -134,23 +134,48 @@ function matchPhase(row,now){
  }
  return row.legacyArchive||["settled","pending"].includes(row.status)?"finished":"upcoming";
 }
-function summarySp(row){
+function summarySp(row,highlight=null){
  if(row.legacyArchive)return "";
  const values=marketKeys.handicap.map((key,i)=>{
-  const value=row.publicPreview?Number(row.sp?.[i]):quoteSp(row,"handicap",key);
+  const value=row.publicPreview?Number(row.sp?.[i]):Number(row.markets?.handicap?.ref_sp?.[key]);
   return Number.isFinite(value)&&value>1?value:null;
  });
  const hasLine=row.line!=null&&String(row.line).trim()!==""&&Number.isInteger(Number(row.line));
  const line=hasLine?Number(row.line):null;
- if(line===null&&!values.some(v=>v!==null))return "";
+ if(!values.some(v=>v!==null))return "";
  // 北单只有一组让球胜平负SP。0球等同普通胜平负，非0球不能冒充普通赔率。
  const kind=line===0?"normal":line===null?"unknown":"handicap";
- const title=line===0?"普通（让0）":line===null?"让球数缺失":"让球 "+(line>0?"+":"")+line;
+ const title=line===0?"普通":line===null?"让球数缺失":"让球 "+(line>0?"+":"")+line;
  const names=kind!=="normal"?["让胜","让平","让负"]:["胜","平","负"];
- const quotes=values.some(v=>v!==null)?values.map((v,i)=>'<span class="bd-sp-value">'+esc(names[i])+' <b>'+(v===null?"—":v.toFixed(2))+'</b></span>').join(""):"";
+ const quotes=values.some(v=>v!==null)?values.map((v,i)=>'<span class="bd-sp-value'+(highlight===marketKeys.handicap[i]?' bd-picked-option':'')+'">'+esc(names[i])+' <b>'+(v===null?"—":v.toFixed(2))+'</b></span>').join('<span class="bd-sp-break" aria-hidden="true">/</span>'):"";
  return '<span class="bd-match-sp bd-sp-'+kind+'" title="北单赛前参考SP；非零让球不等同普通胜平负，结算以开奖SP为准"><span class="bd-match-line">'+esc(title)+'</span>'+quotes+'</span>';
 }
-function fixture(row,phase){
+function summaryAnalysis(row,phase,marks={}){
+ if(phase!=="upcoming"||row.publicPreview||row.legacyArchive)return "";
+ const p=typeof predFor==="function"?predFor(row):null,markets=p?.markets||{};
+ const hasLine=row.line!=null&&String(row.line).trim()!==""&&Number.isInteger(Number(row.line));
+ const line=hasLine?Number(row.line):null;
+ const sameLine=hasLine&&p?.pre_match_line!=null&&Number(p.pre_match_line)===line;
+ const valid=(market,key)=>typeof key==="string"&&(marketKeys[market]||[]).includes(key);
+ const first=(market)=>valid(market,markets[market]?.ranked?.[0])?markets[market].ranked[0]:null;
+ const pair=(market)=>{const a=markets[market]?.pair;return Array.isArray(a)&&a.length===2&&new Set(a).size===2&&a.every(k=>valid(market,k))?a:[]};
+ const direction={"3":"胜","1":"平","0":"负"},handicapDir={"3":"让胜","1":"让平","0":"让负"};
+ const h=valid("handicap",marks.handicap)?marks.handicap:sameLine?first("handicap"):null;
+ const hp=sameLine?pair("handicap"):[];
+ const field=(name,value,highlight=false)=>value?'<span>'+esc(name)+' <b'+(highlight?' class="bd-analysis-mark"':'')+'>'+esc(value)+'</b></span>':"";
+ const hLabel=line>0?"+"+line:String(line);
+ const one=[];
+ if(line===0){one.push(field("单向",direction[h],!!marks.handicap),field("双向",hp.map(k=>direction[k]).join("/")));}
+ else if(line!==null){one.push(field("让球",h?hLabel+" "+handicapDir[h]:"",!!marks.handicap),field("让球双向",hp.map(k=>handicapDir[k]).join("/")));}
+ const sc=valid("score",marks.score)?marks.score:first("score");
+ const g=valid("goals",marks.goals)?[marks.goals]:(pair("goals").length?pair("goals"):[first("goals")].filter(Boolean));
+ const two=[field("比分",sc,!!marks.score),field("进球",g.map(k=>k==="7+"?"7+":k).join("/")+(g.length?"球":""),!!marks.goals)];
+ const a=one.filter(Boolean).join('<i aria-hidden="true"> · </i>'),b=two.filter(Boolean).join('<i aria-hidden="true"> · </i>');
+ if(!a&&!b)return "";
+ return '<span class="bd-match-info" title="已保存的赛前研究参考，未通过长期收益验证；无记录的项目不显示">'+
+  (a?'<span class="bd-analysis-line"><small>参考</small> '+a+'</span>':"")+(b?'<span class="bd-analysis-line">'+(!a?'<small>参考</small> ':"")+b+'</span>':"")+'</span>';
+}
+function fixture(row,phase,highlight=null){
  const kickoff=String(row.kickoff||"").slice(11,16);
  const cutoff=String(row.cutoff||"").slice(11,16);
  const canPick=phase==="upcoming"&&!row.publicPreview&&!row.legacyArchive&&isLive(row);
@@ -158,14 +183,17 @@ function fixture(row,phase){
  const blocks=!row.publicPreview&&!row.legacyArchive?markets.map(market=>marketBlock(row,market,canPick)).join(""):"";
  const picked=canPick?bdSlip.get(row.id):null;
  const selection=picked?label[picked.market]+" · "+picked.picks.map(p=>p.label).join("/"):"";
- const rowOdds=summarySp(row);
+ const marks=phase==='upcoming'&&!row.publicPreview&&!row.legacyArchive?(typeof highlight==='string'?{handicap:highlight}:highlight||{}):{};
+ const marked=Object.values(marks).some(Boolean);
+ const rowOdds=summarySp(row,marks.handicap??null);
+ const info=summaryAnalysis(row,phase,marks);
  const score=row.status==="void"?"作废":phase==="finished"?fixtureScore(row):"";
- const header=`<span class="bd-match-side"><span class="bd-match-number" aria-label="北单 ${String(row.no).padStart(3,"0")}">${String(row.no).padStart(3,"0")}</span><span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span>${phase==="playing"?'<span class="bd-playing-label">进行中</span>':""}</span></span>
+ const header=`<span class="bd-match-side"><span class="bd-match-number" aria-label="北单 ${String(row.no).padStart(3,"0")}">${String(row.no).padStart(3,"0")}</span><span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span>${phase==="playing"?'<span class="bd-playing-label">进行中</span>':canPick?'<span class="bd-sale-status">在售</span>':""}</span></span>
  <span class="bd-match-teams"><strong>${esc(row.home)}</strong><em>${esc(score|| (phase==="finished"?"—":"VS"))}</em><strong>${esc(row.away)}</strong></span>
- ${rowOdds}${selection?`<span class="bd-match-selection">${esc(selection)}</span>`:""}`;
+ ${info}${rowOdds}${selection?`<span class="bd-match-selection">${esc(selection)}</span>`:""}`;
  if(!blocks)return `<div class="bd-fixture bd-match-row bd-match-${phase}"><div class="bd-match-summary">${header}</div></div>`;
- return `<details class="bd-fixture bd-match-row bd-match-${phase}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}>
- <summary class="bd-match-summary">${header}<span class="bd-match-arrow" aria-hidden="true">›</span></summary>
+ return `<details class="bd-fixture bd-match-row bd-match-${phase}${marked?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}>
+ <summary class="bd-match-summary">${header}${marked?'<span class="rank-card bd-match-qualifier" title="研究观察候选，未验证长期收益"><span class="rank-card-kicker">推荐</span><span class="rank-card-note">观察</span></span>':'<span class="bd-match-arrow" aria-hidden="true">›</span>'}</summary>
  <div class="bd-expanded-market"><p class="bd-time">开赛 ${esc(kickoff||"—")} · 停售 ${esc(cutoff||"—")} · SP 为参考值</p>${blocks}</div>
  </details>`;
 }
@@ -302,10 +330,12 @@ function renderMatches(selected,onlyStatusChanges=false){
   return (Number.isFinite(ta)?ta:0)-(Number.isFinite(tb)?tb:0)||a.no-b.no;
  });
  const now=Date.now();
- const entries=rows.map(row=>({row,phase:matchPhase(row,now)}));
+ const paper=typeof window!=="undefined"?window.NorthPaperCombo:null;
+ const observation=paper?.view(doc.board,currentDate,now);
+ const entries=rows.map(row=>({row,phase:matchPhase(row,now),highlight:paper?Object.fromEntries(['handicap','goals','score'].map(k=>[k,paper.highlightFor(doc.board,row,currentDate,now,observation,k)]).filter(([,v])=>v)):null}));
  const finished=entries.filter(entry=>entry.phase==="finished");
  const current=entries.filter(entry=>entry.phase!=="finished");
- const signature=entries.map(({row,phase})=>row.issue+"/"+row.no+"/"+phase).join(",");
+ const signature=entries.map(({row,phase,highlight})=>row.issue+"/"+row.no+"/"+phase+"/"+JSON.stringify(highlight??{})).join(",");
  if(onlyStatusChanges&&signature===renderedPhases)return;
  const previous=list.querySelector(".bd-current-matches");
  const oldTop=list.scrollTop;
@@ -314,7 +344,7 @@ function renderMatches(selected,onlyStatusChanges=false){
  renderedDay=currentDate;
  lastSearch=matchSearch;
  renderedPhases=signature;
- const matchRows=entries=>entries.map(({row,phase})=>fixture(row,phase)).join("");
+ const matchRows=entries=>entries.map(({row,phase,highlight})=>fixture(row,phase,highlight)).join("");
  const previousRows=finished.length?`<section class="bd-match-group" aria-label="已结束"><h3>已结束</h3>${matchRows(finished)}</section>`:"";
  const currentRows=current.length?matchRows(current):empty(rows.length?"当前没有未结束的场次。向下拉查看比分。":matchSearch?"没有匹配的场次。":"当天暂无场次。");
  $("bdListCount").textContent=rows.length+" 场";

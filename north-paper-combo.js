@@ -22,6 +22,30 @@
     const observations=(Array.isArray(p.independent_observations)?p.independent_observations:[]).filter(leg);
     return {evaluated:true,groups,observations,reason:groups.length?"同玩法观察候选 · SP浮动，未通过长期收益验证":p.reason||empty.reason,n:p.validated_matches||0,min:p.minimum_matches||1000};
   }
+  // Presentation only: mark a single existing, current, matching observation. Never rank or infer a pick.
+  function highlightFor(board,row,day,now=Date.now(),result=view(board,day,now),market='handicap'){
+    if(!result.evaluated||!row?.id||row.publicPreview||row.legacyArchive||row.status!=="selling"||
+       !row.date||row.date!==day||!Number.isFinite(parse(row.kickoff))||parse(row.kickoff)<=now||
+       !Number.isFinite(parse(row.cutoff))||parse(row.cutoff)<=now+20*60*1000||
+       !["handicap","goals","score"].includes(market)||
+       (market==="handicap"&&(row.line==null||String(row.line).trim()===""||!Number.isInteger(Number(row.line)))))return null;
+    const legs=[...result.groups.flatMap(g=>g.legs),...result.observations].filter(l=>l.fixture_id===row.id&&l.market===market);
+    if(!legs.length)return null;
+    const code={"胜":"3","主胜":"3","让胜":"3","让球胜":"3","平":"1","让平":"1","让球平":"1","负":"0","客胜":"0","让负":"0","让球负":"0"};
+    const keys=new Set();
+    for(const l of legs){
+      if(l.day!==row.date||parse(l.cutoff)!==parse(row.cutoff)||
+         (market==="handicap"&&(l.line==null||String(l.line).trim()===""||Number(l.line)!==Number(row.line)))||l.selection_labels.length!==1||l.current_sp.length!==1)return null;
+      const raw=String(l.selection_labels[0]).trim();
+      const k=market==="handicap"?code[raw]:market==="goals"?raw.replace(/球$/,""):raw;
+      if(market==="goals"&&!/^(?:[0-6]|7\+)$/.test(k))return null;
+      if(market==="score"&&!/^(?:\d:\d|胜其它|平其它|负其它)$/.test(k))return null;
+      const fresh=Number(row.markets?.[market]?.ref_sp?.[k]),observed=Number(l.current_sp[0]);
+      if(!k||!Number.isFinite(fresh)||fresh<=1||!Number.isFinite(observed)||observed<=1||Math.abs(fresh-observed)>0.005)return null;
+      keys.add(k);
+    }
+    return keys.size===1?[...keys][0]:null;
+  }
   function markup(board,day,now,result=view(board,day,now)){
     const d=result,sorted=d.groups.slice().sort((a,b)=>b.score-a.score||a.size-b.size);
     const row=l=>`<div class="paper-combo-leg"><div><b>${esc(l.home)} vs ${esc(l.away)}</b><small>${esc(l.market_name)}${l.line==null?"":" ("+esc(l.line)+")"}</small></div><div><span>${l.selection_labels.map(esc).join(" / ")}</span></div></div>`;
@@ -38,8 +62,8 @@
       ${primary}${sizes}${d.observations.length?`<details class="paper-combo-size"><summary><strong>不同维度独立观察</strong><small>可再组成混买</small></summary>${d.observations.map(row).join("")}<p class="game-note">同一场只取一个玩法。不同场可以混让球、进球数、比分。</p></details>`:""}
       <details class="paper-combo-why"><summary>模拟规则</summary><p class="game-note">${esc(d.n)}/${esc(d.min)} 场真实验证。固定每组虚拟 ¥100，独立记账，不追亏、不翻倍、不实际出票。</p></details>`;
   }
-  if(typeof module!=="undefined"&&module.exports){module.exports={view,markup};return;}
-  root.NorthPaperCombo={render(board,day,now){
+  if(typeof module!=="undefined"&&module.exports){module.exports={view,markup,highlightFor};return;}
+  root.NorthPaperCombo={view,highlightFor,render(board,day,now){
     const el=document.getElementById("bdPaperFilterBody");
     if(!el)return;
     const result=view(board,day,now);
