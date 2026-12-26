@@ -196,3 +196,5 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 #beidanPage .bd-date-row>.days{flex:1;min-width:0;margin:0}
 #beidanPage .bd-search-toggle{display:grid;place-items:center;flex:0 0 40px;min-height:40px;background:transparent;border:0;color:var(--white)}
 #beidanPage .bd-search-toggle svg{width:23px;height:23px}
+#beidanPage .bd-fixture-feed{overflow-anchor:none}
+#beidanPage .bd-playing-label{color:var(--gold)}
