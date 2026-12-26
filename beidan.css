@@ -265,3 +265,13 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 #beidanPage .bd-match-row .bd-match-sp .bd-match-line{font-size:10px;font-weight:650;color:var(--muted);padding-right:4px;border-right:1px solid var(--border)}
 #beidanPage .bd-match-row .bd-sp-handicap .bd-sp-value{font-variant-numeric:tabular-nums}
 @media(max-width:400px){#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:42px minmax(0,1fr) 12px;gap:2px 4px;padding:6px 5px}#beidanPage .bd-match-row .bd-match-sp{font-size:10px;gap:3px 5px}#beidanPage .bd-match-row .bd-match-sp .bd-match-line{font-size:9px}}
+
+/* 明确普通与让球SP的视觉区别，保持紧凑列表及已结束场次灰显。 */
+#beidanPage .bd-match-row:not(.bd-match-finished) .bd-match-sp.bd-sp-normal,
+#beidanPage .bd-match-row:not(.bd-match-finished) .bd-match-sp.bd-sp-normal .bd-match-line{color:var(--soft)}
+#beidanPage .bd-match-row:not(.bd-match-finished) .bd-match-sp.bd-sp-handicap,
+#beidanPage .bd-match-row:not(.bd-match-finished) .bd-match-sp.bd-sp-handicap .bd-match-line{color:#81e4cf}
+#beidanPage .bd-match-row .bd-match-sp .bd-match-line{display:inline-flex;align-items:center;gap:clamp(5px,1.5vw,11px);border:0;padding:0}
+#beidanPage .bd-match-row .bd-match-sp .bd-match-line::after{content:"";display:inline-block;flex:0 0 1px;width:1px;height:12px;background:currentColor;opacity:.72;border-radius:1px}
+#beidanPage .bd-match-row .bd-match-sp b{color:inherit}
+@media(max-width:400px){#beidanPage .bd-match-row .bd-match-sp .bd-match-line{gap:5px}#beidanPage .bd-match-row .bd-match-sp .bd-match-line::after{height:10px}}
