@@ -212,6 +212,10 @@
     </select>
   </label>
   <div class="bd-search"><input type="search" id="bdSearch" placeholder="搜索球队、联赛或场次" aria-label="搜索北单当天场次" autocomplete="off"></div>
+  <details class="sheet bd-fold" id="bdPaperFilter">
+    <summary>组合筛选 <span id="bdPaperFilterCount" aria-live="polite">等待数据</span></summary>
+    <div id="bdPaperFilterBody"></div>
+  </details>
   <div class="bd-listhead"><b id="bdListTitle">可下注</b></div>
   <div id="bdMatches" class="bd-list"></div>
   <details class="sheet bd-fold" id="bdClosedBox">
@@ -255,8 +259,8 @@
 <script src="combo-audit-ui.js?v=151"></script>
 <script src="paper-combo.js?v=155-compact1"></script>
 <script src="app.js?v=181-compact1"></script>
-<script src="north-paper-combo.js?v=154"></script>
-<script src="beidan.js?v=181-compact1"></script>
+<script src="north-paper-combo.js?v=155-screening"></script>
+<script src="beidan.js?v=181-north-screening"></script>
 <script src="motion.js?v=148"></script>
 </body>
 </html>

@@ -88,12 +88,6 @@ function validNorthOrder(h,o){
     return f&&l.issue===f.issue&&l.cutoff===f.cutoff&&[lock,at,cut].every(Number.isFinite)&&at>=base&&at<=lock&&lock<cut&&(revision||lock-at<=5*60*1000);
   });
 }
-function recommendMark(row){
- const pred=predFor(row);
- const market=pred?.markets?.handicap;
- if(!market?.ranked?.length)return "";
- return market.kind==="dc20_market80"?"推荐":"市场";
-}
 function rowTip(row){
  const picked=bdSlip.get(row.id);
  if(picked)return `${label[picked.market]||picked.market} ${picked.picks.map(p=>p.label).join("")}`;
@@ -120,10 +114,9 @@ function oddCell(row,market,key,live){
  const sp=quoteSp(row,market,key);
  const selected=bdSlip.get(row.id);
  const on=!!(selected&&selected.market===market&&selected.picks.some(p=>p.key===key));
- const rec=predFor(row)?.markets?.[market]?.ranked?.[0]===key;
  const text=`<span>${esc(fmt(market,key))}</span><b>${sp.toFixed(2)}</b>`;
- if(!live)return `<span class="bd-odd${rec?" bd-rec":""}">${text}</span>`;
- return `<button type="button" class="bd-odd${rec?" bd-rec":""}" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(key)}" aria-pressed="${on}">${text}</button>`;
+ if(!live)return `<span class="bd-odd">${text}</span>`;
+ return `<button type="button" class="bd-odd" data-bd-bet="${esc(row.id)}" data-bd-market="${market}" data-bd-key="${esc(key)}" aria-pressed="${on}">${text}</button>`;
 }
 function scoreSide(key){
  if(key==="胜其它")return "胜";
@@ -163,7 +156,6 @@ function fixture(row) {
  const live=isLive(row);
  const kickoff=String(row.kickoff||"").slice(11,16);
  const cutoff=String(row.cutoff||"").slice(11,16);
- const mark=recommendMark(row);
  const markets=marketView==="mixed"?marketOrder:[marketView];
  const showHandicap=live&&(marketView==="mixed"||marketView==="handicap");
  const rowOdds=showHandicap?(marketKeys.handicap||[]).map(key=>{
@@ -171,12 +163,11 @@ function fixture(row) {
    if(!sp)return "";
    const selected=bdSlip.get(row.id);
    const picked=selected?.market==="handicap"&&selected.picks.some(p=>p.key===key);
-   const rec=predFor(row)?.markets?.handicap?.ranked?.[0]===key;
-   return `<span class="bd-inline-quote${picked?" bd-inline-selected":""}${rec?" bd-inline-recommended":""}">${esc(fmt("handicap",key))} <b>${sp.toFixed(2)}</b></span>`;
+   return `<span class="bd-inline-quote${picked?" bd-inline-selected":""}">${esc(fmt("handicap",key))} <b>${sp.toFixed(2)}</b></span>`;
  }).filter(Boolean).join(""):"";
  const blocks=live?markets.map(market=>marketBlock(row,market,live)).join(""):"";
  const pickedText=rowTip(row);
- return `<details class="bd-fixture${mark==="推荐"?" bd-recommended":""}" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead bd-compact-head"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-current-status"><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span>${mark?`<span class="bd-mark">${esc(mark)}</span>`:""}</span><span class="bd-picked-compact">${esc(pickedText)}</span>${rowOdds?`<span class="bd-inline-odds">${rowOdds}</span>`:""}<span class="bd-compact-chevron" aria-hidden="true">›</span></summary><div class="bd-expanded-market"><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p><p class="bd-expanded-tip">${esc(pickedText)}</p>${blocks}</div></details>`;
+ return `<details class="bd-fixture" data-match="${esc(row.id)}"${openMatches.has(row.id)?" open":""}><summary class="bd-matchhead bd-compact-head"><span class="bd-code"><b>${String(row.no).padStart(3,"0")}</b><span>${esc(row.league)}</span></span><span class="bd-board"><strong>${esc(row.home)}</strong><em>VS</em><strong>${esc(row.away)}</strong></span><span class="bd-current-status"><span class="bd-state" data-state="selling">在售 ${esc(cutoff||kickoff)}</span></span><span class="bd-picked-compact">${esc(pickedText)}</span>${rowOdds?`<span class="bd-inline-odds">${rowOdds}</span>`:""}<span class="bd-compact-chevron" aria-hidden="true">›</span></summary><div class="bd-expanded-market"><p class="bd-time">开赛 ${esc(kickoff||"—")} · 本场停售 ${esc(cutoff||"—")}</p><p class="bd-expanded-tip">${esc(pickedText)}</p>${blocks}</div></details>`;
 }
 function closedFixture(row){
  const shownScore=fixtureScore(row);

@@ -7,7 +7,7 @@
   const pct=v=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(1)+"%":"—";
   function view(board,day,now=Date.now()){
     const p=board?.paper_filter;
-    const empty={groups:[],observations:[],reason:"北单暂未保存有效的两次赛前SP快照，暂无可靠组合",n:0,min:1000};
+    const empty={evaluated:false,groups:[],observations:[],reason:"北单暂未保存有效的两次赛前SP快照，暂无可靠组合",n:0,min:1000};
     if(!p||!["north-paper-combo-v2","north-paper-combo-v3-V150"].includes(p.version))return empty;
     const age=now-parse(p.at);
     if(board.has_errors!==false||p.state==="stale"||!Number.isFinite(age)||age<0||age>75*60*1000)return {...empty,reason:"北单数据或即时SP未确认实时同步，暂停筛选"};
@@ -20,10 +20,10 @@
      g.legs.every(l=>["handicap","goals","score"].includes(l.market)&&leg(l))&&g.size<=cap(g.legs)&&
      (g.market==="mixed"?new Set(g.legs.map(l=>l.market)).size>1:["handicap","goals","score"].includes(g.market)&&g.legs.every(l=>l.market===g.market)));
     const observations=(Array.isArray(p.independent_observations)?p.independent_observations:[]).filter(leg);
-    return {groups,observations,reason:groups.length?"同玩法观察候选 · SP浮动，未通过长期收益验证":p.reason||empty.reason,n:p.validated_matches||0,min:p.minimum_matches||1000};
+    return {evaluated:true,groups,observations,reason:groups.length?"同玩法观察候选 · SP浮动，未通过长期收益验证":p.reason||empty.reason,n:p.validated_matches||0,min:p.minimum_matches||1000};
   }
-  function markup(board,day,now){
-    const d=view(board,day,now),sorted=d.groups.slice().sort((a,b)=>b.score-a.score||a.size-b.size);
+  function markup(board,day,now,result=view(board,day,now)){
+    const d=result,sorted=d.groups.slice().sort((a,b)=>b.score-a.score||a.size-b.size);
     const row=l=>`<div class="paper-combo-leg"><div><b>${esc(l.home)} vs ${esc(l.away)}</b><small>${esc(l.market_name)}${l.line==null?"":" ("+esc(l.line)+")"}</small></div><div><span>${l.selection_labels.map(esc).join(" / ")}</span></div></div>`;
     const card=(g,highlight)=>`<div class="paper-combo-candidate"><div class="paper-combo-group-title"><strong>${g.size}串1 · ${esc(g.market_name)}</strong><small>${highlight?"优先观察":"其他候选"} · 组合分 ${Number(g.score??g.illustrative_cover??0).toFixed(1)}</small></div>
         ${g.legs.map(row).join("")}<details class="paper-combo-why"><summary>筛选依据</summary>${g.legs.map(l=>`<p class="game-note">${esc(l.route||"")} · ${esc(l.route_reason||"")} ${esc(l.lineup_status||"")}</p>`).join("")}<div class="paper-combo-metrics"><div>即时SP假设情景<b>${money(g.hypothetical_sp_net)}</b></div><div>SP下浮压力情景<b>${money(g.adverse_sp_net)}</b></div><div>独立假设覆盖<b>${pct(g.illustrative_cover)}</b></div></div><p class="game-note">即时SP为浮动奖池参考，不是固定赔率。赛后须以官方开奖SP核对。</p></details></div>`;
@@ -39,5 +39,12 @@
       <details class="paper-combo-why"><summary>模拟规则</summary><p class="game-note">${esc(d.n)}/${esc(d.min)} 场真实验证。固定每组虚拟 ¥100，独立记账，不追亏、不翻倍、不实际出票。</p></details>`;
   }
   if(typeof module!=="undefined"&&module.exports){module.exports={view,markup};return;}
-  root.NorthPaperCombo={render:(board,day,now)=>{const el=document.getElementById("bdPaperFilterBody");if(el)el.innerHTML=markup(board,day,now);}};
+  root.NorthPaperCombo={render(board,day,now){
+    const el=document.getElementById("bdPaperFilterBody");
+    if(!el)return;
+    const result=view(board,day,now);
+    const count=document.getElementById("bdPaperFilterCount");
+    if(count)count.textContent=result.groups.length ? result.groups.length+" 组观察候选" : result.evaluated ? "暂无合格组合" : "筛选数据待更新";
+    el.innerHTML=markup(board,day,now,result);
+  }};
 })(typeof globalThis!=="undefined"?globalThis:this);
