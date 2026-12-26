@@ -143,7 +143,7 @@ function fixture(row,phase){
  const picked=canPick?bdSlip.get(row.id):null;
  const selection=picked?label[picked.market]+" · "+picked.picks.map(p=>p.label).join("/"):"";
  const score=row.status==="void"?"作废":phase==="finished"?fixtureScore(row):"";
- const header=`<span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span><span>北单 ${String(row.no).padStart(3,"0")}</span></span>
+ const header=`<span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span><span>北单 ${String(row.no).padStart(3,"0")}</span>${phase==="playing"?'<span class="bd-playing-label">进行中</span>':""}</span>
  <span class="bd-match-teams"><strong>${esc(row.home)}</strong><em>${esc(score|| (phase==="finished"?"—":"VS"))}</em><strong>${esc(row.away)}</strong></span>
  ${selection?`<span class="bd-match-selection">${esc(selection)}</span>`:""}`;
  if(!blocks)return `<div class="bd-fixture bd-match-row bd-match-${phase}"><div class="bd-match-summary">${header}</div></div>`;
@@ -284,10 +284,11 @@ function renderMatches(selected,onlyStatusChanges=false){
   const ta=Date.parse(a.kickoff),tb=Date.parse(b.kickoff);
   return (Number.isFinite(ta)?ta:0)-(Number.isFinite(tb)?tb:0)||a.no-b.no;
  });
- const phases={finished:[],upcoming:[],playing:[]};
  const now=Date.now();
- for(const row of rows)phases[matchPhase(row,now)].push(row);
- const signature=Object.values(phases).map(group=>group.map(row=>row.issue+"/"+row.no).join(",")).join("|");
+ const entries=rows.map(row=>({row,phase:matchPhase(row,now)}));
+ const finished=entries.filter(entry=>entry.phase==="finished");
+ const current=entries.filter(entry=>entry.phase!=="finished");
+ const signature=entries.map(({row,phase})=>row.issue+"/"+row.no+"/"+phase).join(",");
  if(onlyStatusChanges&&signature===renderedPhases)return;
  const previous=list.querySelector(".bd-current-matches");
  const oldTop=list.scrollTop;
@@ -296,10 +297,11 @@ function renderMatches(selected,onlyStatusChanges=false){
  renderedDay=currentDate;
  lastSearch=matchSearch;
  renderedPhases=signature;
- const group=(key,title)=>phases[key].length?`<section class="bd-match-group" aria-label="${title}"><h3>${title}</h3>${phases[key].map(row=>fixture(row,key)).join("")}</section>`:"";
- const current=group("upcoming","未开赛")+group("playing","进行中");
+ const matchRows=entries=>entries.map(({row,phase})=>fixture(row,phase)).join("");
+ const previousRows=finished.length?`<section class="bd-match-group" aria-label="已结束"><h3>已结束</h3>${matchRows(finished)}</section>`:"";
+ const currentRows=current.length?matchRows(current):empty(rows.length?"当前没有未结束的场次。向下拉查看比分。":matchSearch?"没有匹配的场次。":"当天暂无场次。");
  $("bdListCount").textContent=rows.length+" 场";
- list.innerHTML=rows.length?group("finished","已结束")+(current?`<div class="bd-current-matches${phases.finished.length?" bd-with-previous":""}">${current}</div>`:""):empty(matchSearch?"没有匹配的场次。":"当天暂无场次。");
+ list.innerHTML=previousRows+`<div class="bd-current-matches${finished.length?" bd-with-previous":""}">${currentRows}</div>`;
  const start=list.querySelector(".bd-current-matches")?.offsetTop;
  if(reset||pendingInitialScroll){showUpcomingFirst()}
  else if(start!=null&&oldStart!=null&&oldTop>=oldStart-1){list.scrollTop=start+oldTop-oldStart}
