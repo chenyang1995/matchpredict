@@ -140,8 +140,12 @@ function summarySp(row){
   const value=row.publicPreview?Number(row.sp?.[i]):quoteSp(row,"handicap",key);
   return Number.isFinite(value)&&value>1?value:null;
  });
- if(!values.some(v=>v!==null))return "";
- return '<span class="bd-match-sp" title="赛前参考SP，结算以开奖SP为准">'+values.map((v,i)=>'<span>'+esc(fmt("handicap",marketKeys.handicap[i]))+' <b>'+(v===null?"—":v.toFixed(2))+'</b></span>').join("")+'</span>';
+ const hasLine=row.line!=null&&String(row.line).trim()!==""&&Number.isInteger(Number(row.line));
+ const line=hasLine?Number(row.line):null;
+ const handicap=line===null?"":'<span class="bd-match-line">让球 <b>'+(line>0?"+":"")+line+'</b></span>';
+ if(!handicap&&!values.some(v=>v!==null))return "";
+ const quotes=values.some(v=>v!==null)?values.map((v,i)=>'<span>'+esc(fmt("handicap",marketKeys.handicap[i]))+' <b>'+(v===null?"—":v.toFixed(2))+'</b></span>').join(""):"";
+ return '<span class="bd-match-sp" title="赛前参考SP，结算以开奖SP为准">'+handicap+quotes+'</span>';
 }
 function fixture(row,phase){
  const kickoff=String(row.kickoff||"").slice(11,16);
@@ -153,7 +157,7 @@ function fixture(row,phase){
  const selection=picked?label[picked.market]+" · "+picked.picks.map(p=>p.label).join("/"):"";
  const rowOdds=summarySp(row);
  const score=row.status==="void"?"作废":phase==="finished"?fixtureScore(row):"";
- const header=`<span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span><span>北单 ${String(row.no).padStart(3,"0")}</span>${phase==="playing"?'<span class="bd-playing-label">进行中</span>':""}</span>
+ const header=`<span class="bd-match-number" aria-label="北单 ${String(row.no).padStart(3,"0")}">${String(row.no).padStart(3,"0")}</span><span class="bd-match-meta"><b>${esc(row.league)}</b><span>${esc(kickoff||"—")}</span>${phase==="playing"?'<span class="bd-playing-label">进行中</span>':""}</span>
  <span class="bd-match-teams"><strong>${esc(row.home)}</strong><em>${esc(score|| (phase==="finished"?"—":"VS"))}</em><strong>${esc(row.away)}</strong></span>
  ${rowOdds}${selection?`<span class="bd-match-selection">${esc(selection)}</span>`:""}`;
  if(!blocks)return `<div class="bd-fixture bd-match-row bd-match-${phase}"><div class="bd-match-summary">${header}</div></div>`;

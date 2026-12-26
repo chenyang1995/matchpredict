@@ -237,3 +237,17 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
  #beidanPage .bd-match-row .bd-match-teams strong{font-size:12px}
  #beidanPage .bd-match-row .bd-match-sp{font-size:10px;gap:4px 8px}
 }
+
+/* Match number is the only left-aligned item; all details share the central column. */
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:48px minmax(0,1fr) 18px;grid-template-areas:"number meta arrow" "number teams arrow" "number sp arrow";grid-template-rows:auto auto auto;gap:2px 6px;padding:6px 9px}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:has(.bd-match-selection){grid-template-areas:"number meta arrow" "number teams arrow" "number sp arrow" "number selection arrow";grid-template-rows:auto auto auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-sp)):not(:has(.bd-match-selection)){grid-template-areas:"number meta arrow" "number teams arrow";grid-template-rows:auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-sp)):has(.bd-match-selection){grid-template-areas:"number meta arrow" "number teams arrow" "number selection arrow";grid-template-rows:auto auto auto}
+#beidanPage .bd-match-row .bd-match-number{grid-area:number;align-self:center;justify-self:start;color:var(--white);font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+#beidanPage .bd-match-row .bd-match-meta{flex-direction:row;align-items:center;justify-content:center;gap:8px;font-size:11px;line-height:1.2}
+#beidanPage .bd-match-row .bd-match-meta b{font-size:11px}
+#beidanPage .bd-match-row .bd-match-teams{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)}
+#beidanPage .bd-match-row .bd-match-sp{justify-content:center;gap:clamp(6px,3vw,20px);flex-wrap:wrap;line-height:1.2}
+#beidanPage .bd-match-row .bd-match-sp .bd-match-line{color:inherit;font-weight:500}
+#beidanPage .bd-match-finished .bd-match-number{color:var(--muted)}
+@media(max-width:400px){#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:32px minmax(0,1fr) 12px;gap:2px 4px;padding:6px 5px}#beidanPage .bd-match-row .bd-match-number{font-size:12px}#beidanPage .bd-match-row .bd-match-teams{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}#beidanPage .bd-match-row .bd-match-sp{font-size:10px;gap:3px 7px}#beidanPage .bd-match-row .bd-match-meta,#beidanPage .bd-match-row .bd-match-meta b{font-size:10px}}
