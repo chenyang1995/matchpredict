@@ -210,3 +210,30 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
 #beidanPage .bd-match-row>.bd-match-summary .bd-match-teams strong{min-width:0;overflow-wrap:anywhere}
 #beidanPage .bd-match-row>.bd-match-summary .bd-match-teams em{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:400px){#beidanPage .bd-match-row>.bd-match-summary{padding:7px 8px}#beidanPage .bd-match-row .bd-match-teams strong{font-size:13px}}
+
+/* Final compact North grid. Match old summary selector specificity to prevent implicit columns. */
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary{
+ box-sizing:border-box;display:grid;grid-template-columns:clamp(66px,17vw,142px) minmax(0,1fr) 18px;
+ grid-template-areas:"meta teams arrow" "meta sp arrow";grid-template-rows:auto auto;
+ align-items:center;gap:3px 8px;padding:8px 10px;min-width:0;
+}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:has(.bd-match-selection){grid-template-areas:"meta teams arrow" "meta sp arrow" "meta selection arrow";grid-template-rows:auto auto auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-sp)):not(:has(.bd-match-selection)){grid-template-areas:"meta teams arrow";grid-template-rows:auto}
+#beidanPage .bd-match-row>:is(summary,div).bd-match-summary:not(:has(.bd-match-sp)):has(.bd-match-selection){grid-template-areas:"meta teams arrow" "meta selection arrow";grid-template-rows:auto auto}
+#beidanPage .bd-match-row .bd-match-meta{grid-area:meta;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;line-height:1.2;min-width:0}
+#beidanPage .bd-match-row .bd-match-teams{grid-area:teams;display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:5px;align-items:center;min-width:0}
+#beidanPage .bd-match-row .bd-match-teams strong:first-child{text-align:right}
+#beidanPage .bd-match-row .bd-match-teams strong:last-child{text-align:left}
+#beidanPage .bd-match-row .bd-match-teams em{text-align:center;justify-self:center}
+#beidanPage .bd-match-row .bd-match-sp{grid-area:sp;display:flex;justify-content:center;gap:clamp(8px,4vw,30px);min-width:0;flex-wrap:wrap;line-height:1.2}
+#beidanPage .bd-match-row .bd-match-sp span{white-space:nowrap}
+#beidanPage .bd-match-row .bd-match-selection{grid-area:selection;text-align:center;min-width:0;overflow-wrap:anywhere}
+#beidanPage .bd-match-row .bd-match-arrow{grid-area:arrow;justify-self:center;align-self:center;line-height:1}
+@media(max-width:400px){
+ #beidanPage .bd-match-row>:is(summary,div).bd-match-summary{grid-template-columns:57px minmax(0,1fr) 12px;gap:3px 5px;padding:7px 5px}
+ #beidanPage .bd-match-row .bd-match-meta{font-size:10px}
+ #beidanPage .bd-match-row .bd-match-meta b{font-size:11px}
+ #beidanPage .bd-match-row .bd-match-teams{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:3px}
+ #beidanPage .bd-match-row .bd-match-teams strong{font-size:12px}
+ #beidanPage .bd-match-row .bd-match-sp{font-size:10px;gap:4px 8px}
+}
