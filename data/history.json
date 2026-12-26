@@ -1,7 +1,7 @@
 {
   "research_epoch": "V150-2026-12-24",
   "epoch_started_at": "2026-12-24T14:56:00+08:00",
-  "snapshot_id": "2026-12-26T22:42:31+08:00",
+  "snapshot_id": "2026-12-26T23:11:28+08:00",
   "primary": [
     {
       "research_epoch": "V150-2026-12-24",
@@ -177491,6 +177491,2514 @@
       "forecast_at": "2026-12-26T22:42:31+08:00",
       "forecast_version": 150,
       "forecast_revision": "3b01e56b00e2c4cbae776c07"
+    },
+    {
+      "api_fixture_id": 1575585,
+      "home": "吉维森特",
+      "away": "阿罗卡",
+      "kickoff": "2026-12-29 02:45",
+      "league": "葡超",
+      "odds": {
+        "home": 1.87,
+        "draw": 3.1,
+        "away": 3.55,
+        "handicap_home": 4.0,
+        "handicap_draw": 3.4,
+        "handicap_away": 1.68
+      },
+      "analysis": {
+        "both_no_draw": 27.5,
+        "scores": [
+          [
+            1,
+            0,
+            13.9
+          ],
+          [
+            1,
+            1,
+            12.7
+          ],
+          [
+            0,
+            0,
+            10.0
+          ]
+        ],
+        "totals": [
+          10.0,
+          23.7,
+          26.4,
+          20.2,
+          11.5,
+          5.3,
+          2.0,
+          0.9
+        ],
+        "low": 60.1,
+        "span": 1,
+        "span_pct": 50.1,
+        "line": -1,
+        "handicap": [
+          21.5,
+          24.5,
+          54.0
+        ],
+        "ties": [
+          10.0,
+          12.7,
+          4.1
+        ],
+        "expected": [
+          1.34,
+          0.94
+        ],
+        "direction_expected": [
+          1.34,
+          0.94
+        ],
+        "score_expected": [
+          1.34,
+          0.94
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            1.4,
+            1.4
+          ],
+          "away": [
+            0.8,
+            1.2
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "接近"
+        },
+        "votes": [
+          "主胜",
+          "主胜",
+          "接近"
+        ],
+        "draw": 26.6,
+        "draw_alert": true,
+        "reasons": [
+          "预期总进球偏低",
+          "近期净胜球接近"
+        ],
+        "sample": 442,
+        "freq": 26.2
+      },
+      "handicap": "-1",
+      "match_no": "周一003",
+      "cutoff": "2026-12-28 21:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043706",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "899bc9db67c3598a2777cb5c",
+      "research_input_revision": "4f6b2fb138de480f16a9fd71",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:10:11+08:00",
+      "new": [
+        0.4411766753174361,
+        0.2659670168026407,
+        0.2928563078799233
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 9.0,
+          "form": 0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4.25,
+          "conversion": 0.094,
+          "xg": 1.25,
+          "goals": 1.25,
+          "samples": 4
+        },
+        {
+          "games": 5,
+          "rest": 8.9,
+          "form": -0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 3.25,
+          "conversion": 0.07,
+          "xg": 1.64,
+          "goals": 1,
+          "samples": 4
+        }
+      ],
+      "performance": {
+        "pick": "分歧",
+        "signals": [
+          [
+            "机会质量",
+            -1
+          ],
+          [
+            "射正",
+            0
+          ],
+          [
+            "近况",
+            1
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "主胜",
+      "market_pick": "主胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.45618091299715696,
+          "draw": 0.28404940043501764,
+          "away": 0.2597696865678255
+        },
+        "spread": 0.013848942981998291,
+        "provider_snapshot_at": "2026-12-26T12:30:09+00:00",
+        "snapshot_age_seconds": 9598,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足"
+      ],
+      "gap": 14.8,
+      "missing": [
+        "阵容",
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门主胜，较实力模型高-0.4个百分点",
+        "4家外部报价去水后最大极差 1.4%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.46,
+            0.27,
+            0.27
+          ],
+          "机会": [
+            0.329979141,
+            0.247083148,
+            0.422937711
+          ],
+          "市场": [
+            0.456392474,
+            0.283271123,
+            0.260336403
+          ],
+          "状态": [
+            0.53721976,
+            0.255597187,
+            0.207183053
+          ],
+          "环境": [
+            0.46,
+            0.27,
+            0.27
+          ],
+          "战意": [
+            0.46,
+            0.27,
+            0.27
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "市场",
+          "状态",
+          "环境",
+          "战意"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "missing",
+          "市场": "observed",
+          "战意": "known_neutral",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.456180913,
+          0.2840494,
+          0.259769687
+        ],
+        "market_spread": 0.013848943
+      },
+      "batch": "2026-12-26T23:10:11+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:10:11+08:00",
+      "forecast_at": "2026-12-26T23:10:11+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "4f6b2fb138de480f16a9fd71"
+    },
+    {
+      "api_fixture_id": 1593729,
+      "home": "悉尼FC",
+      "away": "麦克阿瑟",
+      "kickoff": "2026-12-28 16:00",
+      "league": "澳超",
+      "odds": {
+        "home": 1.63,
+        "draw": 3.55,
+        "away": 4.1,
+        "handicap_home": 3.06,
+        "handicap_draw": 3.4,
+        "handicap_away": 1.93
+      },
+      "analysis": {
+        "both_no_draw": 24.3,
+        "scores": [
+          [
+            1,
+            0,
+            15.0
+          ],
+          [
+            1,
+            1,
+            13.3
+          ],
+          [
+            0,
+            0,
+            12.5
+          ]
+        ],
+        "totals": [
+          12.5,
+          22.9,
+          27.9,
+          19.4,
+          10.5,
+          4.5,
+          1.6,
+          0.7
+        ],
+        "low": 63.3,
+        "span": 1,
+        "span_pct": 50.8,
+        "line": -1,
+        "handicap": [
+          25.3,
+          25.3,
+          49.4
+        ],
+        "ties": [
+          12.5,
+          13.3,
+          3.3
+        ],
+        "expected": [
+          1.39,
+          0.77
+        ],
+        "direction_expected": [
+          1.39,
+          0.77
+        ],
+        "score_expected": [
+          1.39,
+          0.77
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            1.8,
+            0.8
+          ],
+          "away": [
+            1.6,
+            1.2
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "接近"
+        },
+        "votes": [
+          "主胜",
+          "主胜",
+          "接近"
+        ],
+        "draw": 27.4,
+        "draw_alert": true,
+        "reasons": [
+          "预期总进球偏低",
+          "近期净胜球接近"
+        ],
+        "sample": 208,
+        "freq": 27.9
+      },
+      "handicap": "-1",
+      "match_no": "周一001",
+      "cutoff": "2026-12-28 15:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043704",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "a72bea52223c61edcc2d5f87",
+      "research_input_revision": "71d7adb498d99c0fda09a9d9",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:10:16+08:00",
+      "new": [
+        0.5361455380876217,
+        0.27428030847440726,
+        0.18957415343797102
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 10.0,
+          "form": 0.6,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 5.4,
+          "conversion": 0.117,
+          "xg": 1.91,
+          "goals": 1.8,
+          "samples": 5,
+          "absent": [],
+          "lost": 0.0
+        },
+        {
+          "games": 5,
+          "rest": 7.0,
+          "form": 0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 5.2,
+          "conversion": 0.125,
+          "xg": 1.53,
+          "goals": 1.6,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Dean Bosnjak",
+              "share": 6.5
+            },
+            {
+              "name": "Musa Touré",
+              "share": 5.5
+            }
+          ],
+          "lost": 0.12
+        }
+      ],
+      "performance": {
+        "pick": "主胜",
+        "signals": [
+          [
+            "机会质量",
+            1
+          ],
+          [
+            "射正",
+            0
+          ],
+          [
+            "近况",
+            1
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "主胜",
+      "market_pick": "主胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.5057710388915369,
+          "draw": 0.25322199968763787,
+          "away": 0.24100696142082534
+        },
+        "spread": 0.014971003057204835,
+        "provider_snapshot_at": "2026-12-26T08:19:16+00:00",
+        "snapshot_age_seconds": 24656,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足"
+      ],
+      "gap": 26.2,
+      "missing": [
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门主胜，较实力模型高+0.6个百分点",
+        "4家外部报价去水后最大极差 1.5%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "机会": [
+            0.632206112,
+            0.21699837,
+            0.150795518
+          ],
+          "阵容": [
+            0.52709191,
+            0.29252476,
+            0.180383331
+          ],
+          "市场": [
+            0.505425446,
+            0.256023254,
+            0.2385513
+          ],
+          "状态": [
+            0.548267125,
+            0.285984324,
+            0.165748551
+          ],
+          "环境": [
+            0.5,
+            0.3,
+            0.2
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "阵容",
+          "市场",
+          "状态",
+          "环境"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "partial",
+          "市场": "observed",
+          "战意": "missing",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.505771039,
+          0.253222,
+          0.241006961
+        ],
+        "market_spread": 0.014971003
+      },
+      "batch": "2026-12-26T23:10:15+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:10:16+08:00",
+      "forecast_at": "2026-12-26T23:10:16+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "71d7adb498d99c0fda09a9d9"
+    },
+    {
+      "api_fixture_id": 1575586,
+      "home": "马里迪莫",
+      "away": "布拉加",
+      "kickoff": "2026-12-29 02:00",
+      "league": "葡超",
+      "odds": {
+        "home": 5.2,
+        "draw": 3.75,
+        "away": 1.47,
+        "handicap_home": 2.22,
+        "handicap_draw": 3.3,
+        "handicap_away": 2.6
+      },
+      "analysis": {
+        "both_no_draw": 42.2,
+        "scores": [
+          [
+            0,
+            2,
+            9.9
+          ],
+          [
+            1,
+            2,
+            9.7
+          ],
+          [
+            0,
+            1,
+            8.5
+          ]
+        ],
+        "totals": [
+          3.4,
+          12.1,
+          19.6,
+          21.9,
+          18.4,
+          12.3,
+          6.9,
+          5.4
+        ],
+        "low": 35.1,
+        "span": 2,
+        "span_pct": 41.5,
+        "line": 1,
+        "handicap": [
+          31.6,
+          22.7,
+          45.7
+        ],
+        "ties": [
+          3.4,
+          8.0,
+          4.7
+        ],
+        "expected": [
+          0.98,
+          2.37
+        ],
+        "direction_expected": [
+          0.98,
+          2.37
+        ],
+        "score_expected": [
+          0.98,
+          2.37
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            1,
+            2
+          ],
+          "away": [
+            2,
+            1.6
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "客胜"
+        },
+        "votes": [
+          "客胜",
+          "客胜",
+          "客胜"
+        ],
+        "draw": 18.2,
+        "draw_alert": false,
+        "reasons": [],
+        "sample": 442,
+        "freq": 26.2
+      },
+      "handicap": "+1",
+      "match_no": "周一002",
+      "cutoff": "2026-12-28 21:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043705",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "200dbb31c0f150ba1e29f437",
+      "research_input_revision": "83d97bd67900208a509f027e",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:10:43+08:00",
+      "new": [
+        0.14391618998433345,
+        0.18241708544045454,
+        0.673666724575212
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 8.0,
+          "form": -0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 3.75,
+          "conversion": 0.091,
+          "xg": 1.32,
+          "goals": 1.25,
+          "samples": 4
+        },
+        {
+          "games": 5,
+          "rest": 6.0,
+          "form": 0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 6.2,
+          "conversion": 0.141,
+          "xg": 1.69,
+          "goals": 2.4,
+          "samples": 5
+        }
+      ],
+      "performance": {
+        "pick": "需复核",
+        "signals": [
+          [
+            "机会质量",
+            -1
+          ],
+          [
+            "射正",
+            -1
+          ],
+          [
+            "近况",
+            -1
+          ]
+        ],
+        "risks": [
+          "客队进球明显高于机会质量"
+        ]
+      },
+      "model_pick": "客胜",
+      "market_pick": "客胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.1860256166313374,
+          "draw": 0.24643261147858592,
+          "away": 0.5675417718900767
+        },
+        "spread": 0.013609415421965143,
+        "provider_snapshot_at": "2026-12-26T12:30:09+00:00",
+        "snapshot_age_seconds": 9607,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足",
+        "冷门风险"
+      ],
+      "gap": 49.1,
+      "missing": [
+        "阵容",
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门客胜，较实力模型高-11.2个百分点",
+        "4家外部报价去水后最大极差 1.4%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.14,
+            0.18,
+            0.68
+          ],
+          "机会": [
+            0.146833363,
+            0.155494877,
+            0.69767176
+          ],
+          "市场": [
+            0.18352009,
+            0.242816175,
+            0.573663735
+          ],
+          "状态": [
+            0.100215039,
+            0.158956837,
+            0.740828124
+          ],
+          "环境": [
+            0.14,
+            0.18,
+            0.68
+          ],
+          "战意": [
+            0.14,
+            0.18,
+            0.68
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "市场",
+          "状态",
+          "环境",
+          "战意"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "missing",
+          "市场": "observed",
+          "战意": "known_neutral",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.186025617,
+          0.246432611,
+          0.567541772
+        ],
+        "market_spread": 0.013609415
+      },
+      "batch": "2026-12-26T23:10:43+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:10:43+08:00",
+      "forecast_at": "2026-12-26T23:10:43+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "83d97bd67900208a509f027e"
+    },
+    {
+      "api_fixture_id": 1593727,
+      "home": "墨尔本城",
+      "away": "奥克兰FC",
+      "kickoff": "2026-12-27 15:00",
+      "league": "澳超",
+      "odds": {
+        "home": 1.76,
+        "draw": 3.3,
+        "away": 3.73,
+        "handicap_home": 3.52,
+        "handicap_draw": 3.45,
+        "handicap_away": 1.77
+      },
+      "analysis": {
+        "both_no_draw": 27.4,
+        "scores": [
+          [
+            1,
+            1,
+            14.3
+          ],
+          [
+            0,
+            1,
+            11.7
+          ],
+          [
+            0,
+            0,
+            11.5
+          ]
+        ],
+        "totals": [
+          11.5,
+          21.5,
+          27.7,
+          20.1,
+          11.3,
+          5.1,
+          1.9,
+          0.9
+        ],
+        "low": 60.7,
+        "span": 1,
+        "span_pct": 49.2,
+        "line": -1,
+        "handicap": [
+          11.8,
+          18.2,
+          70.0
+        ],
+        "ties": [
+          11.5,
+          14.3,
+          4.2
+        ],
+        "expected": [
+          1.03,
+          1.22
+        ],
+        "direction_expected": [
+          1.03,
+          1.22
+        ],
+        "score_expected": [
+          1.03,
+          1.22
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            1,
+            0.8
+          ],
+          "away": [
+            1.4,
+            1
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "接近"
+        },
+        "votes": [
+          "客胜",
+          "主胜",
+          "接近"
+        ],
+        "draw": 29.4,
+        "draw_alert": true,
+        "reasons": [
+          "预期总进球偏低",
+          "双方进攻预期接近",
+          "近期净胜球接近"
+        ],
+        "sample": 208,
+        "freq": 27.9
+      },
+      "handicap": "-1",
+      "match_no": "周日001",
+      "cutoff": "2026-12-27 14:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043698",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "e9678eeb2d5775334054b1c4",
+      "research_input_revision": "94f5c7fe091bc8f7614f607f",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:10:46+08:00",
+      "new": [
+        0.30260024453587986,
+        0.294447852913175,
+        0.40295190255094515
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 7.9,
+          "form": 0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 2.6,
+          "conversion": 0.088,
+          "xg": 0.97,
+          "goals": 1,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Quinn MacNicol",
+              "share": 1.8
+            }
+          ],
+          "lost": 0.018
+        },
+        {
+          "games": 5,
+          "rest": 8.1,
+          "form": 0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4.8,
+          "conversion": 0.087,
+          "xg": 1.65,
+          "goals": 1.4,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Nando Pijnaker",
+              "share": 2.0
+            }
+          ],
+          "lost": 0.02
+        }
+      ],
+      "performance": {
+        "pick": "客胜",
+        "signals": [
+          [
+            "机会质量",
+            -1
+          ],
+          [
+            "射正",
+            -1
+          ],
+          [
+            "近况",
+            0
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "客胜",
+      "market_pick": "主胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.47591928742145123,
+          "draw": 0.2628128465897537,
+          "away": 0.2612678659887951
+        },
+        "spread": 0.010664563202524124,
+        "provider_snapshot_at": "2026-12-26T12:20:16+00:00",
+        "snapshot_age_seconds": 10228,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足",
+        "防平",
+        "冷门风险",
+        "模糊方向"
+      ],
+      "gap": 10.0,
+      "missing": [
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门主胜，较实力模型高+17.6个百分点",
+        "4家外部报价去水后最大极差 1.1%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.3,
+            0.31,
+            0.39
+          ],
+          "机会": [
+            0.174749199,
+            0.26537439,
+            0.55987641
+          ],
+          "阵容": [
+            0.300425228,
+            0.310036093,
+            0.389538678
+          ],
+          "市场": [
+            0.468414878,
+            0.264825768,
+            0.266759354
+          ],
+          "状态": [
+            0.323243887,
+            0.311436956,
+            0.365319156
+          ],
+          "环境": [
+            0.3,
+            0.31,
+            0.39
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "阵容",
+          "市场",
+          "状态",
+          "环境"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "partial",
+          "市场": "observed",
+          "战意": "missing",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.475919287,
+          0.262812847,
+          0.261267866
+        ],
+        "market_spread": 0.010664563
+      },
+      "batch": "2026-12-26T23:10:46+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:10:46+08:00",
+      "forecast_at": "2026-12-26T23:10:46+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "94f5c7fe091bc8f7614f607f"
+    },
+    {
+      "api_fixture_id": 1593728,
+      "home": "阿德莱德",
+      "away": "中央海岸",
+      "kickoff": "2026-12-27 17:00",
+      "league": "澳超",
+      "odds": {
+        "home": 1.66,
+        "draw": 3.92,
+        "away": 3.55,
+        "handicap_home": 2.9,
+        "handicap_draw": 3.76,
+        "handicap_away": 1.89
+      },
+      "analysis": {
+        "both_no_draw": 42.5,
+        "scores": [
+          [
+            1,
+            1,
+            11.5
+          ],
+          [
+            2,
+            1,
+            9.3
+          ],
+          [
+            1,
+            2,
+            7.2
+          ]
+        ],
+        "totals": [
+          5.3,
+          12.2,
+          22.4,
+          22.4,
+          17.4,
+          10.8,
+          5.6,
+          3.9
+        ],
+        "low": 39.9,
+        "span": 2,
+        "span_pct": 44.8,
+        "line": -1,
+        "handicap": [
+          25.0,
+          20.7,
+          54.3
+        ],
+        "ties": [
+          5.3,
+          11.5,
+          6.3
+        ],
+        "expected": [
+          1.74,
+          1.36
+        ],
+        "direction_expected": [
+          1.74,
+          1.36
+        ],
+        "score_expected": [
+          1.74,
+          1.36
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            0.8,
+            1.8
+          ],
+          "away": [
+            1.2,
+            2
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "接近"
+        },
+        "votes": [
+          "主胜",
+          "主胜",
+          "接近"
+        ],
+        "draw": 23.8,
+        "draw_alert": false,
+        "reasons": [
+          "近期净胜球接近"
+        ],
+        "sample": 208,
+        "freq": 27.9
+      },
+      "handicap": "-1",
+      "match_no": "周日002",
+      "cutoff": "2026-12-27 16:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043699",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "b00b84bcbf3b83800127a628",
+      "research_input_revision": "5b4ef932c3a4a6dd378ab0c1",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:10:49+08:00",
+      "new": [
+        0.4657213862803095,
+        0.23770444990643066,
+        0.2965741638132599
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 7.0,
+          "form": -0.8,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 5.6,
+          "conversion": 0.033,
+          "xg": 1.45,
+          "goals": 0.5,
+          "samples": 4,
+          "absent": [],
+          "lost": 0.0
+        },
+        {
+          "games": 5,
+          "rest": 6.0,
+          "form": -0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4,
+          "conversion": 0.085,
+          "xg": 1.76,
+          "goals": 1.2,
+          "samples": 5,
+          "absent": [],
+          "lost": 0.0
+        }
+      ],
+      "performance": {
+        "pick": "分歧",
+        "signals": [
+          [
+            "机会质量",
+            -1
+          ],
+          [
+            "射正",
+            1
+          ],
+          [
+            "近况",
+            -1
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "主胜",
+      "market_pick": "主胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.5376966590779574,
+          "draw": 0.21731389223704978,
+          "away": 0.24498944868499292
+        },
+        "spread": 0.016768932411808324,
+        "provider_snapshot_at": "2026-12-26T12:20:16+00:00",
+        "snapshot_age_seconds": 10231,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足"
+      ],
+      "gap": 16.9,
+      "missing": [
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门主胜，较实力模型高+7.8个百分点",
+        "4家外部报价去水后最大极差 1.7%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.46,
+            0.25,
+            0.29
+          ],
+          "机会": [
+            0.46093288,
+            0.209293352,
+            0.329773768
+          ],
+          "阵容": [
+            0.46,
+            0.25,
+            0.29
+          ],
+          "市场": [
+            0.532485099,
+            0.219506337,
+            0.248008564
+          ],
+          "状态": [
+            0.406620454,
+            0.254198291,
+            0.339181255
+          ],
+          "环境": [
+            0.46,
+            0.25,
+            0.29
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "阵容",
+          "市场",
+          "状态",
+          "环境"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "partial",
+          "市场": "observed",
+          "战意": "missing",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.537696659,
+          0.217313892,
+          0.244989449
+        ],
+        "market_spread": 0.016768932
+      },
+      "batch": "2026-12-26T23:10:49+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:10:49+08:00",
+      "forecast_at": "2026-12-26T23:10:49+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "5b4ef932c3a4a6dd378ab0c1"
+    },
+    {
+      "api_fixture_id": 1557528,
+      "home": "考文垂",
+      "away": "切尔西",
+      "kickoff": "2026-12-27 22:00",
+      "league": "英超",
+      "odds": {
+        "home": 4.55,
+        "draw": 4.1,
+        "away": 1.48,
+        "handicap_home": 2.2,
+        "handicap_draw": 3.55,
+        "handicap_away": 2.48
+      },
+      "analysis": {
+        "both_no_draw": 44.1,
+        "scores": [
+          [
+            1,
+            1,
+            11.1
+          ],
+          [
+            1,
+            2,
+            9.6
+          ],
+          [
+            0,
+            2,
+            7.5
+          ]
+        ],
+        "totals": [
+          5.2,
+          10.0,
+          21.8,
+          22.3,
+          18.0,
+          11.7,
+          6.3,
+          4.7
+        ],
+        "low": 37.0,
+        "span": 2,
+        "span_pct": 44.1,
+        "line": 1,
+        "handicap": [
+          47.9,
+          21.0,
+          31.1
+        ],
+        "ties": [
+          5.2,
+          11.1,
+          6.2
+        ],
+        "expected": [
+          1.28,
+          1.97
+        ],
+        "direction_expected": [
+          1.28,
+          1.97
+        ],
+        "score_expected": [
+          1.28,
+          1.97
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            0.8,
+            2.6
+          ],
+          "away": [
+            2,
+            1.8
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "客胜"
+        },
+        "votes": [
+          "客胜",
+          "客胜",
+          "客胜"
+        ],
+        "draw": 23.6,
+        "draw_alert": false,
+        "reasons": [],
+        "sample": 541,
+        "freq": 27.9
+      },
+      "handicap": "+1",
+      "match_no": "周日003",
+      "cutoff": "2026-12-27 21:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043700",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "bfff65aff9747693e449bfe4",
+      "research_input_revision": "c449bc4968afa78ee7a94aa2",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:11:19+08:00",
+      "new": [
+        0.21560028282026247,
+        0.2361574473902019,
+        0.5482422697895356
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 8.0,
+          "form": -0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4,
+          "conversion": 0.067,
+          "xg": 1.22,
+          "goals": 0.8,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Jack Rudoni",
+              "share": 30.1
+            }
+          ],
+          "lost": 0.301
+        },
+        {
+          "games": 5,
+          "rest": 5.8,
+          "form": 0,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 6.2,
+          "conversion": 0.122,
+          "xg": 1.77,
+          "goals": 2,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Emmanuel Emegha",
+              "share": 14.7
+            },
+            {
+              "name": "Levi Colwill",
+              "share": 9.0
+            }
+          ],
+          "lost": 0.237
+        }
+      ],
+      "performance": {
+        "pick": "客胜",
+        "signals": [
+          [
+            "机会质量",
+            -1
+          ],
+          [
+            "射正",
+            -1
+          ],
+          [
+            "近况",
+            -1
+          ]
+        ],
+        "risks": [
+          "主队缺少主要进攻贡献者"
+        ]
+      },
+      "model_pick": "客胜",
+      "market_pick": "客胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.2067472400033529,
+          "draw": 0.22095723220053293,
+          "away": 0.572295527796114
+        },
+        "spread": 0.01676146967280623,
+        "provider_snapshot_at": "2026-12-26T12:05:17+00:00",
+        "snapshot_age_seconds": 11133,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足"
+      ],
+      "gap": 31.2,
+      "missing": [
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门客胜，较实力模型高+5.2个百分点",
+        "4家外部报价去水后最大极差 1.7%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.23,
+            0.25,
+            0.52
+          ],
+          "机会": [
+            0.20298981,
+            0.2091993,
+            0.58781089
+          ],
+          "阵容": [
+            0.217857886,
+            0.246860787,
+            0.535281327
+          ],
+          "市场": [
+            0.208306242,
+            0.22290443,
+            0.568789328
+          ],
+          "状态": [
+            0.190777017,
+            0.238528048,
+            0.570694934
+          ],
+          "环境": [
+            0.23,
+            0.25,
+            0.52
+          ],
+          "战意": [
+            0.23,
+            0.25,
+            0.52
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "阵容",
+          "市场",
+          "状态",
+          "环境",
+          "战意"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "partial",
+          "市场": "observed",
+          "战意": "known_neutral",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.20674724,
+          0.220957232,
+          0.572295528
+        ],
+        "market_spread": 0.01676147
+      },
+      "batch": "2026-12-26T23:11:18+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:11:19+08:00",
+      "forecast_at": "2026-12-26T23:11:19+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "c449bc4968afa78ee7a94aa2"
+    },
+    {
+      "api_fixture_id": 1575588,
+      "home": "圣克拉拉",
+      "away": "阿马多拉",
+      "kickoff": "2026-12-27 23:30",
+      "league": "葡超",
+      "odds": {
+        "home": 1.73,
+        "draw": 3.25,
+        "away": 3.95,
+        "handicap_home": 3.5,
+        "handicap_draw": 3.35,
+        "handicap_away": 1.8
+      },
+      "analysis": {
+        "both_no_draw": 30.4,
+        "scores": [
+          [
+            1,
+            0,
+            13.1
+          ],
+          [
+            1,
+            1,
+            12.0
+          ],
+          [
+            2,
+            0,
+            9.7
+          ]
+        ],
+        "totals": [
+          8.3,
+          21.4,
+          25.7,
+          21.2,
+          13.1,
+          6.4,
+          2.6,
+          1.3
+        ],
+        "low": 55.4,
+        "span": 1,
+        "span_pct": 47.1,
+        "line": -1,
+        "handicap": [
+          25.6,
+          24.8,
+          49.6
+        ],
+        "ties": [
+          8.3,
+          12.0,
+          4.4
+        ],
+        "expected": [
+          1.51,
+          0.95
+        ],
+        "direction_expected": [
+          1.51,
+          0.95
+        ],
+        "score_expected": [
+          1.51,
+          0.95
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            1.2,
+            1.4
+          ],
+          "away": [
+            1.4,
+            1.6
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "接近"
+        },
+        "votes": [
+          "主胜",
+          "主胜",
+          "接近"
+        ],
+        "draw": 26.5,
+        "draw_alert": true,
+        "reasons": [
+          "近期净胜球接近"
+        ],
+        "sample": 442,
+        "freq": 26.2
+      },
+      "handicap": "-1",
+      "match_no": "周日004",
+      "cutoff": "2026-12-27 22:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043701",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "10c3e065dc079b4c5c292861",
+      "research_input_revision": "20429ea1c1542e4d5ae6f629",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:11:22+08:00",
+      "new": [
+        0.5062208665778772,
+        0.2645088934299932,
+        0.22927023999212956
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 6.8,
+          "form": 0,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4,
+          "conversion": 0.082,
+          "xg": 1.07,
+          "goals": 1.25,
+          "samples": 4
+        },
+        {
+          "games": 5,
+          "rest": 6.9,
+          "form": 0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 3,
+          "conversion": 0.147,
+          "xg": 0.8,
+          "goals": 1.25,
+          "samples": 4
+        }
+      ],
+      "performance": {
+        "pick": "接近",
+        "signals": [
+          [
+            "机会质量",
+            0
+          ],
+          [
+            "射正",
+            0
+          ],
+          [
+            "近况",
+            0
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "主胜",
+      "market_pick": "主胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.48163918743856876,
+          "draw": 0.2722914718691838,
+          "away": 0.24606934069224737
+        },
+        "spread": 0.016119423754938134,
+        "provider_snapshot_at": "2026-12-26T08:15:15+00:00",
+        "snapshot_age_seconds": 24964,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足"
+      ],
+      "gap": 24.2,
+      "missing": [
+        "阵容",
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门主胜，较实力模型高-1.8个百分点",
+        "4家外部报价去水后最大极差 1.6%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.5,
+            0.26,
+            0.24
+          ],
+          "机会": [
+            0.557001765,
+            0.271752558,
+            0.171245677
+          ],
+          "市场": [
+            0.48282305,
+            0.271498946,
+            0.245678004
+          ],
+          "状态": [
+            0.473970561,
+            0.264335398,
+            0.261694041
+          ],
+          "环境": [
+            0.5,
+            0.26,
+            0.24
+          ],
+          "战意": [
+            0.5,
+            0.26,
+            0.24
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "市场",
+          "状态",
+          "环境",
+          "战意"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "missing",
+          "市场": "observed",
+          "战意": "known_neutral",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.481639187,
+          0.272291472,
+          0.246069341
+        ],
+        "market_spread": 0.016119424
+      },
+      "batch": "2026-12-26T23:11:21+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:11:22+08:00",
+      "forecast_at": "2026-12-26T23:11:22+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "20429ea1c1542e4d5ae6f629"
+    },
+    {
+      "api_fixture_id": 1557534,
+      "home": "曼联",
+      "away": "诺丁汉",
+      "kickoff": "2026-12-28 00:30",
+      "league": "英超",
+      "odds": {
+        "home": 1.91,
+        "draw": 3.35,
+        "away": 3.15,
+        "handicap_home": 3.75,
+        "handicap_draw": 3.7,
+        "handicap_away": 1.66
+      },
+      "analysis": {
+        "both_no_draw": 35.9,
+        "scores": [
+          [
+            1,
+            1,
+            13.6
+          ],
+          [
+            2,
+            1,
+            9.1
+          ],
+          [
+            1,
+            0,
+            8.3
+          ]
+        ],
+        "totals": [
+          8.2,
+          14.7,
+          26.0,
+          22.1,
+          15.0,
+          8.2,
+          3.7,
+          2.1
+        ],
+        "low": 48.9,
+        "span": 2,
+        "span_pct": 48.1,
+        "line": -1,
+        "handicap": [
+          21.9,
+          20.7,
+          57.4
+        ],
+        "ties": [
+          8.2,
+          13.6,
+          5.5
+        ],
+        "expected": [
+          1.51,
+          1.21
+        ],
+        "direction_expected": [
+          1.51,
+          1.21
+        ],
+        "score_expected": [
+          1.51,
+          1.21
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            1.4,
+            2.4
+          ],
+          "away": [
+            1.6,
+            1.2
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "客胜"
+        },
+        "votes": [
+          "主胜",
+          "主胜",
+          "客胜"
+        ],
+        "draw": 27.1,
+        "draw_alert": true,
+        "reasons": [
+          "双方进攻预期接近"
+        ],
+        "sample": 541,
+        "freq": 27.9
+      },
+      "handicap": "-1",
+      "match_no": "周日005",
+      "cutoff": "2026-12-27 22:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043702",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "6c9208e86a7eb1948e7ad05b",
+      "research_input_revision": "e3a3a369a11e3928ea4feb6b",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:11:25+08:00",
+      "new": [
+        0.44248990237638375,
+        0.27132344587483037,
+        0.2861866517487859
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 7.0,
+          "form": -0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 6.4,
+          "conversion": 0.093,
+          "xg": 2.11,
+          "goals": 1.6,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Leny Yoro",
+              "share": 1.7
+            },
+            {
+              "name": "Matthijs de Ligt",
+              "share": 1.1
+            }
+          ],
+          "lost": 0.028
+        },
+        {
+          "games": 5,
+          "rest": 7.1,
+          "form": 0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4.6,
+          "conversion": 0.119,
+          "xg": 1.79,
+          "goals": 1.6,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Chris Wood",
+              "share": 0.7
+            }
+          ],
+          "lost": 0.007
+        }
+      ],
+      "performance": {
+        "pick": "分歧",
+        "signals": [
+          [
+            "机会质量",
+            1
+          ],
+          [
+            "射正",
+            1
+          ],
+          [
+            "近况",
+            -1
+          ]
+        ],
+        "risks": []
+      },
+      "model_pick": "主胜",
+      "market_pick": "主胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.4630446440202956,
+          "draw": 0.2571592361009739,
+          "away": 0.2797961198787305
+        },
+        "spread": 0.013669083595062137,
+        "provider_snapshot_at": "2026-12-26T12:05:17+00:00",
+        "snapshot_age_seconds": 11165,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足"
+      ],
+      "gap": 15.6,
+      "missing": [
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门主胜，较实力模型高+4.3个百分点",
+        "4家外部报价去水后最大极差 1.4%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.42,
+            0.29,
+            0.29
+          ],
+          "机会": [
+            0.555536065,
+            0.218232224,
+            0.226231711
+          ],
+          "阵容": [
+            0.415014966,
+            0.290496287,
+            0.294488748
+          ],
+          "市场": [
+            0.460691121,
+            0.258954849,
+            0.280354031
+          ],
+          "状态": [
+            0.320267763,
+            0.292593308,
+            0.387138929
+          ],
+          "环境": [
+            0.42,
+            0.29,
+            0.29
+          ],
+          "战意": [
+            0.42,
+            0.29,
+            0.29
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "阵容",
+          "市场",
+          "状态",
+          "环境",
+          "战意"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "partial",
+          "市场": "observed",
+          "战意": "known_neutral",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.463044644,
+          0.257159236,
+          0.27979612
+        ],
+        "market_spread": 0.013669084
+      },
+      "batch": "2026-12-26T23:11:24+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:11:25+08:00",
+      "forecast_at": "2026-12-26T23:11:25+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "e3a3a369a11e3928ea4feb6b"
+    },
+    {
+      "api_fixture_id": 1557529,
+      "home": "水晶宫",
+      "away": "阿森纳",
+      "kickoff": "2026-12-28 03:00",
+      "league": "英超",
+      "odds": {
+        "home": 7.0,
+        "draw": 4.65,
+        "away": 1.28,
+        "handicap_home": 2.92,
+        "handicap_draw": 3.55,
+        "handicap_away": 1.94
+      },
+      "analysis": {
+        "both_no_draw": 29.2,
+        "scores": [
+          [
+            0,
+            2,
+            13.3
+          ],
+          [
+            0,
+            1,
+            12.7
+          ],
+          [
+            1,
+            1,
+            11.3
+          ]
+        ],
+        "totals": [
+          8.8,
+          16.7,
+          26.5,
+          21.7,
+          14.1,
+          7.3,
+          3.2,
+          1.7
+        ],
+        "low": 52.0,
+        "span": 2,
+        "span_pct": 48.2,
+        "line": 1,
+        "handicap": [
+          36.0,
+          24.5,
+          39.5
+        ],
+        "ties": [
+          8.8,
+          11.3,
+          3.3
+        ],
+        "expected": [
+          0.71,
+          1.89
+        ],
+        "direction_expected": [
+          0.71,
+          1.89
+        ],
+        "score_expected": [
+          0.71,
+          1.89
+        ],
+        "direction_source": "legacy-direction-model",
+        "expected_source": "legacy-unconditioned-dc",
+        "handicap_source": "legacy-unconditioned-dc",
+        "score_total_source": "legacy-unconditioned-dc",
+        "score_model_status": "legacy",
+        "form": {
+          "home": [
+            2,
+            2.2
+          ],
+          "away": [
+            2.2,
+            1.4
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "pick": "客胜"
+        },
+        "votes": [
+          "客胜",
+          "客胜",
+          "客胜"
+        ],
+        "draw": 21.0,
+        "draw_alert": false,
+        "reasons": [],
+        "sample": 541,
+        "freq": 27.9
+      },
+      "handicap": "+1",
+      "match_no": "周日006",
+      "cutoff": "2026-12-27 22:40",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "sale_source_at": "2026-12-26T23:09:52+08:00",
+      "official_match_id": "2043703",
+      "sale_verified": true,
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "research_profile_key": "5532bc9c06b51945409dd251",
+      "research_input_revision": "cf6d30fe9d4364ebc1e58b46",
+      "research_lineup_revision": null,
+      "at": "2026-12-26T23:11:28+08:00",
+      "new": [
+        0.10137566083670158,
+        0.2098837912846832,
+        0.6887405478786153
+      ],
+      "profiles": [
+        {
+          "games": 5,
+          "rest": 7.2,
+          "form": 0.4,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 4,
+          "conversion": 0.25,
+          "xg": 1.05,
+          "goals": 2,
+          "samples": 5,
+          "absent": [
+            {
+              "name": "Jean-Philippe Mateta",
+              "share": 24.0
+            },
+            {
+              "name": "Quinten Timber",
+              "share": 9.4
+            },
+            {
+              "name": "Jørgen Strand Larsen",
+              "share": 6.0
+            }
+          ],
+          "lost": 0.412
+        },
+        {
+          "games": 5,
+          "rest": 7.1,
+          "form": 0.2,
+          "confirmed": false,
+          "coach_days": null,
+          "on_target": 5.4,
+          "conversion": 0.162,
+          "xg": 2.02,
+          "goals": 2.2,
+          "samples": 5,
+          "absent": [],
+          "lost": 0.0
+        }
+      ],
+      "performance": {
+        "pick": "客胜",
+        "signals": [
+          [
+            "机会质量",
+            -1
+          ],
+          [
+            "射正",
+            -1
+          ],
+          [
+            "近况",
+            0
+          ]
+        ],
+        "risks": [
+          "主队缺少主要进攻贡献者",
+          "主队进球明显高于机会质量"
+        ]
+      },
+      "model_pick": "客胜",
+      "market_pick": "客胜",
+      "market_direction_source": "external_independent_devig_median_v2",
+      "external_market_evidence": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.12144606085714132,
+          "draw": 0.1907073089118692,
+          "away": 0.6878466302309895
+        },
+        "spread": 0.03547071262526613,
+        "provider_snapshot_at": "2026-12-26T12:05:17+00:00",
+        "snapshot_age_seconds": 11168,
+        "timestamp_kind": "provider_snapshot_update"
+      },
+      "tags": [
+        "数据不足"
+      ],
+      "gap": 47.9,
+      "missing": [
+        "战意"
+      ],
+      "notes": [
+        "外部市场热门客胜，较实力模型高+4.8个百分点",
+        "4家外部报价去水后最大极差 3.5%"
+      ],
+      "validation_features": {
+        "schema": "seven-shadow-v1",
+        "vectors": {
+          "实力": [
+            0.12,
+            0.24,
+            0.64
+          ],
+          "机会": [
+            0.050358763,
+            0.142782119,
+            0.806859118
+          ],
+          "阵容": [
+            0.078579117,
+            0.205419279,
+            0.716001604
+          ],
+          "市场": [
+            0.12124089,
+            0.197701096,
+            0.681058014
+          ],
+          "状态": [
+            0.133309073,
+            0.248593111,
+            0.618097816
+          ],
+          "环境": [
+            0.12,
+            0.24,
+            0.64
+          ],
+          "战意": [
+            0.12,
+            0.24,
+            0.64
+          ]
+        },
+        "weights": {
+          "实力": 0.25,
+          "机会": 0.2,
+          "阵容": 0.15,
+          "市场": 0.15,
+          "战意": 0.1,
+          "状态": 0.1,
+          "环境": 0.05
+        },
+        "observed": [
+          "实力",
+          "机会",
+          "阵容",
+          "市场",
+          "状态",
+          "环境",
+          "战意"
+        ],
+        "coverage_status": {
+          "实力": "observed",
+          "机会": "observed",
+          "阵容": "partial",
+          "市场": "observed",
+          "战意": "known_neutral",
+          "状态": "observed",
+          "环境": "observed"
+        },
+        "market_reference": [
+          0.121446061,
+          0.190707309,
+          0.68784663
+        ],
+        "market_spread": 0.035470713
+      },
+      "batch": "2026-12-26T23:11:27+08:00",
+      "version": 150,
+      "locked_at": "2026-12-26T23:11:28+08:00",
+      "forecast_at": "2026-12-26T23:11:28+08:00",
+      "forecast_version": 150,
+      "forecast_revision": "cf6d30fe9d4364ebc1e58b46"
     }
   ],
   "draws": [
@@ -223122,7 +225630,7 @@
     "2026-12-23": 143,
     "2026-12-24": 40,
     "2026-12-25": 1971,
-    "2026-12-26": 5942
+    "2026-12-26": 6043
   },
   "team_ids": {
     "布拉加": 217,
@@ -245126,6 +247634,321 @@
         "spread": 0.03547071262526613,
         "provider_snapshot_at": "2026-12-26T08:15:15+00:00",
         "snapshot_age_seconds": 23234,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043706",
+      "match_no": "周一003",
+      "kickoff": "2026-12-29 02:45",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:10:06.200338+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.45618091299715696,
+          "draw": 0.28404940043501764,
+          "away": 0.2597696865678255
+        },
+        "spread": 0.013848942981998291,
+        "provider_snapshot_at": "2026-12-26T12:30:09+00:00",
+        "snapshot_age_seconds": 9598,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043704",
+      "match_no": "周一001",
+      "kickoff": "2026-12-28 16:00",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:10:11.907910+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.5057710388915369,
+          "draw": 0.25322199968763787,
+          "away": 0.24100696142082534
+        },
+        "spread": 0.014971003057204835,
+        "provider_snapshot_at": "2026-12-26T08:19:16+00:00",
+        "snapshot_age_seconds": 24656,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043705",
+      "match_no": "周一002",
+      "kickoff": "2026-12-29 02:00",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:10:16.128081+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.1860256166313374,
+          "draw": 0.24643261147858592,
+          "away": 0.5675417718900767
+        },
+        "spread": 0.013609415421965143,
+        "provider_snapshot_at": "2026-12-26T12:30:09+00:00",
+        "snapshot_age_seconds": 9607,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043698",
+      "match_no": "周日001",
+      "kickoff": "2026-12-27 15:00",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:10:43.751343+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.47591928742145123,
+          "draw": 0.2628128465897537,
+          "away": 0.2612678659887951
+        },
+        "spread": 0.010664563202524124,
+        "provider_snapshot_at": "2026-12-26T12:20:16+00:00",
+        "snapshot_age_seconds": 10228,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043699",
+      "match_no": "周日002",
+      "kickoff": "2026-12-27 17:00",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:10:46.814569+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.5376966590779574,
+          "draw": 0.21731389223704978,
+          "away": 0.24498944868499292
+        },
+        "spread": 0.016768932411808324,
+        "provider_snapshot_at": "2026-12-26T12:20:16+00:00",
+        "snapshot_age_seconds": 10231,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043700",
+      "match_no": "周日003",
+      "kickoff": "2026-12-27 22:00",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:10:49.740505+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.2067472400033529,
+          "draw": 0.22095723220053293,
+          "away": 0.572295527796114
+        },
+        "spread": 0.01676146967280623,
+        "provider_snapshot_at": "2026-12-26T12:05:17+00:00",
+        "snapshot_age_seconds": 11133,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043701",
+      "match_no": "周日004",
+      "kickoff": "2026-12-27 23:30",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:11:19.158705+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.48163918743856876,
+          "draw": 0.2722914718691838,
+          "away": 0.24606934069224737
+        },
+        "spread": 0.016119423754938134,
+        "provider_snapshot_at": "2026-12-26T08:15:15+00:00",
+        "snapshot_age_seconds": 24964,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043702",
+      "match_no": "周日005",
+      "kickoff": "2026-12-28 00:30",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:11:22.098029+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.4630446440202956,
+          "draw": 0.2571592361009739,
+          "away": 0.2797961198787305
+        },
+        "spread": 0.013669083595062137,
+        "provider_snapshot_at": "2026-12-26T12:05:17+00:00",
+        "snapshot_age_seconds": 11165,
+        "timestamp_kind": "provider_snapshot_update"
+      }
+    },
+    {
+      "research_epoch": "V150-2026-12-24",
+      "epoch_started_at": "2026-12-24T14:56:00+08:00",
+      "official_match_id": "2043703",
+      "match_no": "周日006",
+      "kickoff": "2026-12-28 03:00",
+      "quote_at": "2026-12-26T23:09:52+08:00",
+      "schema": "v150-external-quote-audit-v1",
+      "status": "pending",
+      "label": "报价待核验",
+      "checked_at": "2026-12-26T23:11:25.197573+08:00",
+      "eligible": false,
+      "source_count": 0,
+      "max_age_seconds": null,
+      "max_skew_seconds": null,
+      "max_absolute_difference_pp": null,
+      "mean_absolute_difference_pp": null,
+      "external_spread_max_pp": null,
+      "comparison_limit_pp": 15.0,
+      "reason": "缺少经授权的赛前可比报价",
+      "market_direction": {
+        "schema": "external-direction-aggregate-v1",
+        "source": "api-football-prematch-1x2-v1",
+        "source_count": 4,
+        "probabilities": {
+          "home": 0.12144606085714132,
+          "draw": 0.1907073089118692,
+          "away": 0.6878466302309895
+        },
+        "spread": 0.03547071262526613,
+        "provider_snapshot_at": "2026-12-26T12:05:17+00:00",
+        "snapshot_age_seconds": 11168,
         "timestamp_kind": "provider_snapshot_update"
       }
     }
