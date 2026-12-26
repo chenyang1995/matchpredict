@@ -149,3 +149,34 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
  .bd-fixture>summary.bd-compact-head .bd-board strong:first-child{text-align:left}
  .bd-fixture>summary.bd-compact-head .bd-board strong:last-child{text-align:right}
 }
+
+
+/* Match list */
+#beidanPage .bd-list{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#beidanPage .bd-list.bd-scroll-list{overflow-y:auto;max-height:70vh;padding:0;scrollbar-gutter:auto}
+#beidanPage .bd-match-row{padding:0;border:0;border-bottom:1px solid var(--line);background:var(--panel);box-shadow:none}
+#beidanPage .bd-match-row:last-child{border-bottom:0}
+#beidanPage .bd-match-row>summary.bd-match-summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;grid-template-areas:"meta arrow" "teams arrow" "selection arrow";gap:5px 10px;align-items:center;padding:11px 14px;cursor:pointer;list-style:none}
+#beidanPage .bd-match-meta{grid-area:meta;display:flex;align-items:center;gap:9px;min-width:0;color:var(--muted);font-size:12px}
+#beidanPage .bd-match-meta b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:13px}
+#beidanPage .bd-match-meta time{font-variant-numeric:tabular-nums}
+#beidanPage .bd-match-meta small{font-size:11px;color:var(--muted)}
+#beidanPage .bd-match-teams{grid-area:teams;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:6px}
+#beidanPage .bd-match-teams strong{font-size:15px;font-weight:650;overflow-wrap:anywhere}
+#beidanPage .bd-match-teams strong:first-child{text-align:right}
+#beidanPage .bd-match-teams em{text-align:center;font-size:12px;font-style:normal;color:var(--muted)}
+#beidanPage .bd-match-arrow{grid-area:arrow;color:var(--muted);font-size:23px;text-align:center}
+#beidanPage .bd-match-row[open] .bd-match-arrow{transform:rotate(90deg)}
+#beidanPage .bd-match-selection{grid-area:selection;color:var(--gold);font-size:12px}
+#beidanPage .bd-match-row .bd-expanded-market{margin:0;padding:8px 14px 14px}
+#beidanPage .bd-match-row .bd-time{margin:0 0 8px}
+#beidanPage .bd-match-row .bd-market{margin:8px 0 0}
+#beidanPage .bd-heading{margin-bottom:4px}
+#beidanPage .bd-note{margin:4px 0 10px}
+#beidanPage .bd-market-pick select{flex:0 1 180px}
+#beidanPage .bd-search{margin:8px 0}
+@media(max-width:740px){
+ #beidanPage .bd-match-row>summary.bd-match-summary{padding:10px}
+ #beidanPage .bd-match-teams strong{font-size:14px}
+ #beidanPage .bd-list.bd-scroll-list{max-height:65vh}
+}
