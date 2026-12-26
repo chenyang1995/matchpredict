@@ -180,3 +180,19 @@ html.beidan-page-active #refreshBar,html.beidan-page-active #searchToggle{displa
  #beidanPage .bd-match-teams strong{font-size:14px}
  #beidanPage .bd-list.bd-scroll-list{max-height:65vh}
 }
+
+/* North fixture feed */
+#beidanPage .bd-fixture-feed{display:block;position:relative;height:clamp(260px,62dvh,700px);overflow-y:auto;overscroll-behavior-y:contain;border:0;border-block:1px solid var(--line);border-radius:0}
+#beidanPage .bd-current-matches.bd-with-previous{min-height:100%}
+#beidanPage .bd-match-group>h3{margin:0;padding:7px 10px;color:var(--muted);font-size:12px;background:color-mix(in srgb,var(--panel) 65%,transparent)}
+#beidanPage .bd-match-row{background:transparent;border-bottom:1px solid var(--line)}
+#beidanPage .bd-match-group+.bd-match-group,.bd-match-group+.bd-current-matches{border-top:1px solid var(--line)}
+#beidanPage .bd-match-row>.bd-match-summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;grid-template-areas:"meta arrow" "teams arrow" "selection arrow";align-items:center;gap:5px 10px;padding:9px 10px}
+#beidanPage .bd-match-teams em{white-space:nowrap}
+#beidanPage .bd-match-teams{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr)}
+#beidanPage .bd-match-finished .bd-match-meta b,#beidanPage .bd-match-finished .bd-match-teams strong,#beidanPage .bd-match-finished .bd-match-teams em{color:var(--muted)}
+#beidanPage .bd-fixture-feed:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+#beidanPage .bd-date-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#beidanPage .bd-date-row>.days{flex:1;min-width:0;margin:0}
+#beidanPage .bd-search-toggle{display:grid;place-items:center;flex:0 0 40px;min-height:40px;background:transparent;border:0;color:var(--white)}
+#beidanPage .bd-search-toggle svg{width:23px;height:23px}
