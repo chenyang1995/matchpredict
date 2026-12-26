@@ -55,9 +55,9 @@ ALIASES = {
     "狼队": ["wolves", "wolverhampton"], "伯恩茅斯": ["bournemouth"], "富勒姆": ["fulham"],
     "水晶宫": ["crystal palace"], "布伦特福德": ["brentford"], "诺丁汉": ["nottingham forest"],
     "森林": ["nottingham forest"], "莱斯特": ["leicester"], "利兹": ["leeds"],
-    "南安普顿": ["southampton"], "伊普斯维奇": ["ipswich"], "伯恩利": ["burnley"],
+    "南安普顿": ["southampton"], "南安普敦": ["southampton"], "伊普斯维奇": ["ipswich"], "伯恩利": ["burnley"],
     "谢菲联": ["sheffield united"], "谢周三": ["sheffield wednesday"],
-    "西布罗姆": ["west brom"], "桑德兰": ["sunderland"], "米德尔斯堡": ["middlesbrough"],
+    "西布罗姆": ["west brom"], "桑德兰": ["sunderland"], "米德尔斯堡": ["middlesbrough"], "米堡": ["middlesbrough"],
     "诺维奇": ["norwich"], "考文垂": ["coventry"], "赫尔城": ["hull city"],
     "斯托克": ["stoke"], "沃特福德": ["watford"], "斯旺西": ["swansea"],
     "皇马": ["real madrid"], "皇家马德里": ["real madrid"], "巴萨": ["barcelona"],
@@ -315,10 +315,39 @@ def fetch_lottery(force=False):
 # One runner, one subscription. Keep a separate reserve for final scores.
 _api = {}
 def reset_budget():
-    _api.update(cache={}, spent=0, results=0, remaining=None, limited=False)
+    _api.update(cache={}, spent=0, results=0, remaining=None, limited=False, provider_limited=False, daily_reserve=350, minute_remaining=None, last_request=None, future_full_scans=0, future_active_scans=0, refusals=0, limit_reason=None)
 
 
 reset_budget()
+
+
+def configure_model_budget(rows, now):
+    """Use actual direct API-Sports daily remaining, not a fixed per-run cap.
+
+    The provider's direct dashboard quota resets at 00:00 UTC. Preserve a
+    modest opportunity reserve for future scheduled full scans, both
+    settlement windows, North (existing daily limit 300), and a safety margin.
+    Reserve planning never emits a request. Unknown future fixtures may open,
+    so preserve a smaller floor for otherwise inactive scheduled windows.
+    """
+    left=_api.get("remaining")
+    if not isinstance(left,int) or left<0:return
+    utc=now.astimezone(timezone.utc)
+    midnight=(utc+timedelta(days=1)).replace(hour=0,minute=0,second=0,microsecond=0)
+    slot=utc.replace(minute=15 if utc.minute<15 else 45,second=0,microsecond=0)
+    if slot<=utc:slot+=timedelta(minutes=30)
+    slots=[]
+    while slot<midnight:
+        slots.append(slot);slot+=timedelta(minutes=30)
+    cuts=[strict_time(r.get("cutoff")) for r in rows]
+    active=sum(any(c and c>t for c in cuts) for t in slots)
+    fixed=350+300+20*len(slots)
+    available=max(0,left-fixed)
+    # If scarce, distribute the remaining opportunity fairly rather than
+    # reserving more than can fit. This is not an artificial scan call cap.
+    wanted=60*active+20*(len(slots)-active)
+    future=min(wanted,available*len(slots)//(len(slots)+1))
+    _api.update(daily_reserve=fixed+future,future_full_scans=len(slots),future_active_scans=active)
 
 
 def api_get(path, key, *, settlement=False):
@@ -326,26 +355,58 @@ def api_get(path, key, *, settlement=False):
         return _api["cache"][path]
     category = "results" if settlement else "spent"
     left = _api["remaining"]
-    if _api[category] >= (10 if settlement else 180) or (left is not None and left <= (0 if settlement else 350)):
-        _api["limited"] = True
-        return {"_status":429,"_remaining":0,"errors":{"budget":"预留赛果额度"},"response":[]}
+    reserve=0 if settlement else _api.get("daily_reserve",350)
+    # No fixed ordinary per-run request ceiling. If the provider does not
+    # report a usable daily quota, allow the first existing lookup only.
+    reason=("provider_throttled" if _api.get("provider_limited") else
+            "settlement_reserve_limit" if settlement and _api[category]>=10 else
+            "daily_header_unknown" if left is None and _api["spent"]+_api["results"]>0 else
+            "daily_quota_exhausted" if left is not None and left<=0 else
+            "daily_reserve_protected" if left is not None and left<=reserve else
+            "minute_quota_protected" if _api.get("minute_remaining") is not None and _api["minute_remaining"]<=1 else None)
+    if reason:
+        _api["limited"]=True
+        _api["limit_reason"]=reason
+        _api["refusals"]=_api.get("refusals",0)+1
+        refusal={"_status":429,"_local_budget":True,"_limit_reason":reason,"errors":{"budget":"实际日额度/预留/分钟限速保护"},"response":[]}
+        if left is not None:refusal["_remaining"]=left
+        return refusal
+    # Pro's direct-service 300/min, 5/s; remain below that even if requests
+    # finish immediately. Respect upstream throttling without tight retries.
+    if _api.get("last_request") is not None:
+        wait=.25-(time.monotonic()-_api["last_request"])
+        if wait>0:time.sleep(wait)
+    _api["last_request"]=time.monotonic()
     _api[category] += 1
     if left is not None:
         _api["remaining"] -= 1
+    if _api.get("minute_remaining") is not None:
+        _api["minute_remaining"]-=1
     status, headers, body = http_get(API + path, headers={"x-apisports-key": key})
     try:
         payload = json.loads(body.decode("utf-8", "replace"))
     except json.JSONDecodeError:
         payload = {"errors": {"body": body[:180].decode("utf-8", "replace")}}
     payload["_status"] = status
-    remaining = {k.lower():v for k,v in headers.items()}.get("x-ratelimit-requests-remaining")
-    if remaining is not None:
-        payload["_remaining"] = remaining
-        if str(remaining).isdigit():
-            _api["remaining"] = int(remaining)
+    headers={k.lower():v for k,v in headers.items()}
+    remaining=headers.get("x-ratelimit-requests-remaining")
+    daily_limit=headers.get("x-ratelimit-requests-limit")
+    minute=headers.get("x-ratelimit-remaining")
+    if remaining is not None and str(remaining).isdigit():
+        reported=int(remaining)
+        # Respect the user's 7,500 request budget even if the subscription
+        # exposes a larger limit. Direct API reports the actual daily usage.
+        if daily_limit is not None and str(daily_limit).isdigit():
+            reported=max(0,min(reported,7500-(int(daily_limit)-reported)))
+        else:reported=min(7500,reported)
+        _api["remaining"]=reported;payload["_remaining"]=reported
+    if minute is not None and str(minute).isdigit():
+        _api["minute_remaining"]=int(minute)
     if status==429 or (payload.get("errors") and "limit" in str(payload["errors"]).lower()):
-        _api["remaining"]=0
+        _api["provider_limited"]=True
         _api["limited"]=True
+        _api["limit_reason"]="provider_throttled"
+        _api["refusals"]=_api.get("refusals",0)+1
     elif status==200 and not payload.get("errors"):
         _api["cache"][path]=payload
     return payload
@@ -481,6 +542,8 @@ def alias_hits(chinese, english):
     if not target:
         return False
     names = ALIASES.get(chinese) or []
+    if chinese in ("米堡","南安普敦"):
+        return target in names
     if chinese and norm_en(chinese) and norm_en(chinese) in target:
         return True
     return any(alias in target or target in alias for alias in names)
@@ -1931,6 +1994,7 @@ def settle_only():
     board_doc["paper_combo"] = paper_combo.report(board_doc,now_cst(),audit=research_audit)
     board_doc["api_prediction_check"] = api_predictions.report(history)
     validation.monitor(board_doc,history,_api,now_cst())
+    board_doc["quota"].update(limit_reason=_api.get("limit_reason"),daily_reserved=_api.get("daily_reserve"),minute_remaining=_api.get("minute_remaining"),future_full_scans=_api.get("future_full_scans"),future_active_scans=_api.get("future_active_scans"))
     update_daily_poster(history, board_doc)
     snapshot=iso(now_cst())
     for doc in (history,ledger,board_doc):doc.update(META,snapshot_id=snapshot)
@@ -2023,8 +2087,14 @@ def main():
     audit_history=history.setdefault("external_quote_audits",[])
     audit_seen={(r.get("official_match_id"),r.get("quote_at"),r.get("status")) for r in audit_history if isinstance(r,dict)}
     audit_required=os.environ.get("MATCHPREDICT_EXTERNAL_ODDS_AUDIT_AUTHORIZED")=="true"
-    for match in pool:
-        fixture = choose_fixture(match, fixtures) if fixtures else None
+    previous_locks={p["api_fixture_id"]:p for p in history.get("comparison",[])+history.get("comparison_revisions",[]) if not p.get("void") and not p.get("result")}
+    matches=[(m,choose_fixture(m,fixtures) if fixtures else None) for m in pool]
+    schedule_at=now_cst()
+    configure_model_budget([m for m,f in matches if f],schedule_at)
+    matches.sort(key=lambda item:comparison.capture_priority(item[0],item[1],previous_locks,schedule_at))
+    profile_session=comparison.capture_session()
+    for match,fixture in matches:
+        refusals_before=_api.get("refusals",0)
         audit,_comparison_books=quote_audit.evaluate(match,fixture,external_records,now_cst())
         verified_books=quote_audit.verified_external_books(match,fixture,external_records,now_cst())
         review={"official_match_id":match.get("official_match_id"),"match_no":match.get("match_no"),"kickoff":match.get("kickoff"),"quote_at":match.get("quote_at"),**audit}
@@ -2147,12 +2217,15 @@ def main():
             markets = match_analysis.score_markets(lam_h,lam_a,rated["rho"],match.get("handicap"),tau)
             raw["_profiles"] = prematch.get("profiles")
             raw["analysis"] = match_analysis.diagnostic(markets,raw,prematch.get("form_signal"),prematch.get("hist_games",[]))
+        raw["base_budget_interrupted"]=_api.get("refusals",0)>refusals_before
         prepared.append((raw,fixture,market,model,prematch,markets,home_id,away_id,home_rate,away_rate,
                          lam_h,lam_a,rated if model else None,context_rest,weather,lineup,lineup_confirmed,state,odds_prev))
 
-    if key and fixtures:
-        comparison.capture([r for r,*_ in prepared if r.get("single_pick") and (not audit_required or quote_audit.ready(r.get("external_quote_audit"),now_cst()))],history,fixtures,
-                           now_cst(),lambda path: api_get(path,key),now_cst)
+        # Complete seven-dimensional inputs while the fixture's base input requests
+        # are still in the same cache, before later fixtures spend the global cap.
+        if key and fixture and raw.get("single_pick") and not raw["base_budget_interrupted"] and (not audit_required or quote_audit.ready(raw.get("external_quote_audit"),now_cst())):
+            comparison.capture([raw],history,[fixture],now_cst(),
+                               lambda path:api_get(path,key),now_cst,session=profile_session)
     locks = {p["api_fixture_id"]:p for p in (history.get("comparison",[])+history.get("comparison_revisions",[])) if not p.get("void") and not p.get("result")}
     # Optional PRIVATE observer refresh only after explicit lawful-data authorization.
     # Does not overwrite existing seven-dimensional capture or ranking.
@@ -2593,11 +2666,12 @@ def main():
     shadow = {"attempted": 0, "captured": 0, "eligible": 0}
     if key and sources["lottery"].get("ok") and not sources["lottery"].get("cached"):
         shadow = api_predictions.capture(history, [r for r in scored if forecast_ready(r,now_cst())], api_get, key, now_cst,
-            can_request=lambda: not _api["limited"] and _api["spent"] < 180
-                and (_api["remaining"] is None or _api["remaining"] > 350))
+            can_request=lambda: not _api["limited"]
+                and (_api["remaining"] is not None and _api["remaining"] > _api.get("daily_reserve",350)))
     board_doc["api_prediction_check"] = {**api_predictions.report(history), **shadow}
     print("API predictions shadow:", shadow)
     validation.monitor(board_doc,history,_api,now_cst())
+    board_doc["quota"].update(limit_reason=_api.get("limit_reason"),daily_reserved=_api.get("daily_reserve"),minute_remaining=_api.get("minute_remaining"),future_full_scans=_api.get("future_full_scans"),future_active_scans=_api.get("future_active_scans"))
     update_daily_poster(history, board_doc)
     kept=("primary","secondary","board","goal_fixtures","published_schedule","sale_dates","combos","singles","mixed_recommendations","on_sale_count","listed_count")
     previous_open=any(isinstance(row,dict) and row.get("sale_verified") is True and row.get("official_match_id") for key in ("primary","secondary","board","goal_fixtures") for row in previous_board.get(key,[]))

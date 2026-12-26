@@ -16,7 +16,12 @@ class Cases(unittest.TestCase):
             self.assertEqual(200,p.api_get("/fixtures?ids=1","test",settlement=True)["_status"])
             self.assertEqual(req.call_count,2)
             p._api.update(remaining=7500,spent=180)
-            self.assertEqual(429,p.api_get("/new","test")["_status"])
+            # Ordinary scans no longer stop at the obsolete fixed 180-call cap.
+            self.assertEqual(200,p.api_get("/new","test")["_status"])
+            self.assertEqual(req.call_count,3)
+            # Actual provider quota returned 340, so the genuine reserve stops the next call.
+            self.assertEqual(429,p.api_get("/after-reserve","test")["_status"])
+            self.assertEqual(req.call_count,3)
 
     def test_all_goals(self):
         row=dict(kickoff="2026-12-22 01:00",match_no="周一001",qualified=False)

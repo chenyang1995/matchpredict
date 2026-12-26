@@ -106,14 +106,25 @@ test("all three analytical market pages merge price-free schedule without manufa
 
 test("verified sale facts display current prices independently of model locks and suppress the older fallback",()=>{
  const vm=require('node:vm'),s=fs.readFileSync('app.js','utf8');
- const now=Date.parse('2026-12-26T12:00:00+08:00'),meta={research_epoch:'V150-2026-12-24',epoch_started_at:'2026-12-24T14:56:00+08:00'};
+ let now=Date.parse('2026-12-26T12:00:00+08:00'); const meta={research_epoch:'V150-2026-12-24',epoch_started_at:'2026-12-24T14:56:00+08:00'};
  const row={...meta,issue_date:'2026-12-26',match_no:'周六007',home:'真实主队',away:'真实客队',kickoff:'2026-12-26 23:00',cutoff:'2026-12-26 22:40',sale_verified:true,official_match_id:'actual-7',sale_source_at:'2026-12-26T11:30:00+08:00',quote_at:'2026-12-26T11:30:00+08:00',forecast_at:null,forecast_version:null,forecast_revision:null,odds:{home:4.5,draw:3.85,away:1.52,handicap_home:2.15,handicap_draw:3.45,handicap_away:2.6},handicap:"+1"};
  const el={saleCount:{},saleList:{querySelectorAll:()=>[]}};
- const context={HomeVisual:{...home,beijingDay:()=>home.beijingDay(now)},Date:class extends Date{static now(){return now}},board:{...meta,sources:{lottery:{ok:true}},board:[row,{...row,match_no:'周六008',sale_verified:false}],published_schedule:[]},isResearchEpoch:r=>r?.research_epoch===meta.research_epoch,epochTime:s=>Date.parse(s?.replace(' ','T')+(s?.includes('+')?'':'+08:00')),RESEARCH_EPOCH_AT:meta.epoch_started_at,issueDate:r=>r.issue_date,issueKey:r=>r.issue_date+'/'+r.match_no,homeRanking:()=>[],archivedFixtures:()=>new Map(),saleRows:()=>[],onHome:()=>false,safeName:String,compactSummary:(r,rank,label,state,prices,badge)=>r.home+' VS '+r.away+label+prices+badge,showRankHistory:()=>true,recordLabel:s=>s,renderDailyHero:()=>{},calendarButtons:(a,b,c)=>home.datePicker(b,c),Option:class{},saleDay:{replaceChildren:()=>{}},dayStrip:{},scoreDays:{},marketOnly:{},onlyListed:{},activeDay:'',currentIssue:'',manualFixtureDate:false,calendarStart:'',shiftDay:s=>s,jingcaiSaleStop:()=>"当日停售",showScoredCombos:()=>{},window:{},document:{getElementById:id=>el[id]}};
+ const context={HomeVisual:{...home,beijingDay:(value=now)=>home.beijingDay(value)},Date:class extends Date{static now(){return now}},board:{...meta,sources:{lottery:{ok:true}},board:[row,{...row,match_no:'周六008',sale_verified:false}],published_schedule:[]},isResearchEpoch:r=>r?.research_epoch===meta.research_epoch,epochTime:s=>Date.parse(s?.replace(' ','T')+(s?.includes('+')?'':'+08:00')),RESEARCH_EPOCH_AT:meta.epoch_started_at,issueDate:r=>r.issue_date,issueKey:r=>r.issue_date+'/'+r.match_no,homeRanking:()=>[],archivedFixtures:()=>new Map(),saleRows:()=>[],onHome:()=>false,safeName:String,compactSummary:(r,rank,label,state,prices,badge)=>r.home+' VS '+r.away+label+prices+badge,showRankHistory:()=>true,recordLabel:s=>s,renderDailyHero:()=>{},calendarButtons:(a,b,c)=>home.datePicker(b,c),Option:class{},saleDay:{replaceChildren:()=>{}},dayStrip:{},scoreDays:{},marketOnly:{},onlyListed:{},activeDay:'',currentIssue:'',manualFixtureDate:false,calendarStart:'',shiftDay:s=>s,jingcaiSaleStop:()=>"当日停售",showScoredCombos:()=>{},window:{},document:{getElementById:id=>el[id]}};
  vm.createContext(context);vm.runInContext(s.slice(s.indexOf('function homeRowOdds('),s.indexOf('function homeLiveDirections(')),context);vm.runInContext(s.slice(s.indexOf('function rankBadge('),s.indexOf('function compactSummary(')),context);vm.runInContext(s.slice(s.indexOf('let selectedArchive=[];'),s.indexOf('function calendarButtons(')),context);
  context.setMarketReference(JSON.parse(fs.readFileSync('data/market_reference.json','utf8')));
  const facts=context.verifiedSaleFacts();assert.equal(facts.length,1);assert.equal(facts[0].forecast_version,null);assert.equal(facts[0].qualified,false);assert.equal(facts[0].odds.away,1.52);
  context.renderSaleList();assert.match(el.saleList.innerHTML,/已开售 · 模型待更新/);assert.match(el.saleList.innerHTML,/客 <b>1.52<\/b>/);assert.doesNotMatch(el.saleList.innerHTML,/55.8%/);
  assert.equal((el.saleList.innerHTML.match(/2026-12-26\/周六007/g)||[]).length,1);
  context.onlyListed.checked=true;context.renderSaleList();assert.doesNotMatch(el.saleList.innerHTML,/真实主队/);
+ context.onlyListed.checked=false;
+ const refs=context.currentPublishedSchedule().filter(r=>["周六007","周六016","周六017"].includes(r.match_no)); assert.equal(refs.length,3);
+ for(const ref of refs.filter(r=>r.match_no!=="周六007"))context.board.board.push({...row,match_no:ref.match_no,issue_date:ref.issue_date,kickoff:ref.kickoff,home:ref.home,away:ref.away,official_match_id:ref.match_no});
+ now=Date.parse('2026-12-26T22:40:00+08:00');
+ const closedRefs=context.currentPublishedSchedule().filter(r=>["周六007","周六016","周六017"].includes(r.match_no));assert.equal(closedRefs.length,3);
+ for(const ref of closedRefs){
+   assert.equal(context.marketSnapshotRank(ref),null);
+   const html=context.publishedScheduleLine(ref);assert.match(html,/已过停售时间/);assert.doesNotMatch(html,/rank-card|55.8%|单向/);
+ }
+ now=Date.parse('2026-12-27T00:01:00+08:00');
+ const midnightRefs=context.currentPublishedSchedule().filter(r=>["周六016","周六017"].includes(r.match_no));assert.equal(midnightRefs.length,2);for(const ref of midnightRefs)assert.equal(context.marketSnapshotRank(ref),null);
 });

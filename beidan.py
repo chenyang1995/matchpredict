@@ -212,27 +212,42 @@ def official_history_rates(row,fixtures,now):
     return pipeline.lambdas_from_fit(pipeline.fit_dixon_coles(samples,now),row["home"],row["away"])
 
 class NorthAPI:
-    """Read-only shared football cache, own limited API budget, no key written to disk."""
+    """Own research cache, with the common provider's real quota protection."""
     def __init__(self,key,history,now):
         self.key=key
         self.history=history
         self.now=now
         self.calls=0
-        self.limit=30
-        self.daily_limit=300
-        self.usage=history.setdefault("api_usage",{})
-        self.day=now.date().isoformat()
+        # Preserve the old local-day audit; new usage follows provider UTC day.
+        self.usage=history.setdefault("api_usage_utc",{})
+        self.day=now.astimezone(timezone.utc).date().isoformat()
         self.cache=read(DATA/"api_cache.json",{})
         self.shared=read(ROOT/"data"/"league_results.json",{})
         self.fixture_cache={}
         self.fit_cache={}
+        jc_board=read(ROOT/"data"/"board.json",{})
+        self.jc_rows=[r for section in ("primary","secondary","board") for r in jc_board.get(section,[]) if isinstance(r,dict) and r.get("sale_verified") is True and not r.get("started")]
+        self.budget_configured=False
+        self.blocked=False
         pipeline.reset_budget()
     def get(self,path):
-        if not self.key or self.calls>=self.limit or self.usage.get(self.day,0)>=self.daily_limit:return []
-        left=pipeline._api.get("remaining")
-        if left is not None and left<750:return []
-        self.calls+=1;self.usage[self.day]=self.usage.get(self.day,0)+1
+        if not self.key:return []
+        # Cached, genuine same-run data remains readable even if a later call
+        # reaches the provider's shared reserve. No extra request is made.
+        if self.blocked and path not in pipeline._api.get("cache",{}):return []
+        before=pipeline._api.get("spent",0)
         data=pipeline.api_get(path,self.key)
+        used=max(0,pipeline._api.get("spent",0)-before)
+        if used:
+            self.calls+=used
+            self.usage[self.day]=self.usage.get(self.day,0)+used
+        # First normal fixture lookup provides actual quota headers. Plan once
+        # against JC's real still-open schedule; never request just for quota.
+        if not self.budget_configured and pipeline._api.get("remaining") is not None:
+            pipeline.configure_model_budget(self.jc_rows,self.now)
+            self.budget_configured=True
+        if data.get("_local_budget") or data.get("_status")==429 or pipeline._api.get("provider_limited"):
+            self.blocked=True
         return data.get("response") or [] if data.get("_status")==200 and not data.get("errors") else []
     def candidates(self,date):
         if date not in self.fixture_cache:self.fixture_cache[date]=self.get("/fixtures?date="+date+"&timezone=Asia/Shanghai")
@@ -276,7 +291,9 @@ class NorthAPI:
         if not league or not isinstance(season,int) or not hid or not aid:return None
         token=(league,season)
         if token not in self.fit_cache:
+            if self.blocked:return None
             rows=self.get_rows(league,season-1)+self.get_rows(league,season)
+            if self.blocked:return None
             self.fit_cache[token]=pipeline.fit_dixon_coles(list(set(rows)),self.now)
         return pipeline.lambdas_from_fit(self.fit_cache[token],hid,aid)
     def save(self):

@@ -54,3 +54,18 @@ test('old JC result archive validates 50 factual records without importing new-e
 });
 
 test('static refresh never sends workflow write API anonymously',()=>{const app=fs.readFileSync('app.js','utf8'),html=fs.readFileSync('index.html','utf8');assert.doesNotMatch(app,/workflows\/.*\/dispatches|requestGithubScan/);assert.match(html,/actions\/workflows\/scan\.yml/);assert.match(html,/actions\/workflows\/beidan\.yml/);});
+
+
+test('first normal load shows verified preview before history begins; forced reads remain parallel and snapshot checks stay mandatory',async()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),s=fs.readFileSync('app.js','utf8');
+ const calls=[],snapshot="2026-12-26T13:47:56+08:00",data={snapshot_id:snapshot,valid:true},preview=[];
+ let pendingHistory, releaseHistory;
+ const c={board:{},marketReference:null,manualQuoteReference26:{},publicSchedule:null,setMarketReference:()=>false,setPublicSchedule:()=>false,setLegacyResults:()=>false,epochTime:x=>Date.parse(x||''),isResearchEpoch:x=>x?.valid===true,
+   renderVerifiedLoadingPreview:x=>{preview.push(x);assert.equal(calls.length,1);assert.equal(c.board.snapshot_id,undefined)},
+   fetchGithubJson:(name,force)=>{calls.push([name,force]);if(name==="history.json"&&!force){pendingHistory=true;return new Promise(r=>{releaseHistory=r})}return Promise.resolve(data)},
+   fetchLocalJson:async()=>null,acceptEpochData:(d,h)=>{c.board=d;return true}};
+ vm.createContext(c);vm.runInContext(s.slice(s.indexOf('let boardReadPromise='),s.indexOf('let lastResultRead=')),c);
+ const first=c.loadBoard();await new Promise(r=>setImmediate(r));assert.equal(preview.length,1);assert.equal(pendingHistory,true);assert.equal(c.board.snapshot_id,undefined);
+ releaseHistory(data);await first;assert.equal(c.board.snapshot_id,snapshot);assert.equal(calls.length,6);
+ calls.length=0;await c.loadBoard(true);assert.equal(calls.length,6);assert.ok(calls.every(x=>x[1]));
+});

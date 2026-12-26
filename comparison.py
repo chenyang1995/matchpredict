@@ -1,7 +1,6 @@
 """Paired, pre-kickoff forecasts. All probabilities are in home/draw/away order."""
 from collections import Counter
 from datetime import datetime, timedelta
-from time import monotonic
 from itertools import combinations
 from math import exp
 from statistics import mean, median
@@ -283,7 +282,7 @@ def make_pair(row, profiles, now):
 def production(row, lock, profiles, now=None):
     from research_refresh import inputs
     from sale_fresh import fresh_sale, strict_time
-    if now is None or not row.get("pick") or not row.get("model_points") or not lock or not fresh_sale(row,now):return {}
+    if now is None or row.get("base_budget_interrupted") or not row.get("pick") or not row.get("model_points") or not lock or not fresh_sale(row,now):return {}
     if lock.get("version")!=150 or lock.get("research_input_revision")!=inputs(row)["input_revision"] or lock.get("kickoff")!=row["kickoff"] or lock.get("cutoff")!=row.get("cutoff") or lock.get("result") or lock.get("void"):return {}
     at=strict_time(lock.get("at"))
     if not at or at>now or now-at>timedelta(minutes=15):return {}
@@ -291,40 +290,65 @@ def production(row, lock, profiles, now=None):
     return lock
 
 
-def capture(rows, history, fixtures, now, request, clock):
+def capture_priority(row, fixture, prior, now):
+    """Oldest genuine lock first, with imminent sale closures protected.
+    Scheduling only: this does not affect the prediction or display rank.
+    """
+    from sale_fresh import strict_time
+    fid=(fixture or {}).get("fixture",{}).get("id")
+    old=prior.get(fid) or {}
+    at=strict_time(old.get("at"))
+    cut=strict_time(row.get("cutoff"))
+    far=now+timedelta(days=3650)
+    imminent=bool(cut and now<cut<=now+timedelta(minutes=90))
+    # Unmatched games cannot consume a seven-dimensional slot.
+    # Among urgent games prioritize closing time; elsewhere never/oldest first.
+    return (not bool(fid),not imminent,cut if imminent else now,
+            at is not None,at or now-timedelta(days=3650),cut or far,
+            str(row.get("match_no") or ""))
+
+
+class CaptureBudgetExhausted(Exception):
+    """Local request/time budget or upstream throttling interrupted a collection."""
+
+
+def capture_session():
+    return {"blocked":False}
+
+
+def capture(rows, history, fixtures, now, request, clock, *, session=None):
     from sale_fresh import fresh_sale, strict_time
     from external_quote_audit import ready as quote_ready
     saved = history.setdefault("comparison", [])
     revisions = history.setdefault("comparison_revisions", [])
     seen = {p["api_fixture_id"]:p for p in saved+revisions}
     by_id = {f["fixture"]["id"]: f for f in fixtures}
-    budget = 90
-    deadline = monotonic() + 180
+    session=capture_session() if session is None else session
+    if session["blocked"]:return
 
     def get(path):
-        nonlocal budget
-        if budget <= 0 or monotonic() >= deadline:
-            return []
-        budget -= 1
+        # Freshness/cutoff is the actual per-fixture time boundary, not a
+        # separate arbitrary scan timer or request count.
+        if session["blocked"] or not fresh_sale(row,clock()) or ('external_quote_audit' in row and not quote_ready(row.get('external_quote_audit'),clock())):
+            raise CaptureBudgetExhausted()
         try:
             data = request(path)
-            if int(data.get("_remaining", 10000)) < 250:
-                budget = 0
-            return data.get("response") or []
         except (OSError, ValueError, TypeError):
             return []
+        # A scheduler refusal is not an empty upstream feature response.
+        # Never seal a partial profile whose collection was interrupted.
+        if data.get("_local_budget") or data.get("_status")==429 or (data.get("errors") and "limit" in str(data["errors"]).lower()):
+            session["blocked"]=True
+            raise CaptureBudgetExhausted()
+        return data.get("response") or []
 
-    for row in sorted(rows, key=lambda r: (not bool((r.get("analysis") or {}).get("draw_alert")
-                                                   or r.get("agree") is False or "缺阵" in (r.get("injury") or "")),
-                                           r["kickoff"])):
-        if budget<=0 or monotonic()>=deadline:
-            break
+    for row in sorted(rows,key=lambda r:capture_priority(r,by_id.get(r.get("api_fixture_id")),seen,now)):
+        if session["blocked"]:break
         fid = row.get("api_fixture_id")
-        if not fid or not row.get("model_points") or fid not in by_id or not fresh_sale(row,clock()) or ('external_quote_audit' in row and not quote_ready(row.get('external_quote_audit'),clock())):
+        if not fid or row.get("base_budget_interrupted") or not row.get("model_points") or fid not in by_id or not fresh_sale(row,clock()) or ('external_quote_audit' in row and not quote_ready(row.get('external_quote_audit'),clock())):
             continue
         status = (by_id[fid]["fixture"].get("status") or {}).get("short")
-        if status and status != "NS":
-            continue
+        if status and status != "NS":continue
         when = strict_time(row.get("kickoff"))
         if when is None or not fresh_sale(row,clock()):continue
         previous=seen.get(fid)
@@ -340,6 +364,9 @@ def capture(rows, history, fixtures, now, request, clock):
             pair.update(forecast_at=pair["at"],forecast_version=150,forecast_revision=pair["research_input_revision"])
             (revisions if fid in seen else saved).append(pair)
             seen[fid]=pair
+        except CaptureBudgetExhausted:
+            if session["blocked"]:break
+            continue
         except (ValueError, TypeError, KeyError, OSError, IndexError, AttributeError) as exc:
             print("comparison skipped", fid, type(exc).__name__)
 

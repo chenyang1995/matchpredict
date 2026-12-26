@@ -341,12 +341,12 @@ function setPublicSchedule(data,now=Date.now()){
   return true;
 }
 // Factual sale display is deliberately independent of model eligibility/onHome().
-function verifiedSaleFacts(now=Date.now()){
-  if(!isResearchEpoch(board)||board.sources?.lottery?.ok!==true)return [];
+function verifiedSaleFacts(now=Date.now(),source=board){
+  if(!isResearchEpoch(source)||source.sources?.lottery?.ok!==true)return [];
   const today=HomeVisual.beijingDay(now),result=new Map();
-  const goalByKey=new Map((board.goal_fixtures||[]).map(r=>[issueKey(r),r]));
+  const goalByKey=new Map((source.goal_fixtures||[]).map(r=>[issueKey(r),r]));
   const validPrice=v=>typeof v==="number"&&Number.isFinite(v)&&v>1?v:null;
-  for(const row of [...(board.board||[]),...(board.goal_fixtures||[])]){
+  for(const row of [...(source.board||[]),...(source.goal_fixtures||[])]){
     const quote=epochTime(row.quote_at),offered=epochTime(row.sale_source_at),kick=epochTime(row.kickoff),cut=epochTime(row.cutoff),day=issueDate(row);
     if(!isResearchEpoch(row)||row.sale_verified!==true||!row.official_match_id||!row.match_no||!row.home||!row.away||
        ![quote,offered,kick,cut].every(Number.isFinite)||quote<epochTime(RESEARCH_EPOCH_AT)||offered<epochTime(RESEARCH_EPOCH_AT)||quote>now||offered>now||kick<=now||cut<=now||
@@ -416,7 +416,21 @@ function setMarketReference(data){
   manualQuoteReference26=Object.fromEntries(data.rows.map(r=>[r.match_no,r.reference]));
   return true;
 }
+// Historical quote references are never revived beyond the published issue cutoff.
+function expiredMarketReference(row,now=Date.now()){
+  if(row.schedule_status!=="manual_public_schedule")return null;
+  const k=issueKey(row),kick=epochTime(row.kickoff);
+  const known=[...(board.board||[]),...(board.goal_fixtures||[])].filter(r=>isResearchEpoch(r)&&r.sale_verified===true&&r.official_match_id&&issueKey(r)===k&&epochTime(r.kickoff)===kick&&Number.isFinite(epochTime(r.cutoff))&&Number.isFinite(epochTime(r.sale_source_at))&&epochTime(r.sale_source_at)<=now).sort((a,b)=>epochTime(b.sale_source_at)-epochTime(a.sale_source_at))[0];
+  if(known&&epochTime(known.cutoff)<=now)return {label:"已过停售时间",cutoff:known.cutoff};
+  // A historical UI reference is not a current offer. Once the issue day
+  // reaches its usual closing window, withhold its highlight even if the
+  // latest snapshot no longer carries this fixture. Do not assert sale status.
+  const close=epochTime(jingcaiSaleStop(row));
+  if(!known&&Number.isFinite(kick)&&now>=Math.min(kick-20*60000,Number.isFinite(close)?close-20*60000:Infinity))return {label:"历史参考已过时",cutoff:null};
+  return null;
+}
 function marketSnapshotRank(row){
+  if(expiredMarketReference(row))return null;
   if(row.issue_date!=="2026-12-26"||row.schedule_status!=="manual_public_schedule"||!row.api_coverage_checked_at)return null;
   return manualQuoteReference26[row.match_no]?.rank||null;
 }
@@ -424,6 +438,8 @@ function marketRankBadge(rank){
   return rankBadge(rank.probability,"参考","市场概率");
 }
 function publishedScheduleLine(row){
+  const expired=expiredMarketReference(row);
+  if(expired)return '<details class="fixture compact schedule-preview" data-match="'+safeName(issueKey(row))+'">'+compactSummary(row,false,'<span>'+safeName(expired.label)+'</span>',"历史参考","")+'<div class="explanation"><p>开赛 '+safeName(row.kickoff)+(expired.cutoff?' · 停售 '+safeName(expired.cutoff):'')+'</p><p>旧报价不作当前资料展示。</p></div></details>';
   const manual=row.schedule_status==="manual_public_schedule";
   const publicFact=row.schedule_status==="crosschecked_public_schedule";
   const label=manual?(row.api_coverage_checked_at?"历史官网快照 · API对照":"赛程已核对"):(publicFact?"开售待核验":"未开售");
@@ -1505,12 +1521,12 @@ function renderRefresh(scriptRaw) {
   updateHeroStatus();
   document.getElementById("updatedCount").textContent=(h?.count??board.on_sale_count??"—")+" 场";
 }
-function fetchGithubJson(name) {
+function fetchGithubJson(name,force=false) {
   if (["localhost","127.0.0.1"].includes(location.hostname)) return fetchLocalJson(name);
-  const stamp = Date.now();
-  const api = `https://api.github.com/repos/chenyang1995/matchpredict/contents/data/${name}?ref=main&t=${stamp}`;
-  const pages = `https://chenyang1995.github.io/matchpredict/data/${name}?t=${stamp}`;
-  const read = (url, headers) => fetch(url, { cache: "no-store", headers }).then((res) => {
+  const stamp = force?`&t=${Date.now()}`:"";
+  const api = `https://api.github.com/repos/chenyang1995/matchpredict/contents/data/${name}?ref=main${stamp}`;
+  const pages = `https://chenyang1995.github.io/matchpredict/data/${name}${force?`?t=${Date.now()}`:""}`;
+  const read = (url, headers) => fetch(url, { cache: force?"no-store":"no-cache", headers }).then((res) => {
     if (!res.ok) throw new Error(String(res.status));
     return res.json();
   });
@@ -1538,10 +1554,31 @@ function acceptEpochData(data,history){
   return true;
 }
 // Read the currently published data files, not a browser cache.
+// First paint uses only verified offer facts. No prediction, ranking,
+ // historical lock, or simulation state changes until the full snapshot agrees.
+let initialPreviewShown=false;
+function renderVerifiedLoadingPreview(source){
+  if(board.snapshot_id||initialPreviewShown||!source?.snapshot_id)return false;
+  const facts=verifiedSaleFacts(Date.now(),source);
+  const day=HomeVisual.defaultScheduleDate(facts.map(issueDate),HomeVisual.beijingDay());
+  const rows=facts.filter(r=>issueDate(r)===day).sort((a,b)=>a.match_no.localeCompare(b.match_no,"zh-CN",{numeric:true}));
+  const list=document.getElementById("saleList"),count=document.getElementById("saleCount");
+  if(!rows.length||!list||!count||manualFixtureDate)return false;
+  list.innerHTML=rows.map(r=>'<details class="fixture compact sale-fact-only"><summary><span class="clockcode">'+safeName(r.match_no)+'<b>'+kickTime(r)+'</b></span><span class="matchbody"><strong>'+safeName(r.home)+' <em>VS</em> '+safeName(r.away)+'</strong><span class="compactpick"><span>报价已读取 · 校验中</span>'+homeRowOdds(r)+'</span></span><span class="resultmark">校验中 <i>›</i></span></summary><div class="explanation"><p>模型和历史资料正在独立核验，完整结果随后显示。</p></div></details>').join("");
+  count.textContent=day.slice(5).replace("-","月")+"日　"+rows.length+" 场 · 正在核验模型与历史";
+  initialPreviewShown=true;
+  return true;
+}
 let boardReadPromise=null;
-async function readBoardBundle(){
+async function readBoardBundle(force=false){
   const names=["board.json","history.json","ledger.json","market_reference.json","public_schedule.json","legacy_results.json"];
-  const settled=await Promise.allSettled(names.map(name=>fetchGithubJson(name).catch(()=>fetchLocalJson(name))));
+  const read=name=>fetchGithubJson(name,force).catch(()=>fetchLocalJson(name));
+  const first=read(names[0]);
+  if(!force&&!board.snapshot_id){
+    // Give the first mobile view a head start instead of downloading 3 MB of history in competition.
+    try{const candidate=await first;if(typeof renderVerifiedLoadingPreview==="function")renderVerifiedLoadingPreview(candidate)}catch{}
+  }
+  const settled=await Promise.allSettled([first,...names.slice(1).map(read)]);
   const [data,history,ledger,reference,schedule,legacy]=settled.map(r=>r.status==="fulfilled"?r.value:null);
   setLegacyResults(legacy);
   const beforeSchedule=JSON.stringify(publicSchedule);
@@ -1566,7 +1603,7 @@ async function loadBoard(force=false) {
     // A manual request always performs a new network read, even after an automatic refresh.
     if(boardReadPromise){try{await boardReadPromise}catch{}}
   }
-  const pending=readBoardBundle();
+  const pending=readBoardBundle(force);
   boardReadPromise=pending;
   try{return await pending}finally{if(boardReadPromise===pending)boardReadPromise=null}
 }
@@ -1860,6 +1897,8 @@ function renderGoals(){
       return expandable(safeName(title),verifiedPoolFactDetail(r,market)+"<p>已核对开售名单，未生成独立赛前模型记录。</p>");
     }
     if(r.schedulePreview){
+      const expired=typeof expiredMarketReference==="function"?expiredMarketReference(r):null;
+      if(expired)return expandable(expired.label,"<p>旧报价不作当前资料展示。</p>");
       const ref=r.schedule_status==="manual_public_schedule"?manualQuoteReference26[r.match_no]:null;
       const title=scores?"比分待更新":line?(ref?"让球 "+(ref.handicap>0?"+":"")+safeName(ref.handicap)+" · 报价已读取":"让球分析待更新"):"进球数分析待更新";
       const prices=line&&ref?'<p>官网历史报价 · 让球 '+safeName(ref.handicap)+' · '+ref.handicap_sp.map(x=>Number(x).toFixed(2)).join(" / ")+'</p>':"";
