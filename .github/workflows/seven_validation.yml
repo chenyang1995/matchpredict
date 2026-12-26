@@ -1,0 +1,31 @@
+name: Seven-dimension validation (research only)
+on:
+  push:
+    branches: [main]
+    paths: ['seven_validation.py', 'test_seven_validation.py', 'comparison.py', '.github/workflows/seven_validation.yml']
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seven-validation-readonly
+  cancel-in-progress: true
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify research calculations
+        run: python -m unittest test_seven_validation -v
+      - name: Produce aggregate-only historical validation report
+        run: python seven_validation.py data/history.json --output seven-validation-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seven-validation-report
+          path: seven-validation-report.json
+          retention-days: 30

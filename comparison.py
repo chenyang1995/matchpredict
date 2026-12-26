@@ -180,7 +180,7 @@ def external_market(book_odds):
     return normalized([median(col) for col in zip(*books)])
 
 
-def forecast(base, row, profiles):
+def forecast(base, row, profiles, *, include_validation=False):
     home, away = profiles
     parts = {"实力": base}
     notes = []
@@ -233,7 +233,32 @@ def forecast(base, row, profiles):
             tags.append("模糊方向")
     if len(books)>1 and prices and spread>.08:
         tags.append("报价分歧")
-    return {"prob": probs, "tags": tags, "gap": round(100*gap,1), "missing": missing, "notes": notes}
+    result = {"prob": probs, "tags": tags, "gap": round(100*gap,1), "missing": missing, "notes": notes}
+    if include_validation:
+        # Exact pre-kickoff derived vectors, no raw bookmaker quotes or identifiers.
+        # Research evidence only: never changes production scoring, tags or qualification.
+        research_parts = dict(parts)
+        status = {name: ("observed" if name in parts else "missing") for name in WEIGHTS}
+        if "阵容" in parts and not all(p.get("confirmed") for p in profiles):
+            status["阵容"] = "partial"
+        # Both teams explicitly marked none by the survival calculation = known neutral,
+        # unlike unavailable standings. Replacing the fallback with the identical base
+        # only in the shadow snapshot preserves exact production probabilities.
+        if all(needs.get(side) == "none" for side in ("home", "away")):
+            research_parts["战意"] = base
+            status["战意"] = "known_neutral"
+        elif "战意" in parts and any(needs.get(side) not in ("none","must_win","must_draw","doomed") for side in ("home","away")):
+            status["战意"] = "partial"
+        result["validation_features"] = {
+            "schema": "seven-shadow-v1",
+            "vectors": {name: [round(float(v), 9) for v in vector] for name, vector in research_parts.items()},
+            "weights": WEIGHTS.copy(),
+            "observed": list(research_parts),
+            "coverage_status": status,
+            "market_reference": [round(float(v), 9) for v in prices] if prices else None,
+            "market_spread": round(float(spread), 9) if prices else None,
+        }
+    return result
 
 
 def performance(profiles):
@@ -262,7 +287,7 @@ def performance(profiles):
 
 def make_pair(row, profiles, now):
     base = normalized([row["model_points"][k] for k in LABELS])
-    test = forecast(base, row, profiles)
+    test = forecast(base, row, profiles, include_validation=True)
     analysis=dict(row.get("analysis") or {})
     if analysis:
         analysis["draw"]=round(100*test["prob"][1],1)
@@ -375,4 +400,4 @@ def capture(rows, history, fixtures, now, request, clock, *, session=None):
 def publish(history):
     from sale_fresh import valid_lock
     rows = [r for r in history.get("comparison",[]) if valid_lock(r) and (not r.get("result") or r.get("official_confirmation") is True)]
-    return {"recent": rows[-30:][::-1]}
+    return {"recent": [{k:v for k,v in r.items() if k!="validation_features"} for r in rows[-30:][::-1]]}
